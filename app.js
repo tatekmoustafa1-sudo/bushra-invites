@@ -256,7 +256,8 @@
     dimming: 48,
     showWatermark: true,
     customBgImage: null,
-    isVip: localStorage.getItem("bushra_vip_unlocked") === "true"
+    isVip: false,
+    vipToken: localStorage.getItem("bushra_vip_token") || ""
   };
 
   // Cached procedural grain & QR image
@@ -330,27 +331,77 @@
     }
   }
 
-  // ---------- VIP Code Verification ----------
-  function computeHashCode(seed) {
-    const salt = CFG.vipSecretSalt || "BUSHRA_2026_GOLD_KEY";
-    const str = (seed + ":" + salt).toUpperCase();
-    let h = 2166136261;
-    for (let i = 0; i < str.length; i++) {
-      h ^= str.charCodeAt(i);
-      h = Math.imul(h, 16777619);
+  // ---------- Real Server-Side Analytics & Secure VIP Verification ----------
+  function trackEvent(eventName, meta = {}) {
+    const base = (CFG.apiBaseUrl || "").replace(/\/+$/, "");
+    if (!base) return;
+    try {
+      fetch(`${base}/api/track`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          event: eventName,
+          occasion: state.occasion,
+          template: state.templateId,
+          ratio: state.ratio,
+          ...meta
+        }),
+        keepalive: true
+      }).catch(() => {});
+    } catch {
+      // ignore network issues
     }
-    return (h >>> 0).toString(36).toUpperCase().padStart(6, "0").slice(0, 6);
   }
 
-  function isValidVipCode(rawCode) {
-    const code = (rawCode || "").trim().toUpperCase();
-    if (!code) return false;
-    if ((CFG.staticDemoCodes || []).includes(code)) return true;
-    const parts = code.split("-");
-    if (parts.length === 3 && parts[0] === "BUSHRA") {
-      return computeHashCode(parts[1]) === parts[2];
+  async function verifyStoredVipToken() {
+    const base = (CFG.apiBaseUrl || "").replace(/\/+$/, "");
+    if (!base || !state.vipToken) {
+      state.isVip = false;
+      updateVipUI();
+      return;
     }
-    return false;
+    try {
+      const res = await fetch(`${base}/api/verify-token`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token: state.vipToken })
+      });
+      const data = await res.json();
+      state.isVip = Boolean(res.ok && data.valid);
+      if (!state.isVip) {
+        localStorage.removeItem("bushra_vip_token");
+        state.vipToken = "";
+      }
+    } catch {
+      state.isVip = false;
+    }
+    updateVipUI();
+    renderTemplatesGrid();
+    redraw();
+  }
+
+  async function redeemVipCodeServer(rawCode) {
+    const base = (CFG.apiBaseUrl || "").replace(/\/+$/, "");
+    const code = (rawCode || "").trim().toUpperCase();
+    if (!code) return { ok: false, error: "أدخل كود التفعيل أولاً." };
+    if (!base) return { ok: false, error: "خدمة التحقق من الأكواد قيد التفعيل، تواصل معنا على تليجرام." };
+    try {
+      const res = await fetch(`${base}/api/redeem`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code })
+      });
+      const data = await res.json();
+      if (res.ok && data.valid && data.token) {
+        state.isVip = true;
+        state.vipToken = data.token;
+        localStorage.setItem("bushra_vip_token", data.token);
+        return { ok: true };
+      }
+      return { ok: false, error: data.error || "الكود غير صحيح أو تم استخدامه مسبقاً." };
+    } catch {
+      return { ok: false, error: "تعذر الاتصال بخادم التحقق، حاول مرة أخرى." };
+    }
   }
 
   function updateVipUI() {
@@ -874,6 +925,7 @@
     link.download = `bushra-${safeName}-${customData.ratio.replace(":", "x")}.png`;
     link.href = canvasEl.toDataURL("image/png", 1.0);
     link.click();
+    trackEvent("download_hd");
     showToast("✅ تم تحميل الدعوة بأعلى جودة HD!");
   }
 
@@ -881,7 +933,8 @@
   async function exportAnimatedVideo() {
     if (!state.isVip) {
       openModal("vip-modal");
-      showToast("👑 تصدير الفيديو المتحرك HD متاح في باقة VIP (جرّب كود BUSHRA-FREE-TEST)");
+      trackEvent("vip_modal_open", { source: "video_export" });
+      showToast("👑 تصدير الفيديو المتحرك HD متاح في باقة VIP");
       return;
     }
     if (typeof MediaRecorder === "undefined") {
@@ -927,6 +980,7 @@
     btn.disabled = false;
     btn.innerHTML = origText;
     redraw();
+    trackEvent("export_video");
     showToast("🎬 تم تحميل فيديو الدعوة المتحرك بنجاح!");
   }
 
@@ -1005,6 +1059,7 @@
     const waText = encodeURIComponent(`✉️ ${greeting}${state.subtitle} ${state.names}\n\nاضغط لفتح المظروف الملكي ومشاهدة تفاصيل الدعوة:\n${inviteUrl}`);
     $("share-rsvp-wa-btn").href = `https://wa.me/?text=${waText}`;
     $("open-rsvp-preview-btn").href = inviteUrl;
+    trackEvent("create_rsvp");
     openModal("rsvp-link-modal");
   }
 
@@ -1226,10 +1281,11 @@
     $("vip-price-egp").textContent = CFG.priceEGP || "99 ج.م";
     $("vip-price-sar").textContent = CFG.priceSAR || "19 ر.س";
     $("vip-price-usd").textContent = CFG.priceUSD || "$5";
-    $("pay-instapay").textContent = CFG.instapayHandle || "bushra@instapay";
-    $("pay-vfcash").textContent = CFG.vodafoneCash || "0100-000-0000";
-    const payMsg = encodeURIComponent("السلام عليكم، أريد تفعيل باقة بُشرى VIP للمناسبة وإرسال صورة التحويل 👑");
-    $("vip-whatsapp-pay-btn").href = `https://wa.me/${CFG.whatsappNumber || "201000000000"}?text=${payMsg}`;
+    $("pay-instapay").textContent = CFG.instapayHandle || "tarekmoustafa15@instapay";
+    $("pay-vfcash").textContent = CFG.vodafoneCash || "01130183152";
+    if ($("pay-instapay-link") && CFG.instapayUrl) $("pay-instapay-link").href = CFG.instapayUrl;
+    if ($("vip-instapay-btn") && CFG.instapayUrl) $("vip-instapay-btn").href = CFG.instapayUrl;
+    if ($("vip-telegram-pay-btn") && CFG.telegramUrl) $("vip-telegram-pay-btn").href = CFG.telegramUrl;
 
     // Studio Tabs
     $("studio-tabs").addEventListener("click", (e) => {
@@ -1378,7 +1434,10 @@
     $("export-main-btn").addEventListener("click", () => downloadHDImage());
     $("quick-video-btn").addEventListener("click", exportAnimatedVideo);
     $("quick-rsvp-btn").addEventListener("click", openRsvpLinkModal);
-    $("vip-badge-btn").addEventListener("click", () => openModal("vip-modal"));
+    $("vip-badge-btn").addEventListener("click", () => {
+      trackEvent("vip_modal_open", { source: "header_badge" });
+      openModal("vip-modal");
+    });
 
     $("copy-rsvp-link-btn").addEventListener("click", async () => {
       try {
@@ -1391,12 +1450,15 @@
       }
     });
 
-    $("activate-vip-btn").addEventListener("click", () => {
-      const code = $("vip-code-input").value;
+    $("activate-vip-btn").addEventListener("click", async () => {
+      const btn = $("activate-vip-btn");
       const fb = $("vip-feedback");
-      if (isValidVipCode(code)) {
-        state.isVip = true;
-        localStorage.setItem("bushra_vip_unlocked", "true");
+      btn.disabled = true;
+      fb.style.color = "#F9E6A2";
+      fb.textContent = "⏳ جاري التحقق من الكود...";
+      const result = await redeemVipCodeServer($("vip-code-input").value);
+      btn.disabled = false;
+      if (result.ok) {
         fb.style.color = "#6EE7B7";
         fb.textContent = "🎉 مبروك! تم تفعيل باقة VIP بنجاح.";
         updateVipUI();
@@ -1405,7 +1467,7 @@
         setTimeout(() => closeModal("vip-modal"), 1100);
       } else {
         fb.style.color = "#FCA5A5";
-        fb.textContent = "❌ الكود غير صحيح، تأكد منه أو تواصل معنا على واتساب.";
+        fb.textContent = "❌ " + result.error;
       }
     });
 
@@ -1440,6 +1502,7 @@
     if (inviteToken) {
       const guestData = decodeInvitePayload(inviteToken);
       if (guestData) {
+        trackEvent("rsvp_guest_open", { occasion: guestData.occasion, template: guestData.templateId });
         document.fonts.ready.then(() => mountRsvpGuestView(guestData, false));
         return;
       }
@@ -1448,6 +1511,8 @@
     renderTemplatesGrid();
     updateVipUI();
     wireEditorEvents();
+    verifyStoredVipToken();
+    trackEvent("page_view");
     document.fonts.ready.then(() => redraw());
     redraw();
   }

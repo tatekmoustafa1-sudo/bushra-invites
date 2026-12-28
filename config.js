@@ -1,20 +1,21 @@
-// إعدادات موقع «بُشرى» — عدّل بيانات الدفع والواتساب من هنا فقط
+// إعدادات موقع «بُشرى» الإنتاجية — بدون أي أكواد تجريبية أو أسرار في الواجهة
 window.BUSHRA_CONFIG = {
   brandNameAr: "بُشرى",
   brandNameEn: "Bushra",
   domainLabel: "bushra-invites.pages.dev",
 
-  // بيانات التواصل والدفع (عدّلها لبياناتك الحقيقية)
-  whatsappNumber: "201000000000",
-  instapayHandle: "bushra@instapay",
-  vodafoneCash: "0100-000-0000",
+  // رابط الـ API الخاص بالتحقق الحقيقي من الأكواد والإحصائيات (يُحدّث تلقائياً فور نشر الـ Worker)
+  apiBaseUrl: "https://bushra-control.zikot623.workers.dev",
+
+  // بيانات الدفع وتأكيد الاشتراك الحقيقية
+  telegramUrl: "https://t.me/Tarekvideoeditor",
+  telegramHandle: "@Tarekvideoeditor",
+  instapayUrl: "https://ipn.eg/S/tarekmoustafa15/instapay/9NHXUq",
+  instapayHandle: "tarekmoustafa15@instapay",
+  vodafoneCash: "01130183152",
 
   // أسعار باقة المناسبة (دفع مرة واحدة)
   priceEGP: "99 ج.م",
   priceSAR: "19 ر.س",
-  priceUSD: "$5",
-
-  // مفتاح التحقق من أكواد التفعيل
-  vipSecretSalt: "BUSHRA_2026_GOLD_KEY",
-  staticDemoCodes: ["BUSHRA-VIP-2026", "BUSHRA-FREE-TEST"]
+  priceUSD: "$5"
 };

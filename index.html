@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=3" />
 </head>
 <body>
   <div class="bg-pattern" aria-hidden="true"></div>
@@ -432,15 +432,25 @@
         <strong id="vip-price-usd">$5</strong>
       </div>
       <div class="payment-info">
-        <div><strong>InstaPay:</strong> <span id="pay-instapay">bushra@instapay</span></div>
-        <div><strong>Vodafone Cash:</strong> <span id="pay-vfcash">0100-000-0000</span></div>
+        <div>
+          <strong>InstaPay:</strong>
+          <a id="pay-instapay-link" href="https://ipn.eg/S/tarekmoustafa15/instapay/9NHXUq" target="_blank" rel="noopener" style="color:var(--gold-1);text-decoration:underline;">
+            <span id="pay-instapay">tarekmoustafa15@instapay</span> ↗
+          </a>
+        </div>
+        <div><strong>فودافون كاش:</strong> <span id="pay-vfcash">01130183152</span></div>
       </div>
-      <a id="vip-whatsapp-pay-btn" class="btn-primary-gold" target="_blank" rel="noopener">
-        📲 أرسل إيصال التحويل على واتساب واستلم كود التفعيل فوراً
-      </a>
-      <div class="divider-line"><span>أو أدخل كود التفعيل</span></div>
+      <div class="modal-actions-row">
+        <a id="vip-instapay-btn" class="btn-secondary-gold" href="https://ipn.eg/S/tarekmoustafa15/instapay/9NHXUq" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;">
+          💳 ادفع مباشرة عبر رابط InstaPay
+        </a>
+        <a id="vip-telegram-pay-btn" class="btn-primary-gold" href="https://t.me/Tarekvideoeditor" target="_blank" rel="noopener">
+          ✈️ أرسل إيصال التحويل على تليجرام واستلم كود التفعيل فوراً
+        </a>
+      </div>
+      <div class="divider-line"><span>أو أدخل كود التفعيل الذي استلمته</span></div>
       <div class="copy-row">
-        <input id="vip-code-input" type="text" placeholder="مثال: BUSHRA-VIP-2026" />
+        <input id="vip-code-input" type="text" placeholder="مثال: BSH-XXXX-XXXX" autocomplete="off" />
         <button id="activate-vip-btn" class="btn-small-gold" type="button">تفعيل</button>
       </div>
       <p id="vip-feedback" class="vip-feedback"></p>
@@ -449,7 +459,7 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="./config.js"></script>
-  <script src="./app.js"></script>
+  <script src="./config.js?v=3"></script>
+  <script src="./app.js?v=3"></script>
 </body>
 </html>
