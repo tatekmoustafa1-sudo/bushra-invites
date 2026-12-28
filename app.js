@@ -1435,7 +1435,7 @@
       redraw();
     });
 
-    const bindInput = (id, prop) => { $(id).addEventListener("input", (e) => { state[prop] = e.target.value; redraw(); }); };
+    const bindInput = (id, prop) => { const el = $(id); if (el) el.addEventListener("input", (e) => { state[prop] = e.target.value; redraw(); }); };
     bindInput("input-header", "header"); bindInput("input-subtitle", "subtitle");
     bindInput("input-names", "names"); bindInput("input-message", "message");
     bindInput("input-date", "date"); bindInput("input-time", "time");
