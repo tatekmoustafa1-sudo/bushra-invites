@@ -1,63 +1,100 @@
 /* ==========================================================================
-   بُشرى (Bushra) — Luxury Invitations & Occasions Studio
-   100% Client-Side Canvas Engine + Animated Video Export + Interactive RSVP
+   بُشرى (Bushra V2 Pro) — Luxury Invitations Studio
+   Tactile Paper/Marble Textures • Gold Foil Typography • Wax-Seal Envelope
+   Personalized Guest Links (Kart.sa style) • Real QR Code • HD Video Export
    ========================================================================== */
 
 (() => {
   const CFG = window.BUSHRA_CONFIG || {};
 
-  // ---------- Templates (8 Luxury Palettes) ----------
+  // ---------- 10 Curated Luxury Templates ----------
   const TEMPLATES = [
     {
       id: "royal-night",
       nameAr: "ليلة ملكية",
       nameEn: "Royal Night",
       vip: false,
-      bg: ["#081128", "#132248", "#0A142E"],
-      accent: "#E7C76F",
-      accentSoft: "rgba(231, 199, 111, 0.35)",
+      light: false,
+      bg: ["#070E24", "#122147", "#09132D"],
+      foil: ["#FBF0C4", "#DFB75A", "#B8892D"],
+      accent: "#E8C76E",
+      accentSoft: "rgba(232, 199, 110, 0.34)",
       text: "#FAF7EE",
-      subtext: "#D2D9EC"
-    },
-    {
-      id: "emerald-gold",
-      nameAr: "زمردي فاخر",
-      nameEn: "Emerald Gold",
-      vip: false,
-      bg: ["#07241D", "#0E3B30", "#061D17"],
-      accent: "#EBD07D",
-      accentSoft: "rgba(235, 208, 125, 0.35)",
-      text: "#F7FAF8",
-      subtext: "#C8DDD5"
+      subtext: "#CED6EA"
     },
     {
       id: "ivory-pearl",
       nameAr: "عاجي لؤلؤي",
       nameEn: "Ivory Pearl",
       vip: false,
-      bg: ["#FAF5EB", "#F2E7D3", "#FBF7EF"],
-      accent: "#A87C2D",
-      accentSoft: "rgba(168, 124, 45, 0.35)",
+      light: true,
+      bg: ["#FCF8F0", "#F3E8D4", "#FAF5EA"],
+      foil: ["#B8892D", "#8F6518", "#C89B3C"],
+      accent: "#9E7222",
+      accentSoft: "rgba(158, 114, 34, 0.25)",
       text: "#241D14",
       subtext: "#665845"
+    },
+    {
+      id: "sage-gold",
+      nameAr: "زيتوني ملكي",
+      nameEn: "Sage Gold",
+      vip: false,
+      light: true,
+      bg: ["#EFF3EC", "#DFE8DA", "#F3F6F0"],
+      foil: ["#8E6D28", "#B68E3B", "#70531A"],
+      accent: "#7B5F22",
+      accentSoft: "rgba(123, 95, 34, 0.24)",
+      text: "#1F2E22",
+      subtext: "#506454"
+    },
+    {
+      id: "emerald-gold",
+      nameAr: "زمردي فاخر",
+      nameEn: "Emerald Gold",
+      vip: false,
+      light: false,
+      bg: ["#06221B", "#0E3C30", "#051B15"],
+      foil: ["#FCEFB8", "#E3BD63", "#B98B2E"],
+      accent: "#EBD07D",
+      accentSoft: "rgba(235, 208, 125, 0.34)",
+      text: "#F7FAF8",
+      subtext: "#C4DCD3"
     },
     {
       id: "blush-rose",
       nameAr: "وردي ناعم",
       nameEn: "Blush Rose",
       vip: false,
-      bg: ["#FDF2F4", "#F7DCE2", "#FCF4F6"],
-      accent: "#9E5368",
-      accentSoft: "rgba(158, 83, 104, 0.32)",
+      light: true,
+      bg: ["#FDF3F5", "#F6DCE2", "#FCF4F6"],
+      foil: ["#9A4D63", "#C2758A", "#7A3649"],
+      accent: "#94485E",
+      accentSoft: "rgba(148, 72, 94, 0.26)",
       text: "#351B23",
       subtext: "#734B57"
+    },
+    {
+      id: "marble-gold",
+      nameAr: "رخام وذهب",
+      nameEn: "Marble Gold",
+      vip: true,
+      light: true,
+      bg: ["#FFFFFF", "#F2F0EC", "#FAFAFA"],
+      foil: ["#C99A3B", "#9A6E1C", "#DFB75A"],
+      accent: "#A87B24",
+      accentSoft: "rgba(168, 123, 36, 0.24)",
+      text: "#1B1B1F",
+      subtext: "#5F5E66"
     },
     {
       id: "velvet-burgundy",
       nameAr: "عنابي مخملي",
       nameEn: "Velvet Burgundy",
       vip: true,
-      bg: ["#2B0914", "#4A1124", "#21060F"],
+      light: false,
+      bg: ["#2B0813", "#4B1124", "#20050E"],
+      foil: ["#FCECB9", "#E5BE66", "#BD8D32"],
       accent: "#F2D184",
       accentSoft: "rgba(242, 209, 132, 0.36)",
       text: "#FFF7F2",
@@ -68,9 +105,11 @@
       nameAr: "أسود شامبين",
       nameEn: "Obsidian Gold",
       vip: true,
-      bg: ["#0B0B0E", "#1B1A20", "#09090C"],
+      light: false,
+      bg: ["#0A0A0D", "#1B1A21", "#08080B"],
+      foil: ["#FFF2C6", "#E3BD61", "#B5872A"],
       accent: "#F3D37A",
-      accentSoft: "rgba(243, 211, 122, 0.38)",
+      accentSoft: "rgba(243, 211, 122, 0.36)",
       text: "#FCFBF7",
       subtext: "#CFCBC0"
     },
@@ -79,20 +118,24 @@
       nameAr: "رمال ذهبية",
       nameEn: "Desert Gold",
       vip: true,
-      bg: ["#2B2118", "#4A3828", "#231A12"],
+      light: false,
+      bg: ["#2B2118", "#4B3929", "#221911"],
+      foil: ["#FCECB9", "#E4BC6A", "#B78934"],
       accent: "#F0CE86",
-      accentSoft: "rgba(240, 206, 134, 0.35)",
+      accentSoft: "rgba(240, 206, 134, 0.34)",
       text: "#FDF8EE",
       subtext: "#E0D1BC"
     },
     {
-      id: "sapphire-mist",
-      nameAr: "ياقوت سماوي",
-      nameEn: "Sapphire Mist",
+      id: "sapphire-silver",
+      nameAr: "ياقوت وفضة",
+      nameEn: "Sapphire Silver",
       vip: true,
-      bg: ["#0A1E36", "#14375E", "#091A2E"],
+      light: false,
+      bg: ["#091D35", "#14375E", "#08192D"],
+      foil: ["#FFFFFF", "#CFE4F9", "#93B8DC"],
       accent: "#D9ECFF",
-      accentSoft: "rgba(217, 236, 255, 0.36)",
+      accentSoft: "rgba(217, 236, 255, 0.34)",
       text: "#FFFFFF",
       subtext: "#C2D8EE"
     }
@@ -187,7 +230,6 @@
     "16:9": { w: 1920, h: 1080 }
   };
 
-  // ---------- App State ----------
   const defaultFutureDate = new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10);
 
   const state = {
@@ -196,8 +238,9 @@
     occasion: "wedding",
     ratio: "9:16",
     templateId: "royal-night",
-    ornament: "arch",
+    ornament: "royal-arch",
     font: "Amiri",
+    texture: "paper",
     header: OCCASIONS.wedding.header,
     subtitle: OCCASIONS.wedding.subtitle,
     names: OCCASIONS.wedding.names,
@@ -206,20 +249,25 @@
     time: "الساعة 8:00 مساءً",
     venue: OCCASIONS.wedding.venue,
     host: OCCASIONS.wedding.host,
+    guestName: "",
     mapUrl: "",
     rsvpPhone: "",
+    showQr: true,
     dimming: 48,
     showWatermark: true,
     customBgImage: null,
     isVip: localStorage.getItem("bushra_vip_unlocked") === "true"
   };
 
-  // Particles for animation
-  const particles = Array.from({ length: 34 }, () => ({
+  // Cached procedural grain & QR image
+  let grainCanvas = null;
+  let qrImgCache = { url: "", img: null };
+
+  const particles = Array.from({ length: 36 }, () => ({
     x: Math.random(),
     y: Math.random(),
-    r: 1.5 + Math.random() * 3.5,
-    speedY: 0.0006 + Math.random() * 0.0014,
+    r: 1.4 + Math.random() * 3.4,
+    speedY: 0.0005 + Math.random() * 0.0013,
     phase: Math.random() * Math.PI * 2
   }));
 
@@ -227,7 +275,6 @@
   let animFrameId = null;
   let animStartTime = 0;
 
-  // ---------- DOM Helpers ----------
   const $ = (id) => document.getElementById(id);
 
   function showToast(msg) {
@@ -257,6 +304,32 @@
     return TEMPLATES.find((t) => t.id === id) || TEMPLATES[0];
   }
 
+  // ---------- Soft Luxury Harp Chime (Web Audio API — zero files) ----------
+  function playEnvelopeChime() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const notes = [523.25, 659.25, 783.99, 1046.5]; // C5 E5 G5 C6
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        const start = ctx.currentTime + i * 0.09;
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(0.08, start + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.95);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + 1.0);
+      });
+    } catch {
+      // ignore autoplay blocks
+    }
+  }
+
   // ---------- VIP Code Verification ----------
   function computeHashCode(seed) {
     const salt = CFG.vipSecretSalt || "BUSHRA_2026_GOLD_KEY";
@@ -273,7 +346,6 @@
     const code = (rawCode || "").trim().toUpperCase();
     if (!code) return false;
     if ((CFG.staticDemoCodes || []).includes(code)) return true;
-    // Dynamic format: BUSHRA-XXXX-YYYYYY (seed XXXX -> 6-char hash YYYYYY)
     const parts = code.split("-");
     if (parts.length === 3 && parts[0] === "BUSHRA") {
       return computeHashCode(parts[1]) === parts[2];
@@ -283,16 +355,221 @@
 
   function updateVipUI() {
     const label = $("vip-status-label");
-    if (label) {
-      label.textContent = state.isVip ? (state.lang === "ar" ? "VIP مفعّل ✓" : "VIP Active ✓") : "VIP";
-    }
+    if (label) label.textContent = state.isVip ? "VIP مفعّل ✓" : "VIP";
     if (state.isVip) {
       $("toggle-watermark").checked = false;
       state.showWatermark = false;
     }
   }
 
-  // ---------- Canvas Rendering Engine ----------
+  // ---------- Tactile Paper Grain & Marble Texture ----------
+  function getPaperGrainCanvas() {
+    if (grainCanvas) return grainCanvas;
+    const c = document.createElement("canvas");
+    c.width = 240;
+    c.height = 240;
+    const ctx = c.getContext("2d");
+    const img = ctx.createImageData(240, 240);
+    for (let i = 0; i < img.data.length; i += 4) {
+      const v = Math.random() * 255;
+      img.data[i] = v;
+      img.data[i + 1] = v;
+      img.data[i + 2] = v;
+      img.data[i + 3] = 14;
+    }
+    ctx.putImageData(img, 0, 0);
+    grainCanvas = c;
+    return c;
+  }
+
+  function drawSurfaceTexture(ctx, w, h, tpl, textureMode) {
+    if (textureMode === "clean") return;
+    ctx.save();
+    if (textureMode === "paper") {
+      const pattern = ctx.createPattern(getPaperGrainCanvas(), "repeat");
+      ctx.fillStyle = pattern;
+      ctx.fillRect(0, 0, w, h);
+    } else if (textureMode === "marble") {
+      const pattern = ctx.createPattern(getPaperGrainCanvas(), "repeat");
+      ctx.fillStyle = pattern;
+      ctx.fillRect(0, 0, w, h);
+      // Subtle luxury marble gold veins
+      ctx.strokeStyle = tpl.accent;
+      ctx.globalAlpha = tpl.light ? 0.14 : 0.1;
+      for (let k = 0; k < 5; k++) {
+        ctx.lineWidth = 1.5 + (k % 2);
+        ctx.beginPath();
+        let x = (k * 0.23) * w;
+        let y = 0;
+        ctx.moveTo(x, y);
+        for (let step = 1; step <= 6; step++) {
+          x += Math.sin(step * 1.4 + k * 2) * (w * 0.12);
+          y = (step / 6) * h;
+          ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  // ---------- Real Scannable QR Code Loader ----------
+  function ensureQrLoaded(data, onLoaded) {
+    if (!data.showQr) return null;
+    const qrPayload = data.mapUrl
+      ? data.mapUrl
+      : `BUSHRA-PASS|${data.names || "VIP"}|${data.guestName || "GUEST"}|${data.date || ""}`;
+    const url = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&color=111827&bgcolor=ffffff&data=${encodeURIComponent(qrPayload)}`;
+    if (qrImgCache.url === url && qrImgCache.img && qrImgCache.img.complete) {
+      return qrImgCache.img;
+    }
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      qrImgCache = { url, img };
+      if (onLoaded) onLoaded();
+    };
+    img.src = url;
+    return qrImgCache.img && qrImgCache.img.complete ? qrImgCache.img : null;
+  }
+
+  // ---------- Luxury Ornaments Renderer ----------
+  function makeFoilGradient(ctx, x1, y1, x2, y2, tpl) {
+    const g = ctx.createLinearGradient(x1, y1, x2, y2);
+    g.addColorStop(0, tpl.foil[0]);
+    g.addColorStop(0.5, tpl.foil[1]);
+    g.addColorStop(1, tpl.foil[2]);
+    return g;
+  }
+
+  function drawOrnaments(ctx, w, h, tpl, ornament, tNorm) {
+    const pad = Math.min(w, h) * 0.052;
+    const foil = makeFoilGradient(ctx, pad, pad, w - pad, h - pad, tpl);
+
+    ctx.save();
+    ctx.strokeStyle = foil;
+    ctx.fillStyle = foil;
+    ctx.globalAlpha = 0.88 * Math.min(1, tNorm * 2.2);
+
+    if (ornament === "royal-arch") {
+      // Outer subtle border
+      ctx.lineWidth = Math.max(1.5, w * 0.0018);
+      ctx.globalAlpha *= 0.45;
+      ctx.strokeRect(pad * 0.72, pad * 0.72, w - pad * 1.44, h - pad * 1.44);
+
+      // Pointed Royal Islamic Arch
+      ctx.globalAlpha = 0.9 * Math.min(1, tNorm * 2.2);
+      const ax = pad;
+      const ay = pad;
+      const aw = w - pad * 2;
+      const ah = h - pad * 2;
+      const shoulderY = ay + Math.min(aw * 0.34, ah * 0.24);
+
+      ctx.lineWidth = Math.max(3.5, w * 0.0042);
+      ctx.beginPath();
+      ctx.moveTo(ax, ay + ah);
+      ctx.lineTo(ax, shoulderY);
+      ctx.bezierCurveTo(ax, ay + ah * 0.05, w / 2 - aw * 0.14, ay + ah * 0.04, w / 2, ay);
+      ctx.bezierCurveTo(w / 2 + aw * 0.14, ay + ah * 0.04, ax + aw, ay + ah * 0.05, ax + aw, shoulderY);
+      ctx.lineTo(ax + aw, ay + ah);
+      ctx.closePath();
+      ctx.stroke();
+
+      // Inner delicate arch
+      const ins = pad * 0.34;
+      ctx.lineWidth = Math.max(1.5, w * 0.0018);
+      ctx.globalAlpha *= 0.65;
+      ctx.beginPath();
+      ctx.moveTo(ax + ins, ay + ah - ins);
+      ctx.lineTo(ax + ins, shoulderY + ins * 0.5);
+      ctx.bezierCurveTo(ax + ins, ay + ah * 0.07, w / 2 - aw * 0.12, ay + ah * 0.06, w / 2, ay + ins);
+      ctx.bezierCurveTo(w / 2 + aw * 0.12, ay + ah * 0.06, ax + aw - ins, ay + ah * 0.07, ax + aw - ins, shoulderY + ins * 0.5);
+      ctx.lineTo(ax + aw - ins, ay + ah - ins);
+      ctx.closePath();
+      ctx.stroke();
+    } else if (ornament === "arabesque") {
+      ctx.lineWidth = Math.max(3.5, w * 0.004);
+      ctx.strokeRect(pad, pad, w - pad * 2, h - pad * 2);
+      ctx.lineWidth = Math.max(1.6, w * 0.0018);
+      ctx.globalAlpha *= 0.65;
+      ctx.strokeRect(pad * 1.38, pad * 1.38, w - pad * 2.76, h - pad * 2.76);
+
+      // Ornate 8-point corner rosettes
+      ctx.globalAlpha = 0.92;
+      const d = Math.min(w, h) * 0.032;
+      [[pad, pad], [w - pad, pad], [pad, h - pad], [w - pad, h - pad]].forEach(([cx, cy]) => {
+        for (let rot = 0; rot < 2; rot++) {
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate((rot * Math.PI) / 4);
+          ctx.strokeRect(-d * 0.55, -d * 0.55, d * 1.1, d * 1.1);
+          ctx.restore();
+        }
+        ctx.beginPath();
+        ctx.arc(cx, cy, d * 0.25, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    } else if (ornament === "botanical") {
+      const r = Math.min(w, h) * 0.055;
+      ctx.lineWidth = Math.max(2.6, w * 0.003);
+      ctx.beginPath();
+      ctx.roundRect(pad, pad, w - pad * 2, h - pad * 2, r);
+      ctx.stroke();
+
+      // Golden olive / botanical leaves at top & bottom center
+      const drawGarland = (cx, cy, flipY) => {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.scale(1, flipY);
+        const s = Math.min(w, h) / 1080;
+        for (let side of [-1, 1]) {
+          ctx.save();
+          ctx.scale(side, 1);
+          ctx.lineWidth = 2.2 * s;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.quadraticCurveTo(65 * s, -8 * s, 135 * s, 26 * s);
+          ctx.stroke();
+          for (let i = 1; i <= 4; i++) {
+            ctx.save();
+            ctx.translate(i * 28 * s, (i * 5 - 6) * s);
+            ctx.rotate(-0.45 + i * 0.14);
+            ctx.beginPath();
+            ctx.ellipse(0, -10 * s, 5 * s, 14 * s, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+          ctx.restore();
+        }
+        ctx.restore();
+      };
+      drawGarland(w / 2, pad + 6, 1);
+      drawGarland(w / 2, h - pad - 6, -1);
+    } else {
+      // High-fashion Bliss & Bone editorial double bezel
+      ctx.lineWidth = Math.max(2.2, w * 0.0024);
+      ctx.strokeRect(pad, pad, w - pad * 2, h - pad * 2);
+      ctx.lineWidth = Math.max(1.2, w * 0.0014);
+      ctx.globalAlpha *= 0.45;
+      ctx.strokeRect(pad + 14, pad + 14, w - (pad + 14) * 2, h - (pad + 14) * 2);
+    }
+
+    // Center metallic 4-point star crown
+    ctx.globalAlpha = 0.94 * Math.min(1, tNorm * 2);
+    const sx = w / 2;
+    const sy = pad * 1.85;
+    const sr = Math.min(w, h) * 0.02;
+    ctx.beginPath();
+    ctx.moveTo(sx, sy - sr);
+    ctx.quadraticCurveTo(sx, sy, sx + sr, sy);
+    ctx.quadraticCurveTo(sx, sy, sx, sy + sr);
+    ctx.quadraticCurveTo(sx, sy, sx - sr, sy);
+    ctx.quadraticCurveTo(sx, sy, sx, sy - sr);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
   function wrapText(ctx, text, maxWidth) {
     if (!text) return [];
     const words = text.split(/\s+/);
@@ -311,114 +588,7 @@
     return lines;
   }
 
-  function drawOrnaments(ctx, w, h, tpl, ornament, tNorm) {
-    const pad = Math.min(w, h) * 0.055;
-    ctx.save();
-    ctx.strokeStyle = tpl.accent;
-    ctx.fillStyle = tpl.accent;
-    ctx.globalAlpha = 0.78 * Math.min(1, tNorm * 2.2);
-
-    if (ornament === "arch") {
-      // Royal Islamic / Wedding Arch
-      const archX = pad;
-      const archY = pad;
-      const archW = w - pad * 2;
-      const archH = h - pad * 2;
-      const topRadius = archW / 2;
-
-      ctx.lineWidth = Math.max(3, w * 0.004);
-      ctx.beginPath();
-      ctx.moveTo(archX, archY + archH);
-      ctx.lineTo(archX, archY + topRadius * 0.55);
-      ctx.quadraticCurveTo(archX, archY, w / 2, archY);
-      ctx.quadraticCurveTo(archX + archW, archY, archX + archW, archY + topRadius * 0.55);
-      ctx.lineTo(archX + archW, archY + archH);
-      ctx.closePath();
-      ctx.stroke();
-
-      // Inner delicate line
-      const inner = pad * 0.35;
-      ctx.lineWidth = Math.max(1.5, w * 0.0018);
-      ctx.globalAlpha *= 0.55;
-      ctx.beginPath();
-      ctx.moveTo(archX + inner, archY + archH - inner);
-      ctx.lineTo(archX + inner, archY + topRadius * 0.55 + inner);
-      ctx.quadraticCurveTo(archX + inner, archY + inner, w / 2, archY + inner);
-      ctx.quadraticCurveTo(archX + archW - inner, archY + inner, archX + archW - inner, archY + topRadius * 0.55 + inner);
-      ctx.lineTo(archX + archW - inner, archY + archH - inner);
-      ctx.closePath();
-      ctx.stroke();
-    } else if (ornament === "geometric") {
-      // Double geometric frame + diamond corners
-      ctx.lineWidth = Math.max(3, w * 0.0038);
-      ctx.strokeRect(pad, pad, w - pad * 2, h - pad * 2);
-      ctx.lineWidth = Math.max(1.5, w * 0.0018);
-      ctx.globalAlpha *= 0.6;
-      ctx.strokeRect(pad * 1.35, pad * 1.35, w - pad * 2.7, h - pad * 2.7);
-
-      // Corner diamonds
-      ctx.globalAlpha = 0.85;
-      const corners = [
-        [pad, pad], [w - pad, pad], [pad, h - pad], [w - pad, h - pad]
-      ];
-      const d = Math.min(w, h) * 0.024;
-      corners.forEach(([cx, cy]) => {
-        ctx.beginPath();
-        ctx.moveTo(cx, cy - d);
-        ctx.lineTo(cx + d, cy);
-        ctx.lineTo(cx, cy + d);
-        ctx.lineTo(cx - d, cy);
-        ctx.closePath();
-        ctx.fill();
-      });
-    } else if (ornament === "floral") {
-      // Soft rounded frame + botanical corner petals
-      const r = Math.min(w, h) * 0.06;
-      ctx.lineWidth = Math.max(2.5, w * 0.0032);
-      ctx.beginPath();
-      ctx.roundRect(pad, pad, w - pad * 2, h - pad * 2, r);
-      ctx.stroke();
-
-      // Delicate petals at top & bottom center
-      const drawSpray = (cx, cy, dir) => {
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.scale(1, dir);
-        for (let i = -2; i <= 2; i++) {
-          ctx.save();
-          ctx.rotate(i * 0.34);
-          ctx.beginPath();
-          ctx.ellipse(0, -18, 6, 18, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-        ctx.restore();
-      };
-      drawSpray(w / 2, pad + 6, -1);
-      drawSpray(w / 2, h - pad - 6, 1);
-    } else {
-      // Minimal modern
-      ctx.lineWidth = Math.max(2, w * 0.0025);
-      ctx.globalAlpha *= 0.55;
-      ctx.strokeRect(pad * 1.15, pad * 1.15, w - pad * 2.3, h - pad * 2.3);
-    }
-
-    // Center star/diamond flourish at top
-    ctx.globalAlpha = 0.9 * Math.min(1, tNorm * 2);
-    const sx = w / 2;
-    const sy = pad * 1.65;
-    const sr = Math.min(w, h) * 0.018;
-    ctx.beginPath();
-    ctx.moveTo(sx, sy - sr);
-    ctx.quadraticCurveTo(sx, sy, sx + sr, sy);
-    ctx.quadraticCurveTo(sx, sy, sx, sy + sr);
-    ctx.quadraticCurveTo(sx, sy, sx - sr, sy);
-    ctx.quadraticCurveTo(sx, sy, sx, sy - sr);
-    ctx.fill();
-
-    ctx.restore();
-  }
-
+  // ---------- Main Invitation Canvas Renderer ----------
   function renderInvitation(canvas, data, animProgress = 1, timeMs = 0) {
     const ratioDim = RATIOS[data.ratio] || RATIOS["9:16"];
     if (canvas.width !== ratioDim.w || canvas.height !== ratioDim.h) {
@@ -432,6 +602,7 @@
     const isWide = w > h;
     const scale = Math.min(w, h) / 1080;
     const tpl = getTemplate(data.templateId);
+    const foil = makeFoilGradient(ctx, w * 0.2, h * 0.2, w * 0.8, h * 0.8, tpl);
 
     // 1. Background Gradient
     const grad = ctx.createLinearGradient(0, 0, w, h);
@@ -441,42 +612,39 @@
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, w, h);
 
-    // Soft radial glow
-    const glow = ctx.createRadialGradient(w * 0.5, h * 0.36, 20, w * 0.5, h * 0.42, Math.max(w, h) * 0.6);
+    // Tactile Paper / Marble Texture
+    drawSurfaceTexture(ctx, w, h, tpl, data.texture || "paper");
+
+    // Soft radial lighting
+    const glow = ctx.createRadialGradient(w * 0.5, h * 0.35, 20, w * 0.5, h * 0.4, Math.max(w, h) * 0.62);
     glow.addColorStop(0, tpl.accentSoft);
     glow.addColorStop(1, "transparent");
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, w, h);
 
-    // 2. Optional Custom Background Image + Dimming
+    // 2. Optional Custom Background Photo
     if (data.customBgImage) {
       const img = data.customBgImage;
       const imgRatio = img.width / img.height;
       const canvasRatio = w / h;
       let dw, dh, dx, dy;
       if (imgRatio > canvasRatio) {
-        dh = h;
-        dw = h * imgRatio;
-        dx = (w - dw) / 2;
-        dy = 0;
+        dh = h; dw = h * imgRatio; dx = (w - dw) / 2; dy = 0;
       } else {
-        dw = w;
-        dh = w / imgRatio;
-        dx = 0;
-        dy = (h - dh) / 2;
+        dw = w; dh = w / imgRatio; dx = 0; dy = (h - dh) / 2;
       }
       ctx.drawImage(img, dx, dy, dw, dh);
       ctx.fillStyle = `rgba(7, 12, 26, ${(data.dimming || 48) / 100})`;
       ctx.fillRect(0, 0, w, h);
     }
 
-    // 3. Subtle Shimmer Particles
+    // 3. Subtle Shimmer Dust
     ctx.save();
     particles.forEach((p) => {
       const py = ((p.y - (timeMs * p.speedY) / 16) % 1 + 1) % 1;
-      const alpha = 0.16 + 0.25 * Math.sin(timeMs * 0.003 + p.phase);
+      const alpha = (tpl.light ? 0.14 : 0.2) + 0.22 * Math.sin(timeMs * 0.003 + p.phase);
       ctx.fillStyle = tpl.accent;
-      ctx.globalAlpha = Math.max(0.05, alpha);
+      ctx.globalAlpha = Math.max(0.04, alpha);
       ctx.beginPath();
       ctx.arc(p.x * w, py * h, p.r * scale, 0, Math.PI * 2);
       ctx.fill();
@@ -484,7 +652,7 @@
     ctx.restore();
 
     // 4. Luxury Frame & Ornaments
-    drawOrnaments(ctx, w, h, tpl, data.ornament, animProgress);
+    drawOrnaments(ctx, w, h, tpl, data.ornament || "royal-arch", animProgress);
 
     // 5. Typography Content
     const fontBase = data.font || "Amiri";
@@ -493,7 +661,7 @@
     const maxTextW = w * 0.76;
 
     const fade = Math.min(1, Math.max(0, (animProgress - 0.1) / 0.55));
-    const slideY = (1 - fade) * 28 * scale;
+    const slideY = (1 - fade) * 26 * scale;
 
     ctx.save();
     ctx.textAlign = "center";
@@ -501,113 +669,168 @@
     ctx.direction = "rtl";
     ctx.globalAlpha = fade;
 
-    let y = isWide ? h * 0.20 : h * 0.21;
-    y += slideY;
+    let y = (isWide ? h * 0.18 : h * 0.18) + slideY;
 
-    // Top Header (Bismillah / Opening)
+    // Personalized Guest Name Ribbon (Kart.sa inspired!)
+    if (data.guestName) {
+      const ribbonW = Math.min(w * 0.66, 620 * scale);
+      const ribbonH = (isWide ? 48 : 60) * scale;
+      ctx.save();
+      ctx.fillStyle = tpl.light ? "rgba(158, 114, 34, 0.12)" : "rgba(232, 199, 110, 0.14)";
+      ctx.strokeStyle = foil;
+      ctx.lineWidth = 1.6 * scale;
+      ctx.beginPath();
+      ctx.roundRect(w / 2 - ribbonW / 2, y - ribbonH / 2, ribbonW, ribbonH, 999);
+      ctx.fill();
+      ctx.stroke();
+      ctx.font = `700 ${Math.round((isWide ? 22 : 28) * scale)}px 'Tajawal', sans-serif`;
+      ctx.fillStyle = foil;
+      ctx.fillText(`دعوة خاصة إلى: ${data.guestName}`, w / 2, y, ribbonW - 28);
+      ctx.restore();
+      y += (isWide ? 60 : 88) * scale;
+    }
+
+    // Opening Header
     if (data.header) {
-      ctx.font = `700 ${Math.round((isWide ? 34 : 42) * scale)}px '${fontBase}', 'Amiri', serif`;
-      ctx.fillStyle = tpl.accent;
+      ctx.font = `700 ${Math.round((isWide ? 32 : 40) * scale)}px '${fontBase}', 'Amiri', serif`;
+      ctx.fillStyle = foil;
       ctx.fillText(data.header, w / 2, y, maxTextW);
-      y += (isWide ? 62 : 90) * scale;
+      y += (isWide ? 54 : 80) * scale;
     }
 
     // Subtitle
     if (data.subtitle) {
-      ctx.font = `600 ${Math.round((isWide ? 30 : 38) * scale)}px 'Tajawal', sans-serif`;
+      ctx.font = `600 ${Math.round((isWide ? 28 : 36) * scale)}px 'Tajawal', sans-serif`;
       ctx.fillStyle = subColor;
       ctx.fillText(data.subtitle, w / 2, y, maxTextW);
-      y += (isWide ? 82 : 125) * scale;
+      y += (isWide ? 76 : 114) * scale;
     }
 
-    // Main Names (Hero Focal Point)
+    // Main Names (Foil-Stamped Hero Focal Point)
     if (data.names) {
       ctx.save();
       ctx.shadowColor = tpl.accentSoft;
-      ctx.shadowBlur = 24 * scale;
-      ctx.font = `700 ${Math.round((isWide ? 76 : 104) * scale)}px '${fontBase}', 'Aref Ruqaa', serif`;
-      ctx.fillStyle = tpl.accent;
+      ctx.shadowBlur = 22 * scale;
+      ctx.font = `700 ${Math.round((isWide ? 74 : 102) * scale)}px '${fontBase}', 'Aref Ruqaa', serif`;
+      ctx.fillStyle = foil;
       const nameLines = wrapText(ctx, data.names, maxTextW);
       nameLines.forEach((line) => {
         ctx.fillText(line, w / 2, y, maxTextW);
-        y += (isWide ? 86 : 118) * scale;
+        y += (isWide ? 82 : 112) * scale;
       });
       ctx.restore();
     }
 
-    // Ornamental divider line
-    y += (isWide ? 8 : 16) * scale;
-    ctx.strokeStyle = tpl.accent;
-    ctx.lineWidth = 2 * scale;
-    ctx.globalAlpha = fade * 0.65;
+    // Ornamental divider with diamond center
+    y += (isWide ? 6 : 12) * scale;
+    ctx.strokeStyle = foil;
+    ctx.fillStyle = foil;
+    ctx.lineWidth = 1.8 * scale;
+    ctx.globalAlpha = fade * 0.72;
     ctx.beginPath();
-    ctx.moveTo(w / 2 - 120 * scale, y);
-    ctx.lineTo(w / 2 + 120 * scale, y);
+    ctx.moveTo(w / 2 - 140 * scale, y);
+    ctx.lineTo(w / 2 - 16 * scale, y);
+    ctx.moveTo(w / 2 + 16 * scale, y);
+    ctx.lineTo(w / 2 + 140 * scale, y);
     ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(w / 2, y - 7 * scale);
+    ctx.lineTo(w / 2 + 7 * scale, y);
+    ctx.lineTo(w / 2, y + 7 * scale);
+    ctx.lineTo(w / 2 - 7 * scale, y);
+    ctx.closePath();
+    ctx.fill();
     ctx.globalAlpha = fade;
-    y += (isWide ? 48 : 78) * scale;
+    y += (isWide ? 44 : 68) * scale;
 
-    // Invitation Message
+    // Message
     if (data.message) {
-      ctx.font = `500 ${Math.round((isWide ? 28 : 38) * scale)}px 'Tajawal', sans-serif`;
+      ctx.font = `500 ${Math.round((isWide ? 26 : 36) * scale)}px 'Tajawal', sans-serif`;
       ctx.fillStyle = textColor;
       const msgLines = wrapText(ctx, data.message, maxTextW);
       msgLines.slice(0, 3).forEach((line) => {
         ctx.fillText(line, w / 2, y, maxTextW);
-        y += (isWide ? 42 : 58) * scale;
+        y += (isWide ? 38 : 54) * scale;
       });
-      y += (isWide ? 26 : 48) * scale;
+      y += (isWide ? 22 : 42) * scale;
     }
 
     // Date & Time Pill Box
     const formattedDate = formatArabicDate(data.date);
     if (formattedDate || data.time) {
       const boxW = Math.min(w * 0.74, 760 * scale);
-      const boxH = (isWide ? 96 : 138) * scale;
+      const boxH = (isWide ? 90 : 128) * scale;
       ctx.save();
-      ctx.fillStyle = data.customBgImage ? "rgba(7, 13, 31, 0.55)" : "rgba(255, 255, 255, 0.06)";
-      ctx.strokeStyle = tpl.accent;
+      ctx.fillStyle = data.customBgImage
+        ? "rgba(7, 13, 31, 0.56)"
+        : tpl.light ? "rgba(158, 114, 34, 0.08)" : "rgba(255, 255, 255, 0.05)";
+      ctx.strokeStyle = foil;
       ctx.lineWidth = 1.8 * scale;
       ctx.beginPath();
-      ctx.roundRect(w / 2 - boxW / 2, y - boxH / 2, boxW, boxH, 24 * scale);
+      ctx.roundRect(w / 2 - boxW / 2, y - boxH / 2, boxW, boxH, 22 * scale);
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = tpl.accent;
-      ctx.font = `700 ${Math.round((isWide ? 28 : 38) * scale)}px 'Tajawal', sans-serif`;
-      ctx.fillText(formattedDate || "", w / 2, y - (isWide ? 16 : 22) * scale, boxW - 32);
+      ctx.fillStyle = foil;
+      ctx.font = `700 ${Math.round((isWide ? 26 : 36) * scale)}px 'Tajawal', sans-serif`;
+      ctx.fillText(formattedDate || "", w / 2, y - (isWide ? 15 : 20) * scale, boxW - 32);
 
       if (data.time) {
         ctx.fillStyle = textColor;
-        ctx.font = `600 ${Math.round((isWide ? 24 : 32) * scale)}px 'Tajawal', sans-serif`;
-        ctx.fillText(data.time, w / 2, y + (isWide ? 20 : 28) * scale, boxW - 32);
+        ctx.font = `600 ${Math.round((isWide ? 22 : 30) * scale)}px 'Tajawal', sans-serif`;
+        ctx.fillText(data.time, w / 2, y + (isWide ? 19 : 26) * scale, boxW - 32);
       }
       ctx.restore();
-      y += (isWide ? 84 : 124) * scale;
+      y += (isWide ? 74 : 112) * scale;
     }
 
-    // Venue
+    // Venue & Host
     if (data.venue) {
-      ctx.font = `700 ${Math.round((isWide ? 26 : 36) * scale)}px 'Tajawal', sans-serif`;
+      ctx.font = `700 ${Math.round((isWide ? 24 : 34) * scale)}px 'Tajawal', sans-serif`;
       ctx.fillStyle = textColor;
       ctx.fillText("📍 " + data.venue, w / 2, y, maxTextW);
-      y += (isWide ? 42 : 64) * scale;
+      y += (isWide ? 36 : 56) * scale;
     }
 
-    // Host
     if (data.host) {
-      ctx.font = `500 ${Math.round((isWide ? 22 : 30) * scale)}px 'Tajawal', sans-serif`;
+      ctx.font = `500 ${Math.round((isWide ? 20 : 28) * scale)}px 'Tajawal', sans-serif`;
       ctx.fillStyle = subColor;
       ctx.fillText(data.host, w / 2, y, maxTextW);
     }
 
-    // Subtle Viral Watermark (Free version)
+    // 6. Optional Scannable QR Code Badge (Bottom Center or Corner)
+    if (data.showQr) {
+      const qrImg = ensureQrLoaded(data, () => {
+        if (!isAnimating) renderInvitation(canvas, data, 1, 0);
+      });
+      const qrSize = Math.round((isWide ? 105 : 138) * scale);
+      const qx = isWide ? w - qrSize - Math.min(w, h) * 0.095 : w / 2 - qrSize / 2;
+      const qy = h - qrSize - Math.min(w, h) * (data.showWatermark ? 0.135 : 0.095);
+
+      ctx.save();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.strokeStyle = foil;
+      ctx.lineWidth = 2.4 * scale;
+      ctx.beginPath();
+      ctx.roundRect(qx - 8 * scale, qy - 8 * scale, qrSize + 16 * scale, qrSize + 16 * scale, 14 * scale);
+      ctx.fill();
+      ctx.stroke();
+      if (qrImg) {
+        ctx.drawImage(qrImg, qx, qy, qrSize, qrSize);
+      }
+      ctx.fillStyle = subColor;
+      ctx.font = `700 ${Math.round(18 * scale)}px 'Tajawal', sans-serif`;
+      ctx.fillText(data.mapUrl ? "امسح لخريطة القاعة" : "باركود الدخول", qx + qrSize / 2, qy + qrSize + 24 * scale);
+      ctx.restore();
+    }
+
+    // 7. Subtle Viral Watermark (Free version)
     if (data.showWatermark) {
-      ctx.globalAlpha = 0.72;
-      ctx.font = `700 ${Math.round(24 * scale)}px 'Tajawal', sans-serif`;
-      ctx.fillStyle = tpl.accent;
-      const wm = `✨ صُمم عبر ${CFG.brandNameAr || "بُشرى"} • ${CFG.domainLabel || "bushra.workers.dev"}`;
-      ctx.fillText(wm, w / 2, h - Math.min(w, h) * 0.085);
+      ctx.globalAlpha = 0.74;
+      ctx.font = `700 ${Math.round(22 * scale)}px 'Tajawal', sans-serif`;
+      ctx.fillStyle = foil;
+      const wm = `✨ صُمم عبر ${CFG.brandNameAr || "بُشرى"} • ${CFG.domainLabel || "bushra-invites.pages.dev"}`;
+      ctx.fillText(wm, w / 2, h - Math.min(w, h) * 0.075);
     }
 
     ctx.restore();
@@ -633,7 +856,6 @@
     isAnimating = true;
     animStartTime = performance.now();
     $("play-icon").textContent = "⏹";
-
     const loop = (now) => {
       if (!isAnimating) return;
       const elapsed = now - animStartTime;
@@ -645,17 +867,17 @@
   }
 
   // ---------- HD PNG Download ----------
-  function downloadHDImage(canvasEl = $("invite-canvas")) {
-    renderInvitation(canvasEl, state, 1, 0);
+  function downloadHDImage(canvasEl = $("invite-canvas"), customData = state) {
+    renderInvitation(canvasEl, customData, 1, 0);
     const link = document.createElement("a");
-    const safeName = (state.names || "bushra-invite").replace(/[^\w\u0600-\u06FF]+/g, "-");
-    link.download = `bushra-${safeName}-${state.ratio.replace(":", "x")}.png`;
+    const safeName = (customData.names || "bushra-invite").replace(/[^\w\u0600-\u06FF]+/g, "-");
+    link.download = `bushra-${safeName}-${customData.ratio.replace(":", "x")}.png`;
     link.href = canvasEl.toDataURL("image/png", 1.0);
     link.click();
     showToast("✅ تم تحميل الدعوة بأعلى جودة HD!");
   }
 
-  // ---------- Animated Video Reel Export (Client-side MediaRecorder) ----------
+  // ---------- Animated Video Reel Export ----------
   async function exportAnimatedVideo() {
     if (!state.isVip) {
       openModal("vip-modal");
@@ -669,35 +891,24 @@
 
     const canvas = $("invite-canvas");
     const stream = canvas.captureStream(30);
-    const mimeType = MediaRecorder.isTypeSupported("video/webm;codecs=vp9")
-      ? "video/webm;codecs=vp9"
-      : "video/webm";
-
+    const mimeType = MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : "video/webm";
     const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 5_000_000 });
     const chunks = [];
-    recorder.ondataavailable = (e) => {
-      if (e.data.size > 0) chunks.push(e.data);
-    };
+    recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
 
     const btn = $("quick-video-btn");
     const origText = btn.innerHTML;
     btn.disabled = true;
-    btn.innerHTML = "<span>⏳</span><span>جاري تصدير الفيديو (6ث)...</span>";
+    btn.innerHTML = "<span>⏳</span><span>جاري التصدير (6ث)...</span>";
 
     recorder.start();
     const start = performance.now();
-    const duration = 6000;
-
     await new Promise((resolve) => {
       const step = (now) => {
         const elapsed = now - start;
-        const progress = Math.min(1, elapsed / 2200);
-        renderInvitation(canvas, state, progress, elapsed);
-        if (elapsed < duration) {
-          requestAnimationFrame(step);
-        } else {
-          resolve();
-        }
+        renderInvitation(canvas, state, Math.min(1, elapsed / 2200), elapsed);
+        if (elapsed < 6000) requestAnimationFrame(step);
+        else resolve();
       };
       requestAnimationFrame(step);
     });
@@ -719,14 +930,15 @@
     showToast("🎬 تم تحميل فيديو الدعوة المتحرك بنجاح!");
   }
 
-  // ---------- Interactive RSVP Link Encoding (Zero-Server Viral Engine) ----------
-  function encodeInvitePayload() {
+  // ---------- Interactive Envelope RSVP Payload ----------
+  function encodeInvitePayload(overrideGuest = null) {
     const payload = {
       o: state.occasion,
       r: state.ratio,
       t: state.templateId,
       n: state.ornament,
       f: state.font,
+      tx: state.texture,
       h: state.header,
       s: state.subtitle,
       nm: state.names,
@@ -735,12 +947,13 @@
       tm: state.time,
       v: state.venue,
       hs: state.host,
+      gn: overrideGuest !== null ? overrideGuest : state.guestName,
       mp: state.mapUrl,
       ph: state.rsvpPhone,
+      qr: state.showQr ? 1 : 0,
       wm: state.showWatermark ? 1 : 0
     };
-    const json = JSON.stringify(payload);
-    const bytes = new TextEncoder().encode(json);
+    const bytes = new TextEncoder().encode(JSON.stringify(payload));
     let bin = "";
     bytes.forEach((b) => (bin += String.fromCharCode(b)));
     return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -757,8 +970,9 @@
         occasion: p.o || "wedding",
         ratio: p.r || "9:16",
         templateId: p.t || "royal-night",
-        ornament: p.n || "arch",
+        ornament: p.n || "royal-arch",
         font: p.f || "Amiri",
+        texture: p.tx || "paper",
         header: p.h || "",
         subtitle: p.s || "",
         names: p.nm || "",
@@ -767,8 +981,10 @@
         time: p.tm || "",
         venue: p.v || "",
         host: p.hs || "",
+        guestName: p.gn || "",
         mapUrl: p.mp || "",
         rsvpPhone: p.ph || "",
+        showQr: p.qr !== 0,
         showWatermark: p.wm !== 0,
         customBgImage: null
       };
@@ -777,33 +993,105 @@
     }
   }
 
-  function openRsvpLinkModal() {
-    const token = encodeInvitePayload();
+  function buildInviteUrl(overrideGuest = null) {
     const baseUrl = window.location.href.split("?")[0].split("#")[0];
-    const inviteUrl = `${baseUrl}?invite=${token}`;
+    return `${baseUrl}?invite=${encodeInvitePayload(overrideGuest)}`;
+  }
 
+  function openRsvpLinkModal() {
+    const inviteUrl = buildInviteUrl();
     $("rsvp-link-output").value = inviteUrl;
-    const waText = encodeURIComponent(`✨ ${state.subtitle} ${state.names}\n\nشاهد بطاقة الدعوة التفاعلية وموقع الحفل:\n${inviteUrl}`);
+    const greeting = state.guestName ? `أهلاً ${state.guestName}، ` : "";
+    const waText = encodeURIComponent(`✉️ ${greeting}${state.subtitle} ${state.names}\n\nاضغط لفتح المظروف الملكي ومشاهدة تفاصيل الدعوة:\n${inviteUrl}`);
     $("share-rsvp-wa-btn").href = `https://wa.me/?text=${waText}`;
     $("open-rsvp-preview-btn").href = inviteUrl;
-
     openModal("rsvp-link-modal");
   }
 
-  // ---------- Guest RSVP View Mode ----------
-  function mountRsvpGuestView(inviteData) {
+  // ---------- Bulk Personalized WhatsApp Links ----------
+  function generateBulkGuestLinks() {
+    const raw = $("bulk-guests-input").value.trim();
+    const listEl = $("bulk-guests-list");
+    listEl.innerHTML = "";
+    if (!raw) {
+      showToast("اكتب أسماء ضيوفك أولاً (كل اسم في سطر)");
+      return;
+    }
+    const names = raw.split(/\r?\n/).map((s) => s.trim()).filter(Boolean).slice(0, 50);
+    names.forEach((guest) => {
+      const url = buildInviteUrl(guest);
+      const waText = encodeURIComponent(`✉️ دعوة خاصة إلى ${guest}\n${state.subtitle} ${state.names}\n\nاضغط لفتح المظروف الملكي:\n${url}`);
+      const row = document.createElement("div");
+      row.className = "guest-row";
+      row.innerHTML = `
+        <strong>👤 ${guest}</strong>
+        <div class="guest-row-btns">
+          <a class="guest-wa-btn" href="https://wa.me/?text=${waText}" target="_blank" rel="noopener">واتساب</a>
+          <button class="guest-copy-btn" type="button">نسخ</button>
+        </div>
+      `;
+      row.querySelector(".guest-copy-btn").addEventListener("click", async () => {
+        await navigator.clipboard.writeText(url);
+        showToast(`✅ تم نسخ رابط دعوة «${guest}»!`);
+      });
+      listEl.appendChild(row);
+    });
+    showToast(`✨ تم تجهيز ${names.length} رابط مظروف مخصص!`);
+  }
+
+  // ---------- Guest Wax-Seal Envelope + RSVP View ----------
+  let rsvpAnimId = null;
+
+  function mountRsvpGuestView(inviteData, isDemoFromEditor = false) {
     $("editor-view").classList.add("hidden");
     $("rsvp-view").classList.remove("hidden");
+    $("envelope-stage").classList.remove("hidden");
+    $("rsvp-revealed").classList.add("hidden");
+    $("luxury-envelope").classList.remove("opening");
 
+    const backBtn = $("back-to-editor-btn");
+    backBtn.classList.toggle("hidden", !isDemoFromEditor);
+    backBtn.onclick = () => {
+      cancelAnimationFrame(rsvpAnimId);
+      $("rsvp-view").classList.add("hidden");
+      $("editor-view").classList.remove("hidden");
+    };
+
+    $("envelope-guest-banner").textContent = inviteData.guestName
+      ? `دعوة خاصة إلى: ${inviteData.guestName}`
+      : `${inviteData.subtitle || "دعوة خاصة"}`;
+    $("env-peek-title").textContent = inviteData.names || "بُشرى";
+
+    const openEnvelope = () => {
+      const env = $("luxury-envelope");
+      if (env.classList.contains("opening")) return;
+      env.classList.add("opening");
+      playEnvelopeChime();
+      setTimeout(() => {
+        $("envelope-stage").classList.add("hidden");
+        $("rsvp-revealed").classList.remove("hidden");
+        startRevealedGuestCard(inviteData);
+      }, 900);
+    };
+
+    $("luxury-envelope").onclick = openEnvelope;
+    $("rsvp-replay-env-btn").onclick = () => {
+      cancelAnimationFrame(rsvpAnimId);
+      $("rsvp-revealed").classList.add("hidden");
+      $("envelope-stage").classList.remove("hidden");
+      $("luxury-envelope").classList.remove("opening");
+    };
+  }
+
+  function startRevealedGuestCard(inviteData) {
     const canvas = $("rsvp-canvas");
     const start = performance.now();
-    const animateGuestCard = (now) => {
+    const loop = (now) => {
       const elapsed = now - start;
-      const progress = Math.min(1, elapsed / 1800);
-      renderInvitation(canvas, inviteData, progress, elapsed);
-      requestAnimationFrame(animateGuestCard);
+      renderInvitation(canvas, inviteData, Math.min(1, elapsed / 1700), elapsed);
+      rsvpAnimId = requestAnimationFrame(loop);
     };
-    requestAnimationFrame(animateGuestCard);
+    rsvpAnimId = requestAnimationFrame(loop);
 
     // Live Countdown
     if (inviteData.date) {
@@ -818,65 +1106,52 @@
           $("cd-secs").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
         };
         updateCd();
-        setInterval(updateCd, 1000);
+        clearInterval(window._bushraCdTimer);
+        window._bushraCdTimer = setInterval(updateCd, 1000);
       }
     }
 
-    // WhatsApp RSVP button
+    const waBtn = $("rsvp-whatsapp-btn");
     if (inviteData.rsvpPhone) {
       const cleanPhone = inviteData.rsvpPhone.replace(/[^\d]/g, "");
-      const confirmMsg = encodeURIComponent(`السلام عليكم، أؤكد حضوري لمناسبة (${inviteData.names}) بإذن الله 🌹`);
-      const waBtn = $("rsvp-whatsapp-btn");
+      const who = inviteData.guestName ? ` (${inviteData.guestName})` : "";
+      const confirmMsg = encodeURIComponent(`السلام عليكم، أؤكد حضوري${who} لمناسبة (${inviteData.names}) بإذن الله 🌹`);
       waBtn.href = `https://wa.me/${cleanPhone}?text=${confirmMsg}`;
       waBtn.classList.remove("hidden");
+    } else {
+      waBtn.classList.add("hidden");
     }
 
-    // Google Maps button
+    const mapBtn = $("rsvp-map-btn");
     if (inviteData.mapUrl) {
-      const mapBtn = $("rsvp-map-btn");
       mapBtn.href = inviteData.mapUrl;
       mapBtn.classList.remove("hidden");
+    } else {
+      mapBtn.classList.add("hidden");
     }
 
-    // Add to Calendar (.ics)
-    $("rsvp-calendar-btn").addEventListener("click", () => {
+    $("rsvp-calendar-btn").onclick = () => {
       const dt = (inviteData.date || defaultFutureDate).replace(/-/g, "");
       const ics = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "BEGIN:VEVENT",
+        "BEGIN:VCALENDAR", "VERSION:2.0", "BEGIN:VEVENT",
         `SUMMARY:${inviteData.subtitle} ${inviteData.names}`,
-        `DTSTART:${dt}T180000Z`,
-        `DTEND:${dt}T220000Z`,
+        `DTSTART:${dt}T180000Z`, `DTEND:${dt}T220000Z`,
         `LOCATION:${inviteData.venue || ""}`,
         `DESCRIPTION:${inviteData.message || ""}`,
-        "END:VEVENT",
-        "END:VCALENDAR"
+        "END:VEVENT", "END:VCALENDAR"
       ].join("\r\n");
-      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
+      a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
       a.download = "bushra-event.ics";
       a.click();
-    });
+    };
 
-    // Save Card Image
-    $("rsvp-download-btn").addEventListener("click", () => {
-      const link = document.createElement("a");
-      link.download = "bushra-invitation.png";
-      link.href = canvas.toDataURL("image/png", 1.0);
-      link.click();
-    });
+    $("rsvp-download-btn").onclick = () => downloadHDImage(canvas, inviteData);
   }
 
   // ---------- Modals & UI Wiring ----------
-  function openModal(id) {
-    $(id).classList.remove("hidden");
-  }
-
-  function closeModal(id) {
-    $(id).classList.add("hidden");
-  }
+  function openModal(id) { $(id).classList.remove("hidden"); }
+  function closeModal(id) { $(id).classList.add("hidden"); }
 
   function renderTemplatesGrid() {
     const grid = $("templates-grid");
@@ -891,10 +1166,7 @@
         <span class="template-name">${state.lang === "ar" ? tpl.nameAr : tpl.nameEn}</span>
       `;
       btn.addEventListener("click", () => {
-        if (tpl.vip && !state.isVip) {
-          openModal("vip-modal");
-          return;
-        }
+        if (tpl.vip && !state.isVip) { openModal("vip-modal"); return; }
         state.templateId = tpl.id;
         renderTemplatesGrid();
         redraw();
@@ -925,12 +1197,14 @@
   function surpriseMe() {
     const availableTpls = state.isVip ? TEMPLATES : TEMPLATES.filter((t) => !t.vip);
     const randTpl = availableTpls[Math.floor(Math.random() * availableTpls.length)];
-    const ornaments = ["arch", "geometric", "floral", "minimal"];
+    const ornaments = ["royal-arch", "arabesque", "botanical", "editorial"];
     const fonts = ["Amiri", "Aref Ruqaa", "Reem Kufi", "Cairo", "Tajawal"];
+    const textures = ["paper", "marble", "clean"];
 
     state.templateId = randTpl.id;
     state.ornament = ornaments[Math.floor(Math.random() * ornaments.length)];
     state.font = fonts[Math.floor(Math.random() * fonts.length)];
+    state.texture = textures[Math.floor(Math.random() * textures.length)];
 
     document.querySelectorAll("#ornament-grid .mini-pill").forEach((b) =>
       b.classList.toggle("active", b.dataset.ornament === state.ornament)
@@ -938,15 +1212,17 @@
     document.querySelectorAll("#font-grid .mini-pill").forEach((b) =>
       b.classList.toggle("active", b.dataset.font === state.font)
     );
+    document.querySelectorAll("#texture-grid .mini-pill").forEach((b) =>
+      b.classList.toggle("active", b.dataset.texture === state.texture)
+    );
     renderTemplatesGrid();
     redraw();
-    showToast("✨ تم توليد تصميم جديد لك!");
+    showToast("✨ تم توليد تصميم ملكي جديد لك!");
   }
 
   function wireEditorEvents() {
     $("input-date").value = state.date;
 
-    // VIP Config display
     $("vip-price-egp").textContent = CFG.priceEGP || "99 ج.م";
     $("vip-price-sar").textContent = CFG.priceSAR || "19 ر.س";
     $("vip-price-usd").textContent = CFG.priceUSD || "$5";
@@ -955,7 +1231,21 @@
     const payMsg = encodeURIComponent("السلام عليكم، أريد تفعيل باقة بُشرى VIP للمناسبة وإرسال صورة التحويل 👑");
     $("vip-whatsapp-pay-btn").href = `https://wa.me/${CFG.whatsappNumber || "201000000000"}?text=${payMsg}`;
 
-    // Occasion buttons
+    // Studio Tabs
+    $("studio-tabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".studio-tab");
+      if (!btn) return;
+      document.querySelectorAll(".studio-tab").forEach((t) => t.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+      btn.classList.add("active");
+      $(btn.dataset.tab).classList.add("active");
+    });
+
+    // Live Envelope Demo Button
+    $("demo-envelope-btn").addEventListener("click", () => {
+      mountRsvpGuestView({ ...state }, true);
+    });
+
     $("occasion-grid").addEventListener("click", (e) => {
       const btn = e.target.closest(".choice-chip");
       if (!btn) return;
@@ -964,7 +1254,6 @@
       applyOccasion(btn.dataset.occasion);
     });
 
-    // Ratio buttons
     $("ratio-grid").addEventListener("click", (e) => {
       const btn = e.target.closest(".ratio-card");
       if (!btn) return;
@@ -974,7 +1263,6 @@
       redraw();
     });
 
-    // Live inputs
     const bindInput = (id, prop) => {
       $(id).addEventListener("input", (e) => {
         state[prop] = e.target.value;
@@ -989,10 +1277,10 @@
     bindInput("input-time", "time");
     bindInput("input-venue", "venue");
     bindInput("input-host", "host");
+    bindInput("input-guest-name", "guestName");
     bindInput("input-map", "mapUrl");
     bindInput("input-rsvp-phone", "rsvpPhone");
 
-    // Ornaments & Fonts
     $("ornament-grid").addEventListener("click", (e) => {
       const btn = e.target.closest(".mini-pill");
       if (!btn) return;
@@ -1011,7 +1299,22 @@
       redraw();
     });
 
-    // Custom Background Upload
+    $("texture-grid").addEventListener("click", (e) => {
+      const btn = e.target.closest(".mini-pill");
+      if (!btn) return;
+      document.querySelectorAll("#texture-grid .mini-pill").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.texture = btn.dataset.texture;
+      redraw();
+    });
+
+    $("toggle-qr").addEventListener("change", (e) => {
+      state.showQr = e.target.checked;
+      redraw();
+    });
+
+    $("generate-guest-links-btn").addEventListener("click", generateBulkGuestLinks);
+
     $("bg-file-input").addEventListener("change", (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
@@ -1051,12 +1354,10 @@
       redraw();
     });
 
-    // Phrase suggestions
     $("phrase-suggest-btn").addEventListener("click", () => {
       const list = $("phrases-list");
       list.innerHTML = "";
-      const phrases = (OCCASIONS[state.occasion] || OCCASIONS.wedding).phrases;
-      phrases.forEach((p) => {
+      (OCCASIONS[state.occasion] || OCCASIONS.wedding).phrases.forEach((p) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "phrase-item";
@@ -1072,7 +1373,6 @@
       openModal("phrases-modal");
     });
 
-    // Actions
     $("preview-animate-btn").addEventListener("click", toggleAnimationPreview);
     $("surprise-btn").addEventListener("click", surpriseMe);
     $("export-main-btn").addEventListener("click", () => downloadHDImage());
@@ -1080,11 +1380,10 @@
     $("quick-rsvp-btn").addEventListener("click", openRsvpLinkModal);
     $("vip-badge-btn").addEventListener("click", () => openModal("vip-modal"));
 
-    // Copy RSVP Link
     $("copy-rsvp-link-btn").addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText($("rsvp-link-output").value);
-        showToast("✅ تم نسخ رابط الدعوة التفاعلي!");
+        showToast("✅ تم نسخ رابط المظروف الملكي!");
       } catch {
         $("rsvp-link-output").select();
         document.execCommand("copy");
@@ -1092,7 +1391,6 @@
       }
     });
 
-    // Activate VIP Code
     $("activate-vip-btn").addEventListener("click", () => {
       const code = $("vip-code-input").value;
       const fb = $("vip-feedback");
@@ -1111,7 +1409,6 @@
       }
     });
 
-    // Theme & Language Toggle
     $("theme-toggle-btn").addEventListener("click", () => {
       state.theme = state.theme === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", state.theme);
@@ -1128,18 +1425,14 @@
       redraw();
     });
 
-    // Close modals
     document.querySelectorAll("[data-close]").forEach((btn) => {
       btn.addEventListener("click", () => closeModal(btn.dataset.close));
     });
     document.querySelectorAll(".modal").forEach((m) => {
-      m.addEventListener("click", (e) => {
-        if (e.target === m) m.classList.add("hidden");
-      });
+      m.addEventListener("click", (e) => { if (e.target === m) m.classList.add("hidden"); });
     });
   }
 
-  // ---------- Bootstrap ----------
   function init() {
     const params = new URLSearchParams(window.location.search);
     const inviteToken = params.get("invite");
@@ -1147,7 +1440,7 @@
     if (inviteToken) {
       const guestData = decodeInvitePayload(inviteToken);
       if (guestData) {
-        document.fonts.ready.then(() => mountRsvpGuestView(guestData));
+        document.fonts.ready.then(() => mountRsvpGuestView(guestData, false));
         return;
       }
     }

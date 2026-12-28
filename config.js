@@ -2,10 +2,10 @@
 window.BUSHRA_CONFIG = {
   brandNameAr: "بُشرى",
   brandNameEn: "Bushra",
-  domainLabel: "bushra.workers.dev",
+  domainLabel: "bushra-invites.pages.dev",
 
-  // بيانات التواصل والدفع (عدّلها لبياناتك الحقيقية قبل النشر)
-  whatsappNumber: "201000000000", // رقم الواتساب بصيغة دولية بدون +
+  // بيانات التواصل والدفع (عدّلها لبياناتك الحقيقية)
+  whatsappNumber: "201000000000",
   instapayHandle: "bushra@instapay",
   vodafoneCash: "0100-000-0000",
 
@@ -14,8 +14,7 @@ window.BUSHRA_CONFIG = {
   priceSAR: "19 ر.س",
   priceUSD: "$5",
 
-  // مفتاح التحقق من أكواد التفعيل (تقدر تولّد أكواد من صفحة admin-codes.html)
-  // أكواد تجريبية شغالة فوراً للاختبار: BUSHRA-VIP-2026 , BUSHRA-FREE-TEST
+  // مفتاح التحقق من أكواد التفعيل
   vipSecretSalt: "BUSHRA_2026_GOLD_KEY",
   staticDemoCodes: ["BUSHRA-VIP-2026", "BUSHRA-FREE-TEST"]
 };
