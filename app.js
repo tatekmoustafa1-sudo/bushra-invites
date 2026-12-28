@@ -700,7 +700,7 @@
       label: "السينمائي المنقّط",
       headerFont: "Aref Ruqaa", subFont: "Cairo", nameFont: "Rakkas", bodyFont: "Cairo",
       nameWeight: 400, nameBoost: 1.20, kashida: 0, joiner: "  &  ", emboss: true,
-      detailsMode: "dotted-cinematic", divider: "dotted", ornament: "dashed-frame",
+      detailsMode: "dotted-cinematic", divider: "dotted", ornament: "none",
       crownText: "دعوة", closingText: "وبحضوركم يتم لنا الفرح والسرور"
     },
     "baby-modern": {
