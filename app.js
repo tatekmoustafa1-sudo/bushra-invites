@@ -1122,7 +1122,7 @@
   // Per-Artwork Calibrated Safe Zones (cx, top, maxW as % of canvas) — ALL 16 High-Res Artworks!
   const ART_SAFE_ZONES = {
     "./assets/tpl-champagne-crown.jpg":   { cx: 0.50, top: 0.22, maxW: 0.56 },
-    "./assets/tpl-pearl-roses.jpg":       { cx: 0.50, top: 0.17, maxW: 0.62 },
+    "./assets/tpl-pearl-roses.jpg":       { cx: 0.50, top: 0.27, maxW: 0.54 },
     "./assets/tpl-baby-boy-boutique.jpg": { cx: 0.50, top: 0.29, maxW: 0.72 },
     "./assets/tpl-pink-magnolia-ring.jpg":{ cx: 0.50, top: 0.30, maxW: 0.58 },
     "./assets/tpl-ivory-floral.jpg":      { cx: 0.50, top: 0.23, maxW: 0.56 },
@@ -1570,35 +1570,46 @@
       });
     }
 
-    // ===== LAYOUT 7: CIRCULAR PORTRAIT WITH CURVED CALLIGRAPHY ARC (Exact Match to Image 9 "نورت الدنيا"!) =====
+    // ===== LAYOUT 7: CIRCULAR PORTRAIT WITH CALLIGRAPHY CROWN (Exact Match to Image 9 "نورت الدنيا"!) =====
     else if (activeLayout === "baby-wreath") {
-      const cx = w / 2, cy = h * 0.33, r = 230 * s;
+      const isMagnoliaArt = tpl.artSrc === "./assets/tpl-pink-magnolia-ring.jpg";
+      const cx = w / 2, cy = isMagnoliaArt ? h * 0.495 : h * 0.33, r = (isMagnoliaArt ? 286 : 230) * s;
 
       ctx.save();
-      ctx.shadowColor = "rgba(0,0,0,0.20)"; ctx.shadowBlur = 24 * s;
+      ctx.shadowColor = "rgba(0,0,0,0.18)"; ctx.shadowBlur = 22 * s;
       ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.clip();
       if (data.subjectImage) drawCoverImage(ctx, data.subjectImage, cx - r, cy - r, r * 2, r * 2, data.photoZoom, data.photoOffsetY);
       else drawPhotoPlaceholder(ctx, cx - r, cy - r, r * 2, r * 2, tpl, "أضف صورة صاحب المناسبة");
       ctx.restore();
 
-      // Crisp double pearl/gold frame rings
+      // Crisp pearl/gold frame rings
       ctx.save();
-      ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 8 * s;
-      ctx.beginPath(); ctx.arc(cx, cy, r + 4 * s, 0, Math.PI * 2); ctx.stroke();
-      ctx.strokeStyle = foil; ctx.lineWidth = 2.6 * s;
-      ctx.beginPath(); ctx.arc(cx, cy, r + 18 * s, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = (isMagnoliaArt ? 7 : 8) * s;
+      ctx.beginPath(); ctx.arc(cx, cy, r + 3 * s, 0, Math.PI * 2); ctx.stroke();
+      if (!isMagnoliaArt) {
+        ctx.strokeStyle = foil; ctx.lineWidth = 2.6 * s;
+        ctx.beginPath(); ctx.arc(cx, cy, r + 18 * s, 0, Math.PI * 2); ctx.stroke();
+      }
       ctx.restore();
 
-      // Arched calligraphic crown header curving cleanly over the top rim of the portrait!
       const topTag = data.occasion === "newborn" ? "نوّرت الدنيـا" : (data.subtitle || "دعوة خاصة");
-      drawEmbossedCalligraphy(ctx, topTag, cx, cy - r - 56 * s, w * 0.74, "Aref Ruqaa", 700, 58 * s, 26, foil, tpl.light, false);
+      drawEmbossedCalligraphy(ctx, topTag, cx, isMagnoliaArt ? h * 0.14 : cy - r - 56 * s, w * 0.76, "Aref Ruqaa", 700, (isMagnoliaArt ? 76 : 58) * s, 26, foil, tpl.light, false);
 
-      drawUnifiedTypographyBlock(ctx, {
-        cx: w / 2, startY: h * 0.56, maxW: w * 0.78, s, isWide,
-        tpl, foil, data: { ...data, subtitle: data.occasion === "newborn" ? "بقدوم صغيرنا الغالي" : data.subtitle },
-        textColor, subColor,
-        compact: true, hideHeader: true, showOrnament: false
-      });
+      if (isMagnoliaArt) {
+        const subLine = data.occasion === "newborn" ? `بقدوم ${applyArabicKashida(data.names, 2)}` : applyArabicKashida(data.names, 2);
+        drawEmbossedCalligraphy(ctx, subLine, cx, h * 0.81, w * 0.82, "Gulzar", 400, 74 * s, 30, foil, tpl.light, false);
+        ctx.fillStyle = textColor;
+        drawFitText(ctx, data.message || "", cx, h * 0.88, w * 0.80, "IBM Plex Sans Arabic", 600, 26 * s, 15);
+        ctx.fillStyle = subColor;
+        drawFitText(ctx, `${formatArabicDate(data.date)}`, cx, h * 0.92, w * 0.72, "IBM Plex Sans Arabic", 700, 23 * s, 14);
+      } else {
+        drawUnifiedTypographyBlock(ctx, {
+          cx: w / 2, startY: h * 0.56, maxW: w * 0.78, s, isWide,
+          tpl, foil, data: { ...data, subtitle: data.occasion === "newborn" ? "بقدوم صغيرنا الغالي" : data.subtitle },
+          textColor, subColor,
+          compact: true, hideHeader: true, showOrnament: false
+        });
+      }
     }
 
     // ===== LAYOUT 9: STUDIO ARTWORK CENTERED (All 8 Master Calligraphy Styles!) =====
