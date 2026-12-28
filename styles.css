@@ -416,6 +416,20 @@ body {
   padding: 8px 12px;
 }
 
+.photo-style-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  max-width: 370px;
+}
+
+.photo-style-bar .mini-pill {
+  padding: 5px 9px;
+  font-size: 0.74rem;
+}
+
 .mini-slider {
   flex: 1;
   display: flex;

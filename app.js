@@ -334,6 +334,7 @@
     fontScale: 100,
     typoPreset: "royal-gulf",
     textTone: "auto",
+    photoLayout: "auto",
     photoZoom: 100,
     photoOffsetY: 0,
     voiceBlob: null,
@@ -785,8 +786,67 @@
     ctx.direction = "rtl";
     ctx.globalAlpha = fade;
 
+    // Resolve active layout (allows 1-click photo placement switching on any photo template!)
+    const activeLayout = (tpl.hasPhoto && data.photoLayout && data.photoLayout !== "auto") ? data.photoLayout : tpl.layout;
+
+    // ===== LAYOUT 0: BLURRED PHOTO BACKDROP + CRISP TOP MINI ARCH (Reference Image 5!) =====
+    if (activeLayout === "blurred-mini-arch") {
+      ctx.save();
+      if (data.subjectImage) {
+        ctx.filter = "blur(18px) brightness(0.42)";
+        drawCoverImage(ctx, data.subjectImage, -40, -40, w + 80, h + 80, 115, 0);
+        ctx.filter = "none";
+      } else {
+        ctx.fillStyle = "#16202C";
+        ctx.fillRect(0, 0, w, h);
+      }
+      ctx.restore();
+
+      // Clean thin white architectural border
+      const pad = 68 * s;
+      ctx.save();
+      ctx.strokeStyle = "rgba(255,255,255,0.88)";
+      ctx.lineWidth = 4 * s;
+      ctx.strokeRect(pad, pad, w - pad * 2, h - pad * 2);
+      ctx.restore();
+
+      const preset = TYPO_PRESETS[data.typoPreset] || TYPO_PRESETS["editorial-mag"];
+      const fScale = (data.fontScale || 100) / 100;
+
+      // Top Header above mini arch
+      ctx.fillStyle = "#FFFFFF";
+      drawFitText(ctx, data.subtitle || "دعوة حفل تخرج", w / 2, h * 0.14, w * 0.72, preset.headerFont, 700, 44 * s * fScale, 22);
+
+      // Crisp sharp mini arch photo window in top-center
+      const aw = 290 * s, ah = 360 * s, ax = w / 2 - aw / 2, ay = h * 0.20;
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(ax, ay + ah);
+      ctx.lineTo(ax, ay + aw / 2);
+      ctx.arc(w / 2, ay + aw / 2, aw / 2, Math.PI, 0);
+      ctx.lineTo(ax + aw, ay + ah);
+      ctx.closePath();
+      ctx.save();
+      ctx.clip();
+      if (data.subjectImage) drawCoverImage(ctx, data.subjectImage, ax, ay, aw, ah, data.photoZoom, data.photoOffsetY);
+      else drawPhotoPlaceholder(ctx, ax, ay, aw, ah, tpl, "ارفع صورتك هنا 📸");
+      ctx.restore();
+      ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 4 * s; ctx.stroke();
+      ctx.restore();
+
+      let y = h * 0.45;
+      ctx.fillStyle = "#FFFFFF";
+      drawFitText(ctx, data.names, w / 2, y, w * 0.74, preset.nameFont, 700, 82 * s * fScale, 32);
+      y += 92 * s;
+      ctx.font = `500 ${Math.round(28 * s * fScale)}px '${preset.bodyFont}', 'Tajawal', sans-serif`;
+      ctx.fillStyle = "rgba(255,255,255,0.92)";
+      wrapText(ctx, data.message, w * 0.70).slice(0, 2).forEach((ln) => { ctx.fillText(ln, w / 2, y); y += 44 * s; });
+      y += 48 * s;
+      drawDesignerDetails(ctx, "dotted", w / 2, y, w * 0.74, s, tpl, "#F5DE97", data, "#FFFFFF", "#DCE3F0", preset.bodyFont);
+    }
+
     // ===== LAYOUT 1: CINEMATIC GROOM / PORTRAIT PHOTO (Images 13 & 15) =====
-    if (tpl.layout === "cinematic-photo") {
+    else if (activeLayout === "cinematic-photo") {
       const photoH = h * 0.62;
       if (data.subjectImage) {
         drawCoverImage(ctx, data.subjectImage, 0, 0, w, photoH, data.photoZoom, data.photoOffsetY);
@@ -841,7 +901,7 @@
     }
 
     // ===== LAYOUT 2: COUPLE ARCH SPLIT (Image 4) =====
-    else if (tpl.layout === "couple-arch") {
+    else if (activeLayout === "couple-arch") {
       const topH = h * 0.42;
       if (data.subjectImage) drawCoverImage(ctx, data.subjectImage, 0, 0, w, topH);
       else drawPhotoPlaceholder(ctx, 0, 0, w, topH, tpl, "ارفع صورة العروسين هنا 💐");
@@ -889,7 +949,7 @@
     }
 
     // ===== LAYOUT 3: MANDALA SPLIT (Calibrated Left Parchment Safe Box) =====
-    else if (tpl.layout === "mandala-split") {
+    else if (activeLayout === "mandala-split") {
       const fScale = (data.fontScale || 100) / 100;
       const cx = w * 0.34;
       const maxW = w * 0.56;
@@ -921,7 +981,7 @@
     }
 
     // ===== LAYOUT 4: HEXAGONAL FLORAL (Image 12 — Weddings & Akleel!) =====
-    else if (tpl.layout === "hex-floral") {
+    else if (activeLayout === "hex-floral") {
       const cx = w / 2, cy = h * 0.49;
       const rx = w * 0.43, ry = h * 0.40;
       const drawHex = (scaleF, lw) => {
@@ -962,7 +1022,7 @@
     }
 
     // ===== LAYOUT 5: GRADUATION ARCH SPLIT (Image 6) =====
-    else if (tpl.layout === "photo-arch-split") {
+    else if (activeLayout === "photo-arch-split") {
       // Left tall golden arch photo
       const ax = 54 * s, ay = h * 0.20, aw = w * 0.44, ah = h * 0.64;
       ctx.save();
@@ -1013,7 +1073,7 @@
     }
 
     // ===== LAYOUT 6: POLAROID COLLAGE (Images 5 & 8) =====
-    else if (tpl.layout === "polaroid-collage") {
+    else if (activeLayout === "polaroid-collage") {
       // Tilted Polaroid frame at top
       const pw = w * 0.56, ph = pw * 1.12;
       const px = w / 2, py = h * 0.30;
@@ -1057,7 +1117,7 @@
     }
 
     // ===== LAYOUT 7: BABY PHOTO WREATH (Images 1, 3, 11) =====
-    else if (tpl.layout === "baby-wreath") {
+    else if (activeLayout === "baby-wreath") {
       const cx = w / 2, cy = h * 0.31, r = 215 * s;
       // Floral wreath petals around circle
       for (let i = 0; i < 14; i++) {
@@ -1091,7 +1151,7 @@
     }
 
     // ===== LAYOUT 8: BABY PASTEL & BOTANICAL (Images 7 & 10) =====
-    else if (tpl.layout === "baby-pastel" || tpl.layout === "baby-botanical") {
+    else if (activeLayout === "baby-pastel" || activeLayout === "baby-botanical") {
       // Top bunting flags for pastel
       if (tpl.layout === "baby-pastel") {
         ctx.save();
@@ -1261,6 +1321,7 @@
     $("preview-frame-wrap").classList.toggle("wide-mode", state.ratio === "16:9");
     const tpl = getTemplate();
     $("subject-photo-bar").classList.toggle("hidden", !tpl.hasPhoto);
+    $("photo-style-bar")?.classList.toggle("hidden", !tpl.hasPhoto);
     $("photo-adjust-bar")?.classList.toggle("hidden", !(tpl.hasPhoto && state.subjectImage));
     $("subject-photo-label").textContent = state.subjectImage ? "📸 تغيير صورة صاحب المناسبة" : `📸 ارفع صورة داخل قالب «${tpl.name}»`;
     $("clear-subject-btn").classList.toggle("hidden", !state.subjectImage);
@@ -1746,6 +1807,15 @@
 
     $("input-photo-zoom")?.addEventListener("input", (e) => { state.photoZoom = Number(e.target.value); redraw(); });
     $("input-photo-y")?.addEventListener("input", (e) => { state.photoOffsetY = Number(e.target.value); redraw(); });
+
+    $("photo-style-bar")?.addEventListener("click", (e) => {
+      const btn = e.target.closest(".mini-pill");
+      if (!btn) return;
+      document.querySelectorAll("#photo-style-bar .mini-pill").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.photoLayout = btn.dataset.playout;
+      redraw();
+    });
 
     // Voice Recorder (Mic up to 20s) + Any Audio File Upload
     let micRecorder = null, micChunks = [], micTimer = null;

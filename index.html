@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&family=El+Messiri:wght@500;700&family=Lalezar&family=Marhey:wght@500;700&family=Rakkas&family=Reem+Kufi:wght@500;700&family=Scheherazade+New:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./styles.css?v=11" />
+  <link rel="stylesheet" href="./styles.css?v=12" />
 </head>
 <body>
   <div class="bg-pattern" aria-hidden="true"></div>
@@ -101,6 +101,16 @@
         <div id="photo-adjust-bar" class="photo-adjust-bar hidden">
           <label class="mini-slider"><span>تكبير</span><input id="input-photo-zoom" type="range" min="100" max="170" value="100" /></label>
           <label class="mini-slider"><span>أعلى/أسفل</span><input id="input-photo-y" type="range" min="-35" max="35" value="0" /></label>
+        </div>
+        <!-- One-Click Photo Placement Styles (Inspired by ALL 24 Reference Images!) -->
+        <div id="photo-style-bar" class="photo-style-bar hidden">
+          <button class="mini-pill active" data-playout="auto" type="button">✨ تلقائي</button>
+          <button class="mini-pill" data-playout="cinematic-photo" type="button">🤵 سينمائي كامل</button>
+          <button class="mini-pill" data-playout="blurred-mini-arch" type="button">🌫️ خلفية مموهة + قوس</button>
+          <button class="mini-pill" data-playout="photo-arch-split" type="button">🏛️ قوس جانبي مقسوم</button>
+          <button class="mini-pill" data-playout="polaroid-collage" type="button">📷 بولارويد مائل</button>
+          <button class="mini-pill" data-playout="couple-arch" type="button">💐 صورة علوية + قوس</button>
+          <button class="mini-pill" data-playout="baby-wreath" type="button">🌸 دائرة بإكليل ورد</button>
         </div>
 
         <div class="quick-export-row">
@@ -510,7 +520,7 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="./config.js?v=11"></script>
-  <script src="./app.js?v=11"></script>
+  <script src="./config.js?v=12"></script>
+  <script src="./app.js?v=12"></script>
 </body>
 </html>
