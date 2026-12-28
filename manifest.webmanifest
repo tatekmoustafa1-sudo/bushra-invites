@@ -1,0 +1,21 @@
+{
+  "name": "بُشرى | استوديو الدعوات الملكية",
+  "short_name": "بُشرى",
+  "description": "صمّم دعوات الزفاف، الخطوبة، التخرج، وبشارة المولود في 30 ثانية بجودة HD ومظروف ملكي بختم شمعي.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#070D1F",
+  "theme_color": "#070D1F",
+  "icons": [
+    {
+      "src": "./icon-512.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
