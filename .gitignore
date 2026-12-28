@@ -1,0 +1,5 @@
+# لا ترفع أداة توليد الأكواد على GitHub العام
+admin-codes.html
+.DS_Store
+node_modules/
+.wrangler/
