@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&family=El+Messiri:wght@500;700&family=Lalezar&family=Marhey:wght@500;700&family=Rakkas&family=Reem+Kufi:wght@500;700&family=Scheherazade+New:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./styles.css?v=10" />
+  <link rel="stylesheet" href="./styles.css?v=11" />
 </head>
 <body>
   <div class="bg-pattern" aria-hidden="true"></div>
@@ -165,18 +165,33 @@
             </div>
 
             <div class="sub-section">
-              <span class="sub-label">شكل النص والكابشن (5 ستايلات مختلفة)</span>
-              <div class="pill-row" id="caption-style-grid">
-                <button class="mini-pill active" data-cstyle="royal" type="button">👑 ملكي متوسّط</button>
-                <button class="mini-pill" data-cstyle="framed" type="button">💎 كبسولة زجاجية</button>
-                <button class="mini-pill" data-cstyle="editorial" type="button">📰 تحريري عصري</button>
-                <button class="mini-pill" data-cstyle="crown" type="button">✨ زخرفي بالتاج</button>
-                <button class="mini-pill" data-cstyle="side" type="button">📐 محاذاة فنية</button>
+              <span class="sub-label">✨ ستايل الكتابة الاحترافي (بضغطة واحدة — يغيّر الخطوط والتنسيق بالكامل)</span>
+              <div class="typo-presets-grid" id="typo-preset-grid">
+                <button class="typo-preset-card active" data-preset="royal-gulf" type="button">
+                  <strong>👑 الملكي الخليجي</strong>
+                  <small>رقعة مذهّب + أميري + جدول أيقونات</small>
+                </button>
+                <button class="typo-preset-card" data-preset="formal-arab" type="button">
+                  <strong>🤍 الزفاف الرسمي</strong>
+                  <small>تاج دعوة + كوفي عريض + 3 أعمدة</small>
+                </button>
+                <button class="typo-preset-card" data-preset="editorial-mag" type="button">
+                  <strong>📰 التحريري العصري</strong>
+                  <small>المسيري + فواصل أفقية رفيعة ♥</small>
+                </button>
+                <button class="typo-preset-card" data-preset="baby-playful" type="button">
+                  <strong>👶 ستايل المواليد</strong>
+                  <small>اسم ضخم مرح + نجوم ودعاء ناعم</small>
+                </button>
+                <button class="typo-preset-card" data-preset="cinematic-dots" type="button">
+                  <strong>🎬 السينمائي المنقّط</strong>
+                  <small>خطوط منقطة فخمة + رقعة بارز</small>
+                </button>
               </div>
             </div>
 
             <div class="sub-section">
-              <span class="sub-label">لون الخط والزخرفة</span>
+              <span class="sub-label">لون الكتابة والزخرفة</span>
               <div class="pill-row" id="tone-grid">
                 <button class="mini-pill active" data-tone="auto" type="button">🎨 تلقائي مع القالب</button>
                 <button class="mini-pill" data-tone="gold" type="button">✨ ذهبي ملكي</button>
@@ -184,24 +199,8 @@
                 <button class="mini-pill" data-tone="rosegold" type="button">🌸 روز جولد</button>
                 <button class="mini-pill" data-tone="ink" type="button">🖤 حبر كلاسيك</button>
               </div>
-            </div>
-
-            <div class="sub-section">
-              <span class="sub-label">خط الدعوة (10 خطوط عربية فنية ومزخرفة)</span>
-              <div class="pill-row" id="font-grid">
-                <button class="mini-pill active" data-font="Amiri" type="button">أميري ملكي</button>
-                <button class="mini-pill" data-font="Aref Ruqaa" type="button">رقعة فني</button>
-                <button class="mini-pill" data-font="Rakkas" type="button">رقّاص مزخرف</button>
-                <button class="mini-pill" data-font="Scheherazade New" type="button">شهرزاد كلاسيك</button>
-                <button class="mini-pill" data-font="Reem Kufi" type="button">كوفي هندسي</button>
-                <button class="mini-pill" data-font="El Messiri" type="button">المسيري عصري</button>
-                <button class="mini-pill" data-font="Marhey" type="button">مرحي للمواليد</button>
-                <button class="mini-pill" data-font="Lalezar" type="button">عريض بارز</button>
-                <button class="mini-pill" data-font="Cairo" type="button">القاهرة</button>
-                <button class="mini-pill" data-font="Tajawal" type="button">تجوال</button>
-              </div>
               <div class="slider-row" style="margin-top:10px;">
-                <span>حجم الخط</span>
+                <span>حجم الكتابة</span>
                 <input id="input-font-scale" type="range" min="80" max="115" value="100" />
                 <strong id="font-scale-val">100%</strong>
               </div>
@@ -511,7 +510,7 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="./config.js?v=10"></script>
-  <script src="./app.js?v=10"></script>
+  <script src="./config.js?v=11"></script>
+  <script src="./app.js?v=11"></script>
 </body>
 </html>

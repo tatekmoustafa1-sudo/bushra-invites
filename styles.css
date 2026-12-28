@@ -369,6 +369,41 @@ body {
   cursor: pointer;
 }
 
+/* One-Click Designer Typography Preset Cards */
+.typo-presets-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+@media (min-width: 560px) {
+  .typo-presets-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.typo-preset-card {
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-input);
+  color: var(--text-main);
+  border-radius: 14px;
+  padding: 10px 10px;
+  text-align: right;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: border-color 0.18s ease, transform 0.15s ease;
+}
+
+.typo-preset-card strong { font-size: 0.84rem; color: var(--gold-1); }
+[data-theme="light"] .typo-preset-card strong { color: #875e10; }
+.typo-preset-card small { font-size: 0.7rem; color: var(--text-muted); line-height: 1.35; }
+.typo-preset-card.active {
+  border-color: var(--gold-1);
+  background: rgba(232, 200, 114, 0.15);
+  box-shadow: 0 0 0 2px rgba(249, 230, 162, 0.18);
+}
+
 /* V5 Photo Adjust, Voice Recorder & Guestbook Wishes */
 .photo-adjust-bar {
   display: flex;

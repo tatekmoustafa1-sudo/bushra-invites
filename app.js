@@ -332,7 +332,7 @@
     templateId: "royal-night",
     font: "Amiri",
     fontScale: 100,
-    captionStyle: "royal",
+    typoPreset: "royal-gulf",
     textTone: "auto",
     photoZoom: 100,
     photoOffsetY: 0,
@@ -541,6 +541,96 @@
       ctx.font = `${weight} ${px}px '${fontFamily}', 'Tajawal', sans-serif`;
     }
     ctx.fillText(text, x, y, maxW);
+  }
+
+  // 5 Master Arabic Designer Typography Presets (Multi-Font Pairings + Custom Dividers & Details Layout)
+  const TYPO_PRESETS = {
+    "royal-gulf": {
+      headerFont: "Aref Ruqaa", subFont: "Amiri", nameFont: "Aref Ruqaa", bodyFont: "Amiri",
+      detailsMode: "cols3", divider: "diamond", crownText: "دعوة"
+    },
+    "formal-arab": {
+      headerFont: "Scheherazade New", subFont: "Tajawal", nameFont: "Reem Kufi", bodyFont: "Tajawal",
+      detailsMode: "cols3", divider: "line", crownText: ""
+    },
+    "editorial-mag": {
+      headerFont: "El Messiri", subFont: "El Messiri", nameFont: "El Messiri", bodyFont: "Cairo",
+      detailsMode: "stacked", divider: "heart", crownText: ""
+    },
+    "baby-playful": {
+      headerFont: "Tajawal", subFont: "Marhey", nameFont: "Marhey", bodyFont: "Amiri",
+      detailsMode: "simple", divider: "stars", crownText: "✦"
+    },
+    "cinematic-dots": {
+      headerFont: "Aref Ruqaa", subFont: "Cairo", nameFont: "Rakkas", bodyFont: "Cairo",
+      detailsMode: "dotted", divider: "dotted", crownText: "دعوة"
+    }
+  };
+
+  function drawDividerStyle(ctx, style, cx, y, halfW, s, foil) {
+    ctx.save();
+    ctx.strokeStyle = foil; ctx.fillStyle = foil; ctx.lineWidth = 1.6 * s;
+    if (style === "dotted") {
+      ctx.setLineDash([6 * s, 7 * s]);
+      ctx.beginPath(); ctx.moveTo(cx - halfW, y); ctx.lineTo(cx + halfW, y); ctx.stroke();
+    } else if (style === "heart") {
+      ctx.beginPath(); ctx.moveTo(cx - halfW, y); ctx.lineTo(cx - 22 * s, y);
+      ctx.moveTo(cx + 22 * s, y); ctx.lineTo(cx + halfW, y); ctx.stroke();
+      ctx.font = `700 ${Math.round(22 * s)}px 'Tajawal', sans-serif`;
+      ctx.fillText("♡", cx, y + 1 * s);
+    } else if (style === "stars") {
+      ctx.font = `700 ${Math.round(20 * s)}px 'Tajawal', sans-serif`;
+      ctx.fillText("✦   ✦   ✦", cx, y);
+    } else if (style === "diamond") {
+      ctx.beginPath(); ctx.moveTo(cx - halfW, y); ctx.lineTo(cx - 14 * s, y);
+      ctx.moveTo(cx + 14 * s, y); ctx.lineTo(cx + halfW, y); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx, y - 6 * s); ctx.lineTo(cx + 6 * s, y);
+      ctx.lineTo(cx, y + 6 * s); ctx.lineTo(cx - 6 * s, y); ctx.closePath(); ctx.fill();
+    } else {
+      ctx.beginPath(); ctx.moveTo(cx - halfW, y); ctx.lineTo(cx + halfW, y); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawDesignerDetails(ctx, mode, cx, y, maxW, s, tpl, foil, data, textColor, subColor, bodyFont) {
+    const dt = formatArabicDate(data.date) || "التاريخ";
+    if (mode === "stacked") {
+      // Editorial Magazine Stacked Schedule (Graduation / Modern style!)
+      const rows = [
+        { icon: "📅", val: dt },
+        { icon: "⏰", val: data.time || "" },
+        { icon: "📍", val: data.venue || "" }
+      ].filter((r) => r.val);
+      let cy = y - 24 * s;
+      rows.forEach((r, idx) => {
+        ctx.fillStyle = textColor;
+        drawFitText(ctx, `${r.icon}  ${r.val}`, cx, cy, maxW, bodyFont, 700, 23 * s, 14);
+        if (idx < rows.length - 1) {
+          drawDividerStyle(ctx, "line", cx, cy + 20 * s, maxW * 0.28, s, foil);
+        }
+        cy += 42 * s;
+      });
+      return cy - y + 14 * s;
+    }
+    if (mode === "dotted") {
+      drawDividerStyle(ctx, "dotted", cx, y - 34 * s, maxW * 0.48, s, foil);
+      ctx.fillStyle = foil;
+      drawFitText(ctx, `📅 ${dt}   •   ⏰ ${data.time || ""}`, cx, y - 4 * s, maxW, bodyFont, 700, 22 * s, 14);
+      ctx.fillStyle = textColor;
+      drawFitText(ctx, `📍 ${data.venue || ""}`, cx, y + 32 * s, maxW, bodyFont, 700, 22 * s, 14);
+      drawDividerStyle(ctx, "dotted", cx, y + 60 * s, maxW * 0.48, s, foil);
+      return 86 * s;
+    }
+    if (mode === "simple") {
+      ctx.fillStyle = foil;
+      drawFitText(ctx, `${dt}  •  ${data.time || ""}`, cx, y - 6 * s, maxW, bodyFont, 700, 24 * s, 15);
+      ctx.fillStyle = subColor;
+      drawFitText(ctx, data.venue || "", cx, y + 30 * s, maxW, bodyFont, 600, 21 * s, 14);
+      return 56 * s;
+    }
+    drawDetailsRow(ctx, cx, y, maxW, s * 0.78, tpl, foil, data, textColor);
+    return 78 * s;
   }
 
   // Per-Artwork Calibrated Safe Zones (cx, top, maxW as % of canvas)
@@ -1043,14 +1133,14 @@
       drawDetailsRow(ctx, w / 2, y, w * 0.80, s, tpl, foil, data, textColor);
     }
 
-    // ===== LAYOUT 9: STUDIO ARTWORK CENTERED (5 Distinct Caption Styles + Pixel-Calibrated Safe Boxes!) =====
+    // ===== LAYOUT 9: STUDIO ARTWORK CENTERED (5 One-Click Designer Typography Styles!) =====
     else {
       const fScale = (data.fontScale || 100) / 100;
-      const cStyle = data.captionStyle || "royal";
+      const preset = TYPO_PRESETS[data.typoPreset] || TYPO_PRESETS["royal-gulf"];
       const zone = ART_SAFE_ZONES[tpl.artSrc] || { cx: 0.50, top: 0.24, maxW: 0.60, rot: 0 };
       const cx = w * zone.cx;
       const maxW = w * (isWide ? Math.min(0.70, zone.maxW + 0.08) : zone.maxW);
-      let y = h * (isWide ? 0.21 : zone.top);
+      let y = h * (isWide ? 0.20 : zone.top);
 
       ctx.save();
       if (zone.rot && !isWide) {
@@ -1058,74 +1148,63 @@
         ctx.rotate(zone.rot);
         ctx.translate(-cx, -h * 0.56);
       }
-      if (cStyle === "side") {
-        ctx.textAlign = "right";
-      }
-      const tx = cStyle === "side" ? (cx + maxW * 0.48) : cx;
 
-      // Decorative Crown Flourish (for "crown" caption style)
-      if (cStyle === "crown") {
+      if (preset.crownText) {
         ctx.fillStyle = foil;
-        ctx.font = `700 ${Math.round(38 * s)}px 'Tajawal', sans-serif`;
-        ctx.fillText("✦  👑  ✦", cx, y - 34 * s);
+        drawFitText(ctx, preset.crownText, cx, y - 34 * s, maxW * 0.5, preset.headerFont, 700, 44 * s * fScale, 22);
+        y += 22 * s;
       }
 
       if (data.guestName) {
         ctx.fillStyle = foil;
-        drawFitText(ctx, `دعوة خاصة إلى: ${data.guestName}`, tx, y, maxW, "Tajawal", 700, 24 * s * fScale, 15);
-        y += 48 * s;
+        drawFitText(ctx, `دعوة خاصة إلى: ${data.guestName}`, cx, y, maxW, preset.subFont, 700, 24 * s * fScale, 15);
+        y += 44 * s;
       }
       if (data.header) {
         ctx.fillStyle = foil;
         const hLines = wrapText(ctx, data.header, maxW).slice(0, 2);
         hLines.forEach((ln) => {
-          drawFitText(ctx, ln, tx, y, maxW, fontBase, 700, (isWide ? 28 : 32) * s * fScale, 16);
+          drawFitText(ctx, ln, cx, y, maxW, preset.headerFont, 700, (isWide ? 28 : 34) * s * fScale, 16);
           y += (isWide ? 36 : 44) * s;
         });
-        if (cStyle === "editorial") {
-          ctx.strokeStyle = foil; ctx.lineWidth = 1.6 * s;
-          ctx.beginPath(); ctx.moveTo(cx - maxW * 0.35, y - 6 * s); ctx.lineTo(cx + maxW * 0.35, y - 6 * s); ctx.stroke();
-        }
-        y += 14 * s;
+        y += 6 * s;
       }
       if (data.subtitle) {
         ctx.fillStyle = subColor;
-        drawFitText(ctx, data.subtitle, tx, y, maxW, "Tajawal", 600, (isWide ? 24 : 28) * s * fScale, 15);
-        y += (isWide ? 56 : 80) * s;
+        drawFitText(ctx, data.subtitle, cx, y, maxW, preset.subFont, 600, (isWide ? 24 : 28) * s * fScale, 15);
+        y += (isWide ? 54 : 76) * s;
       }
       if (data.names) {
         ctx.save();
-        if (cStyle === "framed") {
-          const pillW = maxW * 0.96, pillH = 114 * s;
-          ctx.fillStyle = tpl.light ? "rgba(255,255,255,0.45)" : "rgba(7,13,31,0.48)";
-          ctx.strokeStyle = foil; ctx.lineWidth = 2.4 * s;
-          ctx.beginPath(); ctx.roundRect(cx - pillW / 2, y - pillH / 2, pillW, pillH, 28 * s); ctx.fill(); ctx.stroke();
-        }
         ctx.shadowColor = tpl.accentSoft; ctx.shadowBlur = 16 * s;
         ctx.fillStyle = foil;
-        wrapText(ctx, data.names, maxW * 0.94).slice(0, 2).forEach((ln) => {
-          drawFitText(ctx, ln, tx, y, maxW * 0.92, fontBase, 700, (isWide ? 60 : 78) * s * fScale, 30);
-          y += (isWide ? 68 : 88) * s;
+        const prettyNames = data.typoPreset === "royal-gulf" ? data.names.replace(/\s*&\s*/g, "  ♥  ") : data.names;
+        wrapText(ctx, prettyNames, maxW * 0.96).slice(0, 2).forEach((ln) => {
+          drawFitText(ctx, ln, cx, y, maxW * 0.96, preset.nameFont, 700, (isWide ? 64 : 84) * s * fScale, 32);
+          y += (isWide ? 70 : 90) * s;
         });
         ctx.restore();
       }
+      drawDividerStyle(ctx, preset.divider, cx, y - 20 * s, maxW * 0.36, s, foil);
+      y += 16 * s;
+
       if (data.message) {
-        ctx.font = `500 ${Math.round((isWide ? 22 : 26) * s * fScale)}px 'Tajawal', sans-serif`;
+        ctx.font = `500 ${Math.round((isWide ? 22 : 26) * s * fScale)}px '${preset.bodyFont}', 'Tajawal', sans-serif`;
         ctx.fillStyle = textColor;
-        wrapText(ctx, data.message, maxW).slice(0, 3).forEach((ln) => { ctx.fillText(ln, tx, y, maxW); y += (isWide ? 32 : 40) * s; });
+        wrapText(ctx, data.message, maxW).slice(0, 3).forEach((ln) => { ctx.fillText(ln, cx, y, maxW); y += (isWide ? 32 : 40) * s; });
         y += (isWide ? 22 : 34) * s;
       }
-      ctx.textAlign = "center";
-      drawDetailsRow(ctx, cx, y, maxW, s * 0.78, tpl, foil, data, textColor);
-      y += (isWide ? 62 : 78) * s;
+
+      y += drawDesignerDetails(ctx, preset.detailsMode, cx, y, maxW, s, tpl, foil, data, textColor, subColor, preset.bodyFont);
+
       if (data.host) {
         ctx.fillStyle = subColor;
-        drawFitText(ctx, data.host, cx, y, maxW, "Tajawal", 600, 21 * s * fScale, 14);
+        drawFitText(ctx, data.host, cx, y, maxW, preset.subFont, 600, 22 * s * fScale, 14);
         y += 32 * s;
       }
       if (data.notes) {
         ctx.fillStyle = foil;
-        drawFitText(ctx, data.notes, cx, y, maxW, "Tajawal", 600, 19 * s * fScale, 13);
+        drawFitText(ctx, data.notes, cx, y, maxW, preset.bodyFont, 600, 19 * s * fScale, 13);
       }
       ctx.restore();
     }
@@ -1557,7 +1636,10 @@
     $("input-venue").value = state.venue; $("input-host").value = state.host;
     $("input-notes").value = state.notes;
 
-    // Pick first template of this category automatically
+    // Pick first template & best matching Designer Typography Preset for this category
+    const catPresetMap = { wedding: "royal-gulf", engagement: "editorial-mag", newborn: "baby-playful", graduation: "editorial-mag", eid: "royal-gulf" };
+    state.typoPreset = catPresetMap[state.occasion] || "royal-gulf";
+    document.querySelectorAll("#typo-preset-grid .typo-preset-card").forEach((b) => b.classList.toggle("active", b.dataset.preset === state.typoPreset));
     const catTemplates = TEMPLATES.filter((t) => t.category === state.occasion);
     if (catTemplates.length && !catTemplates.some((t) => t.id === state.templateId)) {
       state.templateId = catTemplates[0].id;
@@ -1638,12 +1720,12 @@
       redraw();
     });
 
-    $("caption-style-grid")?.addEventListener("click", (e) => {
-      const btn = e.target.closest(".mini-pill");
+    $("typo-preset-grid")?.addEventListener("click", (e) => {
+      const btn = e.target.closest(".typo-preset-card");
       if (!btn) return;
-      document.querySelectorAll("#caption-style-grid .mini-pill").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll("#typo-preset-grid .typo-preset-card").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
-      state.captionStyle = btn.dataset.cstyle;
+      state.typoPreset = btn.dataset.preset;
       redraw();
     });
 
@@ -1653,15 +1735,6 @@
       document.querySelectorAll("#tone-grid .mini-pill").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       state.textTone = btn.dataset.tone;
-      redraw();
-    });
-
-    $("font-grid").addEventListener("click", (e) => {
-      const btn = e.target.closest(".mini-pill");
-      if (!btn) return;
-      document.querySelectorAll("#font-grid .mini-pill").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      state.font = btn.dataset.font;
       redraw();
     });
 
