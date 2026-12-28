@@ -13,49 +13,49 @@
     // === 1. WEDDING / AKLEEL ===
     {
       id: "royal-night", category: "wedding", vip: false, hasPhoto: false,
-      layout: "classic", icon: "🕌", name: "ليلة ملكية", desc: "كحلي × ذهب بارز",
+      layout: "art-center", artSrc: "./assets/tpl-royal-navy.jpg", icon: "🕌", name: "ليلة ملكية", desc: "كحلي × قوس ذهبي بارز",
       light: false, bg: ["#070E24", "#122147", "#09132D"],
       foil: ["#FBF0C4", "#DFB75A", "#B8892D"], accent: "#E8C76E",
       accentSoft: "rgba(232, 199, 110, 0.34)", text: "#FAF7EE", subtext: "#CED6EA"
     },
     {
       id: "ivory-wedding", category: "wedding", vip: false, hasPhoto: false,
-      layout: "classic-oval", icon: "🤍", name: "بطاقة زفاف رسمية", desc: "عاجي لؤلؤي وتاج دعوة",
+      layout: "art-center", artSrc: "./assets/tpl-ivory-floral.jpg", icon: "🤍", name: "بطاقة زفاف بالورود 3D", desc: "عاجي لؤلؤي وورد ذهبي",
       light: true, bg: ["#FCF9F2", "#F4EAD8", "#FAF6EE"],
       foil: ["#B8892D", "#8F6518", "#C89B3C"], accent: "#9E7222",
       accentSoft: "rgba(158, 114, 34, 0.24)", text: "#241D14", subtext: "#665845"
     },
     {
       id: "olive-classic", category: "wedding", vip: false, hasPhoto: false,
-      layout: "classic", icon: "🌿", name: "زيتوني ملكي", desc: "أخضر زيتوني وذهبي",
-      light: true, bg: ["#EFF3EC", "#DFE8DA", "#F3F6F0"],
+      layout: "art-center", artSrc: "./assets/tpl-grad-pampas.jpg", icon: "🌿", name: "بامباس وذهبي ناعم", desc: "كريمي × أغصان زيتون",
+      light: true, bg: ["#F7F3EB", "#EDE4D5", "#F5F0E6"],
       foil: ["#8E6D28", "#B68E3B", "#70531A"], accent: "#7B5F22",
-      accentSoft: "rgba(123, 95, 34, 0.24)", text: "#1F2E22", subtext: "#506454"
+      accentSoft: "rgba(123, 95, 34, 0.24)", text: "#241E15", subtext: "#5C5242"
     },
     {
       id: "groom-cinematic", category: "wedding", vip: true, hasPhoto: true,
-      layout: "cinematic-photo", icon: "🤵", name: "العريس السينمائي", desc: "صورة العريس + تدرج فخم",
+      layout: "cinematic-photo", artSrc: "./assets/tpl-royal-navy.jpg", icon: "🤵", name: "العريس السينمائي", desc: "صورة العريس + تدرج فخم",
       light: false, bg: ["#1A1410", "#2B2017", "#0E0B08"],
       foil: ["#FCECB9", "#E5BE66", "#BD8D32"], accent: "#EBC872",
       accentSoft: "rgba(235, 200, 114, 0.34)", text: "#FDF9F1", subtext: "#DCD0BE"
     },
     {
       id: "couple-arch", category: "wedding", vip: true, hasPhoto: true,
-      layout: "couple-arch", icon: "💐", name: "قوس العروسين", desc: "صورة علوية + قوس وردي",
+      layout: "couple-arch", artSrc: "./assets/tpl-baby-pink.jpg", icon: "💐", name: "قوس العروسين بالصورة", desc: "صورة علوية + قوس وردي",
       light: true, bg: ["#FDF5F6", "#F7E6E9", "#FBF2F4"],
       foil: ["#9A4D63", "#B96C81", "#783549"], accent: "#94485E",
       accentSoft: "rgba(148, 72, 94, 0.24)", text: "#321A22", subtext: "#724E59"
     },
     {
       id: "mandala-split", category: "wedding", vip: true, hasPhoto: false,
-      layout: "mandala-split", icon: "✴️", name: "ماندالا ملكية", desc: "شريط ذهبي وزخرفة جانبية",
+      layout: "mandala-split", artSrc: "./assets/tpl-mandala-split.jpg", icon: "✴️", name: "ماندالا ملكية بارزة", desc: "شريط ذهبي وزخرفة 3D",
       light: true, bg: ["#FBF3DE", "#F2E2BE", "#F9F0D8"],
       foil: ["#B88224", "#8F5F10", "#D19D3B"], accent: "#A3701B",
       accentSoft: "rgba(163, 112, 27, 0.25)", text: "#1E170B", subtext: "#5D4B2A"
     },
     {
       id: "hex-floral", category: "wedding", vip: true, hasPhoto: false,
-      layout: "hex-floral", icon: "🌹", name: "السداسي بالورود", desc: "ممتاز للزفاف والأكاليل",
+      layout: "art-center", artSrc: "./assets/tpl-hex-teal.jpg", icon: "🌹", name: "السداسي بالورود البيضاء", desc: "ممتاز للزفاف والأكاليل",
       light: false, bg: ["#0A2530", "#103949", "#071B24"],
       foil: ["#F7DF94", "#D4AC4B", "#A67C23"], accent: "#E7C568",
       accentSoft: "rgba(231, 197, 104, 0.32)", text: "#F6FAF9", subtext: "#BFD6DC"
@@ -64,58 +64,58 @@
     // === 2. ENGAGEMENT ===
     {
       id: "blush-engagement", category: "engagement", vip: false, hasPhoto: false,
-      layout: "classic-oval", icon: "🌸", name: "وردي لؤلؤي", desc: "رومانسي ناعم",
+      layout: "art-center", artSrc: "./assets/tpl-baby-pink.jpg", icon: "🌸", name: "وردي مائي ناعم", desc: "زهور مائية ورومانسية",
       light: true, bg: ["#FDF3F5", "#F6DCE2", "#FCF4F6"],
       foil: ["#9A4D63", "#C2758A", "#7A3649"], accent: "#94485E",
       accentSoft: "rgba(148, 72, 94, 0.26)", text: "#351B23", subtext: "#734B57"
     },
     {
       id: "gold-arch-eng", category: "engagement", vip: false, hasPhoto: false,
-      layout: "classic", icon: "✨", name: "قوس الخطوبة الذهبي", desc: "عاجي × ذهب",
+      layout: "art-center", artSrc: "./assets/tpl-ivory-floral.jpg", icon: "✨", name: "ورود عاجية وذهب", desc: "عاجي × ورد 3D",
       light: true, bg: ["#FCF7EC", "#F2E5CA", "#FAF4E7"],
       foil: ["#B8892D", "#8F6518", "#C89B3C"], accent: "#A27622",
       accentSoft: "rgba(162, 118, 34, 0.25)", text: "#261E13", subtext: "#665845"
     },
     {
       id: "couple-polaroid", category: "engagement", vip: true, hasPhoto: true,
-      layout: "polaroid-collage", icon: "📸", name: "بولارويد العروسين", desc: "صورة مائلة بزهور ناعمة",
+      layout: "polaroid-collage", artSrc: "./assets/tpl-grad-pampas.jpg", icon: "📸", name: "بولارويد العروسين", desc: "صورة مائلة وأغصان ناعمة",
       light: true, bg: ["#FBF6F0", "#F3E8DE", "#F9F3EC"],
       foil: ["#9A5B47", "#C0816B", "#7A4232"], accent: "#8F513E",
       accentSoft: "rgba(143, 81, 62, 0.24)", text: "#2F1E18", subtext: "#6E544A"
     },
     {
       id: "velvet-eng", category: "engagement", vip: true, hasPhoto: false,
-      layout: "hex-floral", icon: "🍷", name: "عنابي مخملي", desc: "فخامة ملكية",
-      light: false, bg: ["#2B0813", "#4B1124", "#20050E"],
-      foil: ["#FCECB9", "#E5BE66", "#BD8D32"], accent: "#F2D184",
-      accentSoft: "rgba(242, 209, 132, 0.36)", text: "#FFF7F2", subtext: "#E6C7CE"
+      layout: "art-center", artSrc: "./assets/tpl-hex-teal.jpg", icon: "💎", name: "السداسي الملكي", desc: "فخامة بترولي وذهب",
+      light: false, bg: ["#0A2530", "#103949", "#071B24"],
+      foil: ["#F7DF94", "#D4AC4B", "#A67C23"], accent: "#E7C568",
+      accentSoft: "rgba(231, 197, 104, 0.34)", text: "#F6FAF9", subtext: "#BFD6DC"
     },
 
     // === 3. NEWBORN / BABY ===
     {
       id: "baby-boy-sky", category: "newborn", vip: false, hasPhoto: false,
-      layout: "baby-pastel", icon: "🩵", name: "بشارة ولد سماوي", desc: "رايات ونجوم لطيفة",
+      layout: "art-center", artSrc: "./assets/tpl-baby-blue.jpg", icon: "🩵", name: "بشارة ولد سماوي", desc: "غيوم مائية وحصان لطيف",
       light: true, bg: ["#ECF7FF", "#D5EEFF", "#F2FAFF"],
       foil: ["#2B7AB8", "#4D9CD6", "#1F5E91"], accent: "#2F7FB9",
       accentSoft: "rgba(47, 127, 185, 0.24)", text: "#16324A", subtext: "#496F8E"
     },
     {
       id: "baby-girl-pink", category: "newborn", vip: false, hasPhoto: false,
-      layout: "baby-pastel", icon: "🩷", name: "بشارة بنت وردي", desc: "رايات وقلوب ناعمة",
+      layout: "art-center", artSrc: "./assets/tpl-baby-pink.jpg", icon: "🩷", name: "بشارة بنت وردي", desc: "رايات مائية وورد ناعم",
       light: true, bg: ["#FFF0F5", "#FADCE7", "#FFF4F8"],
       foil: ["#B85B7F", "#D47D9F", "#933F60"], accent: "#B25579",
       accentSoft: "rgba(178, 85, 121, 0.24)", text: "#431D2D", subtext: "#7B4F61"
     },
     {
       id: "baby-photo-wreath", category: "newborn", vip: true, hasPhoto: true,
-      layout: "baby-wreath", icon: "👶", name: "إكليل ورد بصورة الطفل", desc: "صورة المولود بدائرة ورد",
+      layout: "baby-wreath", artSrc: "./assets/tpl-baby-pink.jpg", icon: "👶", name: "دائرة ورد بصورة الطفل", desc: "صورة المولود بورد مائي",
       light: true, bg: ["#FDF6F7", "#F6E5E8", "#FCF3F5"],
       foil: ["#A65A70", "#C88095", "#844155"], accent: "#A0546B",
       accentSoft: "rgba(160, 84, 107, 0.25)", text: "#381D26", subtext: "#73505B"
     },
     {
       id: "baby-botanical", category: "newborn", vip: true, hasPhoto: false,
-      layout: "baby-botanical", icon: "🧸", name: "بيج دافئ بوتانيكال", desc: "قوس بيج وأغصان زيتون",
+      layout: "art-center", artSrc: "./assets/tpl-baby-botanical.jpg", icon: "🧸", name: "بيج دافئ بوتانيكال", desc: "قوس بيج وهلال وأغصان",
       light: true, bg: ["#F7F4EE", "#EBE4D6", "#F5F1E9"],
       foil: ["#7A6648", "#9D8562", "#5D4C34"], accent: "#6F5B3E",
       accentSoft: "rgba(111, 91, 62, 0.24)", text: "#2E261B", subtext: "#665A48"
@@ -124,28 +124,28 @@
     // === 4. GRADUATION ===
     {
       id: "grad-classic", category: "graduation", vip: false, hasPhoto: false,
-      layout: "classic-oval", icon: "🎓", name: "تخرج أبيض وذهبي", desc: "أنيق بقبعة التخرج",
+      layout: "art-center", artSrc: "./assets/tpl-grad-pampas.jpg", icon: "🎓", name: "تخرج بيج وبامباس", desc: "أنيق بلمسة بوتانيكال",
       light: true, bg: ["#FBF9F4", "#F0E9DC", "#FAF7F0"],
       foil: ["#B6862B", "#8D6315", "#C99A3B"], accent: "#9D701E",
       accentSoft: "rgba(157, 112, 30, 0.24)", text: "#1F1A12", subtext: "#5C5242"
     },
     {
       id: "grad-noir", category: "graduation", vip: false, hasPhoto: false,
-      layout: "classic", icon: "🖤", name: "تخرج أسود ملكي", desc: "أسود × ذهب فخم",
-      light: false, bg: ["#0A0A0D", "#1B1A21", "#08080B"],
+      layout: "art-center", artSrc: "./assets/tpl-royal-navy.jpg", icon: "🏛️", name: "تخرج كحلي ملكي", desc: "قوس ذهبي فخم",
+      light: false, bg: ["#070E24", "#122147", "#09132D"],
       foil: ["#FFF2C6", "#E3BD61", "#B5872A"], accent: "#F3D37A",
       accentSoft: "rgba(243, 211, 122, 0.34)", text: "#FCFBF7", subtext: "#CFCBC0"
     },
     {
       id: "grad-arch-split", category: "graduation", vip: true, hasPhoto: true,
-      layout: "photo-arch-split", icon: "🏛️", name: "قوس التخرج بالصورة", desc: "صورة بقوس ذهبي + QR",
+      layout: "photo-arch-split", artSrc: "./assets/tpl-grad-pampas.jpg", icon: "✨", name: "قوس التخرج بالصورة", desc: "صورة بقوس ذهبي + QR",
       light: true, bg: ["#F8F4EC", "#EEE5D5", "#F6F1E7"],
       foil: ["#B8892D", "#8F6518", "#CE9F41"], accent: "#9D701E",
       accentSoft: "rgba(157, 112, 30, 0.24)", text: "#231D14", subtext: "#655844"
     },
     {
       id: "grad-polaroid", category: "graduation", vip: true, hasPhoto: true,
-      layout: "polaroid-collage", icon: "📷", name: "بولارويد التخرج الفخم", desc: "صورة مائلة وورود ناعمة",
+      layout: "polaroid-collage", artSrc: "./assets/tpl-grad-pampas.jpg", icon: "📷", name: "بولارويد التخرج الفخم", desc: "صورة مائلة وأغصان ناعمة",
       light: true, bg: ["#FBF6F1", "#F2E7DC", "#F9F3EC"],
       foil: ["#7D5A48", "#A67C65", "#5F4132"], accent: "#7B5542",
       accentSoft: "rgba(123, 85, 66, 0.24)", text: "#281D17", subtext: "#665349"
@@ -154,21 +154,21 @@
     // === 5. EID / GENERAL ===
     {
       id: "eid-crescent", category: "eid", vip: false, hasPhoto: false,
-      layout: "classic", icon: "🌙", name: "هلال ليلي ذهبي", desc: "كحلي × ذهب",
+      layout: "art-center", artSrc: "./assets/tpl-royal-navy.jpg", icon: "🌙", name: "هلال وقوس ملكي", desc: "كحلي × ذهب بارز",
       light: false, bg: ["#070E24", "#122147", "#09132D"],
       foil: ["#FBF0C4", "#DFB75A", "#B8892D"], accent: "#E8C76E",
       accentSoft: "rgba(232, 199, 110, 0.34)", text: "#FAF7EE", subtext: "#CED6EA"
     },
     {
       id: "eid-emerald", category: "eid", vip: false, hasPhoto: false,
-      layout: "classic-oval", icon: "💚", name: "زمردي فاخر", desc: "أخضر زمردي وذهبي",
-      light: false, bg: ["#06221B", "#0E3C30", "#051B15"],
-      foil: ["#FCEFB8", "#E3BD63", "#B98B2E"], accent: "#EBD07D",
-      accentSoft: "rgba(235, 208, 125, 0.34)", text: "#F7FAF8", subtext: "#C4DCD3"
+      layout: "art-center", artSrc: "./assets/tpl-ivory-floral.jpg", icon: "🤍", name: "ورود العيد العاجية", desc: "عاجي × ورد 3D",
+      light: true, bg: ["#FCF9F2", "#F4EAD8", "#FAF6EE"],
+      foil: ["#B8892D", "#8F6518", "#C89B3C"], accent: "#9E7222",
+      accentSoft: "rgba(158, 114, 34, 0.26)", text: "#241D14", subtext: "#665845"
     },
     {
       id: "eid-photo-card", category: "eid", vip: true, hasPhoto: true,
-      layout: "cinematic-photo", icon: "✨", name: "تهنئة بصورة خاصة", desc: "صورة عائلية / شخصية",
+      layout: "cinematic-photo", artSrc: "./assets/tpl-royal-navy.jpg", icon: "✨", name: "تهنئة بصورة خاصة", desc: "صورة عائلية / شخصية",
       light: false, bg: ["#0B152A", "#192C52", "#070E1D"],
       foil: ["#FBF0C4", "#DFB75A", "#B8892D"], accent: "#E8C76E",
       accentSoft: "rgba(232, 199, 110, 0.34)", text: "#FAF7EE", subtext: "#CED6EA"
@@ -305,6 +305,19 @@
 
   let grainCanvas = null;
   let qrImgCache = { url: "", img: null };
+  const templateArtCache = {};
+
+  function getTemplateArt(src, onLoaded) {
+    if (!src) return null;
+    if (templateArtCache[src]) {
+      return templateArtCache[src].complete && templateArtCache[src].naturalWidth > 0 ? templateArtCache[src] : null;
+    }
+    const img = new Image();
+    img.onload = () => { if (onLoaded) onLoaded(); };
+    img.src = src;
+    templateArtCache[src] = img;
+    return null;
+  }
   let isAnimating = false;
   let animFrameId = null;
   let animStartTime = 0;
@@ -554,13 +567,19 @@
     const foil = makeFoilGradient(ctx, 0, 0, w, h, tpl);
     const fontBase = data.font || "Amiri";
 
-    // Base Background + Paper Texture
+    // Base Background: Real Studio Artwork (High-Res!) or Fallback Gradient
     const bgGrad = ctx.createLinearGradient(0, 0, w, h);
     bgGrad.addColorStop(0, tpl.bg[0]); bgGrad.addColorStop(0.5, tpl.bg[1]); bgGrad.addColorStop(1, tpl.bg[2]);
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = ctx.createPattern(getPaperGrainCanvas(), "repeat");
-    ctx.fillRect(0, 0, w, h);
+
+    const artImg = getTemplateArt(tpl.artSrc, () => { if (!isAnimating) renderInvitation(canvas, data, 1, 0); });
+    if (artImg) {
+      drawCoverImage(ctx, artImg, 0, 0, w, h);
+    } else {
+      ctx.fillStyle = ctx.createPattern(getPaperGrainCanvas(), "repeat");
+      ctx.fillRect(0, 0, w, h);
+    }
 
     if (data.customBgImage) {
       drawCoverImage(ctx, data.customBgImage, 0, 0, w, h);
@@ -681,47 +700,30 @@
       }
     }
 
-    // ===== LAYOUT 3: MANDALA SPLIT (Image 1) =====
+    // ===== LAYOUT 3: MANDALA SPLIT (Real Studio Mandala Art!) =====
     else if (tpl.layout === "mandala-split") {
-      // Right gold ribbon + procedural mandala medallion
-      const ribX = w * 0.72;
-      ctx.fillStyle = foil;
-      ctx.fillRect(ribX, 0, 74 * s, h);
-      // Intricate procedural mandala centered on ribbon
-      const mx = ribX + 37 * s, my = h * 0.48, mr = 148 * s;
-      ctx.save();
-      ctx.fillStyle = "#FFFFFF";
-      ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = foil; ctx.lineWidth = 3 * s;
-      for (let i = 0; i < 16; i++) {
-        ctx.save(); ctx.translate(mx, my); ctx.rotate((i * Math.PI) / 8);
-        ctx.beginPath(); ctx.ellipse(0, -mr * 0.52, mr * 0.16, mr * 0.42, 0, 0, Math.PI * 2); ctx.stroke();
-        ctx.restore();
-      }
-      ctx.fillStyle = foil; ctx.beginPath(); ctx.arc(mx, my, mr * 0.2, 0, Math.PI * 2); ctx.fill();
-      ctx.restore();
-
+      const ribX = w * 0.68;
       const cx = ribX * 0.5;
-      const maxW = ribX * 0.84;
+      const maxW = ribX * 0.86;
       let y = h * 0.16;
-      ctx.font = `700 ${Math.round(68 * s)}px '${fontBase}', serif`;
+      ctx.font = `700 ${Math.round(62 * s)}px '${fontBase}', serif`;
       ctx.fillStyle = textColor;
       ctx.fillText(data.header.slice(0, 26), cx, y, maxW);
-      y += 92 * s;
+      y += 88 * s;
       ctx.font = `600 ${Math.round(32 * s)}px 'Tajawal', sans-serif`;
       ctx.fillStyle = subColor;
       ctx.fillText(data.subtitle, cx, y, maxW);
-      y += 102 * s;
+      y += 98 * s;
       ctx.font = `700 ${Math.round(84 * s)}px '${fontBase}', serif`;
       ctx.fillStyle = foil;
       ctx.fillText(data.names, cx, y, maxW);
-      y += 100 * s;
+      y += 96 * s;
       ctx.font = `500 ${Math.round(30 * s)}px 'Tajawal', sans-serif`;
       ctx.fillStyle = textColor;
       wrapText(ctx, data.message, maxW).slice(0, 3).forEach((ln) => { ctx.fillText(ln, cx, y); y += 46 * s; });
       y += 50 * s;
-      drawDetailsRow(ctx, cx, y, maxW, s * 0.9, tpl, foil, data, textColor);
-      y += 100 * s;
+      drawDetailsRow(ctx, cx, y, maxW, s * 0.88, tpl, foil, data, textColor);
+      y += 96 * s;
       if (data.host) {
         ctx.font = `700 ${Math.round(28 * s)}px 'Tajawal', sans-serif`;
         ctx.fillStyle = textColor;
@@ -942,75 +944,53 @@
       drawDetailsRow(ctx, w / 2, y, w * 0.80, s, tpl, foil, data, textColor);
     }
 
-    // ===== LAYOUT 9: CLASSIC ROYAL ARCH / OFFICIAL OVAL (Default Free & Luxury) =====
+    // ===== LAYOUT 9: STUDIO ARTWORK CENTERED (Royal Navy, 3D Floral Oval, Hex Teal, Watercolor Baby, Pampas Grad) =====
     else {
-      const pad = 54 * s;
-      ctx.save();
-      ctx.strokeStyle = foil;
-      ctx.lineWidth = 4 * s;
-      if (tpl.layout === "classic-oval") {
-        ctx.beginPath();
-        ctx.roundRect(pad, pad, w - pad * 2, h - pad * 2, 260 * s);
-        ctx.stroke();
-        ctx.lineWidth = 1.6 * s;
-        ctx.beginPath();
-        ctx.roundRect(pad + 18 * s, pad + 18 * s, w - (pad + 18 * s) * 2, h - (pad + 18 * s) * 2, 244 * s);
-        ctx.stroke();
-      } else {
-        const shY = pad + Math.min((w - pad * 2) * 0.32, (h - pad * 2) * 0.24);
-        ctx.beginPath();
-        ctx.moveTo(pad, h - pad); ctx.lineTo(pad, shY);
-        ctx.bezierCurveTo(pad, pad + 40 * s, w / 2 - 120 * s, pad + 30 * s, w / 2, pad);
-        ctx.bezierCurveTo(w / 2 + 120 * s, pad + 30 * s, w - pad, pad + 40 * s, w - pad, shY);
-        ctx.lineTo(w - pad, h - pad); ctx.closePath(); ctx.stroke();
-      }
-      ctx.restore();
-
-      let y = isWide ? h * 0.17 : h * 0.18;
+      let y = isWide ? h * 0.21 : h * 0.23;
       if (data.guestName) {
         ctx.font = `700 ${Math.round(28 * s)}px 'Tajawal', sans-serif`;
         ctx.fillStyle = foil;
-        ctx.fillText(`دعوة خاصة إلى: ${data.guestName}`, w / 2, y, w * 0.72);
-        y += 66 * s;
+        ctx.fillText(`دعوة خاصة إلى: ${data.guestName}`, w / 2, y, w * 0.66);
+        y += 62 * s;
       }
       if (data.header) {
-        ctx.font = `700 ${Math.round((isWide ? 32 : 40) * s)}px '${fontBase}', serif`;
+        ctx.font = `700 ${Math.round((isWide ? 30 : 38) * s)}px '${fontBase}', serif`;
         ctx.fillStyle = foil;
-        ctx.fillText(data.header, w / 2, y, w * 0.72);
-        y += (isWide ? 54 : 78) * s;
+        wrapText(ctx, data.header, w * 0.64).slice(0, 2).forEach((ln) => { ctx.fillText(ln, w / 2, y); y += (isWide ? 42 : 54) * s; });
+        y += 16 * s;
       }
       if (data.subtitle) {
-        ctx.font = `600 ${Math.round((isWide ? 28 : 34) * s)}px 'Tajawal', sans-serif`;
+        ctx.font = `600 ${Math.round((isWide ? 26 : 33) * s)}px 'Tajawal', sans-serif`;
         ctx.fillStyle = subColor;
-        ctx.fillText(data.subtitle, w / 2, y, w * 0.72);
-        y += (isWide ? 74 : 108) * s;
+        ctx.fillText(data.subtitle, w / 2, y, w * 0.66);
+        y += (isWide ? 70 : 102) * s;
       }
       if (data.names) {
         ctx.save();
-        ctx.shadowColor = tpl.accentSoft; ctx.shadowBlur = 22 * s;
-        ctx.font = `700 ${Math.round((isWide ? 72 : 98) * s)}px '${fontBase}', serif`;
+        ctx.shadowColor = tpl.accentSoft; ctx.shadowBlur = 18 * s;
+        ctx.font = `700 ${Math.round((isWide ? 70 : 96) * s)}px '${fontBase}', serif`;
         ctx.fillStyle = foil;
-        wrapText(ctx, data.names, w * 0.74).forEach((ln) => { ctx.fillText(ln, w / 2, y); y += (isWide ? 80 : 108) * s; });
+        wrapText(ctx, data.names, w * 0.68).forEach((ln) => { ctx.fillText(ln, w / 2, y); y += (isWide ? 78 : 104) * s; });
         ctx.restore();
       }
       if (data.message) {
-        ctx.font = `500 ${Math.round((isWide ? 26 : 34) * s)}px 'Tajawal', sans-serif`;
+        ctx.font = `500 ${Math.round((isWide ? 25 : 32) * s)}px 'Tajawal', sans-serif`;
         ctx.fillStyle = textColor;
-        wrapText(ctx, data.message, w * 0.72).slice(0, 3).forEach((ln) => { ctx.fillText(ln, w / 2, y); y += (isWide ? 38 : 50) * s; });
+        wrapText(ctx, data.message, w * 0.64).slice(0, 3).forEach((ln) => { ctx.fillText(ln, w / 2, y); y += (isWide ? 36 : 48) * s; });
         y += (isWide ? 26 : 44) * s;
       }
-      drawDetailsRow(ctx, w / 2, y, w * 0.76, s, tpl, foil, data, textColor);
-      y += (isWide ? 74 : 96) * s;
+      drawDetailsRow(ctx, w / 2, y, w * 0.68, s * 0.94, tpl, foil, data, textColor);
+      y += (isWide ? 72 : 94) * s;
       if (data.host) {
-        ctx.font = `600 ${Math.round(26 * s)}px 'Tajawal', sans-serif`;
+        ctx.font = `600 ${Math.round(25 * s)}px 'Tajawal', sans-serif`;
         ctx.fillStyle = subColor;
-        ctx.fillText(data.host, w / 2, y, w * 0.72);
-        y += 42 * s;
+        ctx.fillText(data.host, w / 2, y, w * 0.66);
+        y += 40 * s;
       }
       if (data.notes) {
-        ctx.font = `600 ${Math.round(23 * s)}px 'Tajawal', sans-serif`;
+        ctx.font = `600 ${Math.round(22 * s)}px 'Tajawal', sans-serif`;
         ctx.fillStyle = foil;
-        ctx.fillText(data.notes, w / 2, y, w * 0.72);
+        ctx.fillText(data.notes, w / 2, y, w * 0.66);
       }
     }
 
@@ -1310,9 +1290,12 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "tpl-card-v3" + (tpl.id === state.templateId ? " active" : "");
+      const bgStyle = tpl.artSrc
+        ? `background-image:url('${tpl.artSrc}');border-color:${tpl.accent};`
+        : `background:linear-gradient(135deg,${tpl.bg[0]},${tpl.bg[1]});border-color:${tpl.accent};`;
       btn.innerHTML = `
-        <div class="tpl-preview-box" style="background:linear-gradient(135deg,${tpl.bg[0]},${tpl.bg[1]});border-color:${tpl.accent};">
-          <span>${tpl.icon}</span>
+        <div class="tpl-preview-box" style="${bgStyle}">
+          ${tpl.artSrc ? "" : `<span>${tpl.icon}</span>`}
           <span class="tier-badge ${tpl.vip ? "tier-vip" : "tier-free"}">${tpl.vip ? (state.isVip ? "👑 مفتوح" : "👑 VIP") : "مجاني"}</span>
           ${tpl.hasPhoto ? '<span class="photo-badge">📸 بالصورة</span>' : ""}
         </div>
