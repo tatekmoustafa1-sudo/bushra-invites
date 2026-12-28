@@ -8,15 +8,36 @@
 (() => {
   const CFG = window.BUSHRA_CONFIG || {};
 
-  // ---------- 19 Categorized Templates (Free + VIP in EVERY Category) ----------
+  // ---------- 33 Categorized Templates (Free + VIP in EVERY Category) ----------
   const TEMPLATES = [
     // === 1. WEDDING / AKLEEL ===
+    {
+      id: "champagne-crown", category: "wedding", vip: false, hasPhoto: false,
+      layout: "art-center", artSrc: "./assets/tpl-champagne-crown.jpg", icon: "👑", name: "تاج الشامبين الملكي", desc: "ورود عاجية × تاج ذهبي",
+      light: true, bg: ["#FBF7EE", "#F2E6CE", "#FAF5EA"],
+      foil: ["#B88628", "#8B5E12", "#D4A33E"], accent: "#9B6D1A",
+      accentSoft: "rgba(155, 109, 26, 0.25)", text: "#2A2013", subtext: "#6B583D"
+    },
+    {
+      id: "pearl-roses", category: "wedding", vip: false, hasPhoto: false,
+      layout: "art-center", artSrc: "./assets/tpl-pearl-roses.jpg", icon: "🤍", name: "لؤلؤ الورود البارزة 3D", desc: "أبيض لؤلؤي × ورد مجسّم",
+      light: true, bg: ["#FAF8F5", "#F0ECE6", "#F8F6F2"],
+      foil: ["#6B4E3D", "#8E6B56", "#4E372A"], accent: "#7A5A46",
+      accentSoft: "rgba(122, 90, 70, 0.22)", text: "#2B211B", subtext: "#695A50"
+    },
     {
       id: "royal-night", category: "wedding", vip: false, hasPhoto: false,
       layout: "art-center", artSrc: "./assets/tpl-royal-navy.jpg", icon: "🕌", name: "ليلة ملكية", desc: "كحلي × قوس ذهبي بارز",
       light: false, bg: ["#070E24", "#122147", "#09132D"],
-      foil: ["#FBF0C4", "#DFB75A", "#B8892D"], accent: "#E8C76E",
+      foil: ["#FFF3C4", "#DFB75A", "#B8892D"], accent: "#E8C76E",
       accentSoft: "rgba(232, 199, 110, 0.34)", text: "#FAF7EE", subtext: "#CED6EA"
+    },
+    {
+      id: "groom-side-luxury", category: "wedding", vip: true, hasPhoto: true,
+      layout: "groom-side-split", artSrc: "./assets/tpl-black-artdeco.jpg", icon: "🤵", name: "بورتريه العريس الجانبي", desc: "صورة جانبية متدرجة وفخمة",
+      light: false, bg: ["#1A1410", "#2A1F17", "#110D0A"],
+      foil: ["#FCECB9", "#E5BE66", "#BD8D32"], accent: "#EBC872",
+      accentSoft: "rgba(235, 200, 114, 0.34)", text: "#FDF9F1", subtext: "#DCD0BE"
     },
     {
       id: "ivory-wedding", category: "wedding", vip: false, hasPhoto: false,
@@ -34,7 +55,7 @@
     },
     {
       id: "groom-cinematic", category: "wedding", vip: true, hasPhoto: true,
-      layout: "cinematic-photo", artSrc: "./assets/tpl-royal-navy.jpg", icon: "🤵", name: "العريس السينمائي", desc: "صورة العريس + تدرج فخم",
+      layout: "cinematic-photo", artSrc: "./assets/tpl-royal-navy.jpg", icon: "🎬", name: "العريس السينمائي المنقّط", desc: "صورة كاملة + إطار منقّط",
       light: false, bg: ["#1A1410", "#2B2017", "#0E0B08"],
       foil: ["#FCECB9", "#E5BE66", "#BD8D32"], accent: "#EBC872",
       accentSoft: "rgba(235, 200, 114, 0.34)", text: "#FDF9F1", subtext: "#DCD0BE"
@@ -127,6 +148,20 @@
     },
 
     // === 3. NEWBORN / BABY ===
+    {
+      id: "baby-boy-boutique", category: "newborn", vip: false, hasPhoto: false,
+      layout: "art-center", artSrc: "./assets/tpl-baby-boy-boutique.jpg", icon: "🩵", name: "بوتيك المولود السماوي", desc: "ملابس معلّقة × عربة وخيمة",
+      light: true, bg: ["#DCEAF4", "#C7DFEE", "#E6F1F8"],
+      foil: ["#3B5570", "#243A52", "#517091"], accent: "#395673",
+      accentSoft: "rgba(57, 86, 115, 0.24)", text: "#23394F", subtext: "#4E6A85"
+    },
+    {
+      id: "baby-photo-magnolia", category: "newborn", vip: true, hasPhoto: true,
+      layout: "baby-wreath", artSrc: "./assets/tpl-pink-magnolia-ring.jpg", icon: "🌸", name: "إكليل الماغنوليا بالصورة", desc: "دائرة ورد 3D + نص مقوّس",
+      light: true, bg: ["#FDF5F7", "#F7E4EA", "#FCF2F5"],
+      foil: ["#9A4A64", "#B86680", "#763148"], accent: "#94455E",
+      accentSoft: "rgba(148, 69, 94, 0.24)", text: "#3A1C26", subtext: "#754E5C"
+    },
     {
       id: "baby-boy-sky", category: "newborn", vip: false, hasPhoto: false,
       layout: "art-center", artSrc: "./assets/tpl-baby-blue.jpg", icon: "🩵", name: "بشارة ولد سماوي", desc: "غيوم مائية وحصان لطيف",
@@ -329,10 +364,10 @@
     occasion: "wedding",
     tierFilter: "all",
     ratio: "9:16",
-    templateId: "royal-night",
-    font: "Aref Ruqaa",
+    templateId: "champagne-crown",
+    font: "Gulzar",
     fontScale: 100,
-    typoPreset: "royal-gulf",
+    typoPreset: "gulf-royal",
     textTone: "auto",
     photoLayout: "auto",
     photoZoom: 100,
@@ -353,7 +388,7 @@
     guestName: "",
     mapUrl: "",
     rsvpPhone: "",
-    showQr: true,
+    showQr: false,
     dimming: 48,
     showWatermark: true,
     subjectImage: null,
@@ -534,7 +569,7 @@
 
   // Pixel-accurate auto-fit text (Guarantees ZERO overflow outside any frame!)
   function drawFitText(ctx, text, x, y, maxW, fontFamily, weight, idealPx, minPx = 18) {
-    if (!text) return;
+    if (!text) return 0;
     let px = Math.round(idealPx);
     ctx.font = `${weight} ${px}px '${fontFamily}', 'Tajawal', sans-serif`;
     while (px > minPx && ctx.measureText(text).width > maxW) {
@@ -542,15 +577,66 @@
       ctx.font = `${weight} ${px}px '${fontFamily}', 'Tajawal', sans-serif`;
     }
     ctx.fillText(text, x, y, maxW);
+    return px;
   }
 
-  // Active Arabic Font Subset Preloader (Forces Google Fonts Arabic WOFF2 download for Canvas!)
-  const ARABIC_FONT_SAMPLE = "بِسْمِ اللَّهِ أحمد سارة دعوة فرح 2026";
+  // Authentic Arabic Orthographic Kashida Engine (Elongates names like أحمـــد / نيـــرة / عثمـــان / سميـــرة!)
+  const NON_CONNECTORS = new Set(["ا", "أ", "إ", "آ", "د", "ذ", "ر", "ز", "و", "ؤ", "ة", "ى", "ء"]);
+  function applyArabicKashida(text, count = 2) {
+    if (!text || count <= 0) return text;
+    const tatweel = "ـ".repeat(count);
+    return text.split(" ").map((word) => {
+      if (word.length < 3 || !/[\u0621-\u064A]/.test(word)) return word;
+      if (word.includes("ـ")) return word;
+      for (let i = word.length - 2; i >= 0; i--) {
+        const ch = word[i];
+        const next = word[i + 1];
+        if (/[\u0621-\u064A]/.test(ch) && /[\u0621-\u064A]/.test(next) && !NON_CONNECTORS.has(ch)) {
+          return word.slice(0, i + 1) + tatweel + word.slice(i + 1);
+        }
+      }
+      return word;
+    }).join(" ");
+  }
+
+  // 3D Embossed Metallic Gold Foil Calligraphy Renderer (Matches Luxury Gulf & Pearl Embossed Cards!)
+  function drawEmbossedCalligraphy(ctx, text, x, y, maxW, fontFamily, weight, idealPx, minPx, foilGrad, isLight, dramaticGlow = false) {
+    if (!text) return;
+    let px = Math.round(idealPx);
+    ctx.font = `${weight} ${px}px '${fontFamily}', 'Tajawal', sans-serif`;
+    while (px > minPx && ctx.measureText(text).width > maxW) {
+      px -= 2;
+      ctx.font = `${weight} ${px}px '${fontFamily}', 'Tajawal', sans-serif`;
+    }
+    ctx.save();
+    // 1. Soft tactile drop shadow (3D relief off paper)
+    ctx.shadowColor = isLight ? "rgba(65, 42, 12, 0.28)" : (dramaticGlow ? "rgba(232, 199, 110, 0.42)" : "rgba(0, 0, 0, 0.65)");
+    ctx.shadowBlur = dramaticGlow ? 24 : 12;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = isLight ? 4 : 5;
+    ctx.fillStyle = foilGrad;
+    ctx.fillText(text, x, y, maxW);
+    // 2. Crisp metallic bevel highlight rim
+    ctx.shadowColor = "transparent";
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetY = 0;
+    ctx.lineWidth = Math.max(0.8, px * 0.014);
+    ctx.strokeStyle = isLight ? "rgba(255, 250, 232, 0.62)" : "rgba(255, 246, 205, 0.36)";
+    ctx.strokeText(text, x, y - 0.8, maxW);
+    ctx.restore();
+  }
+
+  // Active Arabic Font Subset Preloader (Forces Google Fonts Arabic WOFF2 download for ALL 13 fonts!)
+  const ARABIC_FONT_SAMPLE = "بِسْمِ اللَّهِ أحمـــد ســـارة دعوة زفاف وبحضوركم 2026";
   const ALL_ARABIC_FONTS = [
+    ["400", "Gulzar"],
     ["700", "Aref Ruqaa"], ["400", "Aref Ruqaa"],
+    ["400", "Vibes"],
     ["700", "Reem Kufi"], ["500", "Reem Kufi"],
     ["700", "El Messiri"], ["500", "El Messiri"],
     ["700", "Scheherazade New"], ["400", "Scheherazade New"],
+    ["700", "Readex Pro"], ["500", "Readex Pro"],
+    ["700", "IBM Plex Sans Arabic"], ["500", "IBM Plex Sans Arabic"],
     ["400", "Rakkas"],
     ["700", "Marhey"], ["500", "Marhey"],
     ["700", "Amiri"], ["400", "Amiri"],
@@ -566,54 +652,74 @@
   }
 
   function ensurePresetFonts(presetKey) {
-    const p = TYPO_PRESETS[presetKey] || TYPO_PRESETS["royal-gulf"];
+    const p = TYPO_PRESETS[presetKey] || TYPO_PRESETS["gulf-royal"];
     if (!document.fonts || !document.fonts.load) return Promise.resolve();
-    const fams = [...new Set([p.headerFont, p.subFont, p.nameFont, p.bodyFont])];
+    const fams = [...new Set([p.headerFont, p.subFont, p.nameFont, p.bodyFont, "Aref Ruqaa", "Gulzar"])];
     return Promise.allSettled(
       fams.flatMap((fam) => [
         document.fonts.load(`700 48px '${fam}'`, ARABIC_FONT_SAMPLE),
-        document.fonts.load(`400 32px '${fam}'`, ARABIC_FONT_SAMPLE)
+        document.fonts.load(`400 48px '${fam}'`, ARABIC_FONT_SAMPLE)
       ])
     );
   }
 
-  // 6 Master Arabic Designer Typography & Layout Presets (Dramatically Distinct Fonts + Ornaments + Details!)
+  // 8 Master Arabic Designer Typography & Layout Presets (Modeled 1-to-1 on the 14 Luxury Reference Designs!)
   const TYPO_PRESETS = {
-    "royal-gulf": {
-      label: "الملكي الخليجي",
-      headerFont: "Aref Ruqaa", subFont: "Amiri", nameFont: "Aref Ruqaa", bodyFont: "Amiri",
-      nameWeight: 700, nameBoost: 1.08, joiner: "  ♥  ",
-      detailsMode: "cols3", divider: "diamond", ornament: "badge-crown", crownText: "دعوة فرح"
+    "gulf-royal": {
+      label: "فخامة الخليج",
+      headerFont: "Amiri", subFont: "IBM Plex Sans Arabic", nameFont: "Gulzar", bodyFont: "IBM Plex Sans Arabic",
+      nameWeight: 400, nameBoost: 1.18, kashida: 2, joiner: "  و  ", emboss: true,
+      detailsMode: "khaleeji-badges", divider: "baroque", ornament: "crown-title",
+      crownText: "دعـوة", closingText: "وبحضوركم يتم لنا الفرح والسرور"
     },
-    "formal-kufi": {
-      label: "الكوفي الرسمي",
-      headerFont: "Reem Kufi", subFont: "Tajawal", nameFont: "Reem Kufi", bodyFont: "Tajawal",
-      nameWeight: 700, nameBoost: 1.0, joiner: "  &  ",
-      detailsMode: "editorial-date", divider: "double-bar", ornament: "arch-bars", crownText: ""
+    "egypt-pearl": {
+      label: "زفاف اللؤلؤ",
+      headerFont: "Aref Ruqaa", subFont: "IBM Plex Sans Arabic", nameFont: "Gulzar", bodyFont: "IBM Plex Sans Arabic",
+      nameWeight: 400, nameBoost: 1.16, kashida: 3, joiner: "   ❦   ", emboss: true,
+      detailsMode: "pearl-3col", divider: "leaf-heart", ornament: "none",
+      crownText: "دعوة زفاف", closingText: "وبحضوركم يتم لنا الفرح والسرور"
     },
-    "editorial-mag": {
+    "diwani-classic": {
+      label: "الديواني الكلاسيكي",
+      headerFont: "Aref Ruqaa", subFont: "Scheherazade New", nameFont: "Vibes", bodyFont: "Tajawal",
+      nameWeight: 400, nameBoost: 1.24, kashida: 2, joiner: "  و  ", emboss: true,
+      detailsMode: "diwani-box", divider: "baroque", ornament: "none",
+      crownText: "دعوة زفاف", closingText: "دامت دياركم عامرة بالأفراح والمسرات"
+    },
+    "editorial-modern": {
       label: "التحريري العصري",
-      headerFont: "El Messiri", subFont: "Cairo", nameFont: "El Messiri", bodyFont: "Cairo",
-      nameWeight: 700, nameBoost: 0.98, joiner: " & ",
-      detailsMode: "stacked", divider: "heart", ornament: "none", crownText: ""
+      headerFont: "El Messiri", subFont: "IBM Plex Sans Arabic", nameFont: "El Messiri", bodyFont: "IBM Plex Sans Arabic",
+      nameWeight: 700, nameBoost: 1.06, kashida: 1, joiner: "  ♡  ", emboss: false,
+      detailsMode: "editorial-hearts", divider: "heart", ornament: "none",
+      crownText: "", closingText: ""
     },
-    "classic-ornate": {
-      label: "الكلاسيكي المزخرف",
-      headerFont: "Aref Ruqaa", subFont: "Scheherazade New", nameFont: "Scheherazade New", bodyFont: "Scheherazade New",
-      nameWeight: 700, nameBoost: 1.12, joiner: "  و  ",
-      detailsMode: "capsule", divider: "flourish", ornament: "corners", crownText: ""
+    "minimal-arch": {
+      label: "المينيمال المعماري",
+      headerFont: "Reem Kufi", subFont: "Readex Pro", nameFont: "Readex Pro", bodyFont: "IBM Plex Sans Arabic",
+      nameWeight: 700, nameBoost: 1.04, kashida: 3, joiner: "  &  ", emboss: false,
+      detailsMode: "flanked-bars", divider: "double-bar", ornament: "arch-bars",
+      crownText: "", closingText: ""
     },
-    "cinematic-bold": {
-      label: "السينمائي الجريء",
-      headerFont: "Cairo", subFont: "Cairo", nameFont: "Rakkas", bodyFont: "Cairo",
-      nameWeight: 400, nameBoost: 1.14, joiner: "  &  ",
-      detailsMode: "dotted", divider: "dotted", ornament: "dashed-frame", crownText: "دعوة خاصة"
+    "cinematic-dotted": {
+      label: "السينمائي المنقّط",
+      headerFont: "Aref Ruqaa", subFont: "Cairo", nameFont: "Rakkas", bodyFont: "Cairo",
+      nameWeight: 400, nameBoost: 1.18, kashida: 0, joiner: "  &  ", emboss: true,
+      detailsMode: "dotted-cinematic", divider: "dotted", ornament: "dashed-frame",
+      crownText: "دعـوة", closingText: "وبحضوركم يتم لنا الفرح والسرور"
     },
-    "baby-playful": {
-      label: "المواليد والبهجة",
-      headerFont: "Marhey", subFont: "Tajawal", nameFont: "Marhey", bodyFont: "Tajawal",
-      nameWeight: 700, nameBoost: 1.12, joiner: "  ✦  ",
-      detailsMode: "simple", divider: "stars", ornament: "ribbon-top", crownText: "✦ بشارة فرح ✦"
+    "baby-modern": {
+      label: "بشارة المواليد",
+      headerFont: "IBM Plex Sans Arabic", subFont: "Marhey", nameFont: "Marhey", bodyFont: "IBM Plex Sans Arabic",
+      nameWeight: 700, nameBoost: 1.22, kashida: 3, joiner: "  ✦  ", emboss: false,
+      detailsMode: "baby-clean", divider: "wavy", ornament: "none",
+      crownText: "", closingText: ""
+    },
+    "ornate-corners": {
+      label: "الفندقي بالزوايا",
+      headerFont: "Aref Ruqaa", subFont: "Scheherazade New", nameFont: "Scheherazade New", bodyFont: "Amiri",
+      nameWeight: 700, nameBoost: 1.16, kashida: 1, joiner: "  و  ", emboss: true,
+      detailsMode: "capsule", divider: "baroque", ornament: "corners",
+      crownText: "", closingText: "مع أطيب التحيات وأرق الأمنيات"
     }
   };
 
@@ -623,7 +729,7 @@
     ctx.translate(cx, cy);
     ctx.strokeStyle = color;
     ctx.fillStyle = color;
-    ctx.lineWidth = Math.max(1.6, sz * 0.09);
+    ctx.lineWidth = Math.max(1.7, sz * 0.085);
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
     const r = sz * 0.45;
@@ -636,8 +742,8 @@
       ctx.moveTo(-r * 0.45, -r * 1.1); ctx.lineTo(-r * 0.45, -r * 0.58);
       ctx.moveTo(r * 0.45, -r * 1.1); ctx.lineTo(r * 0.45, -r * 0.58);
       ctx.stroke();
-      [[-0.45, 0.22], [0, 0.22], [0.45, 0.22], [-0.45, 0.58], [0, 0.58]].forEach(([dx, dy]) => {
-        ctx.beginPath(); ctx.arc(dx * r, dy * r, r * 0.1, 0, Math.PI * 2); ctx.fill();
+      [[-0.45, 0.22], [0, 0.22], [0.45, 0.22], [-0.45, 0.58], [0, 0.58], [0.45, 0.58]].forEach(([dx, dy]) => {
+        ctx.beginPath(); ctx.arc(dx * r, dy * r, r * 0.095, 0, Math.PI * 2); ctx.fill();
       });
     } else if (type === "clock") {
       ctx.beginPath(); ctx.arc(0, 0, r * 0.95, 0, Math.PI * 2); ctx.stroke();
@@ -658,146 +764,269 @@
       ctx.lineTo(r * 0.28, -r * 0.98); ctx.lineTo(r * 0.45, -r * 0.65);
       ctx.stroke();
       ctx.beginPath(); ctx.arc(0, r * 0.08, r * 0.36, 0, Math.PI * 2); ctx.stroke();
+    } else if (type === "gradcap") {
+      ctx.beginPath();
+      ctx.moveTo(0, -r * 0.72); ctx.lineTo(r * 1.1, -r * 0.15);
+      ctx.lineTo(0, r * 0.42); ctx.lineTo(-r * 1.1, -r * 0.15); ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(-r * 0.6, r * 0.12); ctx.lineTo(-r * 0.6, r * 0.65);
+      ctx.quadraticCurveTo(0, r * 0.95, r * 0.6, r * 0.65); ctx.lineTo(r * 0.6, r * 0.12);
+      ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(r * 0.9, -r * 0.05); ctx.lineTo(r * 0.9, r * 0.8); ctx.stroke();
     }
     ctx.restore();
   }
 
   function parseDateParts(isoDate) {
-    if (!isoDate) return { weekday: "الجمعة", day: "25", month: "نوفمبر", year: "2026" };
+    if (!isoDate) return { weekday: "الجمعة", day: "25", month: "نوفمبر", monthNum: "11", year: "2026" };
     try {
       const d = new Date(isoDate + "T12:00:00");
       return {
         weekday: new Intl.DateTimeFormat("ar-EG", { weekday: "long" }).format(d),
-        day: new Intl.DateTimeFormat("en-US", { day: "numeric" }).format(d),
+        day: new Intl.DateTimeFormat("en-US", { day: "2-digit" }).format(d),
         month: new Intl.DateTimeFormat("ar-EG", { month: "long" }).format(d),
+        monthNum: new Intl.DateTimeFormat("en-US", { month: "2-digit" }).format(d),
         year: new Intl.DateTimeFormat("en-US", { year: "numeric" }).format(d)
       };
-    } catch { return { weekday: "", day: isoDate, month: "", year: "" }; }
+    } catch { return { weekday: "", day: isoDate, month: "", monthNum: "", year: "" }; }
   }
 
+  // Hand-Crafted Ornamental Bezier Dividers (Matches Images 2, 5, 10, 12!)
   function drawDividerStyle(ctx, style, cx, y, halfW, s, foil) {
     ctx.save();
-    ctx.strokeStyle = foil; ctx.fillStyle = foil; ctx.lineWidth = 1.8 * s;
-    if (style === "dotted") {
-      ctx.setLineDash([6 * s, 8 * s]);
+    ctx.strokeStyle = foil; ctx.fillStyle = foil; ctx.lineWidth = 2.0 * s;
+    ctx.lineCap = "round";
+    if (style === "baroque") {
+      // Flowing symmetrical Arabic baroque S-flourish (Image 12 style!)
+      [-1, 1].forEach((dir) => {
+        ctx.beginPath();
+        ctx.moveTo(cx + dir * 18 * s, y);
+        ctx.bezierCurveTo(cx + dir * (halfW * 0.35), y - 14 * s, cx + dir * (halfW * 0.65), y + 14 * s, cx + dir * halfW, y - 3 * s);
+        ctx.stroke();
+        ctx.lineWidth = 1.2 * s;
+        ctx.beginPath();
+        ctx.moveTo(cx + dir * 24 * s, y + 6 * s);
+        ctx.quadraticCurveTo(cx + dir * (halfW * 0.55), y + 14 * s, cx + dir * (halfW * 0.82), y + 4 * s);
+        ctx.stroke();
+        ctx.lineWidth = 2.0 * s;
+      });
+      // Center jewel diamond + flanking pearls
+      ctx.beginPath();
+      ctx.moveTo(cx, y - 9 * s); ctx.lineTo(cx + 9 * s, y);
+      ctx.lineTo(cx, y + 9 * s); ctx.lineTo(cx - 9 * s, y); ctx.closePath(); ctx.fill();
+      ctx.beginPath();
+      ctx.arc(cx - 17 * s, y, 2.8 * s, 0, Math.PI * 2);
+      ctx.arc(cx + 17 * s, y, 2.8 * s, 0, Math.PI * 2); ctx.fill();
+    } else if (style === "leaf-heart") {
+      // Delicate botanical sprig + central heart (Image 2 style!)
+      [-1, 1].forEach((dir) => {
+        ctx.beginPath();
+        ctx.moveTo(cx + dir * 22 * s, y);
+        ctx.quadraticCurveTo(cx + dir * (halfW * 0.55), y - 7 * s, cx + dir * halfW, y);
+        ctx.stroke();
+        // Tiny leaves along sprig
+        [0.35, 0.62, 0.85].forEach((t) => {
+          const lx = cx + dir * (22 * s + (halfW - 22 * s) * t);
+          ctx.beginPath();
+          ctx.ellipse(lx, y - 6 * s, 7 * s, 3 * s, dir * -0.45, 0, Math.PI * 2);
+          ctx.ellipse(lx, y + 6 * s, 7 * s, 3 * s, dir * 0.45, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      });
+      ctx.font = `700 ${Math.round(24 * s)}px 'Tajawal', sans-serif`;
+      ctx.fillText("♥", cx, y + 1 * s);
+    } else if (style === "wavy") {
+      // Smooth repeating sinusoidal wave curve (Image 10 عثمان style!)
+      ctx.lineWidth = 2.8 * s;
+      ctx.beginPath();
+      const steps = 40;
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const wx = cx - halfW + t * (halfW * 2);
+        const wy = y + Math.sin(t * Math.PI * 10) * 6.5 * s;
+        if (i === 0) ctx.moveTo(wx, wy); else ctx.lineTo(wx, wy);
+      }
+      ctx.stroke();
+    } else if (style === "dotted") {
+      ctx.setLineDash([7 * s, 9 * s]);
       ctx.beginPath(); ctx.moveTo(cx - halfW, y); ctx.lineTo(cx + halfW, y); ctx.stroke();
     } else if (style === "double-bar") {
-      ctx.lineWidth = 2.4 * s;
-      ctx.beginPath(); ctx.moveTo(cx - halfW, y - 3.5 * s); ctx.lineTo(cx + halfW, y - 3.5 * s); ctx.stroke();
-      ctx.lineWidth = 1.0 * s;
-      ctx.beginPath(); ctx.moveTo(cx - halfW * 0.72, y + 3.5 * s); ctx.lineTo(cx + halfW * 0.72, y + 3.5 * s); ctx.stroke();
-    } else if (style === "flourish") {
-      ctx.beginPath();
-      ctx.moveTo(cx - halfW, y);
-      ctx.quadraticCurveTo(cx - halfW * 0.45, y - 10 * s, cx - 18 * s, y);
-      ctx.moveTo(cx + 18 * s, y);
-      ctx.quadraticCurveTo(cx + halfW * 0.45, y + 10 * s, cx + halfW, y);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(cx, y, 5 * s, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath();
-      ctx.arc(cx - 14 * s, y, 2.5 * s, 0, Math.PI * 2);
-      ctx.arc(cx + 14 * s, y, 2.5 * s, 0, Math.PI * 2); ctx.fill();
+      ctx.lineWidth = 2.6 * s;
+      ctx.beginPath(); ctx.moveTo(cx - halfW, y - 4 * s); ctx.lineTo(cx + halfW, y - 4 * s); ctx.stroke();
+      ctx.lineWidth = 1.1 * s;
+      ctx.beginPath(); ctx.moveTo(cx - halfW * 0.72, y + 4 * s); ctx.lineTo(cx + halfW * 0.72, y + 4 * s); ctx.stroke();
     } else if (style === "heart") {
-      ctx.beginPath(); ctx.moveTo(cx - halfW, y); ctx.lineTo(cx - 22 * s, y);
-      ctx.moveTo(cx + 22 * s, y); ctx.lineTo(cx + halfW, y); ctx.stroke();
+      ctx.lineWidth = 1.4 * s;
+      ctx.beginPath(); ctx.moveTo(cx - halfW, y); ctx.lineTo(cx - 24 * s, y);
+      ctx.moveTo(cx + 24 * s, y); ctx.lineTo(cx + halfW, y); ctx.stroke();
       ctx.font = `700 ${Math.round(22 * s)}px 'Tajawal', sans-serif`;
-      ctx.fillText("♡", cx, y + 1 * s);
+      ctx.fillText("♥", cx, y + 1 * s);
     } else if (style === "stars") {
-      ctx.font = `700 ${Math.round(22 * s)}px 'Tajawal', sans-serif`;
+      ctx.font = `700 ${Math.round(24 * s)}px 'Tajawal', sans-serif`;
       ctx.fillText("✦    ✧    ✦", cx, y);
-    } else if (style === "diamond") {
-      ctx.beginPath(); ctx.moveTo(cx - halfW, y); ctx.lineTo(cx - 16 * s, y);
-      ctx.moveTo(cx + 16 * s, y); ctx.lineTo(cx + halfW, y); ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(cx, y - 7 * s); ctx.lineTo(cx + 7 * s, y);
-      ctx.lineTo(cx, y + 7 * s); ctx.lineTo(cx - 7 * s, y); ctx.closePath(); ctx.fill();
     } else {
       ctx.beginPath(); ctx.moveTo(cx - halfW, y); ctx.lineTo(cx + halfW, y); ctx.stroke();
     }
     ctx.restore();
   }
 
-  function drawPresetFrameOrnament(ctx, ornament, cx, topY, boxW, boxH, s, foil, isLight) {
-    if (!ornament || ornament === "none") return;
+  function drawPresetFrameOrnament(ctx, ornament, cx, topY, boxW, boxH, s, foil) {
+    if (!ornament || ornament === "none" || ornament === "crown-title") return;
     ctx.save();
     ctx.strokeStyle = foil;
     ctx.fillStyle = foil;
     if (ornament === "corners") {
-      const x1 = cx - boxW / 2 - 18 * s, x2 = cx + boxW / 2 + 18 * s;
-      const y1 = topY - 40 * s, y2 = topY + boxH + 18 * s;
-      const len = 42 * s;
-      ctx.lineWidth = 2.6 * s;
+      const x1 = cx - boxW / 2 - 22 * s, x2 = cx + boxW / 2 + 22 * s;
+      const y1 = topY - 46 * s, y2 = topY + boxH + 22 * s;
+      const len = 54 * s;
+      ctx.lineWidth = 2.8 * s;
       [[x1, y1, 1, 1], [x2, y1, -1, 1], [x1, y2, 1, -1], [x2, y2, -1, -1]].forEach(([x, y, dx, dy]) => {
         ctx.beginPath();
         ctx.moveTo(x, y + dy * len); ctx.lineTo(x, y); ctx.lineTo(x + dx * len, y);
         ctx.stroke();
+        ctx.lineWidth = 1.2 * s;
         ctx.beginPath();
-        ctx.arc(x + dx * 12 * s, y + dy * 12 * s, 3.2 * s, 0, Math.PI * 2);
+        ctx.moveTo(x + dx * 10 * s, y + dy * (len - 12 * s));
+        ctx.lineTo(x + dx * 10 * s, y + dy * 10 * s);
+        ctx.lineTo(x + dx * (len - 12 * s), y + dy * 10 * s);
+        ctx.stroke();
+        ctx.lineWidth = 2.8 * s;
+        ctx.beginPath();
+        ctx.arc(x + dx * 20 * s, y + dy * 20 * s, 3.6 * s, 0, Math.PI * 2);
         ctx.fill();
       });
     } else if (ornament === "dashed-frame") {
-      const x1 = cx - boxW / 2 - 22 * s, y1 = topY - 46 * s;
-      ctx.lineWidth = 2.2 * s;
-      ctx.setLineDash([8 * s, 8 * s]);
+      const x1 = cx - boxW / 2 - 26 * s, y1 = topY - 50 * s;
+      ctx.lineWidth = 2.4 * s;
+      ctx.setLineDash([7 * s, 7 * s]);
       ctx.beginPath();
-      ctx.roundRect(x1, y1, boxW + 44 * s, boxH + 68 * s, 28 * s);
+      ctx.roundRect(x1, y1, boxW + 52 * s, boxH + 78 * s, 32 * s);
       ctx.stroke();
     } else if (ornament === "arch-bars") {
       ctx.lineWidth = 3 * s;
       ctx.beginPath();
-      ctx.moveTo(cx - boxW * 0.44, topY - 34 * s); ctx.lineTo(cx + boxW * 0.44, topY - 34 * s);
-      ctx.moveTo(cx - boxW * 0.44, topY + boxH + 14 * s); ctx.lineTo(cx + boxW * 0.44, topY + boxH + 14 * s);
+      ctx.moveTo(cx - boxW * 0.45, topY - 38 * s); ctx.lineTo(cx + boxW * 0.45, topY - 38 * s);
+      ctx.moveTo(cx - boxW * 0.45, topY + boxH + 16 * s); ctx.lineTo(cx + boxW * 0.45, topY + boxH + 16 * s);
       ctx.stroke();
-      ctx.lineWidth = 1.1 * s;
+      ctx.lineWidth = 1.2 * s;
       ctx.beginPath();
-      ctx.moveTo(cx - boxW * 0.34, topY - 26 * s); ctx.lineTo(cx + boxW * 0.34, topY - 26 * s);
-      ctx.moveTo(cx - boxW * 0.34, topY + boxH + 6 * s); ctx.lineTo(cx + boxW * 0.34, topY + boxH + 6 * s);
+      ctx.moveTo(cx - boxW * 0.34, topY - 29 * s); ctx.lineTo(cx + boxW * 0.34, topY - 29 * s);
+      ctx.moveTo(cx - boxW * 0.34, topY + boxH + 7 * s); ctx.lineTo(cx + boxW * 0.34, topY + boxH + 7 * s);
       ctx.stroke();
     }
     ctx.restore();
   }
 
+  // 8 Reference-Matched Designer Details Blocks!
   function drawDesignerDetails(ctx, mode, cx, y, maxW, s, tpl, foil, data, textColor, subColor, bodyFont) {
     const dt = formatArabicDate(data.date) || "التاريخ";
     const parts = parseDateParts(data.date);
 
-    // MODE 1: Editorial 3-Part Typographic Date Strip (Matches "أحمد & هبة" reference: 8 مساءً | 25 نوفمبر 2026 | الجمعة)
-    if (mode === "editorial-date") {
+    // MODE 1: Khaleeji Pill Badges (Matches Image 12 "مجاهد و مدينة": الزمان | 11/01 2027 | المكان!)
+    if (mode === "khaleeji-badges") {
       ctx.save();
       const colW = maxW / 3;
-      ctx.strokeStyle = foil;
-      ctx.lineWidth = 1.6 * s;
-      ctx.beginPath();
-      ctx.moveTo(cx - colW * 0.5, y - 34 * s); ctx.lineTo(cx - colW * 0.5, y + 40 * s);
-      ctx.moveTo(cx + colW * 0.5, y - 34 * s); ctx.lineTo(cx + colW * 0.5, y + 40 * s);
-      ctx.stroke();
+      const badgeH = 38 * s;
+      const badgeW = colW * 0.86;
+      const rightX = cx + colW;
+      const leftX = cx - colW;
 
-      // Right col: Weekday
-      ctx.fillStyle = textColor;
-      drawFitText(ctx, parts.weekday || "الجمعة", cx + colW, y + 4 * s, colW - 14 * s, bodyFont, 700, 26 * s, 15);
-      // Center col: Big Day + Month/Year
+      // Right Pill: الزمان
+      ctx.strokeStyle = foil; ctx.lineWidth = 1.8 * s;
+      ctx.fillStyle = tpl.light ? "rgba(180, 134, 42, 0.09)" : "rgba(232, 199, 110, 0.14)";
+      ctx.beginPath(); ctx.roundRect(rightX - badgeW / 2, y - 34 * s, badgeW, badgeH, 999); ctx.fill(); ctx.stroke();
       ctx.fillStyle = foil;
-      drawFitText(ctx, parts.day, cx, y - 10 * s, colW - 12 * s, bodyFont, 800, 44 * s, 22);
-      ctx.fillStyle = subColor;
-      drawFitText(ctx, `${parts.month} ${parts.year}`, cx, y + 28 * s, colW - 10 * s, bodyFont, 600, 19 * s, 13);
-      // Left col: Time
+      drawFitText(ctx, "الزمـــان", rightX, y - 15 * s, badgeW - 14 * s, bodyFont, 700, 22 * s, 14);
       ctx.fillStyle = textColor;
-      drawFitText(ctx, (data.time || "").replace("الساعة ", ""), cx - colW, y + 4 * s, colW - 14 * s, bodyFont, 700, 24 * s, 14);
-      ctx.restore();
+      drawFitText(ctx, parts.weekday, rightX, y + 26 * s, colW - 12 * s, bodyFont, 700, 22 * s, 14);
+      ctx.fillStyle = subColor;
+      drawFitText(ctx, (data.time || "").replace("الساعة ", ""), rightX, y + 54 * s, colW - 12 * s, bodyFont, 600, 20 * s, 13);
 
-      if (data.venue) {
-        ctx.save();
-        drawVectorIcon(ctx, "pin", cx + Math.min(maxW * 0.38, 175 * s), y + 72 * s, 22 * s, foil);
-        ctx.fillStyle = textColor;
-        drawFitText(ctx, data.venue, cx, y + 72 * s, maxW * 0.82, bodyFont, 700, 22 * s, 14);
-        ctx.restore();
-      }
-      return 108 * s;
+      // Center Highlighted Date Box (Matches 5/10 2022!)
+      const boxW = colW * 0.84, boxH = 104 * s;
+      ctx.fillStyle = tpl.light ? "rgba(180, 134, 42, 0.07)" : "rgba(255, 255, 255, 0.06)";
+      ctx.beginPath(); ctx.roundRect(cx - boxW / 2, y - 36 * s, boxW, boxH, 16 * s); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = subColor;
+      drawFitText(ctx, "بتاريخ", cx, y - 16 * s, boxW - 10 * s, bodyFont, 600, 18 * s, 12);
+      ctx.fillStyle = foil;
+      drawFitText(ctx, `${parts.day} / ${parts.monthNum}`, cx, y + 18 * s, boxW - 10 * s, bodyFont, 800, 34 * s, 18);
+      ctx.fillStyle = textColor;
+      drawFitText(ctx, parts.year, cx, y + 50 * s, boxW - 10 * s, bodyFont, 700, 22 * s, 14);
+
+      // Left Pill: المكان
+      ctx.fillStyle = tpl.light ? "rgba(180, 134, 42, 0.09)" : "rgba(232, 199, 110, 0.14)";
+      ctx.beginPath(); ctx.roundRect(leftX - badgeW / 2, y - 34 * s, badgeW, badgeH, 999); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = foil;
+      drawFitText(ctx, "المكـــان", leftX, y - 15 * s, badgeW - 14 * s, bodyFont, 700, 22 * s, 14);
+      ctx.fillStyle = textColor;
+      ctx.font = `700 ${Math.round(20 * s)}px '${bodyFont}', 'Tajawal', sans-serif`;
+      wrapText(ctx, data.venue || "", colW - 14 * s).slice(0, 2).forEach((ln, idx) => {
+        ctx.fillText(ln, leftX, y + (26 + idx * 27) * s, colW - 10 * s);
+      });
+      ctx.restore();
+      return 104 * s;
     }
 
-    // MODE 2: Editorial Magazine Stacked Schedule with Circled Vector Icons (Matches Graduation Reference!)
-    if (mode === "stacked") {
+    // MODE 2: Pearl Egyptian Borderless 3-Column Icon Row (Matches Image 2 "أحمد ♥ نيرة"!)
+    if (mode === "pearl-3col") {
+      ctx.save();
+      const colW = maxW / 3;
+      const items = [
+        { icon: "calendar", top: parts.weekday, sub: `${parts.day}.${parts.monthNum}.${parts.year}` },
+        { icon: "pin", top: data.venue || "القاعة", sub: "" },
+        { icon: "clock", top: "الساعة", sub: (data.time || "").replace("الساعة ", "") }
+      ];
+      items.forEach((it, idx) => {
+        const ix = cx + colW * (1 - idx);
+        drawVectorIcon(ctx, it.icon, ix, y - 28 * s, 30 * s, foil);
+        ctx.fillStyle = textColor;
+        ctx.font = `700 ${Math.round(22 * s)}px '${bodyFont}', 'Tajawal', sans-serif`;
+        if (idx === 1) {
+          wrapText(ctx, it.top, colW + 24 * s).slice(0, 2).forEach((ln, li) => {
+            ctx.fillText(ln, ix, y + (16 + li * 29) * s, colW + 24 * s);
+          });
+        } else {
+          drawFitText(ctx, it.top, ix, y + 14 * s, colW - 10 * s, bodyFont, 700, 23 * s, 14);
+          ctx.fillStyle = subColor;
+          drawFitText(ctx, it.sub, ix, y + 46 * s, colW - 10 * s, bodyFont, 600, 21 * s, 13);
+        }
+      });
+      ctx.restore();
+      return 88 * s;
+    }
+
+    // MODE 3: Diwani 2-Column Rounded Box with Icons ON TOP of the Border (Matches Image 6 Mandala!)
+    if (mode === "diwani-box") {
+      ctx.save();
+      const boxW = maxW * 0.94, boxH = 114 * s;
+      const bx = cx - boxW / 2, by = y - 34 * s;
+      ctx.strokeStyle = foil; ctx.lineWidth = 2.6 * s;
+      ctx.fillStyle = tpl.light ? "rgba(180, 134, 42, 0.06)" : "rgba(255, 255, 255, 0.05)";
+      ctx.beginPath(); ctx.roundRect(bx, by, boxW, boxH, 18 * s); ctx.fill(); ctx.stroke();
+      // Vertical center separator
+      ctx.lineWidth = 2.2 * s;
+      ctx.beginPath(); ctx.moveTo(cx, by + 18 * s); ctx.lineTo(cx, by + boxH - 18 * s); ctx.stroke();
+      // Icons sitting right ON TOP of top border!
+      drawVectorIcon(ctx, "calendar", cx + boxW * 0.25, by - 18 * s, 32 * s, foil);
+      drawVectorIcon(ctx, "pin", cx - boxW * 0.25, by - 18 * s, 32 * s, foil);
+      // Right side: Date + Time
+      ctx.fillStyle = textColor;
+      drawFitText(ctx, `${parts.weekday} ${parts.day} ${parts.month}`, cx + boxW * 0.25, by + 38 * s, boxW * 0.44, bodyFont, 700, 24 * s, 15);
+      ctx.fillStyle = subColor;
+      drawFitText(ctx, data.time || "", cx + boxW * 0.25, by + 76 * s, boxW * 0.44, bodyFont, 600, 21 * s, 14);
+      // Left side: Venue
+      ctx.fillStyle = textColor;
+      ctx.font = `700 ${Math.round(23 * s)}px '${bodyFont}', 'Tajawal', sans-serif`;
+      wrapText(ctx, data.venue || "", boxW * 0.44).slice(0, 2).forEach((ln, li) => {
+        ctx.fillText(ln, cx - boxW * 0.25, by + (40 + li * 34) * s, boxW * 0.44);
+      });
+      ctx.restore();
+      return 112 * s;
+    }
+
+    // MODE 4: Editorial Centered Vertical Stack with Hairline Hearts (Matches Image 5 "عائشة"!)
+    if (mode === "editorial-hearts") {
       const rows = [
         { icon: "calendar", val: dt },
         { icon: "clock", val: data.time || "" },
@@ -805,85 +1034,109 @@
       ].filter((r) => r.val);
       let cy = y - 24 * s;
       rows.forEach((r, idx) => {
-        ctx.save();
-        const iconX = cx + maxW * 0.42;
-        ctx.strokeStyle = foil; ctx.lineWidth = 1.4 * s;
-        ctx.beginPath(); ctx.arc(iconX, cy, 18 * s, 0, Math.PI * 2); ctx.stroke();
-        drawVectorIcon(ctx, r.icon, iconX, cy, 20 * s, foil);
+        drawVectorIcon(ctx, r.icon, cx, cy, 30 * s, foil);
         ctx.fillStyle = textColor;
-        ctx.textAlign = "right";
-        drawFitText(ctx, r.val, iconX - 28 * s, cy + 1 * s, maxW * 0.78, bodyFont, 700, 23 * s, 14);
-        ctx.restore();
+        drawFitText(ctx, r.val, cx, cy + 36 * s, maxW * 0.94, bodyFont, 700, 24 * s, 15);
         if (idx < rows.length - 1) {
-          drawDividerStyle(ctx, "line", cx, cy + 25 * s, maxW * 0.36, s, foil);
+          drawDividerStyle(ctx, "heart", cx, cy + 66 * s, maxW * 0.36, s * 0.85, foil);
         }
-        cy += 50 * s;
+        cy += 94 * s;
       });
-      return cy - y + 14 * s;
+      return cy - y + 6 * s;
     }
 
-    // MODE 3: Classic Ornate Pill Capsule (Matches "خالد و أسماء" framed date box!)
-    if (mode === "capsule") {
+    // MODE 5: Architectural Flanked Horizontal Bars (Matches Image 14 "سميرة": يوم الأحد | 27 يوليو | 06 مساءً!)
+    if (mode === "flanked-bars") {
       ctx.save();
-      const capW = maxW * 0.86, capH = 62 * s;
-      ctx.fillStyle = tpl.light ? "rgba(158, 114, 34, 0.10)" : "rgba(232, 200, 114, 0.14)";
-      ctx.strokeStyle = foil; ctx.lineWidth = 2 * s;
-      ctx.beginPath(); ctx.roundRect(cx - capW / 2, y - capH / 2, capW, capH, 999); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = textColor;
-      drawFitText(ctx, `${dt}  •  ${data.time || ""}`, cx, y + 1 * s, capW - 28 * s, bodyFont, 700, 23 * s, 14);
-      ctx.restore();
-      if (data.venue) {
-        ctx.fillStyle = subColor;
-        drawFitText(ctx, data.venue, cx, y + 54 * s, maxW * 0.9, bodyFont, 700, 22 * s, 14);
-      }
-      return 88 * s;
-    }
+      const colW = maxW / 3;
+      const rightX = cx + colW;
+      const leftX = cx - colW;
+      ctx.strokeStyle = foil; ctx.lineWidth = 2.0 * s;
+      // Right top & bottom bars
+      ctx.beginPath();
+      ctx.moveTo(rightX - colW * 0.42, y - 28 * s); ctx.lineTo(rightX + colW * 0.42, y - 28 * s);
+      ctx.moveTo(rightX - colW * 0.42, y + 28 * s); ctx.lineTo(rightX + colW * 0.42, y + 28 * s);
+      // Left top & bottom bars
+      ctx.moveTo(leftX - colW * 0.42, y - 28 * s); ctx.lineTo(leftX + colW * 0.42, y - 28 * s);
+      ctx.moveTo(leftX - colW * 0.42, y + 28 * s); ctx.lineTo(leftX + colW * 0.42, y + 28 * s);
+      ctx.stroke();
 
-    // MODE 4: Cinematic Dotted Luxury Strip
-    if (mode === "dotted") {
-      drawDividerStyle(ctx, "dotted", cx, y - 34 * s, maxW * 0.48, s, foil);
-      ctx.fillStyle = foil;
-      drawFitText(ctx, `${dt}   |   ${data.time || ""}`, cx, y - 4 * s, maxW, bodyFont, 700, 22 * s, 14);
       ctx.fillStyle = textColor;
-      drawFitText(ctx, data.venue || "", cx, y + 32 * s, maxW, bodyFont, 700, 22 * s, 14);
-      drawDividerStyle(ctx, "dotted", cx, y + 60 * s, maxW * 0.48, s, foil);
-      return 88 * s;
-    }
+      drawFitText(ctx, parts.weekday, rightX, y + 1 * s, colW * 0.82, bodyFont, 700, 26 * s, 15);
+      drawFitText(ctx, (data.time || "").replace("الساعة ", ""), leftX, y + 1 * s, colW * 0.82, bodyFont, 700, 25 * s, 14);
 
-    // MODE 5: Soft Playful Newborn Pill
-    if (mode === "simple") {
-      ctx.save();
-      const pw = maxW * 0.84, ph = 54 * s;
-      ctx.fillStyle = tpl.light ? "rgba(178, 85, 121, 0.10)" : "rgba(255, 255, 255, 0.10)";
-      ctx.strokeStyle = foil; ctx.lineWidth = 1.6 * s;
-      ctx.beginPath(); ctx.roundRect(cx - pw / 2, y - ph / 2, pw, ph, 26 * s); ctx.fill(); ctx.stroke();
       ctx.fillStyle = foil;
-      drawFitText(ctx, `${dt}  •  ${data.time || ""}`, cx, y + 1 * s, pw - 24 * s, bodyFont, 700, 22 * s, 14);
-      ctx.restore();
+      drawFitText(ctx, parts.day, cx, y - 8 * s, colW * 0.9, bodyFont, 800, 56 * s, 26);
       ctx.fillStyle = subColor;
-      drawFitText(ctx, data.venue || "", cx, y + 50 * s, maxW, bodyFont, 600, 21 * s, 14);
-      return 82 * s;
+      drawFitText(ctx, `${parts.month} ${parts.year}`, cx, y + 36 * s, colW * 0.95, bodyFont, 700, 22 * s, 14);
+      ctx.restore();
+
+      if (data.venue) {
+        ctx.fillStyle = textColor;
+        drawFitText(ctx, data.venue, cx, y + 84 * s, maxW * 0.92, bodyFont, 700, 24 * s, 15);
+      }
+      return 118 * s;
     }
 
-    // DEFAULT MODE 6: Royal Gulf 3-Column Framed Table with Crisp Vector Icons!
-    drawDetailsRow(ctx, cx, y, maxW, s * 0.82, tpl, foil, data, textColor, bodyFont);
-    return 86 * s;
+    // MODE 6: Cinematic Dotted Horizontal Rules with Right-Aligned Icons (Matches Image 7 "حفل زواجي"!)
+    if (mode === "dotted-cinematic") {
+      drawDividerStyle(ctx, "dotted", cx, y - 34 * s, maxW * 0.48, s, foil);
+      const icX = cx + maxW * 0.40;
+      drawVectorIcon(ctx, "calendar", icX, y + 4 * s, 32 * s, foil);
+      ctx.fillStyle = textColor;
+      drawFitText(ctx, dt, cx - 10 * s, y - 10 * s, maxW * 0.72, bodyFont, 700, 24 * s, 15);
+      ctx.fillStyle = foil;
+      drawFitText(ctx, data.time || "", cx - 10 * s, y + 22 * s, maxW * 0.72, bodyFont, 700, 22 * s, 14);
+      drawDividerStyle(ctx, "dotted", cx, y + 48 * s, maxW * 0.48, s, foil);
+      drawVectorIcon(ctx, "pin", icX, y + 82 * s, 32 * s, foil);
+      ctx.fillStyle = textColor;
+      drawFitText(ctx, data.venue || "", cx - 10 * s, y + 82 * s, maxW * 0.72, bodyFont, 700, 24 * s, 15);
+      return 118 * s;
+    }
+
+    // MODE 7: Clean Modern Newborn Schedule (Matches Image 10 "عثمان"!)
+    if (mode === "baby-clean") {
+      ctx.fillStyle = textColor;
+      drawFitText(ctx, data.venue || "", cx, y - 6 * s, maxW * 0.92, bodyFont, 600, 26 * s, 15);
+      ctx.fillStyle = foil;
+      drawFitText(ctx, `${parts.day}-${parts.monthNum}-${parts.year}   •   ${(data.time || "").replace("الساعة ", "")}`, cx, y + 36 * s, maxW * 0.9, bodyFont, 700, 24 * s, 15);
+      return 74 * s;
+    }
+
+    // MODE 8: Classic Ornate Pill Capsule
+    ctx.save();
+    const capW = maxW * 0.90, capH = 66 * s;
+    ctx.fillStyle = tpl.light ? "rgba(158, 114, 34, 0.10)" : "rgba(232, 200, 114, 0.14)";
+    ctx.strokeStyle = foil; ctx.lineWidth = 2.2 * s;
+    ctx.beginPath(); ctx.roundRect(cx - capW / 2, y - capH / 2, capW, capH, 999); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = textColor;
+    drawFitText(ctx, `${dt}  •  ${data.time || ""}`, cx, y + 1 * s, capW - 28 * s, bodyFont, 700, 24 * s, 14);
+    ctx.restore();
+    if (data.venue) {
+      ctx.fillStyle = subColor;
+      drawFitText(ctx, data.venue, cx, y + 58 * s, maxW * 0.92, bodyFont, 700, 24 * s, 14);
+    }
+    return 94 * s;
   }
 
-  // Per-Artwork Calibrated Safe Zones (cx, top, maxW as % of canvas)
+  // Per-Artwork Calibrated Safe Zones (cx, top, maxW as % of canvas) — ALL 16 High-Res Artworks!
   const ART_SAFE_ZONES = {
-    "./assets/tpl-ivory-floral.jpg":    { cx: 0.50, top: 0.27, maxW: 0.55, defaultFont: "Amiri" },
-    "./assets/tpl-hex-teal.jpg":        { cx: 0.50, top: 0.33, maxW: 0.50, defaultFont: "Scheherazade New" },
-    "./assets/tpl-royal-navy.jpg":      { cx: 0.50, top: 0.27, maxW: 0.62, defaultFont: "Amiri" },
-    "./assets/tpl-mandala-split.jpg":   { cx: 0.34, top: 0.16, maxW: 0.56, defaultFont: "Aref Ruqaa" },
-    "./assets/tpl-grad-pampas.jpg":     { cx: 0.52, top: 0.23, maxW: 0.66, defaultFont: "El Messiri" },
-    "./assets/tpl-baby-botanical.jpg":  { cx: 0.50, top: 0.28, maxW: 0.58, defaultFont: "Marhey" },
-    "./assets/tpl-baby-blue.jpg":       { cx: 0.50, top: 0.24, maxW: 0.68, defaultFont: "Marhey" },
-    "./assets/tpl-baby-pink.jpg":       { cx: 0.50, top: 0.26, maxW: 0.66, defaultFont: "Marhey" },
-    "./assets/tpl-acrylic-arch.jpg":    { cx: 0.51, top: 0.37, maxW: 0.46, rot: -0.17, defaultFont: "El Messiri" },
-    "./assets/tpl-black-artdeco.jpg":   { cx: 0.50, top: 0.20, maxW: 0.66, defaultFont: "Reem Kufi" },
-    "./assets/tpl-marble-silk.jpg":     { cx: 0.52, top: 0.28, maxW: 0.68, defaultFont: "Amiri" },
-    "./assets/tpl-baby-clouds.jpg":     { cx: 0.50, top: 0.33, maxW: 0.52, defaultFont: "Marhey" }
+    "./assets/tpl-champagne-crown.jpg":   { cx: 0.50, top: 0.22, maxW: 0.56 },
+    "./assets/tpl-pearl-roses.jpg":       { cx: 0.50, top: 0.17, maxW: 0.62 },
+    "./assets/tpl-baby-boy-boutique.jpg": { cx: 0.50, top: 0.29, maxW: 0.72 },
+    "./assets/tpl-pink-magnolia-ring.jpg":{ cx: 0.50, top: 0.30, maxW: 0.58 },
+    "./assets/tpl-ivory-floral.jpg":      { cx: 0.50, top: 0.23, maxW: 0.56 },
+    "./assets/tpl-hex-teal.jpg":          { cx: 0.50, top: 0.30, maxW: 0.52 },
+    "./assets/tpl-royal-navy.jpg":        { cx: 0.50, top: 0.23, maxW: 0.62 },
+    "./assets/tpl-mandala-split.jpg":     { cx: 0.34, top: 0.14, maxW: 0.56 },
+    "./assets/tpl-grad-pampas.jpg":       { cx: 0.52, top: 0.20, maxW: 0.68 },
+    "./assets/tpl-baby-botanical.jpg":    { cx: 0.50, top: 0.26, maxW: 0.60 },
+    "./assets/tpl-baby-blue.jpg":         { cx: 0.50, top: 0.22, maxW: 0.70 },
+    "./assets/tpl-baby-pink.jpg":         { cx: 0.50, top: 0.24, maxW: 0.68 },
+    "./assets/tpl-acrylic-arch.jpg":      { cx: 0.51, top: 0.36, maxW: 0.46, rot: -0.17 },
+    "./assets/tpl-black-artdeco.jpg":     { cx: 0.50, top: 0.18, maxW: 0.66 },
+    "./assets/tpl-marble-silk.jpg":       { cx: 0.52, top: 0.24, maxW: 0.68 },
+    "./assets/tpl-baby-clouds.jpg":       { cx: 0.50, top: 0.30, maxW: 0.56 }
   };
 
   function resolveTones(tpl, tone) {
@@ -954,105 +1207,115 @@
     ctx.restore();
   }
 
-  // Unified Preset-Aware Typography Block (Works across ALL 29 templates AND ALL 6 Photo Layouts!)
+  // Unified Preset-Aware Master Calligraphy Block (Full Generous Luxury Proportions — Zero Empty Voids!)
   function drawUnifiedTypographyBlock(ctx, opts) {
     const {
       cx, startY, maxW, s, isWide, tpl, foil, data, textColor, subColor,
       compact = false, hideHeader = false, showOrnament = true
     } = opts;
-    const preset = TYPO_PRESETS[data.typoPreset] || TYPO_PRESETS["royal-gulf"];
+    const preset = TYPO_PRESETS[data.typoPreset] || TYPO_PRESETS["gulf-royal"];
     const fScale = (data.fontScale || 100) / 100;
-    const sp = compact ? 0.92 : 1.08;
+    const sp = compact ? 0.94 : 1.12;
 
     let y = startY;
     const blockTopY = y;
 
-    // Top Crown / Ribbon Badge (Distinct per style!)
+    // 1. Calligraphic Crown Title ("دعوة زفاف" / "دعـوة" in embossed Aref Ruqaa — Matches Images 2, 3, 6, 7, 12!)
     if (preset.crownText) {
-      ctx.save();
-      if (preset.ornament === "ribbon-top" || preset.ornament === "badge-crown") {
-        const bw = Math.min(maxW * 0.66, 290 * s), bh = 48 * s * sp;
-        ctx.fillStyle = tpl.light ? "rgba(158, 114, 34, 0.13)" : "rgba(232, 200, 114, 0.16)";
-        ctx.strokeStyle = foil; ctx.lineWidth = 1.8 * s;
-        ctx.beginPath(); ctx.roundRect(cx - bw / 2, y - bh / 2 - 10 * s, bw, bh, 999); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = foil;
-        drawFitText(ctx, preset.crownText, cx, y - 9 * s, bw - 22 * s, preset.headerFont, 700, 30 * s * fScale * sp, 16);
-        y += 50 * s * sp;
-      } else {
-        ctx.fillStyle = foil;
-        drawFitText(ctx, preset.crownText, cx, y - 10 * s, maxW * 0.75, preset.headerFont, 700, 34 * s * fScale * sp, 16);
-        y += 42 * s * sp;
+      drawEmbossedCalligraphy(ctx, preset.crownText, cx, y, maxW * 0.78, "Aref Ruqaa", 700, (isWide ? 46 : 64) * s * fScale * sp, 26, foil, tpl.light, !tpl.light);
+      y += (isWide ? 46 : 66) * s * sp;
+      if (preset.ornament === "crown-title") {
+        drawDividerStyle(ctx, "baroque", cx, y - 16 * s * sp, maxW * 0.28, s * 0.85, foil);
+        y += 14 * s * sp;
       }
-      ctx.restore();
     }
 
     if (data.guestName) {
       ctx.fillStyle = foil;
-      drawFitText(ctx, `دعوة خاصة إلى: ${data.guestName}`, cx, y, maxW, preset.subFont, 700, 26 * s * fScale * sp, 15);
-      y += 48 * s * sp;
+      drawFitText(ctx, `دعوة خاصة إلى: ${data.guestName}`, cx, y, maxW, preset.subFont, 700, 28 * s * fScale * sp, 16);
+      y += 50 * s * sp;
     }
 
     if (!hideHeader && data.header) {
       ctx.fillStyle = foil;
       const hLines = wrapText(ctx, data.header, maxW).slice(0, 2);
       hLines.forEach((ln) => {
-        drawFitText(ctx, ln, cx, y, maxW, preset.headerFont, 700, (isWide ? 30 : 38) * s * fScale * sp, 16);
-        y += (isWide ? 38 : 48) * s * sp;
+        drawFitText(ctx, ln, cx, y, maxW, preset.headerFont, 700, (isWide ? 30 : 40) * s * fScale * sp, 18);
+        y += (isWide ? 40 : 52) * s * sp;
       });
-      y += 10 * s * sp;
+      y += 14 * s * sp;
     }
 
     if (data.subtitle) {
       ctx.fillStyle = subColor;
-      drawFitText(ctx, data.subtitle, cx, y, maxW, preset.subFont, 600, (isWide ? 26 : 32) * s * fScale * sp, 16);
-      y += (isWide ? 56 : 84) * s * sp;
+      drawFitText(ctx, data.subtitle, cx, y, maxW, preset.subFont, 600, (isWide ? 26 : 33) * s * fScale * sp, 17);
+      y += (isWide ? 64 : 96) * s * sp;
     }
 
+    // 2. Centerpiece Calligraphy Names (Auto-Kashida Elongation + 3D Embossed Metallic Foil!)
     if (data.names) {
-      ctx.save();
-      ctx.shadowColor = data.typoPreset === "cinematic-bold" ? "rgba(0,0,0,0.65)" : tpl.accentSoft;
-      ctx.shadowBlur = (data.typoPreset === "cinematic-bold" ? 26 : 18) * s;
-      ctx.fillStyle = foil;
-      const prettyNames = data.names.replace(/\s*&\s*/g, preset.joiner || " & ");
-      const idealNamePx = (isWide ? 68 : 96) * (preset.nameBoost || 1) * s * fScale * sp;
-      wrapText(ctx, prettyNames, maxW * 0.96).slice(0, 2).forEach((ln) => {
-        drawFitText(ctx, ln, cx, y, maxW * 0.96, preset.nameFont, preset.nameWeight || 700, idealNamePx, 34);
-        y += (isWide ? 74 : 102) * s * sp;
+      const kashidaParts = data.names.split(/\s*&\s*/).map((part) =>
+        preset.kashida ? applyArabicKashida(part.trim(), preset.kashida) : part.trim()
+      );
+      const prettyNames = kashidaParts.join(preset.joiner || "  &  ");
+      const idealNamePx = (isWide ? 74 : 112) * (preset.nameBoost || 1) * s * fScale * sp;
+      const lines = wrapText(ctx, prettyNames, maxW * 0.98).slice(0, 2);
+      lines.forEach((ln) => {
+        if (preset.emboss) {
+          drawEmbossedCalligraphy(ctx, ln, cx, y, maxW * 0.98, preset.nameFont, preset.nameWeight || 400, idealNamePx, 38, foil, tpl.light, data.typoPreset === "cinematic-dotted");
+        } else {
+          ctx.save();
+          ctx.shadowColor = tpl.accentSoft; ctx.shadowBlur = 14 * s;
+          ctx.fillStyle = foil;
+          drawFitText(ctx, ln, cx, y, maxW * 0.98, preset.nameFont, preset.nameWeight || 700, idealNamePx, 36);
+          ctx.restore();
+        }
+        y += (isWide ? 82 : 118) * s * sp;
       });
-      ctx.restore();
     }
 
-    drawDividerStyle(ctx, preset.divider, cx, y - 14 * s * sp, maxW * 0.40, s, foil);
-    y += 30 * s * sp;
+    // 3. Hand-Crafted Ornamental Bezier Divider
+    drawDividerStyle(ctx, preset.divider, cx, y - 16 * s * sp, maxW * 0.42, s, foil);
+    y += 38 * s * sp;
 
+    // 4. Poetic Invitation Message
     if (data.message) {
-      ctx.font = `500 ${Math.round((isWide ? 23 : 29) * s * fScale * sp)}px '${preset.bodyFont}', 'Tajawal', sans-serif`;
+      ctx.font = `500 ${Math.round((isWide ? 24 : 30) * s * fScale * sp)}px '${preset.bodyFont}', 'Tajawal', sans-serif`;
       ctx.fillStyle = textColor;
-      wrapText(ctx, data.message, maxW).slice(0, compact ? 2 : 3).forEach((ln) => {
-        ctx.fillText(ln, cx, y, maxW);
-        y += (isWide ? 34 : 44) * s * sp;
+      wrapText(ctx, data.message, maxW * 0.94).slice(0, compact ? 2 : 3).forEach((ln) => {
+        ctx.fillText(ln, cx, y, maxW * 0.94);
+        y += (isWide ? 36 : 48) * s * sp;
       });
-      y += (isWide ? 32 : 48) * s * sp;
+      y += (isWide ? 34 : 54) * s * sp;
     }
 
+    // 5. Reference-Matched Designer Details Block
     y += drawDesignerDetails(ctx, preset.detailsMode, cx, y, maxW, s * sp, tpl, foil, data, textColor, subColor, preset.bodyFont);
-    y += 14 * s * sp;
+    y += 26 * s * sp;
 
+    // 6. Host / Notes
     if (data.host && !compact) {
       ctx.fillStyle = subColor;
-      drawFitText(ctx, data.host, cx, y, maxW, preset.subFont, 600, 24 * s * fScale * sp, 15);
-      y += 36 * s * sp;
+      drawFitText(ctx, data.host, cx, y, maxW, preset.subFont, 600, 25 * s * fScale * sp, 15);
+      y += 40 * s * sp;
     }
     if (data.notes) {
       ctx.fillStyle = foil;
-      drawFitText(ctx, data.notes, cx, y, maxW, preset.bodyFont, 600, 21 * s * fScale * sp, 14);
-      y += 28 * s * sp;
+      drawFitText(ctx, data.notes, cx, y, maxW, preset.bodyFont, 600, 22 * s * fScale * sp, 14);
+      y += 38 * s * sp;
     }
 
-    // Draw Frame Ornament tightly fitted to the ACTUAL rendered text height (zero awkward gap!)
+    // 7. Sweeping Calligraphic Closing Footer ("وبحضوركم يتم لنا الفرح والسرور" — Matches Images 2, 3, 6, 7, 12!)
+    if (preset.closingText && !compact) {
+      y += 10 * s * sp;
+      drawEmbossedCalligraphy(ctx, preset.closingText, cx, y, maxW * 0.88, "Aref Ruqaa", 700, 36 * s * fScale * sp, 20, foil, tpl.light, false);
+      y += 34 * s * sp;
+    }
+
+    // 8. Tightly Fitted Frame Ornament (Corners / Dashed Frame / Architectural Bars)
     if (showOrnament) {
-      const actualBoxH = Math.max(260 * s, y - blockTopY + 18 * s);
-      drawPresetFrameOrnament(ctx, preset.ornament, cx, blockTopY, maxW, actualBoxH, s, foil, tpl.light);
+      const actualBoxH = Math.max(260 * s, y - blockTopY + 14 * s);
+      drawPresetFrameOrnament(ctx, preset.ornament, cx, blockTopY, maxW, actualBoxH, s, foil);
     }
   }
 
@@ -1104,8 +1367,41 @@
     // Resolve active layout — works on ANY template when user picks a 1-click photo placement style!
     const activeLayout = (data.photoLayout && data.photoLayout !== "auto") ? data.photoLayout : tpl.layout;
 
-    // ===== LAYOUT 0: BLURRED PHOTO BACKDROP + CRISP TOP MINI ARCH =====
-    if (activeLayout === "blurred-mini-arch") {
+    // ===== LAYOUT 0A: GROOM LUXURY SIDE SPLIT (Exact Match to Reference Image 3 "حميد"!) =====
+    if (activeLayout === "groom-side-split") {
+      // Velvet espresso / charcoal luxury base
+      const darkBase = tpl.light ? "#211913" : tpl.bg[0];
+      const darkEdge = tpl.light ? "#16100B" : tpl.bg[2];
+      const baseG = ctx.createLinearGradient(0, 0, w, h);
+      baseG.addColorStop(0, darkEdge); baseG.addColorStop(1, darkBase);
+      ctx.fillStyle = baseG;
+      ctx.fillRect(0, 0, w, h);
+
+      // Right 56% portrait photo with seamless horizontal feather fade into velvet left half
+      const px = w * 0.44, pw = w * 0.56;
+      if (data.subjectImage) {
+        drawCoverImage(ctx, data.subjectImage, px, 0, pw, h, data.photoZoom, data.photoOffsetY);
+      } else {
+        drawPhotoPlaceholder(ctx, px, 0, pw, h, { light: false, accent: "#EBC872" }, "أضف صورة العريس هنا");
+      }
+      const feather = ctx.createLinearGradient(w * 0.38, 0, w * 0.64, 0);
+      feather.addColorStop(0, darkEdge);
+      feather.addColorStop(0.45, darkEdge);
+      feather.addColorStop(1, "rgba(22,16,11,0)");
+      ctx.fillStyle = feather;
+      ctx.fillRect(0, 0, w * 0.68, h);
+
+      // Left luxury vertical calligraphy column (honors ALL 8 typography presets!)
+      drawUnifiedTypographyBlock(ctx, {
+        cx: w * 0.27, startY: h * 0.16, maxW: w * 0.44, s: s * 0.88, isWide: false,
+        tpl: { ...tpl, light: false }, foil: makeFoilGradient(ctx, 0, 0, w * 0.5, h, { foil: ["#FFF2C6", "#DFB75A", "#A87822"] }),
+        data, textColor: "#FAF7EE", subColor: "#D6CBB8",
+        compact: false, hideHeader: true, showOrnament: false
+      });
+    }
+
+    // ===== LAYOUT 0B: BLURRED PHOTO BACKDROP + CRISP TOP MINI ARCH (Exact Match to Image 14 "سميرة"!) =====
+    else if (activeLayout === "blurred-mini-arch") {
       ctx.save();
       if (data.subjectImage) {
         ctx.filter = "blur(18px) brightness(0.40)";
@@ -1113,22 +1409,26 @@
         ctx.filter = "none";
       } else {
         const darkBg = ctx.createLinearGradient(0, 0, 0, h);
-        darkBg.addColorStop(0, "#101B33"); darkBg.addColorStop(1, "#070D1F");
+        darkBg.addColorStop(0, "#1D2A38"); darkBg.addColorStop(1, "#0B131D");
         ctx.fillStyle = darkBg;
         ctx.fillRect(0, 0, w, h);
       }
       ctx.restore();
 
-      // Clean thin white architectural border
+      // Clean architectural white frame
       const pad = 64 * s;
       ctx.save();
-      ctx.strokeStyle = "rgba(255,255,255,0.85)";
-      ctx.lineWidth = 3.5 * s;
+      ctx.strokeStyle = "rgba(255,255,255,0.92)";
+      ctx.lineWidth = 4 * s;
       ctx.strokeRect(pad, pad, w - pad * 2, h - pad * 2);
       ctx.restore();
 
+      // Top title above mini arch (Matches "دعوة حفل تخرج"!)
+      ctx.fillStyle = "#FFFFFF";
+      drawFitText(ctx, data.subtitle || "دعوة خاصة", w / 2, h * 0.11, w * 0.72, "Readex Pro", 700, 44 * s, 22);
+
       // Crisp sharp mini arch photo window in top-center
-      const aw = 290 * s, ah = 350 * s, ax = w / 2 - aw / 2, ay = h * 0.11;
+      const aw = 285 * s, ah = 345 * s, ax = w / 2 - aw / 2, ay = h * 0.16;
       ctx.save();
       ctx.beginPath();
       ctx.moveTo(ax, ay + ah);
@@ -1145,41 +1445,45 @@
       ctx.restore();
 
       drawUnifiedTypographyBlock(ctx, {
-        cx: w / 2, startY: h * 0.38, maxW: w * 0.74, s, isWide,
-        tpl: { ...tpl, light: false }, foil: "#F7DF94", data, textColor: "#FFFFFF", subColor: "#DCE4F5",
+        cx: w / 2, startY: h * 0.42, maxW: w * 0.76, s, isWide,
+        tpl: { ...tpl, light: false }, foil: "#FFFFFF", data: { ...data, subtitle: "" },
+        textColor: "#FFFFFF", subColor: "#DCE4F5",
         compact: true, hideHeader: true, showOrnament: false
       });
     }
 
-    // ===== LAYOUT 1: CINEMATIC FULL-BLEED PHOTO =====
+    // ===== LAYOUT 1: CINEMATIC FULL-BLEED PHOTO + DOTTED FRAME (Exact Match to Image 7 "حفل زواجي"!) =====
     else if (activeLayout === "cinematic-photo") {
-      const photoH = h * 0.62;
+      const photoH = h * 0.66;
       if (data.subjectImage) {
         drawCoverImage(ctx, data.subjectImage, 0, 0, w, photoH, data.photoZoom, data.photoOffsetY);
       } else {
-        drawPhotoPlaceholder(ctx, 0, 0, w, photoH, { light: false, accent: "#EBC872" }, "أضف صورة صاحب المناسبة");
+        drawPhotoPlaceholder(ctx, 0, 0, w, photoH, { light: false, accent: "#EBC872" }, "أضف صورة العريس / صاحب المناسبة");
       }
-      const darkBase = tpl.light ? "#161210" : tpl.bg[2];
-      const vig = ctx.createLinearGradient(0, photoH * 0.30, 0, photoH + 70 * s);
-      vig.addColorStop(0, "rgba(14,11,8,0)");
-      vig.addColorStop(0.72, darkBase);
+      const darkBase = "#0C0907";
+      const vig = ctx.createLinearGradient(0, photoH * 0.28, 0, photoH + 60 * s);
+      vig.addColorStop(0, "rgba(12,9,7,0)");
+      vig.addColorStop(0.68, "rgba(12,9,7,0.88)");
       vig.addColorStop(1, darkBase);
       ctx.fillStyle = vig;
       ctx.fillRect(0, 0, w, h);
 
-      // Subtle luxury gold framing border around lower card
-      const pad = 46 * s;
+      // Full thin dotted luxury frame wrapping lower 62% (Matches Image 7!)
+      const pad = 52 * s;
       ctx.save();
-      ctx.strokeStyle = foil; ctx.lineWidth = 2.2 * s;
+      ctx.strokeStyle = "rgba(255, 240, 200, 0.75)";
+      ctx.lineWidth = 2.4 * s;
+      ctx.setLineDash([7 * s, 7 * s]);
       ctx.beginPath();
-      ctx.roundRect(pad, h * 0.42, w - pad * 2, h * 0.53, 30 * s);
+      ctx.roundRect(pad, h * 0.36, w - pad * 2, h * 0.59, 44 * s);
       ctx.stroke();
       ctx.restore();
 
       drawUnifiedTypographyBlock(ctx, {
-        cx: w / 2, startY: h * 0.48, maxW: w * 0.78, s, isWide,
-        tpl: { ...tpl, light: false }, foil, data, textColor: "#FAF7EE", subColor: "#DCD3BF",
-        compact: true, hideHeader: true, showOrnament: false
+        cx: w / 2, startY: h * 0.42, maxW: w * 0.78, s, isWide,
+        tpl: { ...tpl, light: false }, foil: makeFoilGradient(ctx, 0, h * 0.35, w, h, { foil: ["#FFF2C6", "#E5BE66", "#BD8D32"] }),
+        data, textColor: "#FAF7EE", subColor: "#DCD3BF",
+        compact: false, hideHeader: true, showOrnament: false
       });
     }
 
@@ -1189,8 +1493,7 @@
       if (data.subjectImage) drawCoverImage(ctx, data.subjectImage, 0, 0, w, topH, data.photoZoom, data.photoOffsetY);
       else drawPhotoPlaceholder(ctx, 0, 0, w, topH, tpl, "أضف صورة العروسين هنا");
 
-      // Luxury rising arch card with double gold foil rim
-      const archY = h * 0.29;
+      const archY = h * 0.28;
       ctx.save();
       ctx.shadowColor = "rgba(0,0,0,0.22)"; ctx.shadowBlur = 30 * s;
       ctx.fillStyle = tpl.light ? tpl.bg[0] : "#0C152B";
@@ -1205,7 +1508,6 @@
       ctx.fill();
       ctx.shadowBlur = 0;
       ctx.stroke();
-      // Delicate inner arch rim
       ctx.lineWidth = 1.2 * s;
       ctx.beginPath();
       ctx.moveTo(58 * s, h - 58 * s);
@@ -1218,114 +1520,93 @@
       ctx.restore();
 
       drawUnifiedTypographyBlock(ctx, {
-        cx: w / 2, startY: archY + 112 * s, maxW: w * 0.74, s, isWide,
+        cx: w / 2, startY: archY + 108 * s, maxW: w * 0.76, s, isWide,
         tpl, foil, data, textColor, subColor,
-        compact: true, hideHeader: true, showOrnament: false
+        compact: false, hideHeader: true, showOrnament: false
       });
     }
 
-    // ===== LAYOUT 3: MANDALA SPLIT (Calibrated Left Safe Box + All 6 Presets!) =====
+    // ===== LAYOUT 3: MANDALA SPLIT (Calibrated Left Safe Box + All 8 Presets!) =====
     else if (activeLayout === "mandala-split") {
       drawUnifiedTypographyBlock(ctx, {
-        cx: w * 0.34, startY: h * 0.17, maxW: w * 0.56, s, isWide,
+        cx: w * 0.34, startY: h * 0.14, maxW: w * 0.56, s: s * 0.92, isWide,
         tpl, foil, data, textColor, subColor,
-        compact: false, hideHeader: false, showOrnament: true, maxBoxH: 760
+        compact: false, hideHeader: false, showOrnament: true
       });
     }
 
-    // ===== LAYOUT 5: SIDE ARCH SPLIT PHOTO (Matches Graduation Split Reference!) =====
-    else if (activeLayout === "photo-arch-split") {
-      const ax = 48 * s, ay = h * 0.16, aw = w * 0.43, ah = h * 0.66;
-      ctx.save();
-      ctx.shadowColor = "rgba(0,0,0,0.22)"; ctx.shadowBlur = 26 * s;
-      ctx.beginPath();
-      ctx.moveTo(ax, ay + ah);
-      ctx.lineTo(ax, ay + aw * 0.5);
-      ctx.arc(ax + aw / 2, ay + aw * 0.5, aw / 2, Math.PI, 0);
-      ctx.lineTo(ax + aw, ay + ah);
-      ctx.closePath();
-      ctx.save();
-      ctx.clip();
-      if (data.subjectImage) drawCoverImage(ctx, data.subjectImage, ax, ay, aw, ah, data.photoZoom, data.photoOffsetY);
-      else drawPhotoPlaceholder(ctx, ax, ay, aw, ah, tpl, "أضف صورتك هنا");
-      ctx.restore();
-      ctx.shadowBlur = 0;
-      ctx.strokeStyle = foil; ctx.lineWidth = 5 * s; ctx.stroke();
-      ctx.restore();
-
-      // Right side unified typography (supports ALL 6 styles!)
-      drawUnifiedTypographyBlock(ctx, {
-        cx: w * 0.74, startY: h * 0.22, maxW: w * 0.42, s: s * 0.84, isWide: false,
-        tpl, foil, data, textColor, subColor,
-        compact: true, hideHeader: true, showOrnament: false
-      });
-    }
-
-    // ===== LAYOUT 6: TILTED POLAROID PHOTO FRAME =====
-    else if (activeLayout === "polaroid-collage") {
-      const pw = w * 0.54, ph = pw * 1.12;
-      const px = w / 2, py = h * 0.27;
+    // ===== LAYOUT 5: EDITORIAL SIDE POLAROID + RIGHT TYPOGRAPHY COLUMN (Exact Match to Image 5 "عائشة"!) =====
+    else if (activeLayout === "polaroid-collage" || activeLayout === "photo-arch-split") {
+      // Left tilted white Polaroid frame with shadow & washi tape
+      const pw = w * 0.43, ph = pw * 1.22;
+      const px = w * 0.26, py = h * 0.36;
       ctx.save();
       ctx.translate(px, py);
-      ctx.rotate(-0.065);
+      ctx.rotate(-0.07);
       ctx.shadowColor = "rgba(0,0,0,0.26)";
-      ctx.shadowBlur = 34 * s;
+      ctx.shadowBlur = 32 * s;
       ctx.fillStyle = "#FFFFFF";
       ctx.fillRect(-pw / 2, -ph / 2, pw, ph);
       ctx.shadowBlur = 0;
-      const pad = 20 * s;
+      const pad = 18 * s;
       const imgH = ph - pad * 3.8;
       ctx.save();
       ctx.beginPath(); ctx.rect(-pw / 2 + pad, -ph / 2 + pad, pw - pad * 2, imgH); ctx.clip();
       if (data.subjectImage) drawCoverImage(ctx, data.subjectImage, -pw / 2 + pad, -ph / 2 + pad, pw - pad * 2, imgH, data.photoZoom, data.photoOffsetY);
-      else drawPhotoPlaceholder(ctx, -pw / 2 + pad, -ph / 2 + pad, pw - pad * 2, imgH, tpl, "أضف صورتك بالبولارويد");
+      else drawPhotoPlaceholder(ctx, -pw / 2 + pad, -ph / 2 + pad, pw - pad * 2, imgH, tpl, "أضف صورتك هنا");
       ctx.restore();
-      // Realistic translucent gold washi tape strip
-      ctx.fillStyle = "rgba(232, 200, 114, 0.52)";
-      ctx.fillRect(-68 * s, -ph / 2 - 16 * s, 136 * s, 32 * s);
+      ctx.fillStyle = "rgba(232, 200, 114, 0.55)";
+      ctx.fillRect(-58 * s, -ph / 2 - 14 * s, 116 * s, 28 * s);
       ctx.restore();
 
+      // Right full-height editorial typography column (honors ALL 8 presets!)
+      if (data.occasion === "graduation") {
+        drawVectorIcon(ctx, "gradcap", w * 0.74, h * 0.10, 64 * s, foil);
+      }
       drawUnifiedTypographyBlock(ctx, {
-        cx: w / 2, startY: h * 0.51, maxW: w * 0.78, s, isWide,
+        cx: w * 0.74, startY: h * 0.17, maxW: w * 0.44, s: s * 0.84, isWide: false,
         tpl, foil, data, textColor, subColor,
-        compact: true, hideHeader: true, showOrnament: false
+        compact: false, hideHeader: true, showOrnament: false
       });
     }
 
-    // ===== LAYOUT 7: CIRCULAR DOUBLE-GOLD RING PORTRAIT =====
+    // ===== LAYOUT 7: CIRCULAR PORTRAIT WITH CURVED CALLIGRAPHY ARC (Exact Match to Image 9 "نورت الدنيا"!) =====
     else if (activeLayout === "baby-wreath") {
-      const cx = w / 2, cy = h * 0.28, r = 205 * s;
-      // Clean concentric luxury gold foil rings (no sloppy code flowers!)
-      ctx.save();
-      ctx.strokeStyle = foil; ctx.lineWidth = 2 * s; ctx.setLineDash([8 * s, 8 * s]);
-      ctx.beginPath(); ctx.arc(cx, cy, r + 24 * s, 0, Math.PI * 2); ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.lineWidth = 1.4 * s; ctx.globalAlpha = 0.65;
-      ctx.beginPath(); ctx.arc(cx, cy, r + 13 * s, 0, Math.PI * 2); ctx.stroke();
-      ctx.restore();
+      const cx = w / 2, cy = h * 0.33, r = 230 * s;
 
       ctx.save();
-      ctx.shadowColor = "rgba(0,0,0,0.22)"; ctx.shadowBlur = 24 * s;
+      ctx.shadowColor = "rgba(0,0,0,0.20)"; ctx.shadowBlur = 24 * s;
       ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.clip();
       if (data.subjectImage) drawCoverImage(ctx, data.subjectImage, cx - r, cy - r, r * 2, r * 2, data.photoZoom, data.photoOffsetY);
       else drawPhotoPlaceholder(ctx, cx - r, cy - r, r * 2, r * 2, tpl, "أضف صورة صاحب المناسبة");
       ctx.restore();
-      ctx.strokeStyle = foil; ctx.lineWidth = 5.5 * s;
-      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+
+      // Crisp double pearl/gold frame rings
+      ctx.save();
+      ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 8 * s;
+      ctx.beginPath(); ctx.arc(cx, cy, r + 4 * s, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = foil; ctx.lineWidth = 2.6 * s;
+      ctx.beginPath(); ctx.arc(cx, cy, r + 18 * s, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+
+      // Arched calligraphic crown header curving cleanly over the top rim of the portrait!
+      const topTag = data.occasion === "newborn" ? "نوّرت الدنيـا" : (data.subtitle || "دعوة خاصة");
+      drawEmbossedCalligraphy(ctx, topTag, cx, cy - r - 56 * s, w * 0.74, "Aref Ruqaa", 700, 58 * s, 26, foil, tpl.light, false);
 
       drawUnifiedTypographyBlock(ctx, {
-        cx: w / 2, startY: h * 0.49, maxW: w * 0.78, s, isWide,
-        tpl, foil, data, textColor, subColor,
+        cx: w / 2, startY: h * 0.56, maxW: w * 0.78, s, isWide,
+        tpl, foil, data: { ...data, subtitle: data.occasion === "newborn" ? "بقدوم صغيرنا الغالي" : data.subtitle },
+        textColor, subColor,
         compact: true, hideHeader: true, showOrnament: false
       });
     }
 
-    // ===== LAYOUT 9: STUDIO ARTWORK CENTERED (All 6 Designer Typography Styles!) =====
+    // ===== LAYOUT 9: STUDIO ARTWORK CENTERED (All 8 Master Calligraphy Styles!) =====
     else {
-      const zone = ART_SAFE_ZONES[tpl.artSrc] || { cx: 0.50, top: 0.24, maxW: 0.60, rot: 0 };
+      const zone = ART_SAFE_ZONES[tpl.artSrc] || { cx: 0.50, top: 0.22, maxW: 0.60, rot: 0 };
       const cx = w * zone.cx;
       const maxW = w * (isWide ? Math.min(0.70, zone.maxW + 0.08) : zone.maxW);
-      const startY = h * (isWide ? 0.20 : zone.top);
+      const startY = h * (isWide ? 0.16 : zone.top);
 
       ctx.save();
       if (zone.rot && !isWide) {
@@ -1335,7 +1616,7 @@
       }
       drawUnifiedTypographyBlock(ctx, {
         cx, startY, maxW, s, isWide, tpl, foil, data, textColor, subColor,
-        compact: isWide, hideHeader: false, showOrnament: !zone.rot, maxBoxH: 760
+        compact: isWide, hideHeader: false, showOrnament: !zone.rot
       });
       ctx.restore();
     }
@@ -1397,7 +1678,7 @@
     if (!canvas) return;
     renderInvitation(canvas, state, 1, 0);
     $("preview-ratio-badge").textContent = `${state.ratio} • HD`;
-    const activePreset = TYPO_PRESETS[state.typoPreset] || TYPO_PRESETS["royal-gulf"];
+    const activePreset = TYPO_PRESETS[state.typoPreset] || TYPO_PRESETS["gulf-royal"];
     if ($("preview-style-badge")) $("preview-style-badge").textContent = activePreset.label;
     $("preview-frame-wrap").classList.toggle("wide-mode", state.ratio === "16:9");
     const tpl = getTemplate();
@@ -1529,7 +1810,7 @@
       const p = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))));
       return {
         occasion: p.o || "wedding", ratio: p.r || "9:16", templateId: p.t || "royal-night", font: p.f || "Aref Ruqaa", fontScale: p.fs || 100,
-        typoPreset: p.tp || "royal-gulf", textTone: p.tn || "auto", photoLayout: p.pl || "auto",
+        typoPreset: p.tp || "gulf-royal", textTone: p.tn || "auto", photoLayout: p.pl || "auto",
         header: p.h || "", subtitle: p.s || "", names: p.nm || "", message: p.m || "",
         date: p.d || "", time: p.tm || "", venue: p.v || "", host: p.hs || "", notes: p.nt || "",
         guestName: p.gn || "", mapUrl: p.mp || "", rsvpPhone: p.ph || "",
@@ -1783,9 +2064,9 @@
     $("input-venue").value = state.venue; $("input-host").value = state.host;
     $("input-notes").value = state.notes;
 
-    // Pick first template & best matching Designer Typography Preset for this category
-    const catPresetMap = { wedding: "royal-gulf", engagement: "editorial-mag", newborn: "baby-playful", graduation: "editorial-mag", eid: "royal-gulf" };
-    state.typoPreset = catPresetMap[state.occasion] || "royal-gulf";
+    // Pick first template & best matching Master Calligraphy Preset for this category
+    const catPresetMap = { wedding: "gulf-royal", engagement: "egypt-pearl", newborn: "baby-modern", graduation: "editorial-modern", eid: "diwani-classic" };
+    state.typoPreset = catPresetMap[state.occasion] || "gulf-royal";
     document.querySelectorAll("#typo-preset-grid .typo-preset-card").forEach((b) => b.classList.toggle("active", b.dataset.preset === state.typoPreset));
     const catTemplates = TEMPLATES.filter((t) => t.category === state.occasion);
     if (catTemplates.length && !catTemplates.some((t) => t.id === state.templateId)) {

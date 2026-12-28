@@ -454,8 +454,8 @@ body {
   gap: 9px;
 }
 
-@media (min-width: 560px) {
-  .typo-presets-grid { grid-template-columns: repeat(3, 1fr); }
+@media (min-width: 720px) {
+  .typo-presets-grid.typo-grid-8 { grid-template-columns: repeat(4, 1fr); }
 }
 
 .typo-preset-card {
