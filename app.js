@@ -675,7 +675,7 @@
     "egypt-pearl": {
       label: "زفاف اللؤلؤ",
       headerFont: "Aref Ruqaa", subFont: "IBM Plex Sans Arabic", nameFont: "Gulzar", bodyFont: "IBM Plex Sans Arabic",
-      nameWeight: 400, nameBoost: 1.16, kashida: 3, joiner: "   ❦   ", emboss: true,
+      nameWeight: 400, nameBoost: 1.16, kashida: 3, joiner: "   ♥   ", emboss: true,
       detailsMode: "pearl-3col", divider: "leaf-heart", ornament: "none",
       crownText: "دعوة زفاف", closingText: "وبحضوركم يتم لنا الفرح والسرور"
     },
@@ -1537,12 +1537,18 @@
 
     // ===== LAYOUT 5: EDITORIAL SIDE POLAROID + RIGHT TYPOGRAPHY COLUMN (Exact Match to Image 5 "عائشة"!) =====
     else if (activeLayout === "polaroid-collage" || activeLayout === "photo-arch-split") {
+      // Soft translucent editorial veil over busy floral edges so right-column text stays razor-sharp!
+      ctx.save();
+      ctx.fillStyle = tpl.light ? "rgba(252, 248, 242, 0.78)" : "rgba(8, 14, 32, 0.72)";
+      ctx.fillRect(0, 0, w, h);
+      ctx.restore();
+
       // Left tilted white Polaroid frame with shadow & washi tape
       const pw = w * 0.43, ph = pw * 1.22;
-      const px = w * 0.26, py = h * 0.36;
+      const px = w * 0.26, py = h * 0.40;
       ctx.save();
       ctx.translate(px, py);
-      ctx.rotate(-0.07);
+      ctx.rotate(-0.065);
       ctx.shadowColor = "rgba(0,0,0,0.26)";
       ctx.shadowBlur = 32 * s;
       ctx.fillStyle = "#FFFFFF";
@@ -1561,10 +1567,10 @@
 
       // Right full-height editorial typography column (honors ALL 8 presets!)
       if (data.occasion === "graduation") {
-        drawVectorIcon(ctx, "gradcap", w * 0.74, h * 0.10, 64 * s, foil);
+        drawVectorIcon(ctx, "gradcap", w * 0.74, h * 0.14, 64 * s, foil);
       }
       drawUnifiedTypographyBlock(ctx, {
-        cx: w * 0.74, startY: h * 0.17, maxW: w * 0.44, s: s * 0.84, isWide: false,
+        cx: w * 0.74, startY: h * 0.22, maxW: w * 0.44, s: s * 0.84, isWide: false,
         tpl, foil, data, textColor, subColor,
         compact: false, hideHeader: true, showOrnament: false
       });
@@ -1655,14 +1661,14 @@
       ctx.restore();
     }
 
-    // Watermark (Free version) or VIP Preview Ribbon
+    // Watermark (Free version) or VIP Preview Ribbon (cleanly below corner badges!)
     if (tpl.vip && !data.isVip) {
       ctx.save();
-      ctx.fillStyle = "rgba(7, 13, 31, 0.76)";
-      ctx.beginPath(); ctx.roundRect(w / 2 - 220 * s, 32 * s, 440 * s, 50 * s, 999); ctx.fill();
+      ctx.fillStyle = "rgba(7, 13, 31, 0.82)";
+      ctx.beginPath(); ctx.roundRect(w / 2 - 228 * s, 108 * s, 456 * s, 48 * s, 999); ctx.fill();
       ctx.fillStyle = "#F9E6A2";
-      ctx.font = `800 ${Math.round(24 * s)}px 'Tajawal', sans-serif`;
-      ctx.fillText("👑 معاينة قالب VIP — فعّل للتحميل بدون شعار", w / 2, 58 * s);
+      ctx.font = `800 ${Math.round(23 * s)}px 'Tajawal', sans-serif`;
+      ctx.fillText("معاينة قالب VIP — فعّل للتحميل بدون شعار", w / 2, 133 * s);
       ctx.restore();
     }
 
