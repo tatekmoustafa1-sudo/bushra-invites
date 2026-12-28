@@ -1203,7 +1203,22 @@
     ctx.restore();
   }
 
-  // Unified Preset-Aware Master Calligraphy Block (Full Generous Luxury Proportions — Zero Empty Voids!)
+  // Measure exact fitted font size + real pixel Ascent/Descent so Arabic ascenders/diacritics NEVER overlap!
+  function measureFittedMetrics(ctx, text, maxW, fontFamily, weight, idealPx, minPx = 18) {
+    let px = Math.round(idealPx);
+    ctx.font = `${weight} ${px}px '${fontFamily}', 'Tajawal', sans-serif`;
+    while (px > minPx && ctx.measureText(text).width > maxW) {
+      px -= 2;
+      ctx.font = `${weight} ${px}px '${fontFamily}', 'Tajawal', sans-serif`;
+    }
+    const m = ctx.measureText(text);
+    const tallScript = (fontFamily === "Gulzar" || fontFamily === "Vibes" || fontFamily === "Aref Ruqaa" || fontFamily === "Scheherazade New");
+    const ascent = Math.max(m.actualBoundingBoxAscent || 0, px * (tallScript ? 0.72 : 0.56));
+    const descent = Math.max(m.actualBoundingBoxDescent || 0, px * (tallScript ? 0.44 : 0.30));
+    return { px, ascent, descent };
+  }
+
+  // Unified Preset-Aware Master Calligraphy Block (Real Bounding-Box Spacing — Mathematically Zero Overlap!)
   function drawUnifiedTypographyBlock(ctx, opts) {
     const {
       cx, startY, maxW, s, isWide, tpl, foil, data, textColor, subColor,
@@ -1211,25 +1226,28 @@
     } = opts;
     const preset = TYPO_PRESETS[data.typoPreset] || TYPO_PRESETS["gulf-royal"];
     const fScale = (data.fontScale || 100) / 100;
-    const sp = compact ? 0.94 : 1.12;
+    const sp = compact ? 0.92 : 1.06;
 
     let y = startY;
     const blockTopY = y;
 
-    // 1. Calligraphic Crown Title ("دعوة زفاف" / "دعـوة" in embossed Aref Ruqaa — Matches Images 2, 3, 6, 7, 12!)
+    // 1. Calligraphic Crown Title ("دعوة زفاف" / "دعوة" in embossed Aref Ruqaa)
     if (preset.crownText) {
-      drawEmbossedCalligraphy(ctx, preset.crownText, cx, y, maxW * 0.78, "Aref Ruqaa", 700, (isWide ? 46 : 64) * s * fScale * sp, 26, foil, tpl.light, !tpl.light);
-      y += (isWide ? 46 : 66) * s * sp;
+      const cm = measureFittedMetrics(ctx, preset.crownText, maxW * 0.76, "Aref Ruqaa", 700, (isWide ? 44 : 58) * s * fScale * sp, 26);
+      drawEmbossedCalligraphy(ctx, preset.crownText, cx, y, maxW * 0.76, "Aref Ruqaa", 700, cm.px, 26, foil, tpl.light, !tpl.light);
+      y += cm.descent + 26 * s * sp;
       if (preset.ornament === "crown-title") {
-        drawDividerStyle(ctx, "baroque", cx, y - 16 * s * sp, maxW * 0.28, s * 0.85, foil);
+        drawDividerStyle(ctx, "baroque", cx, y, maxW * 0.28, s * 0.85, foil);
+        y += 44 * s * sp;
+      } else {
         y += 14 * s * sp;
       }
     }
 
     if (data.guestName) {
       ctx.fillStyle = foil;
-      drawFitText(ctx, `دعوة خاصة إلى: ${data.guestName}`, cx, y, maxW, preset.subFont, 700, 28 * s * fScale * sp, 16);
-      y += 50 * s * sp;
+      drawFitText(ctx, `دعوة خاصة إلى: ${data.guestName}`, cx, y, maxW, preset.subFont, 700, 27 * s * fScale * sp, 16);
+      y += 48 * s * sp;
     }
 
     if (!hideHeader && data.header) {
@@ -1237,58 +1255,65 @@
       const topNarrowW = maxW * 0.84;
       const hLines = wrapText(ctx, data.header, topNarrowW).slice(0, 2);
       hLines.forEach((ln) => {
-        drawFitText(ctx, ln, cx, y, topNarrowW, preset.headerFont, 700, (isWide ? 28 : 36) * s * fScale * sp, 16);
-        y += (isWide ? 38 : 48) * s * sp;
+        const hm = measureFittedMetrics(ctx, ln, topNarrowW, preset.headerFont, 700, (isWide ? 27 : 35) * s * fScale * sp, 16);
+        drawFitText(ctx, ln, cx, y, topNarrowW, preset.headerFont, 700, hm.px, 16);
+        y += hm.descent + 30 * s * sp;
       });
-      y += 12 * s * sp;
+      y += 10 * s * sp;
     }
 
     if (data.subtitle) {
       ctx.fillStyle = subColor;
-      drawFitText(ctx, data.subtitle, cx, y, maxW * 0.88, preset.subFont, 600, (isWide ? 25 : 31) * s * fScale * sp, 16);
-      y += (isWide ? 62 : 92) * s * sp;
+      const sm = measureFittedMetrics(ctx, data.subtitle, maxW * 0.88, preset.subFont, 600, (isWide ? 24 : 30) * s * fScale * sp, 16);
+      drawFitText(ctx, data.subtitle, cx, y, maxW * 0.88, preset.subFont, 600, sm.px, 16);
+      y += sm.descent + 22 * s * sp;
     }
 
-    // 2. Centerpiece Calligraphy Names (Auto-Kashida Elongation + 3D Embossed Metallic Foil!)
+    // 2. Centerpiece Calligraphy Names (Real Pixel Ascent/Descent — NEVER collides with subtitle or divider!)
     if (data.names) {
       const kashidaParts = data.names.split(/\s*&\s*/).map((part) =>
         preset.kashida ? applyArabicKashida(part.trim(), preset.kashida) : part.trim()
       );
       const prettyNames = kashidaParts.join(preset.joiner || "  &  ");
-      const idealNamePx = (isWide ? 74 : 112) * (preset.nameBoost || 1) * s * fScale * sp;
-      const lines = wrapText(ctx, prettyNames, maxW * 0.98).slice(0, 2);
+      const rawIdeal = (isWide ? 70 : 100) * (preset.nameBoost || 1) * s * fScale * sp;
+      const idealNamePx = Math.min(rawIdeal, (isWide ? 86 : 122) * s * fScale);
+      const lines = wrapText(ctx, prettyNames, maxW * 0.96).slice(0, 2);
       lines.forEach((ln) => {
+        const nm = measureFittedMetrics(ctx, ln, maxW * 0.96, preset.nameFont, preset.nameWeight || 400, idealNamePx, 36);
+        // Advance to clear the EXACT top ascender/hamza/dots of this calligraphy font!
+        y += nm.ascent + 16 * s * sp;
         if (preset.emboss) {
-          drawEmbossedCalligraphy(ctx, ln, cx, y, maxW * 0.98, preset.nameFont, preset.nameWeight || 400, idealNamePx, 38, foil, tpl.light, data.typoPreset === "cinematic-dotted");
+          drawEmbossedCalligraphy(ctx, ln, cx, y, maxW * 0.96, preset.nameFont, preset.nameWeight || 400, nm.px, 36, foil, tpl.light, data.typoPreset === "cinematic-dotted");
         } else {
           ctx.save();
           ctx.shadowColor = tpl.accentSoft; ctx.shadowBlur = 14 * s;
           ctx.fillStyle = foil;
-          drawFitText(ctx, ln, cx, y, maxW * 0.98, preset.nameFont, preset.nameWeight || 700, idealNamePx, 36);
+          drawFitText(ctx, ln, cx, y, maxW * 0.96, preset.nameFont, preset.nameWeight || 700, nm.px, 36);
           ctx.restore();
         }
-        y += (isWide ? 82 : 118) * s * sp;
+        // Advance past the EXACT bottom descender before the next line or divider!
+        y += nm.descent + 22 * s * sp;
       });
     }
 
-    // 3. Hand-Crafted Ornamental Bezier Divider
-    drawDividerStyle(ctx, preset.divider, cx, y - 16 * s * sp, maxW * 0.42, s, foil);
-    y += 38 * s * sp;
+    // 3. Hand-Crafted Ornamental Bezier Divider (Guaranteed clean gap below names!)
+    drawDividerStyle(ctx, preset.divider, cx, y, maxW * 0.42, s, foil);
+    y += 46 * s * sp;
 
     // 4. Poetic Invitation Message
     if (data.message) {
-      ctx.font = `500 ${Math.round((isWide ? 24 : 30) * s * fScale * sp)}px '${preset.bodyFont}', 'Tajawal', sans-serif`;
+      ctx.font = `500 ${Math.round((isWide ? 23 : 29) * s * fScale * sp)}px '${preset.bodyFont}', 'Tajawal', sans-serif`;
       ctx.fillStyle = textColor;
       wrapText(ctx, data.message, maxW * 0.94).slice(0, compact ? 2 : 3).forEach((ln) => {
         ctx.fillText(ln, cx, y, maxW * 0.94);
-        y += (isWide ? 36 : 48) * s * sp;
+        y += (isWide ? 36 : 46) * s * sp;
       });
-      y += (isWide ? 34 : 54) * s * sp;
+      y += (isWide ? 34 : 52) * s * sp;
     }
 
     // 5. Reference-Matched Designer Details Block
     y += drawDesignerDetails(ctx, preset.detailsMode, cx, y, maxW, s * sp, tpl, foil, data, textColor, subColor, preset.bodyFont);
-    y += 26 * s * sp;
+    y += 28 * s * sp;
 
     // 6. Host / Notes
     if (data.host && !compact) {
@@ -1302,10 +1327,10 @@
       y += 38 * s * sp;
     }
 
-    // 7. Sweeping Calligraphic Closing Footer ("وبحضوركم يتم لنا الفرح والسرور" — Matches Images 2, 3, 6, 7, 12!)
+    // 7. Sweeping Calligraphic Closing Footer
     if (preset.closingText && !compact) {
-      y += 10 * s * sp;
-      drawEmbossedCalligraphy(ctx, preset.closingText, cx, y, maxW * 0.88, "Aref Ruqaa", 700, 36 * s * fScale * sp, 20, foil, tpl.light, false);
+      y += 12 * s * sp;
+      drawEmbossedCalligraphy(ctx, preset.closingText, cx, y, maxW * 0.88, "Aref Ruqaa", 700, 35 * s * fScale * sp, 20, foil, tpl.light, false);
       y += 34 * s * sp;
     }
 
