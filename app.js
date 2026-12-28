@@ -599,7 +599,7 @@
     }).join(" ");
   }
 
-  // 3D Embossed Metallic Gold Foil Calligraphy Renderer (Matches Luxury Gulf & Pearl Embossed Cards!)
+  // 3D Embossed Metallic Gold Foil Calligraphy Renderer (100% Seamless — ZERO strokeText glyph seams!)
   function drawEmbossedCalligraphy(ctx, text, x, y, maxW, fontFamily, weight, idealPx, minPx, foilGrad, isLight, dramaticGlow = false) {
     if (!text) return;
     let px = Math.round(idealPx);
@@ -609,20 +609,16 @@
       ctx.font = `${weight} ${px}px '${fontFamily}', 'Tajawal', sans-serif`;
     }
     ctx.save();
-    // 1. Soft tactile drop shadow (3D relief off paper)
-    ctx.shadowColor = isLight ? "rgba(65, 42, 12, 0.28)" : (dramaticGlow ? "rgba(232, 199, 110, 0.42)" : "rgba(0, 0, 0, 0.65)");
-    ctx.shadowBlur = dramaticGlow ? 24 : 12;
+    // 1. Subtle metallic top bevel highlight (pure fillText — seamlessly fuses connected Arabic glyphs!)
+    ctx.fillStyle = isLight ? "rgba(255, 252, 240, 0.72)" : "rgba(255, 246, 205, 0.28)";
+    ctx.fillText(text, x, y - Math.max(1.2, px * 0.018), maxW);
+    // 2. Main metallic foil fill with tactile 3D relief shadow
+    ctx.shadowColor = isLight ? "rgba(65, 42, 12, 0.24)" : (dramaticGlow ? "rgba(232, 199, 110, 0.44)" : "rgba(0, 0, 0, 0.62)");
+    ctx.shadowBlur = dramaticGlow ? 22 : 10;
     ctx.shadowOffsetX = 0;
-    ctx.shadowOffsetY = isLight ? 4 : 5;
+    ctx.shadowOffsetY = isLight ? 3.5 : 4.5;
     ctx.fillStyle = foilGrad;
     ctx.fillText(text, x, y, maxW);
-    // 2. Crisp metallic bevel highlight rim
-    ctx.shadowColor = "transparent";
-    ctx.shadowBlur = 0;
-    ctx.shadowOffsetY = 0;
-    ctx.lineWidth = Math.max(0.8, px * 0.014);
-    ctx.strokeStyle = isLight ? "rgba(255, 250, 232, 0.62)" : "rgba(255, 246, 205, 0.36)";
-    ctx.strokeText(text, x, y - 0.8, maxW);
     ctx.restore();
   }
 
@@ -663,61 +659,61 @@
     );
   }
 
-  // 8 Master Arabic Designer Typography & Layout Presets (Modeled 1-to-1 on the 14 Luxury Reference Designs!)
+  // 8 Master Arabic Designer Typography & Layout Presets (Seamless Arabic Ligatures + Flat-Baseline Kashida Only!)
   const TYPO_PRESETS = {
     "gulf-royal": {
       label: "فخامة الخليج",
       headerFont: "Amiri", subFont: "IBM Plex Sans Arabic", nameFont: "Gulzar", bodyFont: "IBM Plex Sans Arabic",
-      nameWeight: 400, nameBoost: 1.18, kashida: 2, joiner: "  و  ", emboss: true,
+      nameWeight: 400, nameBoost: 1.24, kashida: 0, joiner: "  و  ", emboss: true,
       detailsMode: "khaleeji-badges", divider: "baroque", ornament: "crown-title",
-      crownText: "دعـوة", closingText: "وبحضوركم يتم لنا الفرح والسرور"
+      crownText: "دعوة", closingText: "وبحضوركم يتم لنا الفرح والسرور"
     },
     "egypt-pearl": {
       label: "زفاف اللؤلؤ",
       headerFont: "Aref Ruqaa", subFont: "IBM Plex Sans Arabic", nameFont: "Gulzar", bodyFont: "IBM Plex Sans Arabic",
-      nameWeight: 400, nameBoost: 1.16, kashida: 3, joiner: "   ♥   ", emboss: true,
+      nameWeight: 400, nameBoost: 1.22, kashida: 0, joiner: "   ♥   ", emboss: true,
       detailsMode: "pearl-3col", divider: "leaf-heart", ornament: "none",
       crownText: "دعوة زفاف", closingText: "وبحضوركم يتم لنا الفرح والسرور"
     },
     "diwani-classic": {
       label: "الديواني الكلاسيكي",
       headerFont: "Aref Ruqaa", subFont: "Scheherazade New", nameFont: "Vibes", bodyFont: "Tajawal",
-      nameWeight: 400, nameBoost: 1.24, kashida: 2, joiner: "  و  ", emboss: true,
+      nameWeight: 400, nameBoost: 1.26, kashida: 0, joiner: "  و  ", emboss: true,
       detailsMode: "diwani-box", divider: "baroque", ornament: "none",
       crownText: "دعوة زفاف", closingText: "دامت دياركم عامرة بالأفراح والمسرات"
     },
     "editorial-modern": {
       label: "التحريري العصري",
       headerFont: "El Messiri", subFont: "IBM Plex Sans Arabic", nameFont: "El Messiri", bodyFont: "IBM Plex Sans Arabic",
-      nameWeight: 700, nameBoost: 1.06, kashida: 1, joiner: "  ♡  ", emboss: false,
+      nameWeight: 700, nameBoost: 1.08, kashida: 0, joiner: "  ♡  ", emboss: false,
       detailsMode: "editorial-hearts", divider: "heart", ornament: "none",
       crownText: "", closingText: ""
     },
     "minimal-arch": {
       label: "المينيمال المعماري",
       headerFont: "Reem Kufi", subFont: "Readex Pro", nameFont: "Readex Pro", bodyFont: "IBM Plex Sans Arabic",
-      nameWeight: 700, nameBoost: 1.04, kashida: 3, joiner: "  &  ", emboss: false,
+      nameWeight: 700, nameBoost: 1.04, kashida: 2, joiner: "  &  ", emboss: false,
       detailsMode: "flanked-bars", divider: "double-bar", ornament: "arch-bars",
       crownText: "", closingText: ""
     },
     "cinematic-dotted": {
       label: "السينمائي المنقّط",
       headerFont: "Aref Ruqaa", subFont: "Cairo", nameFont: "Rakkas", bodyFont: "Cairo",
-      nameWeight: 400, nameBoost: 1.18, kashida: 0, joiner: "  &  ", emboss: true,
+      nameWeight: 400, nameBoost: 1.20, kashida: 0, joiner: "  &  ", emboss: true,
       detailsMode: "dotted-cinematic", divider: "dotted", ornament: "dashed-frame",
-      crownText: "دعـوة", closingText: "وبحضوركم يتم لنا الفرح والسرور"
+      crownText: "دعوة", closingText: "وبحضوركم يتم لنا الفرح والسرور"
     },
     "baby-modern": {
       label: "بشارة المواليد",
       headerFont: "IBM Plex Sans Arabic", subFont: "Marhey", nameFont: "Marhey", bodyFont: "IBM Plex Sans Arabic",
-      nameWeight: 700, nameBoost: 1.22, kashida: 3, joiner: "  ✦  ", emboss: false,
+      nameWeight: 700, nameBoost: 1.22, kashida: 2, joiner: "  ✦  ", emboss: false,
       detailsMode: "baby-clean", divider: "wavy", ornament: "none",
       crownText: "", closingText: ""
     },
     "ornate-corners": {
       label: "الفندقي بالزوايا",
       headerFont: "Aref Ruqaa", subFont: "Scheherazade New", nameFont: "Scheherazade New", bodyFont: "Amiri",
-      nameWeight: 700, nameBoost: 1.16, kashida: 1, joiner: "  و  ", emboss: true,
+      nameWeight: 700, nameBoost: 1.18, kashida: 0, joiner: "  و  ", emboss: true,
       detailsMode: "capsule", divider: "baroque", ornament: "corners",
       crownText: "", closingText: "مع أطيب التحيات وأرق الأمنيات"
     }
@@ -877,23 +873,23 @@
     ctx.strokeStyle = foil;
     ctx.fillStyle = foil;
     if (ornament === "corners") {
-      const x1 = cx - boxW / 2 - 22 * s, x2 = cx + boxW / 2 + 22 * s;
-      const y1 = topY - 46 * s, y2 = topY + boxH + 22 * s;
-      const len = 54 * s;
-      ctx.lineWidth = 2.8 * s;
+      const x1 = cx - boxW / 2 + 4 * s, x2 = cx + boxW / 2 - 4 * s;
+      const y1 = topY - 24 * s, y2 = topY + boxH + 10 * s;
+      const len = 44 * s;
+      ctx.lineWidth = 2.4 * s;
       [[x1, y1, 1, 1], [x2, y1, -1, 1], [x1, y2, 1, -1], [x2, y2, -1, -1]].forEach(([x, y, dx, dy]) => {
         ctx.beginPath();
         ctx.moveTo(x, y + dy * len); ctx.lineTo(x, y); ctx.lineTo(x + dx * len, y);
         ctx.stroke();
-        ctx.lineWidth = 1.2 * s;
+        ctx.lineWidth = 1.1 * s;
         ctx.beginPath();
-        ctx.moveTo(x + dx * 10 * s, y + dy * (len - 12 * s));
-        ctx.lineTo(x + dx * 10 * s, y + dy * 10 * s);
-        ctx.lineTo(x + dx * (len - 12 * s), y + dy * 10 * s);
+        ctx.moveTo(x + dx * 9 * s, y + dy * (len - 10 * s));
+        ctx.lineTo(x + dx * 9 * s, y + dy * 9 * s);
+        ctx.lineTo(x + dx * (len - 10 * s), y + dy * 9 * s);
         ctx.stroke();
-        ctx.lineWidth = 2.8 * s;
+        ctx.lineWidth = 2.4 * s;
         ctx.beginPath();
-        ctx.arc(x + dx * 20 * s, y + dy * 20 * s, 3.6 * s, 0, Math.PI * 2);
+        ctx.arc(x + dx * 18 * s, y + dy * 18 * s, 3.2 * s, 0, Math.PI * 2);
         ctx.fill();
       });
     } else if (ornament === "dashed-frame") {
@@ -1598,11 +1594,11 @@
       }
       ctx.restore();
 
-      const topTag = data.occasion === "newborn" ? "نوّرت الدنيـا" : (data.subtitle || "دعوة خاصة");
+      const topTag = data.occasion === "newborn" ? "نوّرت الدنيا" : (data.subtitle || "دعوة خاصة");
       drawEmbossedCalligraphy(ctx, topTag, cx, isMagnoliaArt ? h * 0.14 : cy - r - 56 * s, w * 0.76, "Aref Ruqaa", 700, (isMagnoliaArt ? 76 : 58) * s, 26, foil, tpl.light, false);
 
       if (isMagnoliaArt) {
-        const subLine = data.occasion === "newborn" ? `بقدوم ${applyArabicKashida(data.names, 2)}` : applyArabicKashida(data.names, 2);
+        const subLine = data.occasion === "newborn" ? `بقدوم ${data.names}` : data.names;
         drawEmbossedCalligraphy(ctx, subLine, cx, h * 0.81, w * 0.82, "Gulzar", 400, 74 * s, 30, foil, tpl.light, false);
         ctx.fillStyle = textColor;
         drawFitText(ctx, data.message || "", cx, h * 0.88, w * 0.80, "IBM Plex Sans Arabic", 600, 26 * s, 15);
