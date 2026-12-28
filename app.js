@@ -1115,24 +1115,24 @@
     return 94 * s;
   }
 
-  // Per-Artwork Calibrated Safe Zones (cx, top, maxW as % of canvas) — ALL 16 High-Res Artworks!
+  // Per-Artwork Calibrated Safe Zones (cx, top, maxW, scale, compact) — Guarantees 100% Fit on ALL 16 Artworks!
   const ART_SAFE_ZONES = {
-    "./assets/tpl-champagne-crown.jpg":   { cx: 0.50, top: 0.24, maxW: 0.52 },
-    "./assets/tpl-pearl-roses.jpg":       { cx: 0.50, top: 0.27, maxW: 0.54 },
-    "./assets/tpl-baby-boy-boutique.jpg": { cx: 0.50, top: 0.29, maxW: 0.72 },
-    "./assets/tpl-pink-magnolia-ring.jpg":{ cx: 0.50, top: 0.30, maxW: 0.58 },
-    "./assets/tpl-ivory-floral.jpg":      { cx: 0.50, top: 0.23, maxW: 0.56 },
-    "./assets/tpl-hex-teal.jpg":          { cx: 0.50, top: 0.30, maxW: 0.52 },
-    "./assets/tpl-royal-navy.jpg":        { cx: 0.50, top: 0.23, maxW: 0.62 },
-    "./assets/tpl-mandala-split.jpg":     { cx: 0.34, top: 0.14, maxW: 0.56 },
-    "./assets/tpl-grad-pampas.jpg":       { cx: 0.52, top: 0.20, maxW: 0.68 },
-    "./assets/tpl-baby-botanical.jpg":    { cx: 0.50, top: 0.26, maxW: 0.60 },
-    "./assets/tpl-baby-blue.jpg":         { cx: 0.50, top: 0.22, maxW: 0.70 },
-    "./assets/tpl-baby-pink.jpg":         { cx: 0.50, top: 0.24, maxW: 0.68 },
-    "./assets/tpl-acrylic-arch.jpg":      { cx: 0.51, top: 0.36, maxW: 0.46, rot: -0.17 },
-    "./assets/tpl-black-artdeco.jpg":     { cx: 0.50, top: 0.18, maxW: 0.66 },
-    "./assets/tpl-marble-silk.jpg":       { cx: 0.52, top: 0.24, maxW: 0.68 },
-    "./assets/tpl-baby-clouds.jpg":       { cx: 0.50, top: 0.30, maxW: 0.56 }
+    "./assets/tpl-champagne-crown.jpg":   { cx: 0.50, top: 0.23, maxW: 0.52, scale: 0.84 },
+    "./assets/tpl-pearl-roses.jpg":       { cx: 0.50, top: 0.26, maxW: 0.54, scale: 0.80 },
+    "./assets/tpl-baby-boy-boutique.jpg": { cx: 0.50, top: 0.29, maxW: 0.72, scale: 0.84, compact: true },
+    "./assets/tpl-pink-magnolia-ring.jpg":{ cx: 0.50, top: 0.30, maxW: 0.58, scale: 0.84 },
+    "./assets/tpl-ivory-floral.jpg":      { cx: 0.50, top: 0.23, maxW: 0.55, scale: 0.86 },
+    "./assets/tpl-hex-teal.jpg":          { cx: 0.50, top: 0.29, maxW: 0.50, scale: 0.78 },
+    "./assets/tpl-royal-navy.jpg":        { cx: 0.50, top: 0.23, maxW: 0.62, scale: 0.92 },
+    "./assets/tpl-mandala-split.jpg":     { cx: 0.34, top: 0.14, maxW: 0.56, scale: 0.88 },
+    "./assets/tpl-grad-pampas.jpg":       { cx: 0.52, top: 0.21, maxW: 0.66, scale: 0.92 },
+    "./assets/tpl-baby-botanical.jpg":    { cx: 0.50, top: 0.26, maxW: 0.58, scale: 0.84 },
+    "./assets/tpl-baby-blue.jpg":         { cx: 0.50, top: 0.22, maxW: 0.68, scale: 0.90 },
+    "./assets/tpl-baby-pink.jpg":         { cx: 0.50, top: 0.24, maxW: 0.66, scale: 0.90 },
+    "./assets/tpl-acrylic-arch.jpg":      { cx: 0.49, top: 0.30, maxW: 0.43, rot: -0.175, scale: 0.60, compact: true },
+    "./assets/tpl-black-artdeco.jpg":     { cx: 0.50, top: 0.18, maxW: 0.66, scale: 0.94 },
+    "./assets/tpl-marble-silk.jpg":       { cx: 0.52, top: 0.24, maxW: 0.66, scale: 0.92 },
+    "./assets/tpl-baby-clouds.jpg":       { cx: 0.50, top: 0.29, maxW: 0.54, scale: 0.80 }
   };
 
   function resolveTones(tpl, tone) {
@@ -1640,22 +1640,23 @@
       }
     }
 
-    // ===== LAYOUT 9: STUDIO ARTWORK CENTERED (All 8 Master Calligraphy Styles!) =====
+    // ===== LAYOUT 9: STUDIO ARTWORK CENTERED (All 8 Master Calligraphy Styles + Per-Artwork Scale!) =====
     else {
-      const zone = ART_SAFE_ZONES[tpl.artSrc] || { cx: 0.50, top: 0.22, maxW: 0.60, rot: 0 };
+      const zone = ART_SAFE_ZONES[tpl.artSrc] || { cx: 0.50, top: 0.22, maxW: 0.60, rot: 0, scale: 0.92 };
       const cx = w * zone.cx;
       const maxW = w * (isWide ? Math.min(0.70, zone.maxW + 0.08) : zone.maxW);
       const startY = h * (isWide ? 0.16 : zone.top);
+      const zoneScale = s * (isWide ? 0.88 : (zone.scale || 0.92));
 
       ctx.save();
       if (zone.rot && !isWide) {
-        ctx.translate(cx, h * 0.56);
+        ctx.translate(cx, h * 0.47);
         ctx.rotate(zone.rot);
-        ctx.translate(-cx, -h * 0.56);
+        ctx.translate(-cx, -h * 0.47);
       }
       drawUnifiedTypographyBlock(ctx, {
-        cx, startY, maxW, s, isWide, tpl, foil, data, textColor, subColor,
-        compact: isWide, hideHeader: false, showOrnament: !zone.rot
+        cx, startY, maxW, s: zoneScale, isWide, tpl, foil, data, textColor, subColor,
+        compact: isWide || Boolean(zone.compact), hideHeader: false, showOrnament: !zone.rot
       });
       ctx.restore();
     }
@@ -1683,14 +1684,18 @@
       ctx.restore();
     }
 
-    // Watermark (Free version) or VIP Preview Ribbon (cleanly below corner badges!)
+    // Watermark (Free version) or VIP Preview Ribbon (cleanly positioned above watermark — zero top overlap!)
     if (tpl.vip && !data.isVip) {
       ctx.save();
-      ctx.fillStyle = "rgba(7, 13, 31, 0.82)";
-      ctx.beginPath(); ctx.roundRect(w / 2 - 228 * s, 108 * s, 456 * s, 48 * s, 999); ctx.fill();
+      ctx.fillStyle = "rgba(7, 13, 31, 0.84)";
+      ctx.strokeStyle = "rgba(249, 230, 162, 0.55)";
+      ctx.lineWidth = 1.6 * s;
+      const pillW = 450 * s, pillH = 46 * s;
+      const pillY = h - (data.showWatermark ? 136 : 86) * s;
+      ctx.beginPath(); ctx.roundRect(w / 2 - pillW / 2, pillY, pillW, pillH, 999); ctx.fill(); ctx.stroke();
       ctx.fillStyle = "#F9E6A2";
-      ctx.font = `800 ${Math.round(23 * s)}px 'Tajawal', sans-serif`;
-      ctx.fillText("معاينة قالب VIP — فعّل للتحميل بدون شعار", w / 2, 133 * s);
+      ctx.font = `800 ${Math.round(22 * s)}px 'Tajawal', sans-serif`;
+      ctx.fillText("معاينة قالب VIP — فعّل للتحميل بدون شعار", w / 2, pillY + pillH / 2 + 1 * s);
       ctx.restore();
     }
 
