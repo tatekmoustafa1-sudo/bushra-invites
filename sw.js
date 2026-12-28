@@ -1,5 +1,5 @@
-// Bushra PWA Service Worker — Network-First (Always Fresh + Enables Add-to-Home-Screen)
-const CACHE_NAME = "bushra-pwa-v6";
+// Bushra PWA Service Worker — Same-Origin Only (Never intercepts Google Fonts / QR / External APIs!)
+const CACHE_NAME = "bushra-pwa-v7";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
@@ -16,6 +16,8 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
   event.respondWith(
     fetch(event.request).catch(() => caches.match(event.request))
   );

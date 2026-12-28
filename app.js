@@ -958,96 +958,101 @@
   function drawUnifiedTypographyBlock(ctx, opts) {
     const {
       cx, startY, maxW, s, isWide, tpl, foil, data, textColor, subColor,
-      compact = false, hideHeader = false, showOrnament = true, maxBoxH = 740
+      compact = false, hideHeader = false, showOrnament = true
     } = opts;
     const preset = TYPO_PRESETS[data.typoPreset] || TYPO_PRESETS["royal-gulf"];
     const fScale = (data.fontScale || 100) / 100;
-    const sp = compact ? 0.80 : 1.0;
-
-    if (showOrnament) {
-      drawPresetFrameOrnament(ctx, preset.ornament, cx, startY, maxW, maxBoxH * s * sp, s, foil, tpl.light);
-    }
+    const sp = compact ? 0.92 : 1.08;
 
     let y = startY;
+    const blockTopY = y;
 
     // Top Crown / Ribbon Badge (Distinct per style!)
     if (preset.crownText) {
       ctx.save();
       if (preset.ornament === "ribbon-top" || preset.ornament === "badge-crown") {
-        const bw = Math.min(maxW * 0.62, 270 * s), bh = 44 * s * sp;
-        ctx.fillStyle = tpl.light ? "rgba(158, 114, 34, 0.12)" : "rgba(232, 200, 114, 0.16)";
-        ctx.strokeStyle = foil; ctx.lineWidth = 1.6 * s;
-        ctx.beginPath(); ctx.roundRect(cx - bw / 2, y - bh / 2 - 12 * s, bw, bh, 999); ctx.fill(); ctx.stroke();
+        const bw = Math.min(maxW * 0.66, 290 * s), bh = 48 * s * sp;
+        ctx.fillStyle = tpl.light ? "rgba(158, 114, 34, 0.13)" : "rgba(232, 200, 114, 0.16)";
+        ctx.strokeStyle = foil; ctx.lineWidth = 1.8 * s;
+        ctx.beginPath(); ctx.roundRect(cx - bw / 2, y - bh / 2 - 10 * s, bw, bh, 999); ctx.fill(); ctx.stroke();
         ctx.fillStyle = foil;
-        drawFitText(ctx, preset.crownText, cx, y - 11 * s, bw - 20 * s, preset.headerFont, 700, 28 * s * fScale * sp, 16);
-        y += 42 * s * sp;
+        drawFitText(ctx, preset.crownText, cx, y - 9 * s, bw - 22 * s, preset.headerFont, 700, 30 * s * fScale * sp, 16);
+        y += 50 * s * sp;
       } else {
         ctx.fillStyle = foil;
-        drawFitText(ctx, preset.crownText, cx, y - 14 * s, maxW * 0.7, preset.headerFont, 700, 32 * s * fScale * sp, 16);
-        y += 34 * s * sp;
+        drawFitText(ctx, preset.crownText, cx, y - 10 * s, maxW * 0.75, preset.headerFont, 700, 34 * s * fScale * sp, 16);
+        y += 42 * s * sp;
       }
       ctx.restore();
     }
 
     if (data.guestName) {
       ctx.fillStyle = foil;
-      drawFitText(ctx, `دعوة خاصة إلى: ${data.guestName}`, cx, y, maxW, preset.subFont, 700, 24 * s * fScale * sp, 14);
-      y += 42 * s * sp;
+      drawFitText(ctx, `دعوة خاصة إلى: ${data.guestName}`, cx, y, maxW, preset.subFont, 700, 26 * s * fScale * sp, 15);
+      y += 48 * s * sp;
     }
 
     if (!hideHeader && data.header) {
       ctx.fillStyle = foil;
       const hLines = wrapText(ctx, data.header, maxW).slice(0, 2);
       hLines.forEach((ln) => {
-        drawFitText(ctx, ln, cx, y, maxW, preset.headerFont, 700, (isWide ? 27 : 33) * s * fScale * sp, 15);
-        y += (isWide ? 34 : 42) * s * sp;
+        drawFitText(ctx, ln, cx, y, maxW, preset.headerFont, 700, (isWide ? 30 : 38) * s * fScale * sp, 16);
+        y += (isWide ? 38 : 48) * s * sp;
       });
-      y += 6 * s * sp;
+      y += 10 * s * sp;
     }
 
     if (data.subtitle) {
       ctx.fillStyle = subColor;
-      drawFitText(ctx, data.subtitle, cx, y, maxW, preset.subFont, 600, (isWide ? 24 : 28) * s * fScale * sp, 14);
-      y += (isWide ? 50 : 72) * s * sp;
+      drawFitText(ctx, data.subtitle, cx, y, maxW, preset.subFont, 600, (isWide ? 26 : 32) * s * fScale * sp, 16);
+      y += (isWide ? 56 : 84) * s * sp;
     }
 
     if (data.names) {
       ctx.save();
       ctx.shadowColor = data.typoPreset === "cinematic-bold" ? "rgba(0,0,0,0.65)" : tpl.accentSoft;
-      ctx.shadowBlur = (data.typoPreset === "cinematic-bold" ? 26 : 16) * s;
+      ctx.shadowBlur = (data.typoPreset === "cinematic-bold" ? 26 : 18) * s;
       ctx.fillStyle = foil;
       const prettyNames = data.names.replace(/\s*&\s*/g, preset.joiner || " & ");
-      const idealNamePx = (isWide ? 62 : 84) * (preset.nameBoost || 1) * s * fScale * sp;
+      const idealNamePx = (isWide ? 68 : 96) * (preset.nameBoost || 1) * s * fScale * sp;
       wrapText(ctx, prettyNames, maxW * 0.96).slice(0, 2).forEach((ln) => {
-        drawFitText(ctx, ln, cx, y, maxW * 0.96, preset.nameFont, preset.nameWeight || 700, idealNamePx, 30);
-        y += (isWide ? 66 : 88) * s * sp;
+        drawFitText(ctx, ln, cx, y, maxW * 0.96, preset.nameFont, preset.nameWeight || 700, idealNamePx, 34);
+        y += (isWide ? 74 : 102) * s * sp;
       });
       ctx.restore();
     }
 
-    drawDividerStyle(ctx, preset.divider, cx, y - 16 * s * sp, maxW * 0.38, s, foil);
-    y += 22 * s * sp;
+    drawDividerStyle(ctx, preset.divider, cx, y - 14 * s * sp, maxW * 0.40, s, foil);
+    y += 30 * s * sp;
 
     if (data.message) {
-      ctx.font = `500 ${Math.round((isWide ? 21 : 25) * s * fScale * sp)}px '${preset.bodyFont}', 'Tajawal', sans-serif`;
+      ctx.font = `500 ${Math.round((isWide ? 23 : 29) * s * fScale * sp)}px '${preset.bodyFont}', 'Tajawal', sans-serif`;
       ctx.fillStyle = textColor;
       wrapText(ctx, data.message, maxW).slice(0, compact ? 2 : 3).forEach((ln) => {
         ctx.fillText(ln, cx, y, maxW);
-        y += (isWide ? 30 : 38) * s * sp;
+        y += (isWide ? 34 : 44) * s * sp;
       });
-      y += (isWide ? 24 : 38) * s * sp;
+      y += (isWide ? 32 : 48) * s * sp;
     }
 
     y += drawDesignerDetails(ctx, preset.detailsMode, cx, y, maxW, s * sp, tpl, foil, data, textColor, subColor, preset.bodyFont);
+    y += 14 * s * sp;
 
     if (data.host && !compact) {
       ctx.fillStyle = subColor;
-      drawFitText(ctx, data.host, cx, y, maxW, preset.subFont, 600, 22 * s * fScale, 14);
-      y += 32 * s;
+      drawFitText(ctx, data.host, cx, y, maxW, preset.subFont, 600, 24 * s * fScale * sp, 15);
+      y += 36 * s * sp;
     }
     if (data.notes) {
       ctx.fillStyle = foil;
-      drawFitText(ctx, data.notes, cx, y, maxW, preset.bodyFont, 600, 19 * s * fScale, 13);
+      drawFitText(ctx, data.notes, cx, y, maxW, preset.bodyFont, 600, 21 * s * fScale * sp, 14);
+      y += 28 * s * sp;
+    }
+
+    // Draw Frame Ornament tightly fitted to the ACTUAL rendered text height (zero awkward gap!)
+    if (showOrnament) {
+      const actualBoxH = Math.max(260 * s, y - blockTopY + 18 * s);
+      drawPresetFrameOrnament(ctx, preset.ornament, cx, blockTopY, maxW, actualBoxH, s, foil, tpl.light);
     }
   }
 
@@ -2124,7 +2129,7 @@
   // ---------- Smart PWA Install Prompt (Android Chrome + iOS Safari) ----------
   function setupPwaInstall() {
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
+      navigator.serviceWorker.register("./sw.js?v=7").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
     }
 
     const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
