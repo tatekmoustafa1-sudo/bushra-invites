@@ -19,9 +19,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&family=El+Messiri:wght@500;700&family=Lalezar&family=Marhey:wght@500;700&family=Rakkas&family=Reem+Kufi:wght@500;700&family=Scheherazade+New:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./styles.css?v=7" />
+  <link rel="stylesheet" href="./styles.css?v=8" />
 </head>
 <body>
   <div class="bg-pattern" aria-hidden="true"></div>
@@ -98,6 +98,10 @@
           </label>
           <button id="clear-subject-btn" class="icon-btn hidden" type="button" title="إزالة الصورة">✕</button>
         </div>
+        <div id="photo-adjust-bar" class="photo-adjust-bar hidden">
+          <label class="mini-slider"><span>تكبير</span><input id="input-photo-zoom" type="range" min="100" max="170" value="100" /></label>
+          <label class="mini-slider"><span>أعلى/أسفل</span><input id="input-photo-y" type="range" min="-35" max="35" value="0" /></label>
+        </div>
 
         <div class="quick-export-row">
           <button id="quick-rsvp-btn" class="secondary-pill pill-glow" type="button">
@@ -116,7 +120,7 @@
         <nav class="studio-tabs" id="studio-tabs" role="tablist">
           <button class="studio-tab active" data-tab="tab-templates" type="button">🎨 القوالب (مجاني + VIP)</button>
           <button class="studio-tab" data-tab="tab-content" type="button">✍️ النصوص والبيانات</button>
-          <button class="studio-tab" data-tab="tab-guests" type="button">👤 الضيوف والـ QR</button>
+          <button class="studio-tab" data-tab="tab-guests" type="button">🎙️ الصوت والضيوف</button>
         </nav>
 
         <!-- ===== TAB 1: CATEGORY TEMPLATE GALLERY (FREE + VIP) ===== -->
@@ -161,13 +165,23 @@
             </div>
 
             <div class="sub-section">
-              <span class="sub-label">خط الدعوة</span>
+              <span class="sub-label">خط الدعوة (10 خطوط عربية فنية ومزخرفة)</span>
               <div class="pill-row" id="font-grid">
                 <button class="mini-pill active" data-font="Amiri" type="button">أميري ملكي</button>
-                <button class="mini-pill" data-font="Aref Ruqaa" type="button">رقعة</button>
-                <button class="mini-pill" data-font="Reem Kufi" type="button">كوفي</button>
+                <button class="mini-pill" data-font="Aref Ruqaa" type="button">رقعة فني</button>
+                <button class="mini-pill" data-font="Rakkas" type="button">رقّاص مزخرف</button>
+                <button class="mini-pill" data-font="Scheherazade New" type="button">شهرزاد كلاسيك</button>
+                <button class="mini-pill" data-font="Reem Kufi" type="button">كوفي هندسي</button>
+                <button class="mini-pill" data-font="El Messiri" type="button">المسيري عصري</button>
+                <button class="mini-pill" data-font="Marhey" type="button">مرحي للمواليد</button>
+                <button class="mini-pill" data-font="Lalezar" type="button">عريض بارز</button>
                 <button class="mini-pill" data-font="Cairo" type="button">القاهرة</button>
                 <button class="mini-pill" data-font="Tajawal" type="button">تجوال</button>
+              </div>
+              <div class="slider-row" style="margin-top:10px;">
+                <span>حجم الخط</span>
+                <input id="input-font-scale" type="range" min="80" max="115" value="100" />
+                <strong id="font-scale-val">100%</strong>
               </div>
             </div>
 
@@ -257,8 +271,30 @@
           </div>
         </div>
 
-        <!-- ===== TAB 3: GUEST PERSONALIZATION, QR & BULK WHATSAPP ===== -->
+        <!-- ===== TAB 3: VOICE INVITATION, GUEST PERSONALIZATION & QR ===== -->
         <div id="tab-guests" class="tab-panel">
+          <!-- Exclusive Feature: Voice Message Inside Wax-Seal Envelope! -->
+          <div class="card voice-card">
+            <div class="card-header">
+              <h2>🎙️ رسالة صوتية بصوتك داخل الدعوة</h2>
+              <span class="pro-pill">حصري في بُشرى</span>
+            </div>
+            <p class="modal-desc">
+              سجّل دعوة بصوتك (حتى 20 ثانية) أو ارفع ريكورد واتساب — وأول ما ضيفك يفتح المظروف الملكي هيسمع صوتك مباشرة!
+            </p>
+            <div class="voice-controls-row">
+              <button id="voice-rec-btn" class="btn-secondary-gold" type="button">🎙️ سجّل بصوتك الآن</button>
+              <label class="upload-box-sm" for="voice-file-input" style="text-align:center;">
+                <span>📁 ارفع ملف صوتي</span>
+                <input id="voice-file-input" type="file" accept="audio/*" hidden />
+              </label>
+            </div>
+            <div id="voice-preview-box" class="voice-preview-box hidden">
+              <audio id="voice-preview-audio" controls></audio>
+              <button id="voice-clear-btn" class="icon-btn" type="button" title="حذف الصوت">✕</button>
+            </div>
+          </div>
+
           <div class="card">
             <div class="card-header">
               <h2>تخصيص باسم الضيف + باركود QR</h2>
@@ -339,6 +375,13 @@
       <div class="rsvp-canvas-wrap">
         <canvas id="rsvp-canvas" width="1080" height="1920"></canvas>
       </div>
+
+      <!-- Host Voice Invitation Player (Plays on Envelope Open!) -->
+      <div id="rsvp-voice-box" class="rsvp-voice-box hidden">
+        <div class="voice-player-head">🎙️ رسالة صوتية خاصة من صاحب الدعوة</div>
+        <audio id="rsvp-voice-audio" controls></audio>
+      </div>
+
       <div id="rsvp-countdown-box" class="rsvp-countdown hidden">
         <div class="cd-title">العد التنازلي للمناسبة ✨</div>
         <div class="cd-grid">
@@ -355,6 +398,18 @@
         <button id="rsvp-download-btn" class="rsvp-action-btn" type="button">📥 حفظ بطاقة الدعوة HD</button>
         <button id="rsvp-replay-env-btn" class="rsvp-action-btn" type="button">✉️ إعادة فتح المظروف</button>
       </div>
+
+      <!-- Live Guestbook Wishes Wall (جدار التهاني) -->
+      <div id="rsvp-wishes-card" class="rsvp-wishes-card">
+        <h3>💌 اترك تهنئة ودعوة جميلة للذكرى</h3>
+        <div class="form-stack">
+          <input id="wish-guest-name" type="text" placeholder="اسمك" maxlength="40" />
+          <textarea id="wish-text" rows="2" placeholder="اكتب تهنئتك ودعوتك الحلوة هنا..." maxlength="200"></textarea>
+          <button id="wish-submit-btn" class="btn-secondary-gold" type="button">✨ إرسال التهنئة</button>
+        </div>
+        <div id="wishes-list" class="wishes-list"></div>
+      </div>
+
       <a href="./" class="rsvp-viral-footer">✨ صُممت هذه الدعوة عبر <strong>«بُشرى»</strong> — اصنع دعوتك مجاناً الآن</a>
     </div>
   </div>
@@ -434,7 +489,7 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="./config.js?v=7"></script>
-  <script src="./app.js?v=7"></script>
+  <script src="./config.js?v=8"></script>
+  <script src="./app.js?v=8"></script>
 </body>
 </html>

@@ -369,6 +369,81 @@ body {
   cursor: pointer;
 }
 
+/* V5 Photo Adjust, Voice Recorder & Guestbook Wishes */
+.photo-adjust-bar {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  max-width: 350px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 13px;
+  padding: 8px 12px;
+}
+
+.mini-slider {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.mini-slider input { flex: 1; accent-color: var(--gold-2); }
+
+.voice-controls-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.voice-preview-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-active);
+  border-radius: 14px;
+  padding: 8px 10px;
+}
+
+.voice-preview-box audio, .rsvp-voice-box audio { width: 100%; height: 38px; }
+
+.rsvp-voice-box {
+  width: 100%;
+  background: linear-gradient(135deg, rgba(232, 200, 114, 0.14), rgba(18, 29, 58, 0.94));
+  border: 1px solid var(--border-active);
+  border-radius: 18px;
+  padding: 12px 14px;
+  text-align: center;
+}
+
+.voice-player-head { font-size: 0.85rem; font-weight: 800; color: var(--gold-1); margin-bottom: 8px; }
+
+.rsvp-wishes-card {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  padding: 16px;
+}
+
+.rsvp-wishes-card h3 { font-size: 0.96rem; color: var(--gold-1); margin-bottom: 10px; text-align: center; }
+
+.wishes-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; max-height: 240px; overflow-y: auto; }
+
+.wish-item {
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-size: 0.84rem;
+}
+
+.wish-item strong { color: var(--gold-1); display: block; margin-bottom: 2px; }
+
 /* Main Workspace */
 .workspace {
   display: grid;

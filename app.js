@@ -282,6 +282,13 @@
     ratio: "9:16",
     templateId: "royal-night",
     font: "Amiri",
+    fontScale: 100,
+    photoZoom: 100,
+    photoOffsetY: 0,
+    voiceBlob: null,
+    voiceMime: "",
+    voiceUrl: "",
+    voiceId: "",
     header: OCCASIONS.wedding.header,
     subtitle: OCCASIONS.wedding.subtitle,
     names: OCCASIONS.wedding.names,
@@ -461,14 +468,41 @@
     return lines;
   }
 
-  function drawCoverImage(ctx, img, x, y, w, h) {
+  function drawCoverImage(ctx, img, x, y, w, h, zoomPct = 100, offsetYPct = 0) {
     const ir = img.width / img.height;
     const br = w / h;
+    const z = Math.max(1, (zoomPct || 100) / 100);
     let dw, dh, dx, dy;
-    if (ir > br) { dh = h; dw = h * ir; dx = x + (w - dw) / 2; dy = y; }
-    else { dw = w; dh = w / ir; dx = x; dy = y + (h - dh) / 2; }
+    if (ir > br) { dh = h * z; dw = dh * ir; }
+    else { dw = w * z; dh = dw / ir; }
+    dx = x + (w - dw) / 2;
+    dy = y + (h - dh) / 2 + (offsetYPct || 0) * (h * 0.01);
     ctx.drawImage(img, dx, dy, dw, dh);
   }
+
+  // Pixel-accurate auto-fit text (Guarantees ZERO overflow outside any frame!)
+  function drawFitText(ctx, text, x, y, maxW, fontFamily, weight, idealPx, minPx = 18) {
+    if (!text) return;
+    let px = Math.round(idealPx);
+    ctx.font = `${weight} ${px}px '${fontFamily}', 'Tajawal', sans-serif`;
+    while (px > minPx && ctx.measureText(text).width > maxW) {
+      px -= 2;
+      ctx.font = `${weight} ${px}px '${fontFamily}', 'Tajawal', sans-serif`;
+    }
+    ctx.fillText(text, x, y, maxW);
+  }
+
+  // Per-Artwork Calibrated Safe Zones (cx, top, maxW as % of canvas)
+  const ART_SAFE_ZONES = {
+    "./assets/tpl-ivory-floral.jpg":    { cx: 0.50, top: 0.27, maxW: 0.55, defaultFont: "Amiri" },
+    "./assets/tpl-hex-teal.jpg":        { cx: 0.50, top: 0.28, maxW: 0.56, defaultFont: "Scheherazade New" },
+    "./assets/tpl-royal-navy.jpg":      { cx: 0.50, top: 0.27, maxW: 0.62, defaultFont: "Amiri" },
+    "./assets/tpl-mandala-split.jpg":   { cx: 0.34, top: 0.16, maxW: 0.56, defaultFont: "Aref Ruqaa" },
+    "./assets/tpl-grad-pampas.jpg":     { cx: 0.52, top: 0.23, maxW: 0.66, defaultFont: "El Messiri" },
+    "./assets/tpl-baby-botanical.jpg":  { cx: 0.50, top: 0.28, maxW: 0.58, defaultFont: "Marhey" },
+    "./assets/tpl-baby-blue.jpg":       { cx: 0.50, top: 0.24, maxW: 0.68, defaultFont: "Marhey" },
+    "./assets/tpl-baby-pink.jpg":       { cx: 0.50, top: 0.26, maxW: 0.66, defaultFont: "Marhey" }
+  };
 
   function drawPhotoPlaceholder(ctx, x, y, w, h, tpl, label = "ارفع صورتك هنا 📸") {
     const grad = ctx.createLinearGradient(x, y, x + w, y + h);
@@ -601,7 +635,7 @@
     if (tpl.layout === "cinematic-photo") {
       const photoH = h * 0.62;
       if (data.subjectImage) {
-        drawCoverImage(ctx, data.subjectImage, 0, 0, w, photoH);
+        drawCoverImage(ctx, data.subjectImage, 0, 0, w, photoH, data.photoZoom, data.photoOffsetY);
       } else {
         drawPhotoPlaceholder(ctx, 0, 0, w, photoH, tpl, "ارفع صورة العريس أو صاحب المناسبة 📸");
       }
@@ -700,34 +734,35 @@
       }
     }
 
-    // ===== LAYOUT 3: MANDALA SPLIT (Real Studio Mandala Art!) =====
+    // ===== LAYOUT 3: MANDALA SPLIT (Calibrated Left Parchment Safe Box) =====
     else if (tpl.layout === "mandala-split") {
-      const ribX = w * 0.68;
-      const cx = ribX * 0.5;
-      const maxW = ribX * 0.86;
-      let y = h * 0.16;
-      ctx.font = `700 ${Math.round(62 * s)}px '${fontBase}', serif`;
+      const fScale = (data.fontScale || 100) / 100;
+      const cx = w * 0.34;
+      const maxW = w * 0.56;
+      let y = h * 0.17;
       ctx.fillStyle = textColor;
-      ctx.fillText(data.header.slice(0, 26), cx, y, maxW);
-      y += 88 * s;
-      ctx.font = `600 ${Math.round(32 * s)}px 'Tajawal', sans-serif`;
+      drawFitText(ctx, data.header, cx, y, maxW, fontBase, 700, 44 * s * fScale, 20);
+      y += 74 * s;
       ctx.fillStyle = subColor;
-      ctx.fillText(data.subtitle, cx, y, maxW);
-      y += 98 * s;
-      ctx.font = `700 ${Math.round(84 * s)}px '${fontBase}', serif`;
+      drawFitText(ctx, data.subtitle, cx, y, maxW, "Tajawal", 600, 28 * s * fScale, 18);
+      y += 92 * s;
       ctx.fillStyle = foil;
-      ctx.fillText(data.names, cx, y, maxW);
-      y += 96 * s;
-      ctx.font = `500 ${Math.round(30 * s)}px 'Tajawal', sans-serif`;
+      drawFitText(ctx, data.names, cx, y, maxW, fontBase, 700, 76 * s * fScale, 30);
+      y += 88 * s;
+      ctx.font = `500 ${Math.round(27 * s * fScale)}px 'Tajawal', sans-serif`;
       ctx.fillStyle = textColor;
-      wrapText(ctx, data.message, maxW).slice(0, 3).forEach((ln) => { ctx.fillText(ln, cx, y); y += 46 * s; });
-      y += 50 * s;
-      drawDetailsRow(ctx, cx, y, maxW, s * 0.88, tpl, foil, data, textColor);
-      y += 96 * s;
+      wrapText(ctx, data.message, maxW).slice(0, 3).forEach((ln) => { ctx.fillText(ln, cx, y, maxW); y += 42 * s; });
+      y += 46 * s;
+      drawDetailsRow(ctx, cx, y, maxW, s * 0.82, tpl, foil, data, textColor);
+      y += 90 * s;
       if (data.host) {
-        ctx.font = `700 ${Math.round(28 * s)}px 'Tajawal', sans-serif`;
         ctx.fillStyle = textColor;
-        ctx.fillText(data.host, cx, y, maxW);
+        drawFitText(ctx, data.host, cx, y, maxW, "Tajawal", 700, 24 * s * fScale, 16);
+        y += 38 * s;
+      }
+      if (data.notes) {
+        ctx.fillStyle = foil;
+        drawFitText(ctx, data.notes, cx, y, maxW, "Tajawal", 600, 21 * s * fScale, 15);
       }
     }
 
@@ -785,7 +820,7 @@
       ctx.closePath();
       ctx.save();
       ctx.clip();
-      if (data.subjectImage) drawCoverImage(ctx, data.subjectImage, ax, ay, aw, ah);
+      if (data.subjectImage) drawCoverImage(ctx, data.subjectImage, ax, ay, aw, ah, data.photoZoom, data.photoOffsetY);
       else drawPhotoPlaceholder(ctx, ax, ay, aw, ah, tpl, "ارفع صورة الخريج 🎓");
       ctx.restore();
       ctx.strokeStyle = foil; ctx.lineWidth = 6 * s; ctx.stroke();
@@ -840,7 +875,7 @@
       const imgH = ph - pad * 3.8;
       ctx.save();
       ctx.beginPath(); ctx.rect(-pw / 2 + pad, -ph / 2 + pad, pw - pad * 2, imgH); ctx.clip();
-      if (data.subjectImage) drawCoverImage(ctx, data.subjectImage, -pw / 2 + pad, -ph / 2 + pad, pw - pad * 2, imgH);
+      if (data.subjectImage) drawCoverImage(ctx, data.subjectImage, -pw / 2 + pad, -ph / 2 + pad, pw - pad * 2, imgH, data.photoZoom, data.photoOffsetY);
       else drawPhotoPlaceholder(ctx, -pw / 2 + pad, -ph / 2 + pad, pw - pad * 2, imgH, tpl, "ارفع صورتك داخل البولارويد 📷");
       ctx.restore();
       // Translucent tape strip
@@ -877,7 +912,7 @@
       }
       ctx.save();
       ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.clip();
-      if (data.subjectImage) drawCoverImage(ctx, data.subjectImage, cx - r, cy - r, r * 2, r * 2);
+      if (data.subjectImage) drawCoverImage(ctx, data.subjectImage, cx - r, cy - r, r * 2, r * 2, data.photoZoom, data.photoOffsetY);
       else drawPhotoPlaceholder(ctx, cx - r, cy - r, r * 2, r * 2, tpl, "ارفع صورة المولود 👶");
       ctx.restore();
       ctx.strokeStyle = foil; ctx.lineWidth = 6 * s;
@@ -944,53 +979,59 @@
       drawDetailsRow(ctx, w / 2, y, w * 0.80, s, tpl, foil, data, textColor);
     }
 
-    // ===== LAYOUT 9: STUDIO ARTWORK CENTERED (Royal Navy, 3D Floral Oval, Hex Teal, Watercolor Baby, Pampas Grad) =====
+    // ===== LAYOUT 9: STUDIO ARTWORK CENTERED (Pixel-Calibrated Safe Boxes — ZERO Overflow!) =====
     else {
-      let y = isWide ? h * 0.21 : h * 0.23;
+      const fScale = (data.fontScale || 100) / 100;
+      const zone = ART_SAFE_ZONES[tpl.artSrc] || { cx: 0.50, top: 0.24, maxW: 0.60 };
+      const cx = w * zone.cx;
+      const maxW = w * (isWide ? Math.min(0.70, zone.maxW + 0.08) : zone.maxW);
+      let y = h * (isWide ? 0.21 : zone.top);
+
       if (data.guestName) {
-        ctx.font = `700 ${Math.round(28 * s)}px 'Tajawal', sans-serif`;
         ctx.fillStyle = foil;
-        ctx.fillText(`دعوة خاصة إلى: ${data.guestName}`, w / 2, y, w * 0.66);
-        y += 62 * s;
+        drawFitText(ctx, `دعوة خاصة إلى: ${data.guestName}`, cx, y, maxW, "Tajawal", 700, 26 * s * fScale, 16);
+        y += 54 * s;
       }
       if (data.header) {
-        ctx.font = `700 ${Math.round((isWide ? 30 : 38) * s)}px '${fontBase}', serif`;
         ctx.fillStyle = foil;
-        wrapText(ctx, data.header, w * 0.64).slice(0, 2).forEach((ln) => { ctx.fillText(ln, w / 2, y); y += (isWide ? 42 : 54) * s; });
-        y += 16 * s;
+        const hLines = wrapText(ctx, data.header, maxW).slice(0, 2);
+        hLines.forEach((ln) => {
+          drawFitText(ctx, ln, cx, y, maxW, fontBase, 700, (isWide ? 28 : 34) * s * fScale, 17);
+          y += (isWide ? 38 : 48) * s;
+        });
+        y += 14 * s;
       }
       if (data.subtitle) {
-        ctx.font = `600 ${Math.round((isWide ? 26 : 33) * s)}px 'Tajawal', sans-serif`;
         ctx.fillStyle = subColor;
-        ctx.fillText(data.subtitle, w / 2, y, w * 0.66);
-        y += (isWide ? 70 : 102) * s;
+        drawFitText(ctx, data.subtitle, cx, y, maxW, "Tajawal", 600, (isWide ? 24 : 30) * s * fScale, 16);
+        y += (isWide ? 62 : 90) * s;
       }
       if (data.names) {
         ctx.save();
-        ctx.shadowColor = tpl.accentSoft; ctx.shadowBlur = 18 * s;
-        ctx.font = `700 ${Math.round((isWide ? 70 : 96) * s)}px '${fontBase}', serif`;
+        ctx.shadowColor = tpl.accentSoft; ctx.shadowBlur = 16 * s;
         ctx.fillStyle = foil;
-        wrapText(ctx, data.names, w * 0.68).forEach((ln) => { ctx.fillText(ln, w / 2, y); y += (isWide ? 78 : 104) * s; });
+        wrapText(ctx, data.names, maxW).slice(0, 2).forEach((ln) => {
+          drawFitText(ctx, ln, cx, y, maxW, fontBase, 700, (isWide ? 64 : 84) * s * fScale, 32);
+          y += (isWide ? 72 : 94) * s;
+        });
         ctx.restore();
       }
       if (data.message) {
-        ctx.font = `500 ${Math.round((isWide ? 25 : 32) * s)}px 'Tajawal', sans-serif`;
+        ctx.font = `500 ${Math.round((isWide ? 23 : 28) * s * fScale)}px 'Tajawal', sans-serif`;
         ctx.fillStyle = textColor;
-        wrapText(ctx, data.message, w * 0.64).slice(0, 3).forEach((ln) => { ctx.fillText(ln, w / 2, y); y += (isWide ? 36 : 48) * s; });
-        y += (isWide ? 26 : 44) * s;
+        wrapText(ctx, data.message, maxW).slice(0, 3).forEach((ln) => { ctx.fillText(ln, cx, y, maxW); y += (isWide ? 34 : 44) * s; });
+        y += (isWide ? 24 : 40) * s;
       }
-      drawDetailsRow(ctx, w / 2, y, w * 0.68, s * 0.94, tpl, foil, data, textColor);
-      y += (isWide ? 72 : 94) * s;
+      drawDetailsRow(ctx, cx, y, maxW, s * 0.84, tpl, foil, data, textColor);
+      y += (isWide ? 66 : 86) * s;
       if (data.host) {
-        ctx.font = `600 ${Math.round(25 * s)}px 'Tajawal', sans-serif`;
         ctx.fillStyle = subColor;
-        ctx.fillText(data.host, w / 2, y, w * 0.66);
-        y += 40 * s;
+        drawFitText(ctx, data.host, cx, y, maxW, "Tajawal", 600, 23 * s * fScale, 15);
+        y += 36 * s;
       }
       if (data.notes) {
-        ctx.font = `600 ${Math.round(22 * s)}px 'Tajawal', sans-serif`;
         ctx.fillStyle = foil;
-        ctx.fillText(data.notes, w / 2, y, w * 0.66);
+        drawFitText(ctx, data.notes, cx, y, maxW, "Tajawal", 600, 20 * s * fScale, 14);
       }
     }
 
@@ -1046,6 +1087,7 @@
     $("preview-frame-wrap").classList.toggle("wide-mode", state.ratio === "16:9");
     const tpl = getTemplate();
     $("subject-photo-bar").classList.toggle("hidden", !tpl.hasPhoto);
+    $("photo-adjust-bar")?.classList.toggle("hidden", !(tpl.hasPhoto && state.subjectImage));
     $("subject-photo-label").textContent = state.subjectImage ? "📸 تغيير صورة صاحب المناسبة" : `📸 ارفع صورة داخل قالب «${tpl.name}»`;
     $("clear-subject-btn").classList.toggle("hidden", !state.subjectImage);
   }
@@ -1119,14 +1161,40 @@
     showToast("🎬 تم تحميل فيديو الدعوة المتحرك بنجاح!");
   }
 
-  // ---------- Interactive Envelope RSVP Payload ----------
+  // ---------- Interactive Envelope RSVP Payload (With Real Voice Note & Guestbook!) ----------
+  async function ensureVoiceUploaded() {
+    if (!state.voiceBlob || state.voiceId) return state.voiceId || "";
+    const base = (CFG.apiBaseUrl || "").replace(/\/+$/, "");
+    if (!base) return "";
+    try {
+      const b64 = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result).split(",")[1] || "");
+        reader.onerror = reject;
+        reader.readAsDataURL(state.voiceBlob);
+      });
+      const res = await fetch(`${base}/api/voice`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mime: state.voiceMime || "audio/webm", data: b64 })
+      });
+      const data = await res.json();
+      if (res.ok && data.id) {
+        state.voiceId = data.id;
+        return data.id;
+      }
+    } catch {}
+    return "";
+  }
+
   function encodeInvitePayload(overrideGuest = null) {
     const payload = {
-      o: state.occasion, r: state.ratio, t: state.templateId, f: state.font,
+      o: state.occasion, r: state.ratio, t: state.templateId, f: state.font, fs: state.fontScale,
       h: state.header, s: state.subtitle, nm: state.names, m: state.message,
       d: state.date, tm: state.time, v: state.venue, hs: state.host, nt: state.notes,
       gn: overrideGuest !== null ? overrideGuest : state.guestName,
-      mp: state.mapUrl, ph: state.rsvpPhone, qr: state.showQr ? 1 : 0, wm: state.showWatermark ? 1 : 0
+      mp: state.mapUrl, ph: state.rsvpPhone, qr: state.showQr ? 1 : 0, wm: state.showWatermark ? 1 : 0,
+      vid: state.voiceId || ""
     };
     const bytes = new TextEncoder().encode(JSON.stringify(payload));
     let bin = ""; bytes.forEach((b) => (bin += String.fromCharCode(b)));
@@ -1140,11 +1208,13 @@
       const bin = atob(b64);
       const p = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))));
       return {
-        occasion: p.o || "wedding", ratio: p.r || "9:16", templateId: p.t || "royal-night", font: p.f || "Amiri",
+        occasion: p.o || "wedding", ratio: p.r || "9:16", templateId: p.t || "royal-night", font: p.f || "Amiri", fontScale: p.fs || 100,
         header: p.h || "", subtitle: p.s || "", names: p.nm || "", message: p.m || "",
         date: p.d || "", time: p.tm || "", venue: p.v || "", host: p.hs || "", notes: p.nt || "",
         guestName: p.gn || "", mapUrl: p.mp || "", rsvpPhone: p.ph || "",
-        showQr: p.qr !== 0, showWatermark: p.wm !== 0, isVip: true, subjectImage: null, customBgImage: null
+        showQr: p.qr !== 0, showWatermark: p.wm !== 0, voiceId: p.vid || "",
+        inviteKey: (encoded || "").slice(0, 24),
+        isVip: true, subjectImage: null, customBgImage: null
       };
     } catch { return null; }
   }
@@ -1153,11 +1223,16 @@
     return `${window.location.href.split("?")[0].split("#")[0]}?invite=${encodeInvitePayload(overrideGuest)}`;
   }
 
-  function openRsvpLinkModal() {
+  async function openRsvpLinkModal() {
+    if (state.voiceBlob && !state.voiceId) {
+      showToast("🎙️ جاري حفظ رسالتك الصوتية داخل المظروف...");
+      await ensureVoiceUploaded();
+    }
     const inviteUrl = buildInviteUrl();
     $("rsvp-link-output").value = inviteUrl;
     const greeting = state.guestName ? `أهلاً ${state.guestName}، ` : "";
-    const waText = encodeURIComponent(`✉️ ${greeting}${state.subtitle} ${state.names}\n\nاضغط لفتح المظروف الملكي ومشاهدة تفاصيل الدعوة:\n${inviteUrl}`);
+    const voiceHint = state.voiceId ? " (مع رسالة صوتية خاصة 🎙️)" : "";
+    const waText = encodeURIComponent(`✉️ ${greeting}${state.subtitle} ${state.names}${voiceHint}\n\nاضغط لفتح المظروف الملكي ومشاهدة تفاصيل الدعوة:\n${inviteUrl}`);
     $("share-rsvp-wa-btn").href = `https://wa.me/?text=${waText}`;
     $("open-rsvp-preview-btn").href = inviteUrl;
     trackEvent("create_rsvp");
@@ -1229,6 +1304,59 @@
       rsvpAnimId = requestAnimationFrame(loop);
     };
     rsvpAnimId = requestAnimationFrame(loop);
+
+    // Host Voice Message Playback (Server voiceId or local editor preview voiceUrl)
+    const base = (CFG.apiBaseUrl || "").replace(/\/+$/, "");
+    const voiceSrc = inviteData.voiceId && base
+      ? `${base}/api/voice/${encodeURIComponent(inviteData.voiceId)}`
+      : (inviteData.voiceUrl || "");
+    const vBox = $("rsvp-voice-box");
+    const vAudio = $("rsvp-voice-audio");
+    if (voiceSrc && vBox && vAudio) {
+      vAudio.src = voiceSrc;
+      vBox.classList.remove("hidden");
+      vAudio.play().catch(() => {});
+    } else if (vBox) {
+      vBox.classList.add("hidden");
+    }
+
+    // Live Guestbook Wishes Wall
+    const wishesKey = inviteData.inviteKey || "demo";
+    const loadWishes = async () => {
+      if (!base || !$("wishes-list")) return;
+      try {
+        const res = await fetch(`${base}/api/wishes/${encodeURIComponent(wishesKey)}`);
+        const data = await res.json();
+        const items = data.wishes || [];
+        $("wishes-list").innerHTML = items.map((w) => {
+          const div = document.createElement("div");
+          div.className = "wish-item";
+          const st = document.createElement("strong"); st.textContent = "💌 " + w.guest_name;
+          const sp = document.createElement("span"); sp.textContent = w.wish_text;
+          div.appendChild(st); div.appendChild(sp);
+          return div.outerHTML;
+        }).join("");
+      } catch {}
+    };
+    loadWishes();
+    if ($("wish-submit-btn")) {
+      $("wish-submit-btn").onclick = async () => {
+        const gName = ($("wish-guest-name")?.value || "").trim();
+        const wText = ($("wish-text")?.value || "").trim();
+        if (!gName || !wText) { showToast("اكتب اسمك والتهنئة أولاً"); return; }
+        if (!base) { showToast("✅ تم حفظ تهنئتك!"); return; }
+        const res = await fetch(`${base}/api/wishes`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ inviteKey: wishesKey, guestName: gName, wishText: wText })
+        });
+        if (res.ok) {
+          $("wish-guest-name").value = ""; $("wish-text").value = "";
+          showToast("💌 تم إضافة تهنئتك بنجاح!");
+          loadWishes();
+        }
+      };
+    }
 
     if (inviteData.date) {
       const target = new Date(inviteData.date + "T20:00:00").getTime();
@@ -1306,6 +1434,12 @@
       `;
       btn.addEventListener("click", () => {
         state.templateId = tpl.id;
+        // Auto-apply curated matching Arabic font for this template's visual style!
+        const zone = ART_SAFE_ZONES[tpl.artSrc];
+        if (zone?.defaultFont) {
+          state.font = zone.defaultFont;
+          document.querySelectorAll("#font-grid .mini-pill").forEach((b) => b.classList.toggle("active", b.dataset.font === state.font));
+        }
         renderTemplatesGrid();
         redraw();
         if (tpl.vip && !state.isVip) {
@@ -1416,6 +1550,67 @@
       btn.classList.add("active");
       state.font = btn.dataset.font;
       redraw();
+    });
+
+    $("input-font-scale")?.addEventListener("input", (e) => {
+      state.fontScale = Number(e.target.value);
+      if ($("font-scale-val")) $("font-scale-val").textContent = `${state.fontScale}%`;
+      redraw();
+    });
+
+    $("input-photo-zoom")?.addEventListener("input", (e) => { state.photoZoom = Number(e.target.value); redraw(); });
+    $("input-photo-y")?.addEventListener("input", (e) => { state.photoOffsetY = Number(e.target.value); redraw(); });
+
+    // Voice Recorder (Mic up to 20s) + Any Audio File Upload
+    let micRecorder = null, micChunks = [], micTimer = null;
+    const setVoicePreview = (blob, mime) => {
+      if (state.voiceUrl) URL.revokeObjectURL(state.voiceUrl);
+      state.voiceBlob = blob; state.voiceMime = mime || blob.type || "audio/webm";
+      state.voiceId = "";
+      state.voiceUrl = URL.createObjectURL(blob);
+      $("voice-preview-audio").src = state.voiceUrl;
+      $("voice-preview-box").classList.remove("hidden");
+      showToast("🎙️ تم تجهيز رسالتك الصوتية داخل الدعوة!");
+    };
+
+    $("voice-rec-btn")?.addEventListener("click", async () => {
+      const btn = $("voice-rec-btn");
+      if (micRecorder && micRecorder.state === "recording") {
+        clearTimeout(micTimer);
+        micRecorder.stop();
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const mime = MediaRecorder.isTypeSupported("audio/webm;codecs=opus") ? "audio/webm;codecs=opus" : "audio/webm";
+        micRecorder = new MediaRecorder(stream, { mimeType: mime, audioBitsPerSecond: 32000 });
+        micChunks = [];
+        micRecorder.ondataavailable = (ev) => { if (ev.data.size > 0) micChunks.push(ev.data); };
+        micRecorder.onstop = () => {
+          stream.getTracks().forEach((t) => t.stop());
+          btn.textContent = "🎙️ سجّل بصوتك الآن";
+          setVoicePreview(new Blob(micChunks, { type: "audio/webm" }), "audio/webm");
+        };
+        micRecorder.start();
+        btn.textContent = "⏹ إيقاف التسجيل (جاري...)";
+        micTimer = setTimeout(() => { if (micRecorder?.state === "recording") micRecorder.stop(); }, 20000);
+      } catch {
+        showToast("⚠️ اسمح للمتصفح بالوصول للميكروفون أو ارفع ملف صوتي.");
+      }
+    });
+
+    $("voice-file-input")?.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (file.size > 650000) { showToast("⚠️ اختر مقطع صوتي أقل من 650KB (حوالي 25 ثانية)."); return; }
+      setVoicePreview(file, file.type || "audio/mpeg");
+    });
+
+    $("voice-clear-btn")?.addEventListener("click", () => {
+      if (state.voiceUrl) URL.revokeObjectURL(state.voiceUrl);
+      state.voiceBlob = null; state.voiceUrl = ""; state.voiceId = "";
+      $("voice-preview-audio").src = "";
+      $("voice-preview-box").classList.add("hidden");
     });
 
     const bindInput = (id, prop) => { const el = $(id); if (el) el.addEventListener("input", (e) => { state[prop] = e.target.value; redraw(); }); };
