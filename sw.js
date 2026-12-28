@@ -1,5 +1,5 @@
 // Bushra PWA Service Worker — Network-First (Always Fresh + Enables Add-to-Home-Screen)
-const CACHE_NAME = "bushra-pwa-v4";
+const CACHE_NAME = "bushra-pwa-v6";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();

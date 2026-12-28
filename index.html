@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>بُشرى | صانع دعوات الزفاف، التخرج، المواليد والمناسبات الفخمة</title>
-  <meta name="description" content="صمّم دعوات زفاف بصورة العريس، دعوات تخرج بقوس ذهبي وبولارويد، بشارة مولود بصورة الطفل، ومظروف ملكي بختم شمعي وباركود QR في 30 ثانية." />
+  <title>بُشرى | استوديو الدعوات الملكية — زفاف، خطوبة، تخرج، ومواليد</title>
+  <meta name="description" content="صمّم دعوات زفاف بصورة العريس، دعوات تخرج بقوس ذهبي وبولارويد، بشارة مولود بصورة الطفل، ومظروف ملكي بختم شمعي ورسالة صوتية وباركود QR في ثوانٍ." />
   <meta name="keywords" content="تصميم دعوة زفاف, دعوة تخرج بالصورة, بشارة مولود بالصورة, دعوة بمظروف رقمي, دعوة اكاليل, باركود دخول زفاف, بُشرى" />
-  <meta property="og:title" content="بُشرى | استوديو الدعوات الملكية — زفاف، خطوبة، تخرج، ومواليد" />
-  <meta property="og:description" content="أكتر من 20 قالب احترافي مصنّف لكل مناسبة مع دمج الصور، المظروف الملكي بختم شمعي، والباركود الذكي." />
+  <meta property="og:title" content="بُشرى | استوديو الدعوات الملكية" />
+  <meta property="og:description" content="29 قالب فاخر، 6 ستايلات كتابة مصممين، 6 ستايلات دمج صور، مظروف ملكي بختم شمعي، ورسالة صوتية." />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#070D1F" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -21,12 +21,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&family=El+Messiri:wght@500;700&family=Lalezar&family=Marhey:wght@500;700&family=Rakkas&family=Reem+Kufi:wght@500;700&family=Scheherazade+New:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./styles.css?v=12" />
+  <link rel="stylesheet" href="./styles.css?v=15" />
 </head>
 <body>
   <div class="bg-pattern" aria-hidden="true"></div>
 
-  <!-- ================= VIEW 1: BUSHRA V3 STUDIO ================= -->
+  <!-- ================= VIEW 1: BUSHRA PRO STUDIO ================= -->
   <div id="editor-view" class="app-shell">
     <header class="top-bar">
       <div class="brand">
@@ -38,16 +38,22 @@
       </div>
 
       <div class="top-actions">
-        <button id="pwa-top-install-btn" class="pill-btn hidden" type="button">📲 تثبيت التطبيق</button>
+        <button id="pwa-top-install-btn" class="pill-btn hidden" type="button">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 17v2a2 2 0 002 2h10a2 2 0 002-2v-2"/></svg>
+          <span>تثبيت التطبيق</span>
+        </button>
         <button id="demo-envelope-btn" class="pill-btn pill-envelope" type="button">
-          <span>✉️</span>
+          <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
           <span>معاينة المظروف</span>
         </button>
         <button id="vip-badge-btn" class="pill-btn pill-vip" type="button">
-          <span>👑</span>
+          <svg class="ic ic-fill" viewBox="0 0 24 24"><path d="M3 18h18v2H3v-2zm0-2l2-9 4.5 4L12 5l2.5 6L19 7l2 9H3z"/></svg>
           <span id="vip-status-label">VIP</span>
         </button>
-        <button id="theme-toggle-btn" class="icon-btn" type="button" aria-label="تبديل المظهر">☀️</button>
+        <button id="theme-toggle-btn" class="icon-btn" type="button" aria-label="تبديل المظهر">
+          <svg id="theme-icon-sun" class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+          <svg id="theme-icon-moon" class="ic hidden" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
       </div>
     </header>
 
@@ -56,24 +62,41 @@
       <div class="pwa-banner-info">
         <img src="./icon-512.jpg" alt="بُشرى" class="pwa-app-icon" />
         <div>
-          <strong>أضف «بُشرى» لشاشة موبايلك 📲</strong>
+          <strong>أضف «بُشرى» لشاشة موبايلك</strong>
           <small id="pwa-banner-sub">افتح استوديو الدعوات فوراً زي التطبيق الأصلي</small>
         </div>
       </div>
       <div class="pwa-banner-actions">
         <button id="pwa-install-btn" class="btn-small-gold" type="button">تثبيت</button>
-        <button id="pwa-dismiss-btn" class="icon-btn" type="button" aria-label="إغلاق">✕</button>
+        <button id="pwa-dismiss-btn" class="icon-btn" type="button" aria-label="إغلاق">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
       </div>
     </div>
 
-    <!-- Category Selector Bar (Instant Filtering!) -->
+    <!-- Category Selector Bar (Instant Filtering with Crisp SVG Icons) -->
     <section class="category-bar-wrap">
       <div class="category-bar" id="occasion-grid" role="tablist">
-        <button class="cat-pill active" data-occasion="wedding" type="button">💍 زفاف وكتب كتاب</button>
-        <button class="cat-pill" data-occasion="engagement" type="button">✨ خطوبة</button>
-        <button class="cat-pill" data-occasion="newborn" type="button">👶 بشارة مولود</button>
-        <button class="cat-pill" data-occasion="graduation" type="button">🎓 تخرج ونجاح</button>
-        <button class="cat-pill" data-occasion="eid" type="button">🌙 أعياد ومناسبات</button>
+        <button class="cat-pill active" data-occasion="wedding" type="button">
+          <svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M12 4l1.5 2.5L12 9l-1.5-2.5L12 4z"/></svg>
+          <span>زفاف وكتب كتاب</span>
+        </button>
+        <button class="cat-pill" data-occasion="engagement" type="button">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>
+          <span>خطوبة</span>
+        </button>
+        <button class="cat-pill" data-occasion="newborn" type="button">
+          <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="9.5" cy="11" r="0.8" fill="currentColor"/><circle cx="14.5" cy="11" r="0.8" fill="currentColor"/><path d="M9.5 14.5a3.5 3.5 0 005 0M12 4c-1.5 0-2 1.2-1 2"/></svg>
+          <span>بشارة مولود</span>
+        </button>
+        <button class="cat-pill" data-occasion="graduation" type="button">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c0 1.6 2.7 3 6 3s6-1.4 6-3v-5M22 10v6"/></svg>
+          <span>تخرج ونجاح</span>
+        </button>
+        <button class="cat-pill" data-occasion="eid" type="button">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 119.5 4a6.5 6.5 0 0010.5 10.5z"/><path d="M17 5l.8 1.8L19.6 7.6l-1.8.8L17 10.2l-.8-1.8-1.8-.8 1.8-.8L17 5z"/></svg>
+          <span>أعياد ومناسبات</span>
+        </button>
       </div>
     </section>
 
@@ -84,42 +107,37 @@
         <div class="preview-frame-wrap" id="preview-frame-wrap">
           <canvas id="invite-canvas" width="1080" height="1920"></canvas>
           <button id="preview-animate-btn" class="play-overlay-btn" type="button" title="معاينة الحركة">
-            <span id="play-icon">▶</span>
+            <svg id="play-icon-svg" class="ic ic-fill" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="stop-icon-svg" class="ic ic-fill hidden" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
           </button>
           <div class="preview-badge" id="preview-ratio-badge">9:16 • HD</div>
+          <div class="preview-style-pill" id="preview-style-badge">الملكي الخليجي</div>
         </div>
 
-        <!-- Quick Photo Upload Pill (Highlighted when template supports Subject Photo!) -->
-        <div id="subject-photo-bar" class="photo-slot-bar hidden">
+        <!-- Always-Accessible Quick Photo Upload + Live Adjust Bar -->
+        <div id="subject-photo-bar" class="photo-slot-bar">
           <label class="photo-slot-btn" for="subject-photo-input">
-            <span>📸</span>
-            <span id="subject-photo-label">ارفع صورة صاحب المناسبة داخل القالب</span>
+            <svg class="ic" viewBox="0 0 24 24"><path d="M4 7h3l2-2h6l2 2h3a2 2 0 012 2v9a2 2 0 01-2 2H4a2 2 0 01-2-2V9a2 2 0 012-2z"/><circle cx="12" cy="13" r="3.5"/></svg>
+            <span id="subject-photo-label">أضف صورتك داخل القالب</span>
             <input id="subject-photo-input" type="file" accept="image/*" hidden />
           </label>
-          <button id="clear-subject-btn" class="icon-btn hidden" type="button" title="إزالة الصورة">✕</button>
+          <button id="clear-subject-btn" class="icon-btn hidden" type="button" title="إزالة الصورة">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
         </div>
+
         <div id="photo-adjust-bar" class="photo-adjust-bar hidden">
-          <label class="mini-slider"><span>تكبير</span><input id="input-photo-zoom" type="range" min="100" max="170" value="100" /></label>
+          <label class="mini-slider"><span>تكبير</span><input id="input-photo-zoom" type="range" min="100" max="175" value="100" /></label>
           <label class="mini-slider"><span>أعلى/أسفل</span><input id="input-photo-y" type="range" min="-35" max="35" value="0" /></label>
-        </div>
-        <!-- One-Click Photo Placement Styles (Inspired by ALL 24 Reference Images!) -->
-        <div id="photo-style-bar" class="photo-style-bar hidden">
-          <button class="mini-pill active" data-playout="auto" type="button">✨ تلقائي</button>
-          <button class="mini-pill" data-playout="cinematic-photo" type="button">🤵 سينمائي كامل</button>
-          <button class="mini-pill" data-playout="blurred-mini-arch" type="button">🌫️ خلفية مموهة + قوس</button>
-          <button class="mini-pill" data-playout="photo-arch-split" type="button">🏛️ قوس جانبي مقسوم</button>
-          <button class="mini-pill" data-playout="polaroid-collage" type="button">📷 بولارويد مائل</button>
-          <button class="mini-pill" data-playout="couple-arch" type="button">💐 صورة علوية + قوس</button>
-          <button class="mini-pill" data-playout="baby-wreath" type="button">🌸 دائرة بإكليل ورد</button>
         </div>
 
         <div class="quick-export-row">
           <button id="quick-rsvp-btn" class="secondary-pill pill-glow" type="button">
-            <span>✉️</span>
+            <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
             <span>رابط المظروف التفاعلي</span>
           </button>
           <button id="quick-video-btn" class="secondary-pill" type="button">
-            <span>🎬</span>
+            <svg class="ic" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="M16 10l6-3v10l-6-3v-4z"/></svg>
             <span>فيديو ريل HD</span>
           </button>
         </div>
@@ -128,28 +146,144 @@
       <!-- Tabbed Pro Studio Controls -->
       <section class="controls-column">
         <nav class="studio-tabs" id="studio-tabs" role="tablist">
-          <button class="studio-tab active" data-tab="tab-templates" type="button">🎨 القوالب (مجاني + VIP)</button>
-          <button class="studio-tab" data-tab="tab-content" type="button">✍️ النصوص والبيانات</button>
-          <button class="studio-tab" data-tab="tab-guests" type="button">🎙️ الصوت والضيوف</button>
+          <button class="studio-tab active" data-tab="tab-templates" type="button">
+            <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>القوالب والستايلات</span>
+          </button>
+          <button class="studio-tab" data-tab="tab-content" type="button">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            <span>النصوص والبيانات</span>
+          </button>
+          <button class="studio-tab" data-tab="tab-guests" type="button">
+            <svg class="ic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0014 0M12 17v4m-4 0h8"/></svg>
+            <span>الصوت والضيوف</span>
+          </button>
         </nav>
 
-        <!-- ===== TAB 1: CATEGORY TEMPLATE GALLERY (FREE + VIP) ===== -->
+        <!-- ===== TAB 1: TEMPLATES + ONE-CLICK TYPO & PHOTO STYLES ===== -->
         <div id="tab-templates" class="tab-panel active">
+          <!-- 1A: Template Gallery -->
           <div class="card">
             <div class="card-header">
               <h2 id="gallery-title">قوالب الزفاف وكتب الكتاب</h2>
               <div class="filter-pills" id="tier-filter">
                 <button class="mini-pill active" data-tier="all" type="button">الكل</button>
                 <button class="mini-pill" data-tier="free" type="button">مجاني</button>
-                <button class="mini-pill" data-tier="vip" type="button">👑 VIP</button>
+                <button class="mini-pill" data-tier="vip" type="button">VIP</button>
               </div>
             </div>
             <div class="templates-grid-v3" id="templates-grid"></div>
           </div>
 
+          <!-- 1B: 6 One-Click Designer Typography & Layout Styles (LIVE FONT SAMPLES!) -->
           <div class="card">
             <div class="card-header">
-              <h2>المقاس والخطوط</h2>
+              <div class="card-title-row">
+                <svg class="ic ic-gold" viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+                <h2>ستايل الكتابة والتنسيق</h2>
+              </div>
+              <span class="card-hint">بضغطة واحدة — يغيّر الخط والتقسيم بالكامل</span>
+            </div>
+
+            <div class="typo-presets-grid" id="typo-preset-grid">
+              <button class="typo-preset-card active" data-preset="royal-gulf" type="button">
+                <span class="typo-sample" style="font-family:'Aref Ruqaa',serif;">أحمد ♥ سارة</span>
+                <strong>الملكي الخليجي</strong>
+                <small>رقعة مذهّب + تاج دعوة + جدول 3 خانات</small>
+              </button>
+              <button class="typo-preset-card" data-preset="formal-kufi" type="button">
+                <span class="typo-sample" style="font-family:'Reem Kufi',sans-serif;">أحمد &amp; سارة</span>
+                <strong>الكوفي الرسمي</strong>
+                <small>كوفي هندسي + شريط تاريخ بارز</small>
+              </button>
+              <button class="typo-preset-card" data-preset="editorial-mag" type="button">
+                <span class="typo-sample" style="font-family:'El Messiri',sans-serif;">أحمد &amp; سارة</span>
+                <strong>التحريري العصري</strong>
+                <small>المسيري + جدول رأسي بأيقونات + ♡</small>
+              </button>
+              <button class="typo-preset-card" data-preset="classic-ornate" type="button">
+                <span class="typo-sample" style="font-family:'Scheherazade New',serif;">أحمد و سارة</span>
+                <strong>الكلاسيكي المزخرف</strong>
+                <small>نسخ فخم + زوايا مذهبة + كبسولة تاريخ</small>
+              </button>
+              <button class="typo-preset-card" data-preset="cinematic-bold" type="button">
+                <span class="typo-sample" style="font-family:'Rakkas',serif;">أحمد &amp; سارة</span>
+                <strong>السينمائي الجريء</strong>
+                <small>رَقّاص بارز + إطار منقّط ملكي</small>
+              </button>
+              <button class="typo-preset-card" data-preset="baby-playful" type="button">
+                <span class="typo-sample" style="font-family:'Marhey',sans-serif;">أحمد &amp; سارة</span>
+                <strong>المواليد والبهجة</strong>
+                <small>مرح ناعم + شريط علوي + نجوم ✦</small>
+              </button>
+            </div>
+
+            <div class="sub-section">
+              <span class="sub-label">لون الخط والزخرفة</span>
+              <div class="pill-row" id="tone-grid">
+                <button class="mini-pill active" data-tone="auto" type="button"><span class="tone-dot dot-auto"></span>تلقائي</button>
+                <button class="mini-pill" data-tone="gold" type="button"><span class="tone-dot dot-gold"></span>ذهبي ملكي</button>
+                <button class="mini-pill" data-tone="white" type="button"><span class="tone-dot dot-white"></span>أبيض لؤلؤي</button>
+                <button class="mini-pill" data-tone="rosegold" type="button"><span class="tone-dot dot-rose"></span>روز جولد</button>
+                <button class="mini-pill" data-tone="ink" type="button"><span class="tone-dot dot-ink"></span>حبر كلاسيك</button>
+              </div>
+              <div class="slider-row" style="margin-top:12px;">
+                <span>حجم الكتابة</span>
+                <input id="input-font-scale" type="range" min="80" max="115" value="100" />
+                <strong id="font-scale-val">100%</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1C: 6 One-Click Visual Photo Placement Styles (Works on ANY Template!) -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title-row">
+                <svg class="ic ic-gold" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                <h2>ستايل وضع الصورة الشخصية</h2>
+              </div>
+              <span class="card-hint">اختر شكل دمج الصورة بضغطة زر</span>
+            </div>
+
+            <div class="photo-wireframes-grid" id="photo-style-bar">
+              <button class="photo-wf-card active" data-playout="auto" type="button">
+                <svg class="wf-svg" viewBox="0 0 44 60"><rect x="4" y="4" width="36" height="52" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 20h20M10 30h24M14 40h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <span>تلقائي / فني</span>
+              </button>
+              <button class="photo-wf-card" data-playout="cinematic-photo" type="button">
+                <svg class="wf-svg" viewBox="0 0 44 60"><rect x="4" y="4" width="36" height="52" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="6" y="6" width="32" height="28" rx="3" fill="currentColor" opacity="0.28"/><rect x="8" y="28" width="28" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2.5 2"/><path d="M14 39h16M12 45h20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <span>سينمائي كامل</span>
+              </button>
+              <button class="photo-wf-card" data-playout="blurred-mini-arch" type="button">
+                <svg class="wf-svg" viewBox="0 0 44 60"><rect x="4" y="4" width="36" height="52" rx="4" fill="currentColor" opacity="0.14" stroke="currentColor" stroke-width="1.6"/><path d="M16 28V18a6 6 0 0112 0v10z" fill="currentColor" opacity="0.45" stroke="currentColor" stroke-width="1.4"/><path d="M12 37h20M14 44h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <span>مموه + قوس</span>
+              </button>
+              <button class="photo-wf-card" data-playout="photo-arch-split" type="button">
+                <svg class="wf-svg" viewBox="0 0 44 60"><rect x="4" y="4" width="36" height="52" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 48V20a7 7 0 0114 0v28z" fill="currentColor" opacity="0.35" stroke="currentColor" stroke-width="1.4"/><path d="M26 22h10M26 30h10M26 38h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <span>قوس جانبي</span>
+              </button>
+              <button class="photo-wf-card" data-playout="polaroid-collage" type="button">
+                <svg class="wf-svg" viewBox="0 0 44 60"><rect x="4" y="4" width="36" height="52" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><g transform="rotate(-6 22 20)"><rect x="11" y="9" width="22" height="24" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="13" y="11" width="18" height="16" fill="currentColor" opacity="0.35"/></g><path d="M12 41h20M14 47h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <span>بولارويد مائل</span>
+              </button>
+              <button class="photo-wf-card" data-playout="couple-arch" type="button">
+                <svg class="wf-svg" viewBox="0 0 44 60"><rect x="4" y="4" width="36" height="52" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="5" y="5" width="34" height="22" rx="4" fill="currentColor" opacity="0.3"/><path d="M8 54V32a14 14 0 0128 0v22z" fill="var(--bg-input)" stroke="currentColor" stroke-width="1.5"/><path d="M15 38h14M13 44h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <span>علوية + قوس</span>
+              </button>
+              <button class="photo-wf-card" data-playout="baby-wreath" type="button">
+                <svg class="wf-svg" viewBox="0 0 44 60"><rect x="4" y="4" width="36" height="52" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="22" cy="21" r="10" fill="currentColor" opacity="0.32" stroke="currentColor" stroke-width="1.5"/><circle cx="22" cy="21" r="12.5" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2 2"/><path d="M12 40h20M14 46h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <span>دائرة ذهبية</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 1D: Aspect Ratio & Optional Custom Background -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title-row">
+                <svg class="ic ic-gold" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 17h8"/></svg>
+                <h2>المقاس والخلفية</h2>
+              </div>
             </div>
             <div class="ratio-grid" id="ratio-grid">
               <button class="ratio-card active" data-ratio="9:16" type="button">
@@ -175,52 +309,11 @@
             </div>
 
             <div class="sub-section">
-              <span class="sub-label">✨ ستايل الكتابة الاحترافي (بضغطة واحدة — يغيّر الخطوط والتنسيق بالكامل)</span>
-              <div class="typo-presets-grid" id="typo-preset-grid">
-                <button class="typo-preset-card active" data-preset="royal-gulf" type="button">
-                  <strong>👑 الملكي الخليجي</strong>
-                  <small>رقعة مذهّب + أميري + جدول أيقونات</small>
-                </button>
-                <button class="typo-preset-card" data-preset="formal-arab" type="button">
-                  <strong>🤍 الزفاف الرسمي</strong>
-                  <small>تاج دعوة + كوفي عريض + 3 أعمدة</small>
-                </button>
-                <button class="typo-preset-card" data-preset="editorial-mag" type="button">
-                  <strong>📰 التحريري العصري</strong>
-                  <small>المسيري + فواصل أفقية رفيعة ♥</small>
-                </button>
-                <button class="typo-preset-card" data-preset="baby-playful" type="button">
-                  <strong>👶 ستايل المواليد</strong>
-                  <small>اسم ضخم مرح + نجوم ودعاء ناعم</small>
-                </button>
-                <button class="typo-preset-card" data-preset="cinematic-dots" type="button">
-                  <strong>🎬 السينمائي المنقّط</strong>
-                  <small>خطوط منقطة فخمة + رقعة بارز</small>
-                </button>
-              </div>
-            </div>
-
-            <div class="sub-section">
-              <span class="sub-label">لون الكتابة والزخرفة</span>
-              <div class="pill-row" id="tone-grid">
-                <button class="mini-pill active" data-tone="auto" type="button">🎨 تلقائي مع القالب</button>
-                <button class="mini-pill" data-tone="gold" type="button">✨ ذهبي ملكي</button>
-                <button class="mini-pill" data-tone="white" type="button">🤍 أبيض لؤلؤي</button>
-                <button class="mini-pill" data-tone="rosegold" type="button">🌸 روز جولد</button>
-                <button class="mini-pill" data-tone="ink" type="button">🖤 حبر كلاسيك</button>
-              </div>
-              <div class="slider-row" style="margin-top:10px;">
-                <span>حجم الكتابة</span>
-                <input id="input-font-scale" type="range" min="80" max="115" value="100" />
-                <strong id="font-scale-val">100%</strong>
-              </div>
-            </div>
-
-            <div class="sub-section">
-              <span class="sub-label">خلفية خاصة إضافية (اختياري)</span>
+              <span class="sub-label">خلفية مخصصة (اختياري)</span>
               <div class="bg-mini-row">
                 <label class="upload-box-sm" for="bg-file-input">
-                  <span>🖼️ رفع خلفية</span>
+                  <svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                  <span>رفع صورة خلفية</span>
                   <input id="bg-file-input" type="file" accept="image/*" hidden />
                 </label>
                 <button id="clear-bg-btn" class="text-btn hidden" type="button">إزالة الخلفية</button>
@@ -243,13 +336,12 @@
           <div class="card">
             <div class="card-header">
               <h2>بيانات الدعوة</h2>
-              <button id="phrase-suggest-btn" class="text-btn" type="button">✨ عبارات جاهزة</button>
+              <button id="phrase-suggest-btn" class="text-btn" type="button">عبارات جاهزة ✦</button>
             </div>
 
-            <!-- Wedding Sub-style Quick Toggle (Islamic / Christian Akleel) -->
             <div id="wedding-style-row" class="pill-row" style="margin-bottom:12px;">
-              <button class="mini-pill active" data-wstyle="islamic" type="button">🕌 زفاف إسلامي / كتب كتاب</button>
-              <button class="mini-pill" data-wstyle="akleel" type="button">⛪ صلاة إكليل / أفراح</button>
+              <button class="mini-pill active" data-wstyle="islamic" type="button">زفاف إسلامي / كتب كتاب</button>
+              <button class="mini-pill" data-wstyle="akleel" type="button">صلاة إكليل / أفراح</button>
             </div>
 
             <div class="form-stack">
@@ -295,8 +387,8 @@
               </label>
 
               <label class="field">
-                <span>ملاحظات الحفل (اختياري — مثل: لطفاً ممنوع اصطحاب الأطفال)</span>
-                <input id="input-notes" type="text" placeholder="مثال: لطفاً ممنوع اصطحاب الأطفال • للاستفسار: ..." maxlength="85" />
+                <span>ملاحظات الحفل (اختياري)</span>
+                <input id="input-notes" type="text" placeholder="مثال: لطفاً ممنوع اصطحاب الأطفال" maxlength="85" />
               </label>
             </div>
           </div>
@@ -304,32 +396,40 @@
 
         <!-- ===== TAB 3: VOICE INVITATION, GUEST PERSONALIZATION & QR ===== -->
         <div id="tab-guests" class="tab-panel">
-          <!-- Exclusive Feature: Voice Message Inside Wax-Seal Envelope! -->
           <div class="card voice-card">
             <div class="card-header">
-              <h2>🎙️ رسالة صوتية بصوتك داخل الدعوة</h2>
-              <span class="pro-pill">حصري في بُشرى</span>
+              <div class="card-title-row">
+                <svg class="ic ic-gold" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0014 0M12 17v4m-4 0h8"/></svg>
+                <h2>رسالة صوتية داخل الدعوة</h2>
+              </div>
+              <span class="pro-pill">حصري</span>
             </div>
             <p class="modal-desc">
               سجّل دعوة بصوتك (حتى 20 ثانية) أو ارفع <strong>ملف صوتي أو فيديو</strong> والموقع هيحوّله تلقائياً لريكورد صوتي يشتغل لضيفك أول ما يفتح المظروف الملكي!
             </p>
             <div class="voice-controls-row">
-              <button id="voice-rec-btn" class="btn-secondary-gold" type="button">🎙️ سجّل بصوتك الآن</button>
-              <label class="upload-box-sm" for="voice-file-input" style="text-align:center;">
-                <span>📁 ارفع صوت أو فيديو</span>
+              <button id="voice-rec-btn" class="btn-secondary-gold" type="button">
+                <svg class="ic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0014 0M12 17v4"/></svg>
+                <span>سجّل بصوتك الآن</span>
+              </button>
+              <label class="upload-box-sm" for="voice-file-input" style="justify-content:center;">
+                <svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                <span>ارفع صوت أو فيديو</span>
                 <input id="voice-file-input" type="file" accept="audio/*,video/*" hidden />
               </label>
             </div>
             <div id="voice-preview-box" class="voice-preview-box hidden">
               <audio id="voice-preview-audio" controls></audio>
-              <button id="voice-clear-btn" class="icon-btn" type="button" title="حذف الصوت">✕</button>
+              <button id="voice-clear-btn" class="icon-btn" type="button" title="حذف الصوت">
+                <svg class="ic" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+              </button>
             </div>
           </div>
 
           <div class="card">
             <div class="card-header">
               <h2>تخصيص باسم الضيف + باركود QR</h2>
-              <span class="pro-pill">ميزة VIP</span>
+              <span class="pro-pill">VIP</span>
             </div>
 
             <div class="form-stack">
@@ -357,14 +457,14 @@
 
           <div class="card">
             <div class="card-header">
-              <h2>⚡ إرسال دعوة مخصصة باسم كل ضيف على واتساب</h2>
+              <h2>إرسال دعوة مخصصة باسم كل ضيف على واتساب</h2>
             </div>
             <p class="modal-desc">
               اكتب أسماء ضيوفك (كل اسم في سطر)، وهيطلعلك لكل ضيف <strong>رابط مظروف ملكي خاص باسمه</strong> وزرار إرسال فوري على واتساب!
             </p>
             <div class="form-stack">
               <textarea id="bulk-guests-input" rows="3" placeholder="أ. محمد علي&#10;م. سارة أحمد&#10;الحاج محمود وعائلته"></textarea>
-              <button id="generate-guest-links-btn" class="btn-secondary-gold" type="button">✨ ولّد روابط الدعوات المخصصة</button>
+              <button id="generate-guest-links-btn" class="btn-secondary-gold" type="button">ولّد روابط الدعوات المخصصة ✦</button>
             </div>
             <div id="bulk-guests-list" class="guest-links-list"></div>
           </div>
@@ -375,11 +475,11 @@
     <!-- Sticky Bottom Bar -->
     <div class="sticky-bar">
       <button id="surprise-btn" class="btn-surprise" type="button">
-        <span>✨</span>
+        <svg class="ic ic-gold" viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>
         <span>فاجئني</span>
       </button>
       <button id="export-main-btn" class="btn-primary-gold" type="button">
-        <span>📥</span>
+        <svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
         <span>حمّل الدعوة HD</span>
       </button>
     </div>
@@ -398,7 +498,7 @@
         <div class="env-flap-top"></div>
         <div class="wax-seal"><span>بُشرى</span></div>
       </div>
-      <p class="env-tap-hint">اضغط على الختم الشمعي لفتح الدعوة ✨</p>
+      <p class="env-tap-hint">اضغط على الختم الشمعي لفتح الدعوة ✦</p>
       <button id="back-to-editor-btn" class="text-btn hidden" type="button">← العودة للتعديل</button>
     </div>
 
@@ -407,14 +507,13 @@
         <canvas id="rsvp-canvas" width="1080" height="1920"></canvas>
       </div>
 
-      <!-- Host Voice Invitation Player (Plays on Envelope Open!) -->
       <div id="rsvp-voice-box" class="rsvp-voice-box hidden">
-        <div class="voice-player-head">🎙️ رسالة صوتية خاصة من صاحب الدعوة</div>
+        <div class="voice-player-head">رسالة صوتية خاصة من صاحب الدعوة</div>
         <audio id="rsvp-voice-audio" controls></audio>
       </div>
 
       <div id="rsvp-countdown-box" class="rsvp-countdown hidden">
-        <div class="cd-title">العد التنازلي للمناسبة ✨</div>
+        <div class="cd-title">العد التنازلي للمناسبة</div>
         <div class="cd-grid">
           <div class="cd-item"><strong id="cd-days">00</strong><span>يوم</span></div>
           <div class="cd-item"><strong id="cd-hours">00</strong><span>ساعة</span></div>
@@ -423,25 +522,24 @@
         </div>
       </div>
       <div class="rsvp-actions">
-        <a id="rsvp-whatsapp-btn" class="btn-primary-gold hidden" target="_blank" rel="noopener">✅ تأكيد الحضور عبر واتساب</a>
-        <a id="rsvp-map-btn" class="rsvp-action-btn hidden" target="_blank" rel="noopener">📍 موقع الحفل على الخريطة</a>
-        <button id="rsvp-calendar-btn" class="rsvp-action-btn" type="button">📅 أضف المناسبة للتقويم</button>
-        <button id="rsvp-download-btn" class="rsvp-action-btn" type="button">📥 حفظ بطاقة الدعوة HD</button>
-        <button id="rsvp-replay-env-btn" class="rsvp-action-btn" type="button">✉️ إعادة فتح المظروف</button>
+        <a id="rsvp-whatsapp-btn" class="btn-primary-gold hidden" target="_blank" rel="noopener">تأكيد الحضور عبر واتساب</a>
+        <a id="rsvp-map-btn" class="rsvp-action-btn hidden" target="_blank" rel="noopener">موقع الحفل على الخريطة</a>
+        <button id="rsvp-calendar-btn" class="rsvp-action-btn" type="button">أضف المناسبة للتقويم</button>
+        <button id="rsvp-download-btn" class="rsvp-action-btn" type="button">حفظ بطاقة الدعوة HD</button>
+        <button id="rsvp-replay-env-btn" class="rsvp-action-btn" type="button">إعادة فتح المظروف</button>
       </div>
 
-      <!-- Live Guestbook Wishes Wall (جدار التهاني) -->
       <div id="rsvp-wishes-card" class="rsvp-wishes-card">
-        <h3>💌 اترك تهنئة ودعوة جميلة للذكرى</h3>
+        <h3>اترك تهنئة ودعوة جميلة للذكرى</h3>
         <div class="form-stack">
           <input id="wish-guest-name" type="text" placeholder="اسمك" maxlength="40" />
           <textarea id="wish-text" rows="2" placeholder="اكتب تهنئتك ودعوتك الحلوة هنا..." maxlength="200"></textarea>
-          <button id="wish-submit-btn" class="btn-secondary-gold" type="button">✨ إرسال التهنئة</button>
+          <button id="wish-submit-btn" class="btn-secondary-gold" type="button">إرسال التهنئة ✦</button>
         </div>
         <div id="wishes-list" class="wishes-list"></div>
       </div>
 
-      <a href="./" class="rsvp-viral-footer">✨ صُممت هذه الدعوة عبر <strong>«بُشرى»</strong> — اصنع دعوتك مجاناً الآن</a>
+      <a href="./" class="rsvp-viral-footer">صُممت هذه الدعوة عبر <strong>«بُشرى»</strong> — اصنع دعوتك مجاناً الآن</a>
     </div>
   </div>
 
@@ -449,7 +547,7 @@
   <div id="phrases-modal" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-head">
-        <h3>✨ عبارات دعوة جاهزة</h3>
+        <h3>عبارات دعوة جاهزة</h3>
         <button class="modal-close" data-close="phrases-modal" type="button">✕</button>
       </div>
       <div id="phrases-list" class="phrases-list"></div>
@@ -459,7 +557,7 @@
   <div id="rsvp-link-modal" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-head">
-        <h3>✉️ رابط المظروف الملكي جاهز!</h3>
+        <h3>رابط المظروف الملكي جاهز</h3>
         <button class="modal-close" data-close="rsvp-link-modal" type="button">✕</button>
       </div>
       <p class="modal-desc">
@@ -470,8 +568,8 @@
         <button id="copy-rsvp-link-btn" class="btn-small-gold" type="button">نسخ</button>
       </div>
       <div class="modal-actions-row">
-        <a id="share-rsvp-wa-btn" class="btn-primary-gold" target="_blank" rel="noopener">📲 مشاركة عبر واتساب</a>
-        <a id="open-rsvp-preview-btn" class="rsvp-action-btn" target="_blank" rel="noopener">👁️ معاينة تجربة الضيف الآن</a>
+        <a id="share-rsvp-wa-btn" class="btn-primary-gold" target="_blank" rel="noopener">مشاركة عبر واتساب</a>
+        <a id="open-rsvp-preview-btn" class="rsvp-action-btn" target="_blank" rel="noopener">معاينة تجربة الضيف الآن</a>
       </div>
     </div>
   </div>
@@ -479,7 +577,7 @@
   <div id="vip-modal" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-box vip-box">
       <div class="modal-head">
-        <h3>👑 باقة «بُشرى VIP» للمناسبة</h3>
+        <h3>باقة «بُشرى VIP» للمناسبة</h3>
         <button class="modal-close" data-close="vip-modal" type="button">✕</button>
       </div>
       <p class="modal-desc">
@@ -503,10 +601,10 @@
       </div>
       <div class="modal-actions-row">
         <a id="vip-instapay-btn" class="btn-secondary-gold" href="https://ipn.eg/S/tarekmoustafa15/instapay/9NHXUq" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;">
-          💳 ادفع مباشرة عبر رابط InstaPay
+          ادفع مباشرة عبر رابط InstaPay
         </a>
         <a id="vip-telegram-pay-btn" class="btn-primary-gold" href="https://t.me/Tarekvideoeditor" target="_blank" rel="noopener">
-          ✈️ أرسل إيصال التحويل على تليجرام واستلم كود التفعيل فوراً
+          أرسل إيصال التحويل على تليجرام واستلم كود التفعيل فوراً
         </a>
       </div>
       <div class="divider-line"><span>أو أدخل كود التفعيل الذي استلمته</span></div>
@@ -520,7 +618,7 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="./config.js?v=12"></script>
-  <script src="./app.js?v=12"></script>
+  <script src="./config.js?v=15"></script>
+  <script src="./app.js?v=15"></script>
 </body>
 </html>
