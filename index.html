@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&family=El+Messiri:wght@500;700&family=Lalezar&family=Marhey:wght@500;700&family=Rakkas&family=Reem+Kufi:wght@500;700&family=Scheherazade+New:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./styles.css?v=8" />
+  <link rel="stylesheet" href="./styles.css?v=9" />
 </head>
 <body>
   <div class="bg-pattern" aria-hidden="true"></div>
@@ -280,13 +280,13 @@
               <span class="pro-pill">حصري في بُشرى</span>
             </div>
             <p class="modal-desc">
-              سجّل دعوة بصوتك (حتى 20 ثانية) أو ارفع ريكورد واتساب — وأول ما ضيفك يفتح المظروف الملكي هيسمع صوتك مباشرة!
+              سجّل دعوة بصوتك (حتى 20 ثانية) أو ارفع <strong>ملف صوتي أو فيديو</strong> والموقع هيحوّله تلقائياً لريكورد صوتي يشتغل لضيفك أول ما يفتح المظروف الملكي!
             </p>
             <div class="voice-controls-row">
               <button id="voice-rec-btn" class="btn-secondary-gold" type="button">🎙️ سجّل بصوتك الآن</button>
               <label class="upload-box-sm" for="voice-file-input" style="text-align:center;">
-                <span>📁 ارفع ملف صوتي</span>
-                <input id="voice-file-input" type="file" accept="audio/*" hidden />
+                <span>📁 ارفع صوت أو فيديو</span>
+                <input id="voice-file-input" type="file" accept="audio/*,video/*" hidden />
               </label>
             </div>
             <div id="voice-preview-box" class="voice-preview-box hidden">
@@ -489,7 +489,7 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="./config.js?v=8"></script>
-  <script src="./app.js?v=8"></script>
+  <script src="./config.js?v=9"></script>
+  <script src="./app.js?v=9"></script>
 </body>
 </html>

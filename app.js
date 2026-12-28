@@ -495,7 +495,7 @@
   // Per-Artwork Calibrated Safe Zones (cx, top, maxW as % of canvas)
   const ART_SAFE_ZONES = {
     "./assets/tpl-ivory-floral.jpg":    { cx: 0.50, top: 0.27, maxW: 0.55, defaultFont: "Amiri" },
-    "./assets/tpl-hex-teal.jpg":        { cx: 0.50, top: 0.28, maxW: 0.56, defaultFont: "Scheherazade New" },
+    "./assets/tpl-hex-teal.jpg":        { cx: 0.50, top: 0.33, maxW: 0.50, defaultFont: "Scheherazade New" },
     "./assets/tpl-royal-navy.jpg":      { cx: 0.50, top: 0.27, maxW: 0.62, defaultFont: "Amiri" },
     "./assets/tpl-mandala-split.jpg":   { cx: 0.34, top: 0.16, maxW: 0.56, defaultFont: "Aref Ruqaa" },
     "./assets/tpl-grad-pampas.jpg":     { cx: 0.52, top: 0.23, maxW: 0.66, defaultFont: "El Messiri" },
@@ -1599,10 +1599,58 @@
       }
     });
 
-    $("voice-file-input")?.addEventListener("change", (e) => {
+    // Automatic Video-to-Voice Extractor (100% Client-Side: Decodes any MP4/MOV/WebM/MP3 -> clean 16kHz Mono Voice WAV)
+    async function extractVoiceFromMediaFile(file) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      const arrBuf = await file.arrayBuffer();
+      const ctx = new AudioCtx();
+      const decoded = await ctx.decodeAudioData(arrBuf.slice(0));
+      const maxSec = Math.min(decoded.duration, 18);
+      const targetRate = 16000;
+      const length = Math.floor(maxSec * targetRate);
+      const offline = new OfflineAudioContext(1, length, targetRate);
+      const src = offline.createBufferSource();
+      src.buffer = decoded;
+      src.connect(offline.destination);
+      src.start(0);
+      const rendered = await offline.startRendering();
+      ctx.close().catch(() => {});
+
+      // Encode 16kHz Mono 16-bit PCM WAV (~32KB/sec -> 18s = ~576KB, instant & universal!)
+      const samples = rendered.getChannelData(0);
+      const wavBuf = new ArrayBuffer(44 + samples.length * 2);
+      const view = new DataView(wavBuf);
+      const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
+      writeStr(0, "RIFF"); view.setUint32(4, 36 + samples.length * 2, true);
+      writeStr(8, "WAVE"); writeStr(12, "fmt "); view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+      view.setUint32(24, targetRate, true); view.setUint32(28, targetRate * 2, true);
+      view.setUint16(32, 2, true); view.setUint16(34, 16, true);
+      writeStr(36, "data"); view.setUint32(40, samples.length * 2, true);
+      let offset = 44;
+      for (let i = 0; i < samples.length; i++) {
+        const s = Math.max(-1, Math.min(1, samples[i]));
+        view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+        offset += 2;
+      }
+      return new Blob([wavBuf], { type: "audio/wav" });
+    }
+
+    $("voice-file-input")?.addEventListener("change", async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
-      if (file.size > 650000) { showToast("⚠️ اختر مقطع صوتي أقل من 650KB (حوالي 25 ثانية)."); return; }
+      const isVideo = (file.type || "").startsWith("video/") || /\.(mp4|mov|webm|mkv|avi)$/i.test(file.name);
+      if (isVideo || file.size > 600000) {
+        showToast(isVideo ? "🎬 جاري استخراج الصوت من الفيديو وتحويله لريكورد..." : "⏳ جاري ضغط وتحويل الصوت...");
+        try {
+          const wavBlob = await extractVoiceFromMediaFile(file);
+          setVoicePreview(wavBlob, "audio/wav");
+          showToast("✅ تم تحويل الفيديو إلى رسالة صوتية بنجاح!");
+        } catch {
+          showToast("⚠️ تعذر استخراج الصوت من هذا الملف، جرب فيديو MP4 أو ملف صوتي آخر.");
+        }
+        return;
+      }
       setVoicePreview(file, file.type || "audio/mpeg");
     });
 
