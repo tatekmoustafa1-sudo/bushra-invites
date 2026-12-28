@@ -60,6 +60,27 @@
       foil: ["#F7DF94", "#D4AC4B", "#A67C23"], accent: "#E7C568",
       accentSoft: "rgba(231, 197, 104, 0.32)", text: "#F6FAF9", subtext: "#BFD6DC"
     },
+    {
+      id: "acrylic-wedding", category: "wedding", vip: true, hasPhoto: false,
+      layout: "art-center", artSrc: "./assets/tpl-acrylic-arch.jpg", icon: "🪞", name: "أكريليك مصنفر وأوركيد", desc: "تريند 2026 الأعلى طلباً",
+      light: true, bg: ["#F5EBE0", "#E9D9C8", "#F2E6D8"],
+      foil: ["#8A6424", "#B38637", "#6E4D17"], accent: "#8C6523",
+      accentSoft: "rgba(140, 101, 35, 0.24)", text: "#2C2217", subtext: "#665543"
+    },
+    {
+      id: "black-artdeco-wed", category: "wedding", vip: true, hasPhoto: false,
+      layout: "art-center", artSrc: "./assets/tpl-black-artdeco.jpg", icon: "🖤", name: "أسود مخملي Art Deco", desc: "فخامة سوداء × ذهب 18k",
+      light: false, bg: ["#09090B", "#141418", "#070709"],
+      foil: ["#FCECB9", "#E5BE66", "#BD8D32"], accent: "#F2D184",
+      accentSoft: "rgba(242, 209, 132, 0.34)", text: "#FAF8F2", subtext: "#CFCBC0"
+    },
+    {
+      id: "marble-silk-wed", category: "wedding", vip: false, hasPhoto: false,
+      layout: "art-center", artSrc: "./assets/tpl-marble-silk.jpg", icon: "🤍", name: "رخام أبيض وشريط حرير", desc: "عروق ذهب ووردة بيضاء",
+      light: true, bg: ["#F9F8F6", "#EFECE6", "#FAFAFA"],
+      foil: ["#A67C29", "#C89B3C", "#825E18"], accent: "#9D7322",
+      accentSoft: "rgba(157, 115, 34, 0.24)", text: "#221E18", subtext: "#615A4F"
+    },
 
     // === 2. ENGAGEMENT ===
     {
@@ -89,6 +110,20 @@
       light: false, bg: ["#0A2530", "#103949", "#071B24"],
       foil: ["#F7DF94", "#D4AC4B", "#A67C23"], accent: "#E7C568",
       accentSoft: "rgba(231, 197, 104, 0.34)", text: "#F6FAF9", subtext: "#BFD6DC"
+    },
+    {
+      id: "marble-eng", category: "engagement", vip: false, hasPhoto: false,
+      layout: "art-center", artSrc: "./assets/tpl-marble-silk.jpg", icon: "🎀", name: "رخام وشريط حرير", desc: "أنيق للخطوبة وقراءة الفاتحة",
+      light: true, bg: ["#F9F8F6", "#EFECE6", "#FAFAFA"],
+      foil: ["#A67C29", "#C89B3C", "#825E18"], accent: "#9D7322",
+      accentSoft: "rgba(157, 115, 34, 0.24)", text: "#221E18", subtext: "#615A4F"
+    },
+    {
+      id: "acrylic-eng", category: "engagement", vip: true, hasPhoto: false,
+      layout: "art-center", artSrc: "./assets/tpl-acrylic-arch.jpg", icon: "🪞", name: "أكريليك الخطوبة الفاخر", desc: "قوس زجاجي مصنفر وأوركيد",
+      light: true, bg: ["#F5EBE0", "#E9D9C8", "#F2E6D8"],
+      foil: ["#8A6424", "#B38637", "#6E4D17"], accent: "#8C6523",
+      accentSoft: "rgba(140, 101, 35, 0.24)", text: "#2C2217", subtext: "#665543"
     },
 
     // === 3. NEWBORN / BABY ===
@@ -120,6 +155,13 @@
       foil: ["#7A6648", "#9D8562", "#5D4C34"], accent: "#6F5B3E",
       accentSoft: "rgba(111, 91, 62, 0.24)", text: "#2E261B", subtext: "#665A48"
     },
+    {
+      id: "baby-clouds", category: "newborn", vip: false, hasPhoto: false,
+      layout: "art-center", artSrc: "./assets/tpl-baby-clouds.jpg", icon: "☁️", name: "سحب المولود الدافئة", desc: "غيوم مائية ونجوم ذهبية",
+      light: true, bg: ["#FBF7F2", "#F4EAE0", "#FAF5EE"],
+      foil: ["#B67D52", "#D19A6E", "#8E5E39"], accent: "#A87046",
+      accentSoft: "rgba(168, 112, 70, 0.24)", text: "#38261B", subtext: "#755B4B"
+    },
 
     // === 4. GRADUATION ===
     {
@@ -149,6 +191,13 @@
       light: true, bg: ["#FBF6F1", "#F2E7DC", "#F9F3EC"],
       foil: ["#7D5A48", "#A67C65", "#5F4132"], accent: "#7B5542",
       accentSoft: "rgba(123, 85, 66, 0.24)", text: "#281D17", subtext: "#665349"
+    },
+    {
+      id: "grad-artdeco", category: "graduation", vip: true, hasPhoto: false,
+      layout: "art-center", artSrc: "./assets/tpl-black-artdeco.jpg", icon: "🖤", name: "تخرج أسود Art Deco", desc: "فخامة سوداء × ذهب 18k",
+      light: false, bg: ["#09090B", "#141418", "#070709"],
+      foil: ["#FCECB9", "#E5BE66", "#BD8D32"], accent: "#F2D184",
+      accentSoft: "rgba(242, 209, 132, 0.34)", text: "#FAF8F2", subtext: "#CFCBC0"
     },
 
     // === 5. EID / GENERAL ===
@@ -283,6 +332,8 @@
     templateId: "royal-night",
     font: "Amiri",
     fontScale: 100,
+    captionStyle: "royal",
+    textTone: "auto",
     photoZoom: 100,
     photoOffsetY: 0,
     voiceBlob: null,
@@ -501,8 +552,20 @@
     "./assets/tpl-grad-pampas.jpg":     { cx: 0.52, top: 0.23, maxW: 0.66, defaultFont: "El Messiri" },
     "./assets/tpl-baby-botanical.jpg":  { cx: 0.50, top: 0.28, maxW: 0.58, defaultFont: "Marhey" },
     "./assets/tpl-baby-blue.jpg":       { cx: 0.50, top: 0.24, maxW: 0.68, defaultFont: "Marhey" },
-    "./assets/tpl-baby-pink.jpg":       { cx: 0.50, top: 0.26, maxW: 0.66, defaultFont: "Marhey" }
+    "./assets/tpl-baby-pink.jpg":       { cx: 0.50, top: 0.26, maxW: 0.66, defaultFont: "Marhey" },
+    "./assets/tpl-acrylic-arch.jpg":    { cx: 0.51, top: 0.37, maxW: 0.46, rot: -0.17, defaultFont: "El Messiri" },
+    "./assets/tpl-black-artdeco.jpg":   { cx: 0.50, top: 0.20, maxW: 0.66, defaultFont: "Reem Kufi" },
+    "./assets/tpl-marble-silk.jpg":     { cx: 0.52, top: 0.28, maxW: 0.68, defaultFont: "Amiri" },
+    "./assets/tpl-baby-clouds.jpg":     { cx: 0.50, top: 0.33, maxW: 0.52, defaultFont: "Marhey" }
   };
+
+  function resolveTones(tpl, tone) {
+    if (tone === "gold") return { foil: ["#FFF0B8", "#E3BA59", "#B8892D"], text: tpl.light ? "#2B2112" : "#FAF7EE", sub: tpl.light ? "#695537" : "#DCD3BF" };
+    if (tone === "white") return { foil: ["#FFFFFF", "#F3F6FA", "#D8E2EE"], text: "#FFFFFF", sub: "#E2E8F0" };
+    if (tone === "rosegold") return { foil: ["#F7D1C9", "#D4958A", "#A8665B"], text: tpl.light ? "#3B221F" : "#FFF5F3", sub: tpl.light ? "#7A524D" : "#E6C7C2" };
+    if (tone === "ink") return { foil: ["#1A1A1F", "#383842", "#141418"], text: "#141418", sub: "#4B4B55" };
+    return { foil: tpl.foil, text: tpl.text, sub: tpl.subtext };
+  }
 
   function drawPhotoPlaceholder(ctx, x, y, w, h, tpl, label = "ارفع صورتك هنا 📸") {
     const grad = ctx.createLinearGradient(x, y, x + w, y + h);
@@ -598,7 +661,8 @@
     const s = Math.min(w, h) / 1080;
     const isWide = w > h;
     const tpl = getTemplate(data.templateId);
-    const foil = makeFoilGradient(ctx, 0, 0, w, h, tpl);
+    const resolved = resolveTones(tpl, data.textTone || "auto");
+    const foil = makeFoilGradient(ctx, 0, 0, w, h, { foil: resolved.foil });
     const fontBase = data.font || "Amiri";
 
     // Base Background: Real Studio Artwork (High-Res!) or Fallback Gradient
@@ -621,8 +685,8 @@
       ctx.fillRect(0, 0, w, h);
     }
 
-    const textColor = data.customBgImage ? "#FFFFFF" : tpl.text;
-    const subColor = data.customBgImage ? "#E4E8F5" : tpl.subtext;
+    const textColor = data.customBgImage ? "#FFFFFF" : resolved.text;
+    const subColor = data.customBgImage ? "#E4E8F5" : resolved.sub;
     const fade = Math.min(1, Math.max(0, (animProgress - 0.08) / 0.55));
 
     ctx.save();
@@ -979,60 +1043,91 @@
       drawDetailsRow(ctx, w / 2, y, w * 0.80, s, tpl, foil, data, textColor);
     }
 
-    // ===== LAYOUT 9: STUDIO ARTWORK CENTERED (Pixel-Calibrated Safe Boxes — ZERO Overflow!) =====
+    // ===== LAYOUT 9: STUDIO ARTWORK CENTERED (5 Distinct Caption Styles + Pixel-Calibrated Safe Boxes!) =====
     else {
       const fScale = (data.fontScale || 100) / 100;
-      const zone = ART_SAFE_ZONES[tpl.artSrc] || { cx: 0.50, top: 0.24, maxW: 0.60 };
+      const cStyle = data.captionStyle || "royal";
+      const zone = ART_SAFE_ZONES[tpl.artSrc] || { cx: 0.50, top: 0.24, maxW: 0.60, rot: 0 };
       const cx = w * zone.cx;
       const maxW = w * (isWide ? Math.min(0.70, zone.maxW + 0.08) : zone.maxW);
       let y = h * (isWide ? 0.21 : zone.top);
 
+      ctx.save();
+      if (zone.rot && !isWide) {
+        ctx.translate(cx, h * 0.56);
+        ctx.rotate(zone.rot);
+        ctx.translate(-cx, -h * 0.56);
+      }
+      if (cStyle === "side") {
+        ctx.textAlign = "right";
+      }
+      const tx = cStyle === "side" ? (cx + maxW * 0.48) : cx;
+
+      // Decorative Crown Flourish (for "crown" caption style)
+      if (cStyle === "crown") {
+        ctx.fillStyle = foil;
+        ctx.font = `700 ${Math.round(38 * s)}px 'Tajawal', sans-serif`;
+        ctx.fillText("✦  👑  ✦", cx, y - 34 * s);
+      }
+
       if (data.guestName) {
         ctx.fillStyle = foil;
-        drawFitText(ctx, `دعوة خاصة إلى: ${data.guestName}`, cx, y, maxW, "Tajawal", 700, 26 * s * fScale, 16);
-        y += 54 * s;
+        drawFitText(ctx, `دعوة خاصة إلى: ${data.guestName}`, tx, y, maxW, "Tajawal", 700, 24 * s * fScale, 15);
+        y += 48 * s;
       }
       if (data.header) {
         ctx.fillStyle = foil;
         const hLines = wrapText(ctx, data.header, maxW).slice(0, 2);
         hLines.forEach((ln) => {
-          drawFitText(ctx, ln, cx, y, maxW, fontBase, 700, (isWide ? 28 : 34) * s * fScale, 17);
-          y += (isWide ? 38 : 48) * s;
+          drawFitText(ctx, ln, tx, y, maxW, fontBase, 700, (isWide ? 28 : 32) * s * fScale, 16);
+          y += (isWide ? 36 : 44) * s;
         });
+        if (cStyle === "editorial") {
+          ctx.strokeStyle = foil; ctx.lineWidth = 1.6 * s;
+          ctx.beginPath(); ctx.moveTo(cx - maxW * 0.35, y - 6 * s); ctx.lineTo(cx + maxW * 0.35, y - 6 * s); ctx.stroke();
+        }
         y += 14 * s;
       }
       if (data.subtitle) {
         ctx.fillStyle = subColor;
-        drawFitText(ctx, data.subtitle, cx, y, maxW, "Tajawal", 600, (isWide ? 24 : 30) * s * fScale, 16);
-        y += (isWide ? 62 : 90) * s;
+        drawFitText(ctx, data.subtitle, tx, y, maxW, "Tajawal", 600, (isWide ? 24 : 28) * s * fScale, 15);
+        y += (isWide ? 56 : 80) * s;
       }
       if (data.names) {
         ctx.save();
+        if (cStyle === "framed") {
+          const pillW = maxW * 0.96, pillH = 114 * s;
+          ctx.fillStyle = tpl.light ? "rgba(255,255,255,0.45)" : "rgba(7,13,31,0.48)";
+          ctx.strokeStyle = foil; ctx.lineWidth = 2.4 * s;
+          ctx.beginPath(); ctx.roundRect(cx - pillW / 2, y - pillH / 2, pillW, pillH, 28 * s); ctx.fill(); ctx.stroke();
+        }
         ctx.shadowColor = tpl.accentSoft; ctx.shadowBlur = 16 * s;
         ctx.fillStyle = foil;
-        wrapText(ctx, data.names, maxW).slice(0, 2).forEach((ln) => {
-          drawFitText(ctx, ln, cx, y, maxW, fontBase, 700, (isWide ? 64 : 84) * s * fScale, 32);
-          y += (isWide ? 72 : 94) * s;
+        wrapText(ctx, data.names, maxW * 0.94).slice(0, 2).forEach((ln) => {
+          drawFitText(ctx, ln, tx, y, maxW * 0.92, fontBase, 700, (isWide ? 60 : 78) * s * fScale, 30);
+          y += (isWide ? 68 : 88) * s;
         });
         ctx.restore();
       }
       if (data.message) {
-        ctx.font = `500 ${Math.round((isWide ? 23 : 28) * s * fScale)}px 'Tajawal', sans-serif`;
+        ctx.font = `500 ${Math.round((isWide ? 22 : 26) * s * fScale)}px 'Tajawal', sans-serif`;
         ctx.fillStyle = textColor;
-        wrapText(ctx, data.message, maxW).slice(0, 3).forEach((ln) => { ctx.fillText(ln, cx, y, maxW); y += (isWide ? 34 : 44) * s; });
-        y += (isWide ? 24 : 40) * s;
+        wrapText(ctx, data.message, maxW).slice(0, 3).forEach((ln) => { ctx.fillText(ln, tx, y, maxW); y += (isWide ? 32 : 40) * s; });
+        y += (isWide ? 22 : 34) * s;
       }
-      drawDetailsRow(ctx, cx, y, maxW, s * 0.84, tpl, foil, data, textColor);
-      y += (isWide ? 66 : 86) * s;
+      ctx.textAlign = "center";
+      drawDetailsRow(ctx, cx, y, maxW, s * 0.78, tpl, foil, data, textColor);
+      y += (isWide ? 62 : 78) * s;
       if (data.host) {
         ctx.fillStyle = subColor;
-        drawFitText(ctx, data.host, cx, y, maxW, "Tajawal", 600, 23 * s * fScale, 15);
-        y += 36 * s;
+        drawFitText(ctx, data.host, cx, y, maxW, "Tajawal", 600, 21 * s * fScale, 14);
+        y += 32 * s;
       }
       if (data.notes) {
         ctx.fillStyle = foil;
-        drawFitText(ctx, data.notes, cx, y, maxW, "Tajawal", 600, 20 * s * fScale, 14);
+        drawFitText(ctx, data.notes, cx, y, maxW, "Tajawal", 600, 19 * s * fScale, 13);
       }
+      ctx.restore();
     }
 
     // Subtle Shimmer Particles
@@ -1540,6 +1635,24 @@
       document.querySelectorAll("#ratio-grid .ratio-card").forEach((c) => c.classList.remove("active"));
       btn.classList.add("active");
       state.ratio = btn.dataset.ratio;
+      redraw();
+    });
+
+    $("caption-style-grid")?.addEventListener("click", (e) => {
+      const btn = e.target.closest(".mini-pill");
+      if (!btn) return;
+      document.querySelectorAll("#caption-style-grid .mini-pill").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.captionStyle = btn.dataset.cstyle;
+      redraw();
+    });
+
+    $("tone-grid")?.addEventListener("click", (e) => {
+      const btn = e.target.closest(".mini-pill");
+      if (!btn) return;
+      document.querySelectorAll("#tone-grid .mini-pill").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.textTone = btn.dataset.tone;
       redraw();
     });
 
