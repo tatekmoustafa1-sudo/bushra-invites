@@ -1117,7 +1117,7 @@
 
   // Per-Artwork Calibrated Safe Zones (cx, top, maxW as % of canvas) — ALL 16 High-Res Artworks!
   const ART_SAFE_ZONES = {
-    "./assets/tpl-champagne-crown.jpg":   { cx: 0.50, top: 0.22, maxW: 0.56 },
+    "./assets/tpl-champagne-crown.jpg":   { cx: 0.50, top: 0.24, maxW: 0.52 },
     "./assets/tpl-pearl-roses.jpg":       { cx: 0.50, top: 0.27, maxW: 0.54 },
     "./assets/tpl-baby-boy-boutique.jpg": { cx: 0.50, top: 0.29, maxW: 0.72 },
     "./assets/tpl-pink-magnolia-ring.jpg":{ cx: 0.50, top: 0.30, maxW: 0.58 },
@@ -1234,18 +1234,19 @@
 
     if (!hideHeader && data.header) {
       ctx.fillStyle = foil;
-      const hLines = wrapText(ctx, data.header, maxW).slice(0, 2);
+      const topNarrowW = maxW * 0.84;
+      const hLines = wrapText(ctx, data.header, topNarrowW).slice(0, 2);
       hLines.forEach((ln) => {
-        drawFitText(ctx, ln, cx, y, maxW, preset.headerFont, 700, (isWide ? 30 : 40) * s * fScale * sp, 18);
-        y += (isWide ? 40 : 52) * s * sp;
+        drawFitText(ctx, ln, cx, y, topNarrowW, preset.headerFont, 700, (isWide ? 28 : 36) * s * fScale * sp, 16);
+        y += (isWide ? 38 : 48) * s * sp;
       });
-      y += 14 * s * sp;
+      y += 12 * s * sp;
     }
 
     if (data.subtitle) {
       ctx.fillStyle = subColor;
-      drawFitText(ctx, data.subtitle, cx, y, maxW, preset.subFont, 600, (isWide ? 26 : 33) * s * fScale * sp, 17);
-      y += (isWide ? 64 : 96) * s * sp;
+      drawFitText(ctx, data.subtitle, cx, y, maxW * 0.88, preset.subFont, 600, (isWide ? 25 : 31) * s * fScale * sp, 16);
+      y += (isWide ? 62 : 92) * s * sp;
     }
 
     // 2. Centerpiece Calligraphy Names (Auto-Kashida Elongation + 3D Embossed Metallic Foil!)
