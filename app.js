@@ -5214,7 +5214,8 @@
         document.querySelectorAll("#photo-style-bar .photo-wf-card").forEach((b) => {
           b.classList.toggle("active", b.dataset.playout === (tpl.hasPhoto ? tpl.layout : "auto"));
         });
-        renderTemplatesGrid();
+        syncNavHubForOccasion(state.occasion);
+    renderTemplatesGrid();
         redraw();
         pulsePreview();
         if (tpl.vip && !state.isVip) {
@@ -5225,9 +5226,47 @@
     });
   }
 
+  function syncNavHubForOccasion(occKey) {
+    const cleanOcc = occKey === "akleel" ? "wedding" : occKey;
+    const OCC_HUB_MAP = {
+      wedding: "events", engagement: "events", newborn: "events", graduation: "events", eid: "events",
+      birthday: "social", friends: "social",
+      certificates: "print", business: "print"
+    };
+    const OCC_EXPLAINERS = {
+      wedding: "قسم الزفاف وكتب الكتاب: صمّم دعوة فرحك أو حنتك بالتقويم والـ QR وأرسلها كمظروف تفاعلي أو فيديو ريل.",
+      engagement: "قسم الخطوبة: دعوات خطوبة وقراءة فاتحة فاخرة بصورتكم أو بدون، جاهزة للواتساب والإنستجرام.",
+      newborn: "قسم بشارة المولود: أعلن خبر قدوم المولود أو دعوة السبوع بتصميم رقيق وجاهز للنشر فوراً.",
+      graduation: "قسم التخرج والنجاح: دعوات وتهاني التخرج بصورتك واسم الجامعة والدفعة بجودة عالية.",
+      eid: "قسم الأعياد والمناسبات: كروت تهنئة رمضانية وعيدية فاخرة باسمك أو باسم عائلتك وشركتك.",
+      birthday: "قسم أعياد الميلاد: بوسترات وفوتوبوث وكولاج حتى 4 صور مع تقويم يوم الميلاد لهدية مميزة.",
+      friends: "قسم الصحاب والذكريات: جريدة صحاب، غلاف مجلة، فاتورة ذكريات وكولاج صور تبعتها لأعز أصحابك.",
+      certificates: "قسم الشهادات والدبلومات (A4): صمّم شهادة تقدير أو اطبع حتى 60 شهادة بأسماء مختلفة في ملف PDF واحد.",
+      business: "قسم الكروت والمطبوعات (للمطابع والبراندات): كروت 90×50 وش وضهر + vCard QR، استيكرات دائرية، ليبل عطور وباجات VIP."
+    };
+    const hub = OCC_HUB_MAP[cleanOcc] || "events";
+    document.querySelectorAll("#hub-switcher .hub-card").forEach((h) => {
+      const isAct = h.dataset.hub === hub;
+      h.classList.toggle("active", isAct);
+      h.setAttribute("aria-selected", isAct ? "true" : "false");
+    });
+    document.querySelectorAll("#occasion-grid .cat-pill").forEach((p) => {
+      const inHub = p.dataset.hub === hub;
+      p.classList.toggle("hidden", !inHub);
+      p.classList.toggle("active", p.dataset.occasion === cleanOcc);
+    });
+    if ($("occasion-explainer-text")) {
+      $("occasion-explainer-text").textContent = OCC_EXPLAINERS[cleanOcc] || OCC_EXPLAINERS.wedding;
+    }
+    if ($("jump-print-studio-btn")) {
+      $("jump-print-studio-btn").classList.toggle("hidden", hub !== "print");
+    }
+  }
+
   function applyOccasion(occKey) {
     const preset = OCCASIONS[occKey] || OCCASIONS.wedding;
     if (occKey !== "akleel") state.occasion = occKey;
+    syncNavHubForOccasion(state.occasion);
     state.header = preset.header; state.subtitle = preset.subtitle;
     state.names = preset.names; state.message = preset.message;
     state.venue = preset.venue; state.host = preset.host; state.notes = preset.notes || "";
@@ -5254,6 +5293,7 @@
       state.ratio = "9:16";
     }
     document.querySelectorAll("#ratio-grid .ratio-card").forEach((c) => c.classList.toggle("active", c.dataset.ratio === state.ratio));
+    syncNavHubForOccasion(state.occasion);
     renderTemplatesGrid();
     redraw();
   }
@@ -5268,6 +5308,7 @@
     state.photoLayout = "auto";
     document.querySelectorAll("#typo-preset-grid .typo-preset-card").forEach((b) => b.classList.toggle("active", b.dataset.preset === randPreset));
     document.querySelectorAll("#photo-style-bar .photo-wf-card").forEach((b) => b.classList.toggle("active", b.dataset.playout === "auto"));
+    syncNavHubForOccasion(state.occasion);
     renderTemplatesGrid();
     ensurePresetFonts(randPreset).then(() => { redraw(); pulsePreview(); });
     redraw();
@@ -5320,14 +5361,33 @@
       e.target.value = "";
     });
 
-    // Category bar
+    // Level 1: 3-Hub Main Section Switcher (Events / Friends & Birthdays / Print Shop Pro)
+    if ($("hub-switcher")) {
+      $("hub-switcher").addEventListener("click", (e) => {
+        const hubBtn = e.target.closest(".hub-card");
+        if (!hubBtn) return;
+        const targetOcc = hubBtn.dataset.defaultOcc || "wedding";
+        applyOccasion(targetOcc);
+      });
+    }
+
+    // Level 2: Sub-Category Pills
     $("occasion-grid").addEventListener("click", (e) => {
       const btn = e.target.closest(".cat-pill");
       if (!btn) return;
-      document.querySelectorAll("#occasion-grid .cat-pill").forEach((c) => c.classList.remove("active"));
-      btn.classList.add("active");
       applyOccasion(btn.dataset.occasion);
     });
+
+    // Quick-jump button inside Print Hub explainer -> opens Tab 4 (Print Studio)
+    if ($("jump-print-studio-btn")) {
+      $("jump-print-studio-btn").addEventListener("click", () => {
+        const tabBtn = document.querySelector('#studio-tabs .studio-tab[data-tab="tab-print"]');
+        if (tabBtn) {
+          tabBtn.click();
+          $("studio-tabs")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    }
 
     // Tier filter (All / Free / VIP)
     $("tier-filter").addEventListener("click", (e) => {
@@ -5336,7 +5396,8 @@
       document.querySelectorAll("#tier-filter .mini-pill").forEach((c) => c.classList.remove("active"));
       btn.classList.add("active");
       state.tierFilter = btn.dataset.tier;
-      renderTemplatesGrid();
+      syncNavHubForOccasion(state.occasion);
+    renderTemplatesGrid();
     });
 
     // Wedding Islamic vs Akleel quick toggle
@@ -5842,7 +5903,7 @@
   // ---------- Smart PWA Install Prompt (Android Chrome + iOS Safari) ----------
   function setupPwaInstall() {
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=16").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
+      navigator.serviceWorker.register("./sw.js?v=18").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
     }
 
     const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
@@ -5906,6 +5967,7 @@
         return;
       }
     }
+    syncNavHubForOccasion(state.occasion);
     renderTemplatesGrid();
     updateVipUI();
     wireEditorEvents();

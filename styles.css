@@ -2034,3 +2034,289 @@ body {
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
   z-index: 200;
 }
+
+/* ================= V16: ORGANIZED 3-HUB RESPONSIVE NAVIGATION (MOBILE + DESKTOP) ================= */
+.nav-hub-shell {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  padding: 10px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+}
+
+.hub-switcher {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.hub-card {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  color: var(--text-main);
+  border-radius: 14px;
+  padding: 10px 8px;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 4px;
+  transition: all 0.2s ease;
+  min-width: 0;
+}
+
+.hub-card:hover {
+  border-color: var(--border-active);
+  transform: translateY(-1px);
+}
+
+.hub-card-top {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.hub-card-top .ic {
+  width: 17px;
+  height: 17px;
+  color: var(--gold-1);
+  flex-shrink: 0;
+}
+
+.hub-card strong {
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.hub-card small {
+  font-size: 0.69rem;
+  color: var(--text-muted);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.hub-card-pro {
+  border-color: rgba(232, 200, 114, 0.34);
+}
+
+.hub-pro-tag {
+  font-size: 0.6rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  background: rgba(232, 200, 114, 0.2);
+  color: var(--gold-1);
+  border: 1px solid rgba(232, 200, 114, 0.45);
+  padding: 1px 5px;
+  border-radius: 6px;
+}
+
+.hub-card.active {
+  background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
+  color: #13182a;
+  border-color: transparent;
+  box-shadow: 0 8px 20px rgba(216, 178, 86, 0.3);
+}
+
+.hub-card.active .ic {
+  color: #13182a;
+}
+
+.hub-card.active small {
+  color: rgba(19, 24, 42, 0.82);
+  font-weight: 700;
+}
+
+.hub-card.active .hub-pro-tag {
+  background: #13182a;
+  color: var(--gold-1);
+  border-color: transparent;
+}
+
+.subcat-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  justify-content: center;
+  padding: 2px 2px 0;
+}
+
+.subcat-bar .cat-pill {
+  padding: 8px 13px;
+  font-size: 0.82rem;
+  flex: 0 1 auto;
+}
+
+.subcat-bar .cat-pill.hidden {
+  display: none !important;
+}
+
+.occasion-explainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: rgba(232, 200, 114, 0.07);
+  border: 1px solid rgba(232, 200, 114, 0.2);
+  border-radius: 12px;
+  padding: 8px 12px;
+}
+
+[data-theme="light"] .occasion-explainer {
+  background: rgba(185, 139, 46, 0.09);
+}
+
+.occasion-explainer-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 0.77rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  flex: 1 1 220px;
+}
+
+.occasion-explainer-main .ic {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.explainer-jump-btn {
+  border: 1px solid rgba(232, 200, 114, 0.55);
+  background: rgba(232, 200, 114, 0.16);
+  color: var(--gold-1);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-family: inherit;
+  font-size: 0.73rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+
+[data-theme="light"] .explainer-jump-btn {
+  color: #7c560d;
+}
+
+.explainer-jump-btn:hover {
+  background: var(--gold-1);
+  color: #13182a;
+}
+
+/* Studio Tabs with Clear Sub-Hints */
+.studio-tab {
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 6px;
+}
+
+.tab-head-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.tab-head-row strong {
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.tab-hint {
+  font-size: 0.66rem;
+  font-weight: 600;
+  opacity: 0.78;
+  line-height: 1.2;
+}
+
+.studio-tab.active .tab-hint {
+  color: rgba(19, 24, 42, 0.82);
+  opacity: 1;
+}
+
+/* Crisp Mobile Refinements (< 600px) */
+@media (max-width: 600px) {
+  .app-shell {
+    padding: 12px 12px 112px;
+    overflow-x: clip;
+  }
+  .top-bar {
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .brand-logo-img {
+    width: 38px;
+    height: 38px;
+  }
+  .brand-name {
+    font-size: 1.38rem;
+  }
+  .top-actions .pill-btn {
+    padding: 6px 10px;
+    font-size: 0.76rem;
+  }
+  .nav-hub-shell {
+    padding: 8px;
+    border-radius: 16px;
+    gap: 8px;
+  }
+  .hub-switcher {
+    gap: 6px;
+  }
+  .hub-card {
+    padding: 9px 5px;
+    border-radius: 12px;
+  }
+  .hub-card-top {
+    flex-direction: column;
+    gap: 3px;
+  }
+  .hub-card strong {
+    font-size: 0.76rem;
+  }
+  .hub-card small {
+    font-size: 0.63rem;
+  }
+  .hub-pro-tag {
+    display: none;
+  }
+  .subcat-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .subcat-bar .cat-pill {
+    flex: 1 1 calc(50% - 6px);
+    justify-content: center;
+    padding: 8px 8px;
+    font-size: 0.77rem;
+    border-radius: 12px;
+  }
+  .occasion-explainer {
+    padding: 7px 10px;
+  }
+  .occasion-explainer-main {
+    font-size: 0.73rem;
+  }
+  .explainer-jump-btn {
+    width: 100%;
+    text-align: center;
+    padding: 7px 10px;
+  }
+}

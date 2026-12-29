@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&family=Dancing+Script:wght@500;700&family=El+Messiri:wght@500;700&family=Gulzar&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Marhey:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Rakkas&family=Readex+Pro:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&family=Scheherazade+New:wght@400;700&family=Special+Elite&family=Tajawal:wght@400;500;700;800&family=Vibes&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./styles.css?v=38" />
+  <link rel="stylesheet" href="./styles.css?v=40" />
 </head>
 <body>
   <div class="bg-pattern" aria-hidden="true"></div>
@@ -74,45 +74,88 @@
       </div>
     </div>
 
-    <!-- Category Selector Bar (Instant Filtering with Crisp SVG Icons) -->
-    <section class="category-bar-wrap">
-      <div class="category-bar" id="occasion-grid" role="tablist">
-        <button class="cat-pill active" data-occasion="wedding" type="button">
+    <!-- Organized 3-Hub Section Navigator (Crystal-Clear on Mobile & Desktop — Zero Horizontal Scroll!) -->
+    <section class="nav-hub-shell" aria-label="أقسام استوديو بُشرى">
+      <!-- Level 1: 3 Clear Main Hubs (Always Visible Side-by-Side on Every Device) -->
+      <div class="hub-switcher" id="hub-switcher" role="tablist">
+        <button class="hub-card active" data-hub="events" data-default-occ="wedding" type="button" role="tab" aria-selected="true">
+          <div class="hub-card-top">
+            <svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M12 4l1.5 2.5L12 9l-1.5-2.5L12 4z"/></svg>
+            <strong>أفراح ومناسبات</strong>
+          </div>
+          <small>زفاف، خطوبة، مواليد وتخرج</small>
+        </button>
+
+        <button class="hub-card" data-hub="social" data-default-occ="birthday" type="button" role="tab" aria-selected="false">
+          <div class="hub-card-top">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-4.4-9.2-8.4C1.2 9.5 3.1 6 6.5 6c1.9 0 3.3 1 4.1 2.2C11.4 7 12.8 6 14.7 6c3.4 0 5.3 3.5 3.7 6.6C16.2 16.6 12 21 12 21z"/><circle cx="18.5" cy="5.5" r="2.2"/></svg>
+            <strong>صحاب وأعياد ميلاد</strong>
+          </div>
+          <small>كولاج، جرائد وبوسترات</small>
+        </button>
+
+        <button class="hub-card hub-card-pro" data-hub="print" data-default-occ="certificates" type="button" role="tab" aria-selected="false">
+          <div class="hub-card-top">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg>
+            <strong>مطابع وشهادات</strong>
+            <span class="hub-pro-tag">PRO</span>
+          </div>
+          <small>شهادات A4 وكروت 300 DPI</small>
+        </button>
+      </div>
+
+      <!-- Level 2: Clean Wrapped Sub-Sections for the Active Hub -->
+      <div class="subcat-bar" id="occasion-grid" role="tablist">
+        <!-- Hub 1: Events & Celebrations -->
+        <button class="cat-pill active" data-hub="events" data-occasion="wedding" type="button">
           <svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M12 4l1.5 2.5L12 9l-1.5-2.5L12 4z"/></svg>
           <span>زفاف وكتب كتاب</span>
         </button>
-        <button class="cat-pill" data-occasion="engagement" type="button">
+        <button class="cat-pill" data-hub="events" data-occasion="engagement" type="button">
           <svg class="ic" viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>
           <span>خطوبة</span>
         </button>
-        <button class="cat-pill" data-occasion="birthday" type="button">
-          <svg class="ic" viewBox="0 0 24 24"><path d="M4 13h16v7a1 1 0 01-1 1H5a1 1 0 01-1-1v-7zM2 13h20M7 13V9a1 1 0 011-1h8a1 1 0 011 1v4M12 8V5m0-2c-.8 1-1.2 1.8 0 2.5 1.2-.7.8-1.5 0-2.5z"/></svg>
-          <span>أعياد ميلاد</span>
-        </button>
-        <button class="cat-pill" data-occasion="friends" type="button">
-          <svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-4.4-9.2-8.4C1.2 9.5 3.1 6 6.5 6c1.9 0 3.3 1 4.1 2.2C11.4 7 12.8 6 14.7 6c3.4 0 5.3 3.5 3.7 6.6C16.2 16.6 12 21 12 21z"/><circle cx="18.5" cy="5.5" r="2.2"/></svg>
-          <span>صحاب وذكريات</span>
-        </button>
-        <button class="cat-pill" data-occasion="newborn" type="button">
+        <button class="cat-pill" data-hub="events" data-occasion="newborn" type="button">
           <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="9.5" cy="11" r="0.8" fill="currentColor"/><circle cx="14.5" cy="11" r="0.8" fill="currentColor"/><path d="M9.5 14.5a3.5 3.5 0 005 0M12 4c-1.5 0-2 1.2-1 2"/></svg>
           <span>بشارة مولود</span>
         </button>
-        <button class="cat-pill" data-occasion="graduation" type="button">
+        <button class="cat-pill" data-hub="events" data-occasion="graduation" type="button">
           <svg class="ic" viewBox="0 0 24 24"><path d="M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c0 1.6 2.7 3 6 3s6-1.4 6-3v-5M22 10v6"/></svg>
           <span>تخرج ونجاح</span>
         </button>
-        <button class="cat-pill" data-occasion="eid" type="button">
+        <button class="cat-pill" data-hub="events" data-occasion="eid" type="button">
           <svg class="ic" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 119.5 4a6.5 6.5 0 0010.5 10.5z"/><path d="M17 5l.8 1.8L19.6 7.6l-1.8.8L17 10.2l-.8-1.8-1.8-.8 1.8-.8L17 5z"/></svg>
           <span>أعياد ومناسبات</span>
         </button>
-        <button class="cat-pill cat-pill-pro" data-occasion="certificates" type="button">
-          <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><circle cx="12" cy="14" r="3"/><path d="M10.5 16.5L9 21l3-1.5L15 21l-1.5-4.5"/></svg>
-          <span>شهادات تقدير</span>
+
+        <!-- Hub 2: Friends & Birthdays -->
+        <button class="cat-pill hidden" data-hub="social" data-occasion="birthday" type="button">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M4 13h16v7a1 1 0 01-1 1H5a1 1 0 01-1-1v-7zM2 13h20M7 13V9a1 1 0 011-1h8a1 1 0 011 1v4M12 8V5m0-2c-.8 1-1.2 1.8 0 2.5 1.2-.7.8-1.5 0-2.5z"/></svg>
+          <span>أعياد ميلاد</span>
         </button>
-        <button class="cat-pill cat-pill-pro" data-occasion="business" type="button">
+        <button class="cat-pill hidden" data-hub="social" data-occasion="friends" type="button">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-4.4-9.2-8.4C1.2 9.5 3.1 6 6.5 6c1.9 0 3.3 1 4.1 2.2C11.4 7 12.8 6 14.7 6c3.4 0 5.3 3.5 3.7 6.6C16.2 16.6 12 21 12 21z"/><circle cx="18.5" cy="5.5" r="2.2"/></svg>
+          <span>صحاب وذكريات</span>
+        </button>
+
+        <!-- Hub 3: Print Shop, Certificates & Commercial Cards -->
+        <button class="cat-pill cat-pill-pro hidden" data-hub="print" data-occasion="certificates" type="button">
+          <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><circle cx="12" cy="14" r="3"/><path d="M10.5 16.5L9 21l3-1.5L15 21l-1.5-4.5"/></svg>
+          <span>شهادات تقدير A4</span>
+        </button>
+        <button class="cat-pill cat-pill-pro hidden" data-hub="print" data-occasion="business" type="button">
           <svg class="ic" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M6 10h6M6 14h4"/><rect x="15" y="9" width="4" height="4" rx="0.5"/></svg>
           <span>كروت ومطبوعات</span>
         </button>
+      </div>
+
+      <!-- Level 3: Plain-Arabic Section Explainer (Tells User Exactly What This Section Does!) -->
+      <div class="occasion-explainer" id="occasion-explainer">
+        <div class="occasion-explainer-main">
+          <svg class="ic ic-gold" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <span id="occasion-explainer-text">قسم الزفاف وكتب الكتاب: صمّم دعوة فرحك أو حنتك بالتقويم والـ QR وأرسلها كمظروف تفاعلي أو فيديو ريل.</span>
+        </div>
+        <button id="jump-print-studio-btn" class="explainer-jump-btn hidden" type="button">افتح أدوات الطباعة A4/PDF</button>
       </div>
     </section>
 
@@ -189,20 +232,20 @@
       <section class="controls-column">
         <nav class="studio-tabs studio-tabs-4" id="studio-tabs" role="tablist">
           <button class="studio-tab active" data-tab="tab-templates" type="button">
-            <span class="tab-num">1</span>
-            <span>القوالب</span>
+            <span class="tab-head-row"><span class="tab-num">1</span><strong>القوالب</strong></span>
+            <small class="tab-hint">التصميم والخط والمقاس</small>
           </button>
           <button class="studio-tab" data-tab="tab-content" type="button">
-            <span class="tab-num">2</span>
-            <span>النصوص</span>
+            <span class="tab-head-row"><span class="tab-num">2</span><strong>النصوص</strong></span>
+            <small class="tab-hint">الأسماء والتاريخ والمكان</small>
           </button>
           <button class="studio-tab" data-tab="tab-guests" type="button">
-            <span class="tab-num">3</span>
-            <span>الصوت والضيوف</span>
+            <span class="tab-head-row"><span class="tab-num">3</span><strong>الصوت والضيوف</strong></span>
+            <small class="tab-hint">صوت وQR ومظروف</small>
           </button>
           <button class="studio-tab" data-tab="tab-print" type="button">
-            <span class="tab-num">4</span>
-            <span>استوديو الطباعة</span>
+            <span class="tab-head-row"><span class="tab-num">4</span><strong>استوديو الطباعة</strong></span>
+            <small class="tab-hint">فرخ A4/A3 وPDF بالجملة</small>
           </button>
         </nav>
 
@@ -1102,6 +1145,6 @@
   <div id="toast" class="toast hidden"></div>
 
   <script src="./config.js?v=38"></script>
-  <script src="./app.js?v=39"></script>
+  <script src="./app.js?v=40"></script>
 </body>
 </html>
