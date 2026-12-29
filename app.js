@@ -2130,8 +2130,8 @@
       });
       ctx.restore();
 
-      // Couple Names with Gold "&" Medallion
-      const splitNames = (data.names || "رانيا & محمد").split(/\s*(?:&|و|♥)\s*/);
+      // Couple Names with Gold "&" Medallion (Split ONLY on &, ♥, or standalone word "و" — NEVER inside names like يوسف/محمود!)
+      const splitNames = (data.names || "رانيا & محمد").split(/\s*(?:&|♥)\s*|\s+و\s+/);
       if (splitNames.length >= 2) {
         const n1 = splitNames[0].trim(), n2 = splitNames[1].trim();
         ctx.fillStyle = darkBrown;
@@ -2196,28 +2196,28 @@
       const parts = parseDateParts(data.date);
       const heroPhoto = (data.subjectImages && data.subjectImages[0]) || data.subjectImage;
 
-      // Top English/Arabic Engagement Header inside the cream lace interior
+      // Top English/Arabic Engagement Header inside the cream lace interior (clean margin below crimson bow)
       ctx.fillStyle = darkInk;
       const topTitle = isMostlyLatin(data.subtitle) ? data.subtitle.toUpperCase() : "WELCOME TO OUR ENGAGEMENT";
       ctx.save();
       ctx.direction = "ltr";
-      ctx.font = `600 ${Math.round(42 * s)}px 'Playfair Display', serif`;
-      wrapText(ctx, topTitle, w * 0.64).slice(0, 2).forEach((ln, idx) => {
-        ctx.fillText(ln, w / 2, h * 0.215 + idx * 50 * s, w * 0.64);
+      ctx.font = `600 ${Math.round(40 * s)}px 'Playfair Display', serif`;
+      wrapText(ctx, topTitle, w * 0.62).slice(0, 2).forEach((ln, idx) => {
+        ctx.fillText(ln, w / 2, h * 0.242 + idx * 48 * s, w * 0.62);
       });
       ctx.restore();
 
-      // Split Couple Names around Painted Burgundy Heart!
-      const splitNames = (data.names || "عمر & ريم").split(/\s*(?:&|و|♥)\s*/);
-      drawHandHeart(ctx, w * 0.50, h * 0.34, 96 * s, burgundy, "#4A0A14", 2 * s);
+      // Split Couple Names around Painted Burgundy Heart (ONLY splits on &, ♥, or standalone "و"!)
+      const splitNames = (data.names || "يوسف & مريم").split(/\s*(?:&|♥)\s*|\s+و\s+/);
+      drawHandHeart(ctx, w * 0.50, h * 0.355, 92 * s, burgundy, "#4A0A14", 2 * s);
       if (splitNames.length >= 2) {
         const useLat = isMostlyLatin(data.names);
         ctx.fillStyle = darkInk;
-        drawFitText(ctx, splitNames[0].trim(), w * 0.32, h * 0.345, w * 0.24, useLat ? "Playfair Display" : "Aref Ruqaa", 700, 56 * s, 26);
-        drawFitText(ctx, splitNames[1].trim(), w * 0.68, h * 0.365, w * 0.24, useLat ? "Playfair Display" : "Aref Ruqaa", 700, 56 * s, 26);
+        drawFitText(ctx, splitNames[0].trim(), w * 0.31, h * 0.355, w * 0.25, useLat ? "Playfair Display" : "Aref Ruqaa", 700, 56 * s, 26);
+        drawFitText(ctx, splitNames[1].trim(), w * 0.69, h * 0.370, w * 0.25, useLat ? "Playfair Display" : "Aref Ruqaa", 700, 56 * s, 26);
       } else {
         ctx.fillStyle = darkInk;
-        drawFitText(ctx, data.names || "عمر & ريم", w / 2, h * 0.405, w * 0.64, "Aref Ruqaa", 700, 62 * s, 28);
+        drawFitText(ctx, data.names || "يوسف & مريم", w / 2, h * 0.41, w * 0.64, "Aref Ruqaa", 700, 62 * s, 28);
       }
 
       // Left Framed Portrait + Overlapping Burgundy Hearts
@@ -3499,7 +3499,7 @@
   // ---------- Smart PWA Install Prompt (Android Chrome + iOS Safari) ----------
   function setupPwaInstall() {
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=8").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
+      navigator.serviceWorker.register("./sw.js?v=9").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
     }
 
     const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
