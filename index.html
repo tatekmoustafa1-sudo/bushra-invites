@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&family=Dancing+Script:wght@500;700&family=El+Messiri:wght@500;700&family=Gulzar&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Marhey:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Rakkas&family=Readex+Pro:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&family=Scheherazade+New:wght@400;700&family=Special+Elite&family=Tajawal:wght@400;500;700;800&family=Vibes&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./styles.css?v=41" />
+  <link rel="stylesheet" href="./styles.css?v=42" />
 </head>
 <body>
   <div class="bg-pattern" aria-hidden="true"></div>
@@ -213,6 +213,18 @@
             <button class="side-pill active" data-side="front" type="button">الوجه الأمامي (Front)</button>
             <button class="side-pill" data-side="back" type="button">الوجه الخلفي (Back)</button>
           </div>
+        </div>
+
+        <!-- Contextual Live QR Code Explainer & Quick-Edit Bar (Shows Whenever Template Displays a QR!) -->
+        <div id="qr-context-bar" class="qr-context-bar hidden">
+          <div class="qr-context-info">
+            <svg class="ic ic-gold" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg>
+            <div>
+              <strong id="qr-context-title">باركود حفظ رقمك وبياناتك (vCard)</strong>
+              <small id="qr-context-desc">بيتولّد تلقائياً من اسمك ورقمك وموقعك — أي شخص يمسحه بكاميرا موبايله يحفظ بياناتك فوراً.</small>
+            </div>
+          </div>
+          <button id="qr-context-edit-btn" class="qr-context-btn" type="button">تعديل / رفع QR خاص</button>
         </div>
 
         <label id="bleed-guide-bar" class="bleed-toggle-bar hidden">
@@ -594,39 +606,96 @@
               </div>
             </div>
 
-            <!-- Drawer 2: Guest Name, Location Map & QR Code -->
+            <!-- Drawer 2: Smart QR Code Studio + Guest Name & Location Map -->
             <div class="tool-drawer" id="drawer-qr">
               <button class="drawer-trigger" type="button" aria-expanded="false">
                 <div class="drawer-icon-box">
                   <svg class="ic ic-gold" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg>
                 </div>
                 <div class="drawer-copy">
-                  <strong>تخصيص اسم الضيف + خريطة وباركود QR</strong>
-                  <small>اكتب اسم الضيف على الكارت، أضف لوكيشن Google Maps وباركود QR</small>
+                  <strong>إدارة باركود QR (إنشاء أو رفع جاهز) + اسم الضيف والخريطة</strong>
+                  <small>اعرف الباركود بيعمل إيه، اصنع QR من أي رابط (واتساب / لوكيشن / إنستجرام) أو ارفع صورة QR جاهزة من جهازك</small>
                 </div>
-                <span class="drawer-state-pill" id="summary-qr">اختياري</span>
+                <span class="drawer-state-pill" id="summary-qr">تلقائي</span>
                 <svg class="ic drawer-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
               </button>
               <div class="drawer-body">
                 <div class="form-stack">
+                  <!-- Crystal-clear QR Purpose & Source Explainer -->
+                  <div class="qr-help-callout" id="qr-help-callout">
+                    <strong>إيه هو الـ QR Code الموجود في القوالب؟</strong>
+                    <p id="qr-help-detail">
+                      • في <b>الكروت الشخصية</b>: بيتحول تلقائياً لبطاقة حفظ رقمك واسمك وموقعك (vCard) بمجرد مسحه بالكاميرا.<br />
+                      • في <b>باجات المؤتمرات</b>: بيحمل اسم الحاضر ورقم التصريح للتأكد منه على البوابة.<br />
+                      • في <b>الدعوات</b>: بيفتح رابط لوكيشن القاعة على Google Maps أو أي رابط تختاره.
+                    </p>
+                  </div>
+
+                  <!-- 3 Clear QR Modes -->
+                  <div class="field">
+                    <span>اختار مصدر الباركود (QR Code):</span>
+                    <div class="qr-mode-pills" id="qr-mode-pills">
+                      <button class="mini-pill active" data-qrmode="auto" type="button">تلقائي حسب القالب</button>
+                      <button class="mini-pill" data-qrmode="link" type="button">اصنع QR من رابط</button>
+                      <button class="mini-pill" data-qrmode="upload" type="button">ارفع صورة QR جاهزة</button>
+                    </div>
+                  </div>
+
+                  <!-- Mode 2 Input: Generate QR from any custom link -->
+                  <div id="qr-custom-link-box" class="qr-subbox hidden">
+                    <label class="field">
+                      <span>اكتب الرابط أو الرقم اللي عايز الباركود يفتحه فوراً:</span>
+                      <input id="input-qr-custom-data" type="text" placeholder="مثال: https://wa.me/201012345678 أو رابط إنستجرام أو منيو أو لوكيشن" />
+                    </label>
+                    <small class="card-hint">بمجرد الكتابة بيتولد باركود شغال 100% على التصميم تلقائياً.</small>
+                  </div>
+
+                  <!-- Mode 3 Input: Upload User's Own QR Image (InstaPay / Shop / Maps / Wi-Fi) -->
+                  <div id="qr-upload-box" class="qr-subbox hidden">
+                    <div class="bg-mini-row">
+                      <label class="upload-box-sm" for="qr-custom-file-input">
+                        <svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                        <span>ارفع صورة QR جاهزة من جهازك (PNG / JPG)</span>
+                        <input id="qr-custom-file-input" type="file" accept="image/*" hidden />
+                      </label>
+                      <img id="qr-custom-thumb" class="shop-logo-thumb hidden" alt="معاينة الباركود" />
+                      <button id="clear-qr-custom-btn" class="text-btn hidden" type="button">حذف</button>
+                    </div>
+                    <small class="card-hint">مثالي لو عندك QR جاهز لـ InstaPay أو واي فاي أو صفحتك وعايز تحطه جوه الكارت مباشرة.</small>
+                  </div>
+
+                  <!-- Optional Custom Caption Under QR -->
+                  <label class="field">
+                    <span>الكلام المكتوب تحت الباركود (اختياري)</span>
+                    <input id="input-qr-label" type="text" placeholder="مثال: امسح للواتساب • امسح للوكيشن • امسح للمنيو" maxlength="32" />
+                  </label>
+
+                  <!-- Toggle Show/Hide QR -->
+                  <label class="switch-label" id="toggle-qr-wrap">
+                    <input id="toggle-qr" type="checkbox" />
+                    <span>إظهار باركود QR على بطاقة الدعوة (للدخول أو لوكيشن القاعة)</span>
+                  </label>
+
+                  <label class="switch-label hidden" id="toggle-hide-builtin-qr-wrap">
+                    <input id="toggle-hide-builtin-qr" type="checkbox" />
+                    <span>إخفاء الباركود من هذا القالب (طباعة الكارت/الباج بدون QR)</span>
+                  </label>
+
+                  <hr class="drawer-sep" />
+
                   <label class="field">
                     <span>اسم الضيف على الكارت (اختياري)</span>
                     <input id="input-guest-name" type="text" placeholder="مثال: أ. محمد علي وعائلته" maxlength="50" />
                   </label>
 
                   <label class="field">
-                    <span>رابط الموقع على Google Maps</span>
+                    <span>رابط الموقع على Google Maps (بيظهر في المظروف والباركود التلقائي)</span>
                     <input id="input-map" type="url" placeholder="https://maps.google.com/..." />
                   </label>
 
                   <label class="field">
-                    <span>رقم واتساب لتأكيد الحضور (لرابط المظروف RSVP)</span>
+                    <span>رقم واتساب لتأكيد الحضور (أو رقم هاتف الكارت الشخصي)</span>
                     <input id="input-rsvp-phone" type="tel" placeholder="مثال: 201012345678" />
-                  </label>
-
-                  <label class="switch-label">
-                    <input id="toggle-qr" type="checkbox" />
-                    <span>إظهار باركود QR على بطاقة الدعوة (للدخول أو لوكيشن القاعة)</span>
                   </label>
                 </div>
               </div>
@@ -1159,6 +1228,6 @@
   <div id="toast" class="toast hidden"></div>
 
   <script src="./config.js?v=38"></script>
-  <script src="./app.js?v=41"></script>
+  <script src="./app.js?v=42"></script>
 </body>
 </html>

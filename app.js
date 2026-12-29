@@ -719,6 +719,11 @@
     mapUrl: "",
     rsvpPhone: "",
     showQr: false,
+    qrMode: "auto",       // "auto" | "link" | "upload"
+    qrCustomData: "",
+    qrLabel: "",
+    qrCustomImg: null,
+    hideBuiltInQr: false,
     dimming: 48,
     showWatermark: true,
     subjectImage: null,
@@ -1841,8 +1846,17 @@
   }
 
   function ensureQrLoaded(data, onLoaded, customPayload = null) {
-    if (!data.showQr && !customPayload) return null;
-    const qrPayload = customPayload || (data.mapUrl ? data.mapUrl : `BUSHRA|${data.names || "VIP"}|${data.guestName || "GUEST"}|${data.date || ""}`);
+    // 1. User Uploaded Their Own QR Code Image (InstaPay, Shop, Wi-Fi, Maps...)
+    if (data.qrMode === "upload" && data.qrCustomImg) return data.qrCustomImg;
+
+    // 2. Determine Active Payload: Custom Link Mode vs Automatic Template Mode
+    let qrPayload = "";
+    if (data.qrMode === "link" && data.qrCustomData && data.qrCustomData.trim()) {
+      qrPayload = data.qrCustomData.trim();
+    } else {
+      if (!data.showQr && !customPayload) return null;
+      qrPayload = customPayload || (data.mapUrl ? data.mapUrl : `BUSHRA|${data.names || "VIP"}|${data.guestName || "GUEST"}|${data.date || ""}`);
+    }
     const url = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&color=111827&bgcolor=ffffff&data=${encodeURIComponent(qrPayload)}`;
     if (qrImgCache.url === url && qrImgCache.img && qrImgCache.img.complete) return qrImgCache.img;
     const img = new Image();
@@ -3747,22 +3761,25 @@
         });
         ctx.restore();
 
-        // Compact Refined vCard 3.0 QR Badge Nestled Cleanly in Bottom-Left Safe Zone (Clear of Left Waves!)
-        const vcard = buildVCardPayload(data);
-        const qrImg = ensureQrLoaded(data, () => { if (!isAnimating) renderInvitation(canvas, data, 1, 0); }, vcard);
-        const qrSz = 236 * s;
-        const qrCx = isModern ? w * 0.155 : w * 0.305;
-        const qx = qrCx - qrSz / 2, qy = h * 0.69 - qrSz / 2;
-        ctx.save();
-        ctx.shadowColor = "rgba(0,0,0,0.34)"; ctx.shadowBlur = 24 * s;
-        ctx.fillStyle = "#FFFFFF";
-        ctx.strokeStyle = isModern ? "#FFFFFF" : foil; ctx.lineWidth = 4 * s;
-        ctx.beginPath(); ctx.roundRect(qx - 16 * s, qy - 16 * s, qrSz + 32 * s, qrSz + 32 * s, 20 * s); ctx.fill(); ctx.stroke();
-        ctx.shadowBlur = 0;
-        if (qrImg) ctx.drawImage(qrImg, qx, qy, qrSz, qrSz);
-        ctx.fillStyle = isModern ? "#E0F2FE" : foil;
-        drawFitText(ctx, "امسح لحفظ الرقم", qrCx, qy + qrSz + 46 * s, 290 * s, "IBM Plex Sans Arabic", 700, 26 * s, 16);
-        ctx.restore();
+        // Compact Refined vCard 3.0 / Custom QR Badge Nestled Cleanly in Bottom-Left Safe Zone (Clear of Left Waves!)
+        if (!data.hideBuiltInQr) {
+          const vcard = buildVCardPayload(data);
+          const qrImg = ensureQrLoaded(data, () => { if (!isAnimating) renderInvitation(canvas, data, 1, 0); }, vcard);
+          const qrSz = 236 * s;
+          const qrCx = isModern ? w * 0.155 : w * 0.305;
+          const qx = qrCx - qrSz / 2, qy = h * 0.69 - qrSz / 2;
+          ctx.save();
+          ctx.shadowColor = "rgba(0,0,0,0.34)"; ctx.shadowBlur = 24 * s;
+          ctx.fillStyle = "#FFFFFF";
+          ctx.strokeStyle = isModern ? "#FFFFFF" : foil; ctx.lineWidth = 4 * s;
+          ctx.beginPath(); ctx.roundRect(qx - 16 * s, qy - 16 * s, qrSz + 32 * s, qrSz + 32 * s, 20 * s); ctx.fill(); ctx.stroke();
+          ctx.shadowBlur = 0;
+          if (qrImg) ctx.drawImage(qrImg, qx, qy, qrSz, qrSz);
+          ctx.fillStyle = isModern ? "#E0F2FE" : foil;
+          const qrCap = (data.qrLabel || "").trim() || (data.qrMode === "link" ? "امسح لفتح الرابط" : data.qrMode === "upload" ? "امسح الباركود" : "امسح لحفظ الرقم");
+          drawFitText(ctx, qrCap, qrCx, qy + qrSz + 46 * s, 290 * s, "IBM Plex Sans Arabic", 700, 26 * s, 16);
+          ctx.restore();
+        }
       }
     }
 
@@ -3950,21 +3967,25 @@
       ctx.strokeStyle = "#E2E8F0"; ctx.lineWidth = 2 * s;
       ctx.beginPath(); ctx.moveTo(cardX + 34 * s, footY); ctx.lineTo(cardX + cardW - 34 * s, footY); ctx.stroke();
 
-      const badgeQr = ensureQrLoaded(data, () => { if (!isAnimating) renderInvitation(canvas, data, 1, 0); }, `BUSHRA-BADGE|${data.names}|${data.subtitle}|${data.notes || "VIP-001"}`);
-      const qSz = 148 * s;
-      if (badgeQr) ctx.drawImage(badgeQr, cardX + 42 * s, footY + 24 * s, qSz, qSz);
-      ctx.strokeStyle = "#CBD5E1"; ctx.lineWidth = 2 * s;
-      ctx.strokeRect(cardX + 38 * s, footY + 20 * s, qSz + 8 * s, qSz + 8 * s);
+      if (!data.hideBuiltInQr) {
+        const badgeQr = ensureQrLoaded(data, () => { if (!isAnimating) renderInvitation(canvas, data, 1, 0); }, `BUSHRA-BADGE|${data.names}|${data.subtitle}|${data.notes || "VIP-001"}`);
+        const qSz = 148 * s;
+        if (badgeQr) ctx.drawImage(badgeQr, cardX + 42 * s, footY + 24 * s, qSz, qSz);
+        ctx.strokeStyle = "#CBD5E1"; ctx.lineWidth = 2 * s;
+        ctx.strokeRect(cardX + 38 * s, footY + 20 * s, qSz + 8 * s, qSz + 8 * s);
+      }
 
       ctx.save();
-      ctx.textAlign = "right";
+      ctx.textAlign = data.hideBuiltInQr ? "center" : "right";
+      const infoX = data.hideBuiltInQr ? cx : (cardX + cardW - 42 * s);
+      const infoW = data.hideBuiltInQr ? cardW * 0.84 : cardW * 0.56;
       ctx.fillStyle = "#64748B";
-      drawFitText(ctx, "تصريح دخول إلكتروني معتمد", cardX + cardW - 42 * s, footY + 56 * s, cardW * 0.56, "IBM Plex Sans Arabic", 700, 23 * s, 14);
+      drawFitText(ctx, (data.qrLabel || "").trim() || "تصريح دخول إلكتروني معتمد", infoX, footY + 56 * s, infoW, "IBM Plex Sans Arabic", 700, 23 * s, 14);
       ctx.fillStyle = "#0F172A";
-      drawFitText(ctx, data.message || "قاعة المؤتمرات الكبرى — دخول شامل", cardX + cardW - 42 * s, footY + 98 * s, cardW * 0.56, "IBM Plex Sans Arabic", 700, 25 * s, 15);
+      drawFitText(ctx, data.message || "قاعة المؤتمرات الكبرى — دخول شامل", infoX, footY + 98 * s, infoW, "IBM Plex Sans Arabic", 700, 25 * s, 15);
       ctx.direction = "ltr";
       ctx.fillStyle = "#9A6E1C";
-      drawFitText(ctx, `ID: ${data.notes || "VIP-2026-001"}`, cardX + cardW - 42 * s, footY + 144 * s, cardW * 0.56, "Special Elite", 400, 26 * s, 16);
+      drawFitText(ctx, `ID: ${data.notes || "VIP-2026-001"}`, infoX, footY + 144 * s, infoW, "Special Elite", 400, 26 * s, 16);
       ctx.restore();
 
       // 3. Full-Width High-Visibility Gold Access Tier Ribbon at Bottom!
@@ -4063,16 +4084,20 @@
     });
     ctx.restore();
 
-    // Optional Scannable QR Code
-    if (data.showQr) {
+    // Optional Scannable QR Code (for invitations/posters — never duplicates built-in QR on Business Cards / VIP Badges!)
+    const hasBuiltInQr = activeLayout === "business-card" || activeLayout === "business-card-modern" || activeLayout === "event-lanyard-badge";
+    if (data.showQr && !hasBuiltInQr) {
       const qrImg = ensureQrLoaded(data, () => { if (!isAnimating) renderInvitation(canvas, data, 1, 0); });
       const qrSize = Math.round((isWide ? 100 : 120) * s);
       const qx = activeLayout === "photo-arch-split" ? w * 0.74 - qrSize / 2 : w / 2 - qrSize / 2;
-      const qy = h - qrSize - (data.showWatermark ? 124 : 84) * s;
+      const qy = h - qrSize - (data.showWatermark ? 142 : 102) * s;
       ctx.save();
       ctx.fillStyle = "#FFFFFF"; ctx.strokeStyle = foil; ctx.lineWidth = 2.2 * s;
-      ctx.beginPath(); ctx.roundRect(qx - 7 * s, qy - 7 * s, qrSize + 14 * s, qrSize + 14 * s, 12 * s); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(qx - 8 * s, qy - 8 * s, qrSize + 16 * s, qrSize + 40 * s, 12 * s); ctx.fill(); ctx.stroke();
       if (qrImg) ctx.drawImage(qrImg, qx, qy, qrSize, qrSize);
+      ctx.fillStyle = "#111827";
+      const invQrCap = (data.qrLabel || "").trim() || (data.qrMode === "link" ? "امسح لفتح الرابط" : data.qrMode === "upload" ? "امسح الباركود" : (data.mapUrl ? "امسح للوكيشن" : "باركود الدعوة"));
+      drawFitText(ctx, invQrCap, qx + qrSize / 2, qy + qrSize + 18 * s, qrSize + 10 * s, "IBM Plex Sans Arabic", 700, 16 * s, 11);
       ctx.restore();
     }
 
@@ -4214,7 +4239,47 @@
     if ($("summary-ratio")) $("summary-ratio").textContent = ratioLabels[state.ratio] || state.ratio;
 
     if ($("summary-voice")) $("summary-voice").textContent = state.voiceBlob ? "مجهّز ✓" : "حصري";
-    if ($("summary-qr")) $("summary-qr").textContent = (state.showQr || state.guestName || state.mapUrl) ? "مفعّل ✓" : "اختياري";
+    const tplForQr = getTemplate(state.templateId);
+    const isBuiltInQrTpl = tplForQr.layout === "business-card" || tplForQr.layout === "business-card-modern" || tplForQr.layout === "event-lanyard-badge";
+    const isQrVisibleNow = (isBuiltInQrTpl && !state.hideBuiltInQr && !(tplForQr.hasBack && state.cardSide === "back")) || (state.showQr && !isBuiltInQrTpl);
+
+    if ($("summary-qr")) {
+      if (state.qrMode === "upload" && state.qrCustomImg) $("summary-qr").textContent = "صورة مرفوعة ✓";
+      else if (state.qrMode === "link" && state.qrCustomData.trim()) $("summary-qr").textContent = "رابط مخصص ✓";
+      else if (isQrVisibleNow) $("summary-qr").textContent = "تلقائي ✓";
+      else $("summary-qr").textContent = "اختياري";
+    }
+
+    // Toggle built-in QR hide checkbox vs invitation show-QR checkbox cleanly
+    $("toggle-qr-wrap")?.classList.toggle("hidden", isBuiltInQrTpl);
+    $("toggle-hide-builtin-qr-wrap")?.classList.toggle("hidden", !isBuiltInQrTpl);
+
+    // Update Live Contextual QR Explainer Strip Right Below the Canvas!
+    const qrBar = $("qr-context-bar");
+    if (qrBar) {
+      qrBar.classList.toggle("hidden", !isQrVisibleNow);
+      if (isQrVisibleNow) {
+        const titleEl = $("qr-context-title"), descEl = $("qr-context-desc");
+        if (state.qrMode === "upload" && state.qrCustomImg) {
+          titleEl.textContent = "الباركود الظاهر: صورة QR مرفوعة من جهازك";
+          descEl.textContent = "يتم عرض صورة الباركود التي رفعتها مباشرة داخل التصميم — يمكنك تغييرها أو حذفها من هنا.";
+        } else if (state.qrMode === "link" && state.qrCustomData.trim()) {
+          titleEl.textContent = "الباركود الظاهر: رابط مخصص جاهز للمسح";
+          descEl.textContent = `عند مسحه بكاميرا الموبايل يفتح فوراً: ${state.qrCustomData.trim().slice(0, 52)}`;
+        } else if (tplForQr.layout === "business-card" || tplForQr.layout === "business-card-modern") {
+          titleEl.textContent = "باركود حفظ رقمك وبياناتك تلقائياً (vCard)";
+          descEl.textContent = "أي عميل يمسحه بكاميرا موبايله هيتحفظ اسمك ورقمك وموقعك فوراً — أو اضغط لتغييره لرابط واتساب/لوكيشن أو رفع QR جاهز.";
+        } else if (tplForQr.layout === "event-lanyard-badge") {
+          titleEl.textContent = "باركود تصريح الدخول الإلكتروني (VIP Pass)";
+          descEl.textContent = "يحمل اسم الحاضر ورقم التصريح للمسح على البوابة — أو اضغط لتحويله لرابط مخصص أو رفع QR جاهز.";
+        } else {
+          titleEl.textContent = state.mapUrl ? "باركود موقع القاعة (Google Maps)" : "باركود تعريفي للدعوة";
+          descEl.textContent = state.mapUrl
+            ? "أي ضيف يمسحه يفتح موقع القاعة على خرائط جوجل فوراً — تقدر تعدله أو ترفع QR خاص من هنا."
+            : "اضغط لإضافة رابط Google Maps أو رابط واتساب أو رفع صورة QR جاهزة داخل الدعوة.";
+        }
+      }
+    }
     const gridNames = { "2x2": "4 كروت", "2x3": "6 كروت", "3x3": "9 صور", "2x5": "10 كروت 90×50", "3x4": "12 استيكر", "4x5": "20 استيكر", "1x1": "صفحة كاملة" };
     if ($("summary-sheet")) $("summary-sheet").textContent = `${state.printPaper} • ${gridNames[state.printGrid] || state.printGrid}`;
     if ($("summary-shop")) $("summary-shop").textContent = state.useShopBrand && (state.shopName || state.shopLogoDataUrl) ? "مفعّل ✓" : "غير مفعّل";
@@ -5882,6 +5947,92 @@
     });
 
     $("toggle-qr").addEventListener("change", (e) => { state.showQr = e.target.checked; redraw(); });
+    if ($("toggle-hide-builtin-qr")) {
+      $("toggle-hide-builtin-qr").addEventListener("change", (e) => { state.hideBuiltInQr = e.target.checked; redraw(); });
+    }
+    // Smart 3-Mode QR Switcher (Auto / Custom Link / Upload Own QR Image)
+    if ($("qr-mode-pills")) {
+      $("qr-mode-pills").addEventListener("click", (e) => {
+        const btn = e.target.closest(".mini-pill");
+        if (!btn) return;
+        state.qrMode = btn.dataset.qrmode || "auto";
+        document.querySelectorAll("#qr-mode-pills .mini-pill").forEach((b) => b.classList.toggle("active", b === btn));
+        $("qr-custom-link-box")?.classList.toggle("hidden", state.qrMode !== "link");
+        $("qr-upload-box")?.classList.toggle("hidden", state.qrMode !== "upload");
+        // If user switches to Link or Upload on a standard invitation, auto-enable showQr so they immediately see it!
+        const curTpl = getTemplate(state.templateId);
+        const isBuiltIn = curTpl.layout === "business-card" || curTpl.layout === "business-card-modern" || curTpl.layout === "event-lanyard-badge";
+        if (!isBuiltIn && (state.qrMode === "link" || state.qrMode === "upload") && !state.showQr) {
+          state.showQr = true;
+          if ($("toggle-qr")) $("toggle-qr").checked = true;
+        }
+        redraw();
+      });
+    }
+    if ($("input-qr-custom-data")) {
+      $("input-qr-custom-data").addEventListener("input", (e) => {
+        state.qrCustomData = e.target.value;
+        redraw();
+      });
+    }
+    if ($("input-qr-label")) {
+      $("input-qr-label").addEventListener("input", (e) => {
+        state.qrLabel = e.target.value;
+        redraw();
+      });
+    }
+    if ($("qr-custom-file-input")) {
+      $("qr-custom-file-input").addEventListener("change", (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            state.qrCustomImg = img;
+            state.qrMode = "upload";
+            document.querySelectorAll("#qr-mode-pills .mini-pill").forEach((b) => b.classList.toggle("active", b.dataset.qrmode === "upload"));
+            $("qr-upload-box")?.classList.remove("hidden");
+            $("qr-custom-link-box")?.classList.add("hidden");
+            if ($("qr-custom-thumb")) { $("qr-custom-thumb").src = r.result; $("qr-custom-thumb").classList.remove("hidden"); }
+            $("clear-qr-custom-btn")?.classList.remove("hidden");
+            showToast("✅ تم وضع صورة الباركود الخاصة بك داخل التصميم!");
+            redraw();
+          };
+          img.src = r.result;
+        };
+        r.readAsDataURL(f);
+        e.target.value = "";
+      });
+    }
+    if ($("clear-qr-custom-btn")) {
+      $("clear-qr-custom-btn").addEventListener("click", () => {
+        state.qrCustomImg = null;
+        state.qrMode = "auto";
+        document.querySelectorAll("#qr-mode-pills .mini-pill").forEach((b) => b.classList.toggle("active", b.dataset.qrmode === "auto"));
+        $("qr-upload-box")?.classList.add("hidden");
+        $("qr-custom-thumb")?.classList.add("hidden");
+        $("clear-qr-custom-btn")?.classList.add("hidden");
+        showToast("تم الرجوع للباركود التلقائي.");
+        redraw();
+      });
+    }
+    // 1-Tap Jump from Live QR Context Bar right underneath the canvas -> opens Tab 3 + expands QR Studio Drawer!
+    if ($("qr-context-edit-btn")) {
+      $("qr-context-edit-btn").addEventListener("click", () => {
+        const tab3 = document.querySelector('#studio-tabs .studio-tab[data-tab="tab-guests"]');
+        if (tab3) tab3.click();
+        const drawerQr = $("drawer-qr");
+        if (drawerQr) {
+          document.querySelectorAll('[data-acc-group="guests"] .tool-drawer.open').forEach((o) => {
+            if (o !== drawerQr) { o.classList.remove("open"); o.querySelector(".drawer-trigger")?.setAttribute("aria-expanded", "false"); }
+          });
+          drawerQr.classList.add("open");
+          drawerQr.querySelector(".drawer-trigger")?.setAttribute("aria-expanded", "true");
+          setTimeout(() => drawerQr.scrollIntoView({ behavior: "smooth", block: "center" }), 80);
+        }
+      });
+    }
     $("generate-guest-links-btn").addEventListener("click", generateBulkGuestLinks);
 
     $("phrase-suggest-btn").addEventListener("click", () => {
@@ -5936,7 +6087,7 @@
   // ---------- Smart PWA Install Prompt (Android Chrome + iOS Safari) ----------
   function setupPwaInstall() {
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=19").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
+      navigator.serviceWorker.register("./sw.js?v=20").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
     }
 
     const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;

@@ -2390,3 +2390,130 @@ body {
 [data-theme="light"] .cat-pill-tools {
   background: linear-gradient(135deg, #fffdf6, #f5e8cc);
 }
+
+/* ================= V18: CONTEXTUAL QR EXPLAINER BAR & SMART QR STUDIO ================= */
+.qr-context-bar {
+  width: 100%;
+  max-width: 350px;
+  background: linear-gradient(135deg, rgba(249, 230, 162, 0.11), rgba(20, 32, 64, 0.9));
+  border: 1px solid rgba(232, 200, 114, 0.42);
+  border-radius: 14px;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+[data-theme="light"] .qr-context-bar {
+  background: linear-gradient(135deg, #fffdf8, #f7eedb);
+}
+
+.qr-context-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.qr-context-info .ic {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.qr-context-info strong {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--gold-1);
+  line-height: 1.35;
+}
+
+[data-theme="light"] .qr-context-info strong {
+  color: #7c560d;
+}
+
+.qr-context-info small {
+  display: block;
+  font-size: 0.71rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+  margin-top: 2px;
+}
+
+.qr-context-btn {
+  width: 100%;
+  border: 1px solid rgba(232, 200, 114, 0.55);
+  background: rgba(232, 200, 114, 0.16);
+  color: var(--gold-1);
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+[data-theme="light"] .qr-context-btn {
+  color: #7c560d;
+}
+
+.qr-context-btn:hover {
+  background: var(--gold-1);
+  color: #13182a;
+}
+
+.qr-help-callout {
+  background: rgba(232, 200, 114, 0.08);
+  border: 1px solid rgba(232, 200, 114, 0.25);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.77rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.qr-help-callout strong {
+  display: block;
+  color: var(--gold-1);
+  font-size: 0.82rem;
+  margin-bottom: 4px;
+}
+
+[data-theme="light"] .qr-help-callout strong {
+  color: #7c560d;
+}
+
+.qr-help-callout b {
+  color: var(--text-main);
+}
+
+.qr-mode-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.qr-mode-pills .mini-pill {
+  flex: 1 1 auto;
+  text-align: center;
+  padding: 8px 10px;
+}
+
+.qr-subbox {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed rgba(232, 200, 114, 0.32);
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.drawer-sep {
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+  margin: 4px 0;
+}
