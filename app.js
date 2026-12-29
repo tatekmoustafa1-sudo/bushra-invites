@@ -103,7 +103,7 @@
       accentSoft: "rgba(157, 115, 34, 0.24)", text: "#221E18", subtext: "#615A4F"
     },
     {
-      id: "save-date-rings", category: "wedding", vip: false, hasPhoto: true, photoCount: 1,
+      id: "save-date-rings", category: "wedding", vip: true, hasPhoto: true, photoCount: 1,
       layout: "save-the-date-calendar", artSrc: "./assets/tpl-savethedate-rings.jpg", icon: "📅", name: "تقويم Save The Date", desc: "خواتم رومانسية + تقويم حي تلقائي",
       light: false, bg: ["#1A1410", "#2A1F17", "#110D0A"],
       foil: ["#FCECB9", "#E5BE66", "#BD8D32"], accent: "#F2D184",
@@ -118,10 +118,10 @@
     },
     {
       id: "wed-embossed-calligraphy", category: "wedding", vip: false, hasPhoto: true, photoCount: 1,
-      layout: "embossed-floral-arch", artSrc: "./assets/tpl-embossed-ivory-rose.jpg", icon: "🌹", name: "ورود بارزة 3D وتاريخ رأسي", desc: "داماسك عاجي + خط عريض + صورة",
+      layout: "embossed-floral-arch", artSrc: "./assets/tpl-embossed-ivory-rose.jpg", icon: "🌹", name: "ورود بارزة 3D وقوس ملكي", desc: "داماسك عاجي + قوس صورة متناظر",
       light: true, bg: ["#F8F4EC", "#EFE8DC", "#FAF7F2"],
-      foil: ["#1F1A17", "#3D322B", "#0F0C0A"], accent: "#9C5B69",
-      accentSoft: "rgba(156, 91, 105, 0.22)", text: "#1D1714", subtext: "#5C4D46"
+      foil: ["#8A4F5C", "#663641", "#A86C79"], accent: "#8C5260",
+      accentSoft: "rgba(140, 82, 96, 0.22)", text: "#231A1D", subtext: "#665258"
     },
     {
       id: "wed-newspaper-extra", category: "wedding", vip: true, hasPhoto: true, photoCount: 1,
@@ -212,7 +212,7 @@
       accentSoft: "rgba(107, 74, 49, 0.24)", text: "#2A1D14", subtext: "#614A38"
     },
     {
-      id: "bday-newspaper-front", category: "birthday", vip: false, hasPhoto: true, photoCount: 1,
+      id: "bday-newspaper-front", category: "birthday", vip: true, hasPhoto: true, photoCount: 1,
       layout: "birthday-newspaper", artSrc: "", icon: "📰", name: "جريدة أعياد الميلاد Times", desc: "صفحة أولى حصرية + صورتك + باركود",
       light: true, bg: ["#F4EFE6", "#EAE2D3", "#F7F3EC"],
       foil: ["#1A1714", "#38322C", "#0D0B0A"], accent: "#1A1714",
@@ -3200,64 +3200,83 @@
       }
     }
 
-    // ===== CREATIVE ENGINE 7: 3D EMBOSSED IVORY BROCADE + VERTICAL DATE + PORTRAIT (Reference Image 9!) =====
+    // ===== CREATIVE ENGINE 7: 3D EMBOSSED IVORY BROCADE + SYMMETRICAL ROYAL ARCH & SCHEDULE =====
     else if (activeLayout === "embossed-floral-arch") {
       const heroPhoto = (data.subjectImages && data.subjectImages[0]) || data.subjectImage;
       const parts = parseDateParts(data.date);
-      const ink = "#171412";
+      const cx = w * 0.50;
+      const roseInk = "#6D3B47";
+      const darkInk = "#261B1E";
+      const roseGoldFoil = makeFoilGradient(ctx, w * 0.2, h * 0.2, w * 0.8, h * 0.4, { foil: ["#8E5260", "#5C2F3A", "#A86C79"] });
 
-      // Top Quranic Verse / Bismillah (clear of left top rose cascade!)
-      ctx.fillStyle = ink;
+      // Soft luminous center veil inside the sculpted rectangular molding so calligraphy & schedule read like silk print
+      ctx.save();
+      ctx.fillStyle = "rgba(252, 248, 242, 0.52)";
+      ctx.beginPath(); ctx.roundRect(w * 0.135, h * 0.105, w * 0.73, h * 0.79, 22 * s); ctx.fill();
+      ctx.strokeStyle = "rgba(142, 82, 96, 0.34)"; ctx.lineWidth = 1.8 * s; ctx.stroke();
+      ctx.restore();
+
+      // 1. Centered Opening Verse & Subtitle
       if (data.header) {
-        ctx.font = `700 ${Math.round(30 * s)}px 'Amiri', serif`;
-        wrapText(ctx, data.header, w * 0.64).slice(0, 2).forEach((ln, idx) => {
-          ctx.fillText(ln, w * 0.56, h * 0.145 + idx * 44 * s, w * 0.66);
-        });
+        ctx.fillStyle = roseInk;
+        drawFitText(ctx, data.header, cx, h * 0.145, w * 0.56, "Amiri", 700, 32 * s, 18);
       }
       if (data.subtitle) {
-        ctx.fillStyle = "#5C4D46";
-        drawFitText(ctx, data.subtitle, w * 0.54, h * 0.235, w * 0.68, "Tajawal", 600, 26 * s, 15);
+        ctx.fillStyle = "#665258";
+        drawFitText(ctx, data.subtitle, cx, h * 0.192, w * 0.62, "IBM Plex Sans Arabic", 600, 25 * s, 15);
       }
 
-      // Dramatic Stacked Arabic Calligraphy Centerpiece (Exact Match to Reference "محمد / رنيم"!)
-      const splitNames = (data.names || "محمد & رنيم").split(/\s*(?:&|♥)\s*|\s+و\s+/);
-      if (splitNames.length >= 2) {
-        ctx.fillStyle = ink;
-        drawFitText(ctx, splitNames[0].trim(), w * 0.52, h * 0.365, w * 0.66, "Aref Ruqaa", 700, 128 * s, 52);
-        ctx.fillStyle = "#4A2A32";
-        drawFitText(ctx, splitNames[1].trim(), w * 0.48, h * 0.305, w * 0.44, "Gulzar", 400, 74 * s, 32);
-      } else {
-        ctx.fillStyle = ink;
-        drawFitText(ctx, data.names || "أحمد & سارة", w * 0.52, h * 0.34, w * 0.72, "Aref Ruqaa", 700, 108 * s, 44);
-      }
+      // 2. Balanced Centered Embossed Calligraphy Names + Botanical Leaf-Heart Divider
+      const prettyNames = (data.names || "أحمد & سارة").replace(/\s*&\s*/g, "  ♥  ");
+      drawEmbossedCalligraphy(ctx, prettyNames, cx, h * 0.275, w * 0.66, "Gulzar", 400, 84 * s, 36, roseGoldFoil, true, false);
+      drawDividerStyle(ctx, "leaf-heart", cx, h * 0.335, w * 0.24, s * 0.9, roseInk);
 
-      // Vertical Dot-Separated Date Column on Right Margin (22 • 8 • 2026!)
-      const vx = w * 0.80;
-      ctx.save(); ctx.direction = "ltr"; ctx.fillStyle = ink;
-      drawFitText(ctx, String(Number(parts.day) || parts.day), vx, h * 0.545, 140 * s, "Playfair Display", 700, 56 * s, 28);
-      ctx.beginPath(); ctx.arc(vx, h * 0.59, 7 * s, 0, Math.PI * 2); ctx.fill();
-      drawFitText(ctx, String(Number(parts.monthNum) || parts.monthNum), vx, h * 0.635, 140 * s, "Playfair Display", 700, 56 * s, 28);
-      ctx.beginPath(); ctx.arc(vx, h * 0.68, 7 * s, 0, Math.PI * 2); ctx.fill();
-      drawFitText(ctx, parts.year, vx, h * 0.725, 150 * s, "Playfair Display", 700, 46 * s, 24);
-      ctx.restore();
-
-      // Lower-Left Couple Portrait Arch Frame (cleanly nestled beside vertical date!)
-      const px = w * 0.16, py = h * 0.46, pw = w * 0.53, ph = h * 0.36;
+      // 3. Symmetrical Centered Royal Arch Portrait Frame with Double Rose-Gold Border
+      const pw = w * 0.48, ph = h * 0.335;
+      const px = cx - pw / 2, py = h * 0.37;
       ctx.save();
-      ctx.beginPath(); ctx.roundRect(px, py, pw, ph, [pw * 0.44, pw * 0.44, 20 * s, 20 * s]);
+      ctx.shadowColor = "rgba(65, 38, 45, 0.18)"; ctx.shadowBlur = 24 * s; ctx.shadowOffsetY = 8 * s;
+      ctx.fillStyle = "#FFFFFF";
+      ctx.beginPath(); ctx.roundRect(px - 10 * s, py - 10 * s, pw + 20 * s, ph + 20 * s, [pw * 0.5, pw * 0.5, 22 * s, 22 * s]); ctx.fill();
+      ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+      ctx.beginPath(); ctx.roundRect(px, py, pw, ph, [pw * 0.48, pw * 0.48, 16 * s, 16 * s]);
       ctx.save(); ctx.clip();
       if (heroPhoto) drawCoverImage(ctx, heroPhoto, px, py, pw, ph, data.photoZoom, data.photoOffsetY);
-      else drawPhotoPlaceholder(ctx, px, py, pw, ph, { light: true, accent: "#8C5460" }, "أضف صورتكم هنا");
+      else drawPhotoPlaceholder(ctx, px, py, pw, ph, { light: true, accent: roseInk }, "أضف صورتكم هنا");
       ctx.restore();
-      ctx.strokeStyle = "rgba(156, 91, 105, 0.38)"; ctx.lineWidth = 3 * s; ctx.stroke();
+      ctx.strokeStyle = roseInk; ctx.lineWidth = 2.6 * s; ctx.stroke();
+      // Outer hairline halo arch
+      ctx.strokeStyle = "rgba(142, 82, 96, 0.45)"; ctx.lineWidth = 1.4 * s;
+      ctx.beginPath(); ctx.roundRect(px - 16 * s, py - 16 * s, pw + 32 * s, ph + 32 * s, [pw * 0.52, pw * 0.52, 26 * s, 26 * s]); ctx.stroke();
       ctx.restore();
 
-      // Venue & Time Clean Footer Inside Embossed Frame
-      ctx.fillStyle = ink;
-      drawFitText(ctx, data.venue || "قاعة الماسة — القاهرة الجديدة", w * 0.54, h * 0.86, w * 0.68, "Tajawal", 700, 26 * s, 15);
-      if (data.time) {
-        ctx.fillStyle = "#6E444D";
-        drawFitText(ctx, data.time, w * 0.54, h * 0.896, w * 0.60, "Tajawal", 700, 23 * s, 14);
+      // 4. Clean Symmetrical Flanked Date Bar (Day | 12 • 01 • 2027 | Time) + Venue Pill
+      const schedY = h * 0.775;
+      const barW = w * 0.64;
+      ctx.save();
+      ctx.strokeStyle = "rgba(109, 59, 71, 0.45)"; ctx.lineWidth = 1.6 * s;
+      ctx.beginPath();
+      ctx.moveTo(cx - barW / 2, schedY - 26 * s); ctx.lineTo(cx + barW / 2, schedY - 26 * s);
+      ctx.moveTo(cx - barW / 2, schedY + 26 * s); ctx.lineTo(cx + barW / 2, schedY + 26 * s);
+      ctx.stroke();
+
+      ctx.fillStyle = darkInk;
+      drawFitText(ctx, parts.weekday, cx + barW * 0.34, schedY + 1 * s, barW * 0.28, "IBM Plex Sans Arabic", 700, 24 * s, 14);
+      drawFitText(ctx, (data.time || "").replace("الساعة ", ""), cx - barW * 0.34, schedY + 1 * s, barW * 0.28, "IBM Plex Sans Arabic", 700, 22 * s, 14);
+
+      ctx.direction = "ltr";
+      ctx.fillStyle = roseInk;
+      drawFitText(ctx, `${parts.day} • ${parts.monthNum} • ${parts.year}`, cx, schedY + 1 * s, barW * 0.36, "Playfair Display", 700, 30 * s, 16);
+      ctx.restore();
+
+      // Venue & Short Message Cleanly Centered Below
+      if (data.venue) {
+        ctx.fillStyle = darkInk;
+        drawFitText(ctx, data.venue, cx, h * 0.84, w * 0.64, "IBM Plex Sans Arabic", 700, 25 * s, 15);
+      }
+      if (data.message) {
+        ctx.fillStyle = "#6E565D";
+        drawFitText(ctx, data.message, cx, h * 0.875, w * 0.62, "IBM Plex Sans Arabic", 600, 20 * s, 13);
       }
     }
 
@@ -4225,7 +4244,7 @@
   // ---------- Smart PWA Install Prompt (Android Chrome + iOS Safari) ----------
   function setupPwaInstall() {
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=12").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
+      navigator.serviceWorker.register("./sw.js?v=13").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
     }
 
     const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
