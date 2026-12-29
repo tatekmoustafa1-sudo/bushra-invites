@@ -1661,6 +1661,200 @@ body {
 }
 [data-theme="light"] .selected-plan-summary { color: #875e10; }
 
+/* ================= V12: CALM DECLUTTERED STUDIO & COLLAPSED TOOL DRAWERS ================= */
+.tab-num {
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 0.74rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.studio-tab.active .tab-num {
+  background: rgba(19, 24, 42, 0.18);
+  color: #13182a;
+}
+
+.studio-guide-tip {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: rgba(232, 200, 114, 0.08);
+  border: 1px solid rgba(232, 200, 114, 0.24);
+  border-radius: 14px;
+  padding: 9px 13px;
+  margin-bottom: 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+[data-theme="light"] .studio-guide-tip {
+  background: #fdf8eb;
+  color: #5a4b32;
+}
+
+.card-explain {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+  line-height: 1.4;
+}
+
+.count-pill {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(232, 200, 114, 0.15);
+  color: var(--gold-1);
+  border: 1px solid rgba(232, 200, 114, 0.3);
+}
+[data-theme="light"] .count-pill { color: #8a6212; }
+
+.templates-scroll-box {
+  max-height: 390px;
+  overflow-y: auto;
+  padding-left: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(232, 200, 114, 0.35) transparent;
+}
+
+.drawers-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 4px 0;
+}
+.drawers-section-head span {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--gold-1);
+}
+[data-theme="light"] .drawers-section-head span { color: #8a6212; }
+.drawers-section-head small {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.drawers-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tool-drawer {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tool-drawer.open {
+  border-color: var(--border-active);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.34);
+}
+
+.drawer-trigger {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  padding: 13px 14px;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: right;
+  transition: background 0.16s ease;
+}
+
+.drawer-trigger:hover {
+  background: rgba(232, 200, 114, 0.06);
+}
+
+.drawer-icon-box {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: rgba(232, 200, 114, 0.12);
+  border: 1px solid rgba(232, 200, 114, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.drawer-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.drawer-copy strong {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.drawer-copy small {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.drawer-state-pill {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--gold-1);
+  background: rgba(232, 200, 114, 0.13);
+  border: 1px solid rgba(232, 200, 114, 0.3);
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+[data-theme="light"] .drawer-state-pill { color: #8a6212; }
+
+.drawer-chevron {
+  color: var(--text-muted);
+  transition: transform 0.22s ease, color 0.2s ease;
+}
+
+.tool-drawer.open .drawer-chevron {
+  transform: rotate(180deg);
+  color: var(--gold-1);
+}
+
+.drawer-body {
+  display: none;
+  padding: 4px 15px 16px;
+  border-top: 1px solid var(--border-subtle);
+  animation: fadeDrawer 0.22s ease;
+}
+
+.tool-drawer.open .drawer-body {
+  display: block;
+}
+
+@keyframes fadeDrawer {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.controls-column {
+  padding-bottom: 40px;
+}
+
 .toast {
   position: fixed;
   top: 18px;

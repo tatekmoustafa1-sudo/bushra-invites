@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&family=Dancing+Script:wght@500;700&family=El+Messiri:wght@500;700&family=Gulzar&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Marhey:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Rakkas&family=Readex+Pro:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&family=Scheherazade+New:wght@400;700&family=Special+Elite&family=Tajawal:wght@400;500;700;800&family=Vibes&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./styles.css?v=33" />
+  <link rel="stylesheet" href="./styles.css?v=34" />
 </head>
 <body>
   <div class="bg-pattern" aria-hidden="true"></div>
@@ -164,209 +164,249 @@
         </div>
       </section>
 
-      <!-- Tabbed Pro Studio Controls -->
+      <!-- Tabbed Pro Studio Controls (Clean, Guided, Collapsed-by-Default Drawers!) -->
       <section class="controls-column">
         <nav class="studio-tabs" id="studio-tabs" role="tablist">
           <button class="studio-tab active" data-tab="tab-templates" type="button">
-            <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-            <span>القوالب والستايلات</span>
+            <span class="tab-num">1</span>
+            <span>القوالب والتصميم</span>
           </button>
           <button class="studio-tab" data-tab="tab-content" type="button">
-            <svg class="ic" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            <span class="tab-num">2</span>
             <span>النصوص والبيانات</span>
           </button>
           <button class="studio-tab" data-tab="tab-guests" type="button">
-            <svg class="ic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0014 0M12 17v4m-4 0h8"/></svg>
+            <span class="tab-num">3</span>
             <span>الصوت والضيوف</span>
           </button>
         </nav>
 
-        <!-- ===== TAB 1: TEMPLATES + ONE-CLICK TYPO & PHOTO STYLES ===== -->
+        <!-- Dynamic Contextual Micro-Guide (Explains what user can do right here!) -->
+        <div class="studio-guide-tip" id="studio-guide-tip">
+          <svg class="ic ic-gold" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <span id="studio-guide-text">اختر التصميم المناسب من المعرض، واضغط على أي أداة بالأسفل لو حابب تغيّر الخط أو شكل الصورة أو المقاس.</span>
+        </div>
+
+        <!-- ===== TAB 1: TEMPLATES + COLLAPSED-BY-DEFAULT DESIGN DRAWERS ===== -->
         <div id="tab-templates" class="tab-panel active">
-          <!-- 1A: Template Gallery -->
-          <div class="card">
+          <!-- 1A: Clean Scrollable Template Gallery (Only Gallery Open by Default!) -->
+          <div class="card card-gallery">
             <div class="card-header">
-              <h2 id="gallery-title">قوالب الزفاف وكتب الكتاب</h2>
+              <div>
+                <div class="card-title-row">
+                  <h2 id="gallery-title">قوالب الزفاف وكتب الكتاب</h2>
+                  <span id="gallery-count-pill" class="count-pill">17 قالب</span>
+                </div>
+                <p class="card-explain">اضغط على أي قالب لتطبيقه فوراً على التصميم — القوالب المجانية متاحة للتحميل مباشرة.</p>
+              </div>
               <div class="filter-pills" id="tier-filter">
                 <button class="mini-pill active" data-tier="all" type="button">الكل</button>
                 <button class="mini-pill" data-tier="free" type="button">مجاني</button>
                 <button class="mini-pill" data-tier="vip" type="button">VIP</button>
               </div>
             </div>
-            <div class="templates-grid-v3" id="templates-grid"></div>
+            <div class="templates-grid-v3 templates-scroll-box" id="templates-grid"></div>
           </div>
 
-          <!-- 1B: 8 One-Click Master Calligraphy & Designer Composition Styles (Modeled 1-to-1 on Luxury Arabic Stationery!) -->
-          <div class="card">
-            <div class="card-header">
-              <div class="card-title-row">
-                <svg class="ic ic-gold" viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
-                <h2>ستايل الخط والتنسيق الاحترافي</h2>
-              </div>
-              <span class="card-hint">8 ستايلات مصممين بمدّ حروف وذهب بارز 3D</span>
-            </div>
-
-            <div class="typo-presets-grid typo-grid-8" id="typo-preset-grid">
-              <button class="typo-preset-card active" data-preset="gulf-royal" type="button">
-                <span class="typo-sample" style="font-family:'Gulzar',serif;">أحمد و سارة</span>
-                <strong>فخامة الخليج</strong>
-                <small>خط فارسي مذهّب 3D + شارة الزمان والمكان</small>
-              </button>
-              <button class="typo-preset-card" data-preset="egypt-pearl" type="button">
-                <span class="typo-sample" style="font-family:'Aref Ruqaa',serif;">أحمد ♥ سارة</span>
-                <strong>زفاف اللؤلؤ</strong>
-                <small>دعوة زفاف رقعة + أيقونات + ختام خطي</small>
-              </button>
-              <button class="typo-preset-card" data-preset="diwani-classic" type="button">
-                <span class="typo-sample" style="font-family:'Vibes',serif;">أحمد و سارة</span>
-                <strong>الديواني الكلاسيكي</strong>
-                <small>خط ديواني + صندوق تاريخ ومكان مزدوج</small>
-              </button>
-              <button class="typo-preset-card" data-preset="editorial-modern" type="button">
-                <span class="typo-sample" style="font-family:'El Messiri',sans-serif;">أحمد ♡ سارة</span>
-                <strong>التحريري العصري</strong>
-                <small>المسيري + جدول رأسي بأيقونات وقلوب ♡</small>
-              </button>
-              <button class="typo-preset-card" data-preset="minimal-arch" type="button">
-                <span class="typo-sample" style="font-family:'Readex Pro',sans-serif;">أحمــد &amp; ســارة</span>
-                <strong>المينيمال المعماري</strong>
-                <small>مدّ هندسي عصري + تاريخ محاط بخطوط</small>
-              </button>
-              <button class="typo-preset-card" data-preset="cinematic-dotted" type="button">
-                <span class="typo-sample" style="font-family:'Rakkas',serif;">دعوة زفاف</span>
-                <strong>السينمائي المنقّط</strong>
-                <small>رَقّاص بارز + فواصل منقّطة ناعمة</small>
-              </button>
-              <button class="typo-preset-card" data-preset="baby-modern" type="button">
-                <span class="typo-sample" style="font-family:'Marhey',sans-serif;">يحيــى ✦</span>
-                <strong>بشارة المواليد</strong>
-                <small>خط مرح ممدود + موجة ذهبية ناعمة</small>
-              </button>
-              <button class="typo-preset-card" data-preset="ornate-corners" type="button">
-                <span class="typo-sample" style="font-family:'Scheherazade New',serif;">أحمد و سارة</span>
-                <strong>الفندقي بالزوايا</strong>
-                <small>نسخ ملكي + زوايا مذهّبة وكبسولة تاريخ</small>
-              </button>
-            </div>
-
-            <div class="sub-section">
-              <span class="sub-label">لون الخط والزخرفة</span>
-              <div class="pill-row" id="tone-grid">
-                <button class="mini-pill active" data-tone="auto" type="button"><span class="tone-dot dot-auto"></span>تلقائي</button>
-                <button class="mini-pill" data-tone="gold" type="button"><span class="tone-dot dot-gold"></span>ذهبي ملكي</button>
-                <button class="mini-pill" data-tone="white" type="button"><span class="tone-dot dot-white"></span>أبيض لؤلؤي</button>
-                <button class="mini-pill" data-tone="rosegold" type="button"><span class="tone-dot dot-rose"></span>روز جولد</button>
-                <button class="mini-pill" data-tone="ink" type="button"><span class="tone-dot dot-ink"></span>حبر كلاسيك</button>
-              </div>
-              <div class="slider-row" style="margin-top:12px;">
-                <span>حجم الكتابة</span>
-                <input id="input-font-scale" type="range" min="80" max="115" value="100" />
-                <strong id="font-scale-val">100%</strong>
-              </div>
-            </div>
+          <!-- 1B: Collapsible Customizer Drawers (ALL CLOSED BY DEFAULT — Zero Clutter!) -->
+          <div class="drawers-section-head">
+            <span>أدوات التخصيص السريعة</span>
+            <small>اضغط على أي أداة لفتحها وتعديلها</small>
           </div>
 
-          <!-- 1C: 7 One-Click Visual Photo Placement Styles (Modeled 1-to-1 on ALL Reference Photo Layouts!) -->
-          <div class="card">
-            <div class="card-header">
-              <div class="card-title-row">
-                <svg class="ic ic-gold" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-                <h2>ستايل وضع الصورة الشخصية</h2>
+          <div class="drawers-stack" data-acc-group="design">
+            <!-- Drawer 1: Typography & Calligraphy Styles (CLOSED by default) -->
+            <div class="tool-drawer" id="drawer-typo">
+              <button class="drawer-trigger" type="button" aria-expanded="false">
+                <div class="drawer-icon-box">
+                  <svg class="ic ic-gold" viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+                </div>
+                <div class="drawer-copy">
+                  <strong>الخطوط وتنسيق الكتابة</strong>
+                  <small>اختار من 8 ستايلات خطوط عربية مصممة، لون الخط، وحجمه</small>
+                </div>
+                <span class="drawer-state-pill" id="summary-typo">فخامة الخليج • 100%</span>
+                <svg class="ic drawer-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="drawer-body">
+                <div class="typo-presets-grid typo-grid-8" id="typo-preset-grid">
+                  <button class="typo-preset-card active" data-preset="gulf-royal" type="button">
+                    <span class="typo-sample" style="font-family:'Gulzar',serif;">أحمد و سارة</span>
+                    <strong>فخامة الخليج</strong>
+                    <small>فارسي مذهّب 3D</small>
+                  </button>
+                  <button class="typo-preset-card" data-preset="egypt-pearl" type="button">
+                    <span class="typo-sample" style="font-family:'Aref Ruqaa',serif;">أحمد ♥ سارة</span>
+                    <strong>زفاف اللؤلؤ</strong>
+                    <small>رقعة + أيقونات</small>
+                  </button>
+                  <button class="typo-preset-card" data-preset="diwani-classic" type="button">
+                    <span class="typo-sample" style="font-family:'Vibes',serif;">أحمد و سارة</span>
+                    <strong>الديواني الكلاسيكي</strong>
+                    <small>ديواني + صندوق</small>
+                  </button>
+                  <button class="typo-preset-card" data-preset="editorial-modern" type="button">
+                    <span class="typo-sample" style="font-family:'El Messiri',sans-serif;">أحمد ♡ سارة</span>
+                    <strong>التحريري العصري</strong>
+                    <small>المسيري + قلوب ♡</small>
+                  </button>
+                  <button class="typo-preset-card" data-preset="minimal-arch" type="button">
+                    <span class="typo-sample" style="font-family:'Readex Pro',sans-serif;">أحمــد &amp; ســارة</span>
+                    <strong>المينيمال المعماري</strong>
+                    <small>مدّ هندسي عصري</small>
+                  </button>
+                  <button class="typo-preset-card" data-preset="cinematic-dotted" type="button">
+                    <span class="typo-sample" style="font-family:'Rakkas',serif;">دعوة زفاف</span>
+                    <strong>السينمائي المنقّط</strong>
+                    <small>رَقّاص + فواصل</small>
+                  </button>
+                  <button class="typo-preset-card" data-preset="baby-modern" type="button">
+                    <span class="typo-sample" style="font-family:'Marhey',sans-serif;">يحيــى ✦</span>
+                    <strong>بشارة المواليد</strong>
+                    <small>مرح ممدود + موجة</small>
+                  </button>
+                  <button class="typo-preset-card" data-preset="ornate-corners" type="button">
+                    <span class="typo-sample" style="font-family:'Scheherazade New',serif;">أحمد و سارة</span>
+                    <strong>الفندقي بالزوايا</strong>
+                    <small>نسخ ملكي + زوايا</small>
+                  </button>
+                </div>
+
+                <div class="sub-section">
+                  <span class="sub-label">لون الخط والزخرفة</span>
+                  <div class="pill-row" id="tone-grid">
+                    <button class="mini-pill active" data-tone="auto" type="button"><span class="tone-dot dot-auto"></span>تلقائي</button>
+                    <button class="mini-pill" data-tone="gold" type="button"><span class="tone-dot dot-gold"></span>ذهبي ملكي</button>
+                    <button class="mini-pill" data-tone="white" type="button"><span class="tone-dot dot-white"></span>أبيض لؤلؤي</button>
+                    <button class="mini-pill" data-tone="rosegold" type="button"><span class="tone-dot dot-rose"></span>روز جولد</button>
+                    <button class="mini-pill" data-tone="ink" type="button"><span class="tone-dot dot-ink"></span>حبر كلاسيك</button>
+                  </div>
+                  <div class="slider-row" style="margin-top:12px;">
+                    <span>حجم الكتابة</span>
+                    <input id="input-font-scale" type="range" min="80" max="115" value="100" />
+                    <strong id="font-scale-val">100%</strong>
+                  </div>
+                </div>
               </div>
-              <span class="card-hint">7 أشكال مصممين بضغطة زر واحدة</span>
             </div>
 
-            <div class="photo-wireframes-grid" id="photo-style-bar">
-              <button class="photo-wf-card active" data-playout="auto" type="button">
-                <svg class="wf-svg" viewBox="0 0 44 60"><rect x="4" y="4" width="36" height="52" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 20h20M10 30h24M14 40h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-                <span>قالب فني</span>
+            <!-- Drawer 2: Photo Placement Wireframes (CLOSED by default) -->
+            <div class="tool-drawer" id="drawer-photo">
+              <button class="drawer-trigger" type="button" aria-expanded="false">
+                <div class="drawer-icon-box">
+                  <svg class="ic ic-gold" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                </div>
+                <div class="drawer-copy">
+                  <strong>طريقة وضع الصورة الشخصية</strong>
+                  <small>تحكّم في شكل دمج صورتك داخل القالب (قوس، بولارويد، بورتريه جانبي...)</small>
+                </div>
+                <span class="drawer-state-pill" id="summary-photo">قالب فني</span>
+                <svg class="ic drawer-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
               </button>
-              <button class="photo-wf-card" data-playout="groom-side-split" type="button">
-                <svg class="wf-svg" viewBox="0 0 44 60"><rect x="4" y="4" width="36" height="52" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="22" y="5" width="17" height="50" rx="3" fill="currentColor" opacity="0.35"/><path d="M8 20h10M8 28h11M8 36h9M8 44h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-                <span>بورتريه جانبي</span>
-              </button>
-              <button class="photo-wf-card" data-playout="cinematic-photo" type="button">
-                <svg class="wf-svg" viewBox="0 0 44 60"><rect x="4" y="4" width="36" height="52" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="6" y="6" width="32" height="28" rx="3" fill="currentColor" opacity="0.28"/><rect x="8" y="28" width="28" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2.5 2"/><path d="M14 39h16M12 45h20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-                <span>سينمائي منقّط</span>
-              </button>
-              <button class="photo-wf-card" data-playout="blurred-mini-arch" type="button">
-                <svg class="wf-svg" viewBox="0 0 44 60"><rect x="4" y="4" width="36" height="52" rx="4" fill="currentColor" opacity="0.14" stroke="currentColor" stroke-width="1.6"/><path d="M16 28V18a6 6 0 0112 0v10z" fill="currentColor" opacity="0.45" stroke="currentColor" stroke-width="1.4"/><path d="M12 37h20M14 44h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-                <span>مموه + قوس</span>
-              </button>
-              <button class="photo-wf-card" data-playout="polaroid-collage" type="button">
-                <svg class="wf-svg" viewBox="0 0 44 60"><rect x="4" y="4" width="36" height="52" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><g transform="rotate(-6 14 22)"><rect x="7" y="10" width="16" height="22" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="12" width="12" height="14" fill="currentColor" opacity="0.35"/></g><path d="M26 18h10M26 26h11M26 34h10M26 42h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-                <span>بولارويد جانبي</span>
-              </button>
-              <button class="photo-wf-card" data-playout="couple-arch" type="button">
-                <svg class="wf-svg" viewBox="0 0 44 60"><rect x="4" y="4" width="36" height="52" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="5" y="5" width="34" height="22" rx="4" fill="currentColor" opacity="0.3"/><path d="M8 54V32a14 14 0 0128 0v22z" fill="var(--bg-input)" stroke="currentColor" stroke-width="1.5"/><path d="M15 38h14M13 44h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-                <span>علوية + قوس</span>
-              </button>
-              <button class="photo-wf-card" data-playout="baby-wreath" type="button">
-                <svg class="wf-svg" viewBox="0 0 44 60"><rect x="4" y="4" width="36" height="52" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="22" cy="24" r="11" fill="currentColor" opacity="0.32" stroke="currentColor" stroke-width="1.5"/><path d="M13 13a14 14 0 0118 0" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M12 44h20M15 50h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-                <span>دائرة مقوّسة</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- 1D: Aspect Ratio & Optional Custom Background -->
-          <div class="card">
-            <div class="card-header">
-              <div class="card-title-row">
-                <svg class="ic ic-gold" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 17h8"/></svg>
-                <h2>المقاس والخلفية</h2>
+              <div class="drawer-body">
+                <div class="photo-wireframes-grid" id="photo-style-bar">
+                  <button class="photo-wf-card active" data-playout="auto" type="button">
+                    <svg class="wf-svg" viewBox="0 0 44 60"><rect x="4" y="4" width="36" height="52" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 20h20M10 30h24M14 40h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                    <span>قالب فني</span>
+                  </button>
+                  <button class="photo-wf-card" data-playout="groom-side-split" type="button">
+                    <svg class="wf-svg" viewBox="0 0 44 60"><rect x="4" y="4" width="36" height="52" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="22" y="5" width="17" height="50" rx="3" fill="currentColor" opacity="0.35"/><path d="M8 20h10M8 28h11M8 36h9M8 44h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    <span>بورتريه جانبي</span>
+                  </button>
+                  <button class="photo-wf-card" data-playout="cinematic-photo" type="button">
+                    <svg class="wf-svg" viewBox="0 0 44 60"><rect x="4" y="4" width="36" height="52" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="6" y="6" width="32" height="28" rx="3" fill="currentColor" opacity="0.28"/><rect x="8" y="28" width="28" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2.5 2"/><path d="M14 39h16M12 45h20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    <span>سينمائي منقّط</span>
+                  </button>
+                  <button class="photo-wf-card" data-playout="blurred-mini-arch" type="button">
+                    <svg class="wf-svg" viewBox="0 0 44 60"><rect x="4" y="4" width="36" height="52" rx="4" fill="currentColor" opacity="0.14" stroke="currentColor" stroke-width="1.6"/><path d="M16 28V18a6 6 0 0112 0v10z" fill="currentColor" opacity="0.45" stroke="currentColor" stroke-width="1.4"/><path d="M12 37h20M14 44h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    <span>مموه + قوس</span>
+                  </button>
+                  <button class="photo-wf-card" data-playout="polaroid-collage" type="button">
+                    <svg class="wf-svg" viewBox="0 0 44 60"><rect x="4" y="4" width="36" height="52" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><g transform="rotate(-6 14 22)"><rect x="7" y="10" width="16" height="22" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="12" width="12" height="14" fill="currentColor" opacity="0.35"/></g><path d="M26 18h10M26 26h11M26 34h10M26 42h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                    <span>بولارويد جانبي</span>
+                  </button>
+                  <button class="photo-wf-card" data-playout="couple-arch" type="button">
+                    <svg class="wf-svg" viewBox="0 0 44 60"><rect x="4" y="4" width="36" height="52" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="5" y="5" width="34" height="22" rx="4" fill="currentColor" opacity="0.3"/><path d="M8 54V32a14 14 0 0128 0v22z" fill="var(--bg-input)" stroke="currentColor" stroke-width="1.5"/><path d="M15 38h14M13 44h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    <span>علوية + قوس</span>
+                  </button>
+                  <button class="photo-wf-card" data-playout="baby-wreath" type="button">
+                    <svg class="wf-svg" viewBox="0 0 44 60"><rect x="4" y="4" width="36" height="52" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="22" cy="24" r="11" fill="currentColor" opacity="0.32" stroke="currentColor" stroke-width="1.5"/><path d="M13 13a14 14 0 0118 0" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M12 44h20M15 50h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    <span>دائرة مقوّسة</span>
+                  </button>
+                </div>
               </div>
-            </div>
-            <div class="ratio-grid" id="ratio-grid">
-              <button class="ratio-card active" data-ratio="9:16" type="button">
-                <span class="ratio-box r-9-16"></span>
-                <strong>9:16</strong>
-                <small>ستوري / ريلز</small>
-              </button>
-              <button class="ratio-card" data-ratio="4:5" type="button">
-                <span class="ratio-box r-4-5"></span>
-                <strong>4:5</strong>
-                <small>منشور</small>
-              </button>
-              <button class="ratio-card" data-ratio="1:1" type="button">
-                <span class="ratio-box r-1-1"></span>
-                <strong>1:1</strong>
-                <small>مربع</small>
-              </button>
-              <button class="ratio-card" data-ratio="16:9" type="button">
-                <span class="ratio-box r-16-9"></span>
-                <strong>16:9</strong>
-                <small>عرضي</small>
-              </button>
             </div>
 
-            <div class="sub-section">
-              <span class="sub-label">خلفية مخصصة (اختياري)</span>
-              <div class="bg-mini-row">
-                <label class="upload-box-sm" for="bg-file-input">
-                  <svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
-                  <span>رفع صورة خلفية</span>
-                  <input id="bg-file-input" type="file" accept="image/*" hidden />
-                </label>
-                <button id="clear-bg-btn" class="text-btn hidden" type="button">إزالة الخلفية</button>
+            <!-- Drawer 3: Aspect Ratio & Custom Background (CLOSED by default) -->
+            <div class="tool-drawer" id="drawer-size">
+              <button class="drawer-trigger" type="button" aria-expanded="false">
+                <div class="drawer-icon-box">
+                  <svg class="ic ic-gold" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 17h8"/></svg>
+                </div>
+                <div class="drawer-copy">
+                  <strong>المقاس والخلفية المخصصة</strong>
+                  <small>بدّل بين ستوري، منشور، مربع، وعرضي — أو ارفع خلفية خاصة بك</small>
+                </div>
+                <span class="drawer-state-pill" id="summary-ratio">9:16 • ستوري</span>
+                <svg class="ic drawer-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="drawer-body">
+                <div class="ratio-grid" id="ratio-grid">
+                  <button class="ratio-card active" data-ratio="9:16" type="button">
+                    <span class="ratio-box r-9-16"></span>
+                    <strong>9:16</strong>
+                    <small>ستوري / ريلز</small>
+                  </button>
+                  <button class="ratio-card" data-ratio="4:5" type="button">
+                    <span class="ratio-box r-4-5"></span>
+                    <strong>4:5</strong>
+                    <small>منشور</small>
+                  </button>
+                  <button class="ratio-card" data-ratio="1:1" type="button">
+                    <span class="ratio-box r-1-1"></span>
+                    <strong>1:1</strong>
+                    <small>مربع</small>
+                  </button>
+                  <button class="ratio-card" data-ratio="16:9" type="button">
+                    <span class="ratio-box r-16-9"></span>
+                    <strong>16:9</strong>
+                    <small>عرضي</small>
+                  </button>
+                </div>
+
+                <div class="sub-section">
+                  <span class="sub-label">خلفية مخصصة (اختياري)</span>
+                  <div class="bg-mini-row">
+                    <label class="upload-box-sm" for="bg-file-input">
+                      <svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                      <span>رفع صورة خلفية</span>
+                      <input id="bg-file-input" type="file" accept="image/*" hidden />
+                    </label>
+                    <button id="clear-bg-btn" class="text-btn hidden" type="button">إزالة الخلفية</button>
+                  </div>
+                  <div class="slider-row">
+                    <span>درجة التعتيم</span>
+                    <input id="input-dimming" type="range" min="15" max="85" value="48" />
+                    <strong id="dimming-value">48%</strong>
+                  </div>
+                  <label class="switch-label">
+                    <input id="toggle-watermark" type="checkbox" checked />
+                    <span>إظهار شعار «بُشرى» الأنيق (إزالته متاحة في الباقات)</span>
+                  </label>
+                </div>
               </div>
-              <div class="slider-row">
-                <span>درجة التعتيم</span>
-                <input id="input-dimming" type="range" min="15" max="85" value="48" />
-                <strong id="dimming-value">48%</strong>
-              </div>
-              <label class="switch-label">
-                <input id="toggle-watermark" type="checkbox" checked />
-                <span>إظهار شعار «بُشرى» الأنيق (إزالته متاحة في VIP)</span>
-              </label>
             </div>
           </div>
         </div>
 
-        <!-- ===== TAB 2: TEXTS & DETAILS ===== -->
+        <!-- ===== TAB 2: TEXTS & DETAILS (Core Fields + Collapsible Optional Extras) ===== -->
         <div id="tab-content" class="tab-panel">
           <div class="card">
             <div class="card-header">
-              <h2>بيانات الدعوة</h2>
+              <div>
+                <h2>البيانات الأساسية للدعوة</h2>
+                <p class="card-explain">أي تعديل تكتبه هنا بيظهر مباشرةً على التصميم في المعاينة.</p>
+              </div>
               <button id="phrase-suggest-btn" class="text-btn" type="button">عبارات جاهزة ✦</button>
             </div>
 
@@ -377,28 +417,13 @@
 
             <div class="form-stack">
               <label class="field">
-                <span>العبارة الافتتاحية (آية أو بسم الله)</span>
-                <input id="input-header" type="text" value="بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ" maxlength="95" />
-              </label>
-
-              <label class="field">
-                <span>مقدمة الدعوة</span>
-                <input id="input-subtitle" type="text" value="نتشرف بدعوتكم لحضور حفل زفاف" maxlength="85" />
-              </label>
-
-              <label class="field">
-                <span>الأسماء الرئيسية (العروسين / الخريج / المولود)</span>
+                <span>الأسماء الرئيسية (العروسين / صاحب عيد الميلاد / الصديق)</span>
                 <input id="input-names" type="text" value="أحمد & سارة" maxlength="60" />
-              </label>
-
-              <label class="field">
-                <span>نص الدعوة أو التهنئة</span>
-                <textarea id="input-message" rows="2" maxlength="160">بحضوركم تكتمل فرحتنا وتزدان ليلتنا بأجمل الذكريات</textarea>
               </label>
 
               <div class="field-row">
                 <label class="field">
-                  <span>التاريخ</span>
+                  <span>التاريخ (يحدّث التقويم الحي تلقائياً)</span>
                   <input id="input-date" type="date" />
                 </label>
                 <label class="field">
@@ -413,91 +438,152 @@
               </label>
 
               <label class="field">
-                <span>الداعي / العائلة (اختياري)</span>
-                <input id="input-host" type="text" value="عائلة العريس وعائلة العروس" maxlength="65" />
+                <span>نص الدعوة أو التهنئة</span>
+                <textarea id="input-message" rows="2" maxlength="160">بحضوركم تكتمل فرحتنا وتزدان ليلتنا بأجمل الذكريات</textarea>
               </label>
+            </div>
+          </div>
 
-              <label class="field">
-                <span>ملاحظات الحفل (اختياري)</span>
-                <input id="input-notes" type="text" placeholder="مثال: لطفاً ممنوع اصطحاب الأطفال" maxlength="85" />
-              </label>
+          <!-- Optional Extra Text Fields (Collapsed by default to keep form clean!) -->
+          <div class="drawers-stack" data-acc-group="texts">
+            <div class="tool-drawer" id="drawer-extra-texts">
+              <button class="drawer-trigger" type="button" aria-expanded="false">
+                <div class="drawer-icon-box">
+                  <svg class="ic ic-gold" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                </div>
+                <div class="drawer-copy">
+                  <strong>نصوص إضافية (اختياري)</strong>
+                  <small>تعديل الآية الافتتاحية، مقدمة الدعوة، اسم العائلة، أو ملاحظات الحفل</small>
+                </div>
+                <span class="drawer-state-pill">4 حقول</span>
+                <svg class="ic drawer-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="drawer-body">
+                <div class="form-stack">
+                  <label class="field">
+                    <span>العبارة الافتتاحية (آية أو بسم الله)</span>
+                    <input id="input-header" type="text" value="بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ" maxlength="95" />
+                  </label>
+                  <label class="field">
+                    <span>مقدمة الدعوة</span>
+                    <input id="input-subtitle" type="text" value="نتشرف بدعوتكم لحضور حفل زفاف" maxlength="85" />
+                  </label>
+                  <label class="field">
+                    <span>الداعي / العائلة (اختياري)</span>
+                    <input id="input-host" type="text" value="عائلة العريس وعائلة العروس" maxlength="65" />
+                  </label>
+                  <label class="field">
+                    <span>ملاحظات الحفل (اختياري)</span>
+                    <input id="input-notes" type="text" placeholder="مثال: لطفاً ممنوع اصطحاب الأطفال" maxlength="85" />
+                  </label>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- ===== TAB 3: VOICE INVITATION, GUEST PERSONALIZATION & QR ===== -->
+        <!-- ===== TAB 3: VOICE, GUEST PERSONALIZATION & QR (All Collapsed-by-Default Drawers!) ===== -->
         <div id="tab-guests" class="tab-panel">
-          <div class="card voice-card">
-            <div class="card-header">
-              <div class="card-title-row">
-                <svg class="ic ic-gold" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0014 0M12 17v4m-4 0h8"/></svg>
-                <h2>رسالة صوتية داخل الدعوة</h2>
+          <div class="drawers-stack" data-acc-group="guests">
+            <!-- Drawer 1: Voice Message -->
+            <div class="tool-drawer" id="drawer-voice">
+              <button class="drawer-trigger" type="button" aria-expanded="false">
+                <div class="drawer-icon-box">
+                  <svg class="ic ic-gold" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0014 0M12 17v4m-4 0h8"/></svg>
+                </div>
+                <div class="drawer-copy">
+                  <strong>رسالة صوتية داخل المظروف</strong>
+                  <small>سجّل بصوتك أو ارفع فيديو/صوت ليشتغل تلقائياً للضيف أول ما يفتح المظروف</small>
+                </div>
+                <span class="drawer-state-pill" id="summary-voice">حصري</span>
+                <svg class="ic drawer-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="drawer-body">
+                <p class="modal-desc">
+                  سجّل دعوة بصوتك (حتى 20 ثانية) أو ارفع <strong>ملف صوتي أو فيديو</strong> والموقع هيحوّله تلقائياً لريكورد صوتي!
+                </p>
+                <div class="voice-controls-row">
+                  <button id="voice-rec-btn" class="btn-secondary-gold" type="button">
+                    <svg class="ic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0014 0M12 17v4"/></svg>
+                    <span>سجّل بصوتك الآن</span>
+                  </button>
+                  <label class="upload-box-sm" for="voice-file-input" style="justify-content:center;">
+                    <svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                    <span>ارفع صوت أو فيديو</span>
+                    <input id="voice-file-input" type="file" accept="audio/*,video/*" hidden />
+                  </label>
+                </div>
+                <div id="voice-preview-box" class="voice-preview-box hidden">
+                  <audio id="voice-preview-audio" controls></audio>
+                  <button id="voice-clear-btn" class="icon-btn" type="button" title="حذف الصوت">
+                    <svg class="ic" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                  </button>
+                </div>
               </div>
-              <span class="pro-pill">حصري</span>
             </div>
-            <p class="modal-desc">
-              سجّل دعوة بصوتك (حتى 20 ثانية) أو ارفع <strong>ملف صوتي أو فيديو</strong> والموقع هيحوّله تلقائياً لريكورد صوتي يشتغل لضيفك أول ما يفتح المظروف الملكي!
-            </p>
-            <div class="voice-controls-row">
-              <button id="voice-rec-btn" class="btn-secondary-gold" type="button">
-                <svg class="ic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0014 0M12 17v4"/></svg>
-                <span>سجّل بصوتك الآن</span>
+
+            <!-- Drawer 2: Guest Name, Location Map & QR Code -->
+            <div class="tool-drawer" id="drawer-qr">
+              <button class="drawer-trigger" type="button" aria-expanded="false">
+                <div class="drawer-icon-box">
+                  <svg class="ic ic-gold" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg>
+                </div>
+                <div class="drawer-copy">
+                  <strong>تخصيص اسم الضيف + خريطة وباركود QR</strong>
+                  <small>اكتب اسم الضيف على الكارت، أضف لوكيشن Google Maps وباركود QR</small>
+                </div>
+                <span class="drawer-state-pill" id="summary-qr">اختياري</span>
+                <svg class="ic drawer-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
               </button>
-              <label class="upload-box-sm" for="voice-file-input" style="justify-content:center;">
-                <svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
-                <span>ارفع صوت أو فيديو</span>
-                <input id="voice-file-input" type="file" accept="audio/*,video/*" hidden />
-              </label>
+              <div class="drawer-body">
+                <div class="form-stack">
+                  <label class="field">
+                    <span>اسم الضيف على الكارت (اختياري)</span>
+                    <input id="input-guest-name" type="text" placeholder="مثال: أ. محمد علي وعائلته" maxlength="50" />
+                  </label>
+
+                  <label class="field">
+                    <span>رابط الموقع على Google Maps</span>
+                    <input id="input-map" type="url" placeholder="https://maps.google.com/..." />
+                  </label>
+
+                  <label class="field">
+                    <span>رقم واتساب لتأكيد الحضور (لرابط المظروف RSVP)</span>
+                    <input id="input-rsvp-phone" type="tel" placeholder="مثال: 201012345678" />
+                  </label>
+
+                  <label class="switch-label">
+                    <input id="toggle-qr" type="checkbox" />
+                    <span>إظهار باركود QR على بطاقة الدعوة (للدخول أو لوكيشن القاعة)</span>
+                  </label>
+                </div>
+              </div>
             </div>
-            <div id="voice-preview-box" class="voice-preview-box hidden">
-              <audio id="voice-preview-audio" controls></audio>
-              <button id="voice-clear-btn" class="icon-btn" type="button" title="حذف الصوت">
-                <svg class="ic" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+
+            <!-- Drawer 3: Bulk Personalized WhatsApp Links -->
+            <div class="tool-drawer" id="drawer-bulk">
+              <button class="drawer-trigger" type="button" aria-expanded="false">
+                <div class="drawer-icon-box">
+                  <svg class="ic ic-gold" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+                </div>
+                <div class="drawer-copy">
+                  <strong>روابط دعوات مخصصة بالاسم على واتساب</strong>
+                  <small>اكتب قائمة ضيوفك ليطلع لكل ضيف رابط مظروف خاص باسمه وزرار واتساب</small>
+                </div>
+                <span class="drawer-state-pill">جماعي</span>
+                <svg class="ic drawer-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
               </button>
+              <div class="drawer-body">
+                <p class="modal-desc">
+                  اكتب أسماء ضيوفك (كل اسم في سطر)، وهيطلعلك لكل ضيف <strong>رابط مظروف ملكي خاص باسمه</strong> وزرار إرسال فوري على واتساب!
+                </p>
+                <div class="form-stack">
+                  <textarea id="bulk-guests-input" rows="3" placeholder="أ. محمد علي&#10;م. سارة أحمد&#10;الحاج محمود وعائلته"></textarea>
+                  <button id="generate-guest-links-btn" class="btn-secondary-gold" type="button">ولّد روابط الدعوات المخصصة ✦</button>
+                </div>
+                <div id="bulk-guests-list" class="guest-links-list"></div>
+              </div>
             </div>
-          </div>
-
-          <div class="card">
-            <div class="card-header">
-              <h2>تخصيص باسم الضيف + باركود QR</h2>
-              <span class="pro-pill">VIP</span>
-            </div>
-
-            <div class="form-stack">
-              <label class="field">
-                <span>اسم الضيف على الكارت (اختياري)</span>
-                <input id="input-guest-name" type="text" placeholder="مثال: أ. محمد علي وعائلته" maxlength="50" />
-              </label>
-
-              <label class="field">
-                <span>رابط الموقع على Google Maps</span>
-                <input id="input-map" type="url" placeholder="https://maps.google.com/..." />
-              </label>
-
-              <label class="field">
-                <span>رقم واتساب لتأكيد الحضور (لرابط المظروف RSVP)</span>
-                <input id="input-rsvp-phone" type="tel" placeholder="مثال: 201012345678" />
-              </label>
-
-              <label class="switch-label">
-                <input id="toggle-qr" type="checkbox" />
-                <span>إظهار باركود QR على بطاقة الدعوة (للدخول أو لوكيشن القاعة)</span>
-              </label>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-header">
-              <h2>إرسال دعوة مخصصة باسم كل ضيف على واتساب</h2>
-            </div>
-            <p class="modal-desc">
-              اكتب أسماء ضيوفك (كل اسم في سطر)، وهيطلعلك لكل ضيف <strong>رابط مظروف ملكي خاص باسمه</strong> وزرار إرسال فوري على واتساب!
-            </p>
-            <div class="form-stack">
-              <textarea id="bulk-guests-input" rows="3" placeholder="أ. محمد علي&#10;م. سارة أحمد&#10;الحاج محمود وعائلته"></textarea>
-              <button id="generate-guest-links-btn" class="btn-secondary-gold" type="button">ولّد روابط الدعوات المخصصة ✦</button>
-            </div>
-            <div id="bulk-guests-list" class="guest-links-list"></div>
           </div>
         </div>
       </section>
@@ -665,7 +751,7 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="./config.js?v=33"></script>
-  <script src="./app.js?v=33"></script>
+  <script src="./config.js?v=34"></script>
+  <script src="./app.js?v=34"></script>
 </body>
 </html>

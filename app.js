@@ -3397,6 +3397,24 @@
     }
   }
 
+  function updateDrawerSummaries() {
+    const activePreset = TYPO_PRESETS[state.typoPreset] || TYPO_PRESETS["gulf-royal"];
+    if ($("summary-typo")) $("summary-typo").textContent = `${activePreset.label} • ${state.fontScale}%`;
+
+    const photoLabels = {
+      auto: "قالب فني", "groom-side-split": "بورتريه جانبي", "cinematic-photo": "سينمائي منقّط",
+      "blurred-mini-arch": "مموه + قوس", "polaroid-collage": "بولارويد جانبي",
+      "couple-arch": "علوية + قوس", "baby-wreath": "دائرة مقوّسة"
+    };
+    if ($("summary-photo")) $("summary-photo").textContent = photoLabels[state.photoLayout] || "قالب فني";
+
+    const ratioLabels = { "9:16": "9:16 • ستوري", "4:5": "4:5 • منشور", "1:1": "1:1 • مربع", "16:9": "16:9 • عرضي" };
+    if ($("summary-ratio")) $("summary-ratio").textContent = ratioLabels[state.ratio] || state.ratio;
+
+    if ($("summary-voice")) $("summary-voice").textContent = state.voiceBlob ? "مجهّز ✓" : "حصري";
+    if ($("summary-qr")) $("summary-qr").textContent = (state.showQr || state.guestName || state.mapUrl) ? "مفعّل ✓" : "اختياري";
+  }
+
   function redraw() {
     const canvas = $("invite-canvas");
     if (!canvas) return;
@@ -3412,6 +3430,7 @@
     $("subject-photo-label").textContent = state.subjectImage ? "تغيير صورة صاحب المناسبة" : (hasPhotoActive ? `ارفع صورتك داخل «${tpl.name}»` : "أضف صورتك الشخصية للقالب");
     $("clear-subject-btn").classList.toggle("hidden", !state.subjectImage);
     renderMultiPhotoSlots();
+    updateDrawerSummaries();
   }
 
   function toggleAnimationPreview() {
@@ -3741,6 +3760,7 @@
       if (state.tierFilter === "vip") return t.vip;
       return true;
     });
+    if ($("gallery-count-pill")) $("gallery-count-pill").textContent = `${filtered.length} قالب`;
 
     filtered.forEach((tpl) => {
       const btn = document.createElement("button");
@@ -3894,7 +3914,12 @@
       applyOccasion(btn.dataset.wstyle === "akleel" ? "akleel" : "wedding");
     });
 
-    // Studio Tabs
+    // Studio Tabs + Dynamic Contextual Micro-Guide
+    const TAB_GUIDES = {
+      "tab-templates": "اختر التصميم المناسب من المعرض، واضغط على أي أداة بالأسفل لو حابب تغيّر الخط أو شكل الصورة أو المقاس.",
+      "tab-content": "اكتب الأسماء والتاريخ والمكان براحتك — كل حرف بتعدّله بيظهر فوراً على التصميم قدامك.",
+      "tab-guests": "اضغط على أي أداة بالأسفل لإضافة رسالة صوتية بصوتك أو باركود QR أو توليد روابط واتساب بالاسم."
+    };
     $("studio-tabs").addEventListener("click", (e) => {
       const btn = e.target.closest(".studio-tab");
       if (!btn) return;
@@ -3902,6 +3927,29 @@
       document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
       btn.classList.add("active");
       $(btn.dataset.tab).classList.add("active");
+      if ($("studio-guide-text") && TAB_GUIDES[btn.dataset.tab]) {
+        $("studio-guide-text").textContent = TAB_GUIDES[btn.dataset.tab];
+      }
+    });
+
+    // Clean Single-Open Accordion Tool Drawers (All Collapsed by Default!)
+    document.querySelectorAll(".drawer-trigger").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        const drawer = trigger.closest(".tool-drawer");
+        const stack = trigger.closest(".drawers-stack");
+        if (!drawer) return;
+        const willOpen = !drawer.classList.contains("open");
+        if (stack) {
+          stack.querySelectorAll(".tool-drawer.open").forEach((other) => {
+            if (other !== drawer) {
+              other.classList.remove("open");
+              other.querySelector(".drawer-trigger")?.setAttribute("aria-expanded", "false");
+            }
+          });
+        }
+        drawer.classList.toggle("open", willOpen);
+        trigger.setAttribute("aria-expanded", String(willOpen));
+      });
     });
 
     $("demo-envelope-btn").addEventListener("click", () => mountRsvpGuestView({ ...state }, true));
@@ -3966,6 +4014,7 @@
       state.voiceUrl = URL.createObjectURL(blob);
       $("voice-preview-audio").src = state.voiceUrl;
       $("voice-preview-box").classList.remove("hidden");
+      updateDrawerSummaries();
       showToast("🎙️ تم تجهيز رسالتك الصوتية داخل الدعوة!");
     };
 
@@ -4055,6 +4104,7 @@
       state.voiceBlob = null; state.voiceUrl = ""; state.voiceId = "";
       $("voice-preview-audio").src = "";
       $("voice-preview-box").classList.add("hidden");
+      updateDrawerSummaries();
     });
 
     const bindInput = (id, prop) => { const el = $(id); if (el) el.addEventListener("input", (e) => { state[prop] = e.target.value; redraw(); }); };
@@ -4175,7 +4225,7 @@
   // ---------- Smart PWA Install Prompt (Android Chrome + iOS Safari) ----------
   function setupPwaInstall() {
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=11").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
+      navigator.serviceWorker.register("./sw.js?v=12").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
     }
 
     const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
