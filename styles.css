@@ -1406,6 +1406,261 @@ body {
 .divider-line { text-align: center; font-size: 0.78rem; color: var(--text-muted); margin: 14px 0 10px; }
 .vip-feedback { font-size: 0.84rem; font-weight: 700; min-height: 20px; text-align: center; }
 
+/* ================= PHASE 1: MULTI-PHOTO ENGINE + 1/2/3-MONTH PLANS MODAL ================= */
+.multi-photo-bar {
+  width: 100%;
+  max-width: 350px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-active);
+  border-radius: 16px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.multi-photo-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--gold-1);
+}
+[data-theme="light"] .multi-photo-head { color: #8a6212; }
+
+.multi-batch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
+  color: #13182a;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.multi-batch-btn .ic { width: 13px; height: 13px; }
+
+.multi-photo-slots {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+}
+
+.mphoto-slot {
+  position: relative;
+  aspect-ratio: 1 / 1.15;
+  border-radius: 11px;
+  border: 1.5px dashed rgba(232, 200, 114, 0.45);
+  background: var(--bg-input);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  background-size: cover;
+  background-position: center;
+  transition: border-color 0.16s ease, transform 0.15s ease;
+}
+
+.mphoto-slot:hover { border-color: var(--gold-1); transform: translateY(-1px); }
+.mphoto-slot.filled { border-style: solid; border-color: var(--gold-1); }
+
+.mphoto-slot-clear {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(7, 13, 31, 0.84);
+  color: #fff;
+  font-size: 0.66rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mphoto-slot-num {
+  position: absolute;
+  bottom: 3px;
+  right: 4px;
+  background: rgba(7, 13, 31, 0.78);
+  color: var(--gold-1);
+  font-size: 0.6rem;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 999px;
+}
+
+/* Coordinated 1 / 2 / 3 Month Pricing Modal */
+.vip-box-wide {
+  max-width: 680px;
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.vip-active-summary {
+  display: block;
+  font-size: 0.76rem;
+  color: #6ee7b7;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.duration-switcher {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.dur-btn {
+  position: relative;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-input);
+  color: var(--text-main);
+  border-radius: 14px;
+  padding: 10px 6px;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: all 0.18s ease;
+}
+
+.dur-btn strong { font-size: 0.9rem; font-weight: 800; }
+.dur-btn small { font-size: 0.68rem; color: var(--text-muted); }
+
+.dur-btn.active {
+  border-color: var(--gold-1);
+  background: linear-gradient(135deg, rgba(249, 230, 162, 0.2), rgba(185, 139, 46, 0.22));
+  box-shadow: 0 0 0 2px rgba(249, 230, 162, 0.2);
+}
+
+.dur-btn.active strong { color: var(--gold-1); }
+[data-theme="light"] .dur-btn.active strong { color: #8a6212; }
+
+.dur-badge {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
+  color: #13182a;
+  font-size: 0.6rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.vip-plans-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+@media (min-width: 600px) {
+  .vip-plans-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.vip-plan-card {
+  position: relative;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-input);
+  border-radius: 16px;
+  padding: 13px 12px;
+  cursor: pointer;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  transition: all 0.18s ease;
+}
+
+.vip-plan-card:hover { border-color: var(--border-active); transform: translateY(-2px); }
+
+.vip-plan-card.selected {
+  border-color: var(--gold-1);
+  background: linear-gradient(180deg, rgba(232, 200, 114, 0.16), rgba(10, 18, 39, 0.92));
+  box-shadow: 0 0 0 2px rgba(249, 230, 162, 0.22);
+}
+[data-theme="light"] .vip-plan-card.selected {
+  background: linear-gradient(180deg, #fff8e2, #f5e9cb);
+}
+
+.vip-plan-title { font-size: 0.9rem; font-weight: 800; color: var(--gold-1); }
+[data-theme="light"] .vip-plan-title { color: #875e10; }
+.vip-plan-sub { font-size: 0.7rem; color: var(--text-muted); line-height: 1.3; }
+
+.vip-plan-price {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 6px 0 4px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.vip-plan-price strong { font-size: 1.15rem; font-weight: 800; color: var(--text-main); }
+.vip-plan-price span { font-size: 0.72rem; color: var(--text-muted); }
+
+.vip-plan-save {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.64rem;
+  font-weight: 800;
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.38);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+[data-theme="light"] .vip-plan-save { color: #047857; }
+
+.vip-plan-feats {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.38;
+}
+
+.vip-plan-feats li::before {
+  content: "✓ ";
+  color: var(--gold-1);
+  font-weight: 800;
+}
+
+.selected-plan-summary {
+  background: rgba(232, 200, 114, 0.12);
+  border: 1px solid rgba(232, 200, 114, 0.38);
+  border-radius: 13px;
+  padding: 9px 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--gold-1);
+  text-align: center;
+  margin-bottom: 12px;
+}
+[data-theme="light"] .selected-plan-summary { color: #875e10; }
+
 .toast {
   position: fixed;
   top: 18px;
