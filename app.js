@@ -116,6 +116,20 @@
       foil: ["#8A6228", "#6B491A", "#B0823E"], accent: "#7A5520",
       accentSoft: "rgba(122, 85, 32, 0.24)", text: "#2B1E12", subtext: "#69553E"
     },
+    {
+      id: "wed-embossed-calligraphy", category: "wedding", vip: false, hasPhoto: true, photoCount: 1,
+      layout: "embossed-floral-arch", artSrc: "./assets/tpl-embossed-ivory-rose.jpg", icon: "🌹", name: "ورود بارزة 3D وتاريخ رأسي", desc: "داماسك عاجي + خط عريض + صورة",
+      light: true, bg: ["#F8F4EC", "#EFE8DC", "#FAF7F2"],
+      foil: ["#1F1A17", "#3D322B", "#0F0C0A"], accent: "#9C5B69",
+      accentSoft: "rgba(156, 91, 105, 0.22)", text: "#1D1714", subtext: "#5C4D46"
+    },
+    {
+      id: "wed-newspaper-extra", category: "wedding", vip: true, hasPhoto: true, photoCount: 1,
+      layout: "wedding-newspaper", artSrc: "", icon: "📰", name: "جريدة الأفراح The Wedding Post", desc: "عدد خاص + صورة + تقويم بقلب",
+      light: true, bg: ["#F4EFE6", "#EAE2D3", "#F7F3EC"],
+      foil: ["#1A1714", "#38322C", "#0D0B0A"], accent: "#1A1714",
+      accentSoft: "rgba(26, 23, 20, 0.2)", text: "#1A1714", subtext: "#524A42"
+    },
 
     // === 2. ENGAGEMENT ===
     {
@@ -131,6 +145,13 @@
       light: false, bg: ["#1A1410", "#2A1F17", "#110D0A"],
       foil: ["#FCECB9", "#E5BE66", "#BD8D32"], accent: "#F2D184",
       accentSoft: "rgba(242, 209, 132, 0.32)", text: "#FFFFFF", subtext: "#E6DAC2"
+    },
+    {
+      id: "eng-magazine-vogue", category: "engagement", vip: true, hasPhoto: true, photoCount: 1,
+      layout: "magazine-cover", artSrc: "./assets/tpl-savethedate-rings.jpg", icon: "✨", name: "غلاف مجلة ENGAGED الملكي", desc: "ستايل مجلة عالمية + باركود",
+      light: false, bg: ["#121014", "#1E1A22", "#0B090C"],
+      foil: ["#FCECB9", "#E5BE66", "#BD8D32"], accent: "#F2D184",
+      accentSoft: "rgba(242, 209, 132, 0.34)", text: "#FFFFFF", subtext: "#E4DCCB"
     },
     {
       id: "blush-engagement", category: "engagement", vip: false, hasPhoto: false,
@@ -175,7 +196,7 @@
       accentSoft: "rgba(140, 101, 35, 0.24)", text: "#2C2217", subtext: "#665543"
     },
 
-    // === 3. BIRTHDAY (NEW PHASE 1!) ===
+    // === 3. BIRTHDAY (8 CREATIVE TEMPLATES: 4 FREE + 4 VIP!) ===
     {
       id: "bday-photobooth", category: "birthday", vip: false, hasPhoto: true, photoCount: 4,
       layout: "photobooth-strip", artSrc: "./assets/tpl-scrapbook-photobooth.jpg", icon: "🎞️", name: "شريط Photo Booth (4 صور)", desc: "شريط فيلم 35mm + رسالة بدبوس",
@@ -184,11 +205,39 @@
       accentSoft: "rgba(74, 53, 37, 0.24)", text: "#231912", subtext: "#634E3E"
     },
     {
+      id: "bday-paris-ticket", category: "birthday", vip: false, hasPhoto: true, photoCount: 3,
+      layout: "vintage-ticket-collage", artSrc: "./assets/tpl-bday-vintage-ticket.jpg", icon: "🎫", name: "تذكرة السعادة وفينيل (3 صور)", desc: "تذكرة فينتاج + فراشة + 3 بولارويد",
+      light: true, bg: ["#EFE6D8", "#E3D5C0", "#F3ECE0"],
+      foil: ["#4A3322", "#6E4F37", "#2E1E13"], accent: "#6B4A31",
+      accentSoft: "rgba(107, 74, 49, 0.24)", text: "#2A1D14", subtext: "#614A38"
+    },
+    {
+      id: "bday-newspaper-front", category: "birthday", vip: false, hasPhoto: true, photoCount: 1,
+      layout: "birthday-newspaper", artSrc: "", icon: "📰", name: "جريدة أعياد الميلاد Times", desc: "صفحة أولى حصرية + صورتك + باركود",
+      light: true, bg: ["#F4EFE6", "#EAE2D3", "#F7F3EC"],
+      foil: ["#1A1714", "#38322C", "#0D0B0A"], accent: "#1A1714",
+      accentSoft: "rgba(26, 23, 20, 0.2)", text: "#1A1714", subtext: "#524A42"
+    },
+    {
       id: "bday-teddy-kraft", category: "birthday", vip: false, hasPhoto: true, photoCount: 1,
       layout: "bday-teddy-frame", artSrc: "./assets/tpl-bday-teddy-kraft.jpg", icon: "🧸", name: "دبدوب كرافت وباقة ورد", desc: "إطار خيش دافئ + صورتك + شمع",
       light: true, bg: ["#D5BE9E", "#C4A882", "#DFCAAE"],
       foil: ["#3E2718", "#613E26", "#29180D"], accent: "#4A2E1B",
       accentSoft: "rgba(74, 46, 27, 0.26)", text: "#2E1C10", subtext: "#5C402C"
+    },
+    {
+      id: "bday-film-calendar", category: "birthday", vip: true, hasPhoto: true, photoCount: 2,
+      layout: "bday-calendar-duo", artSrc: "./assets/tpl-bday-pastel-silk.jpg", icon: "📅", name: "تقويم الميلاد بقلب (صورتين)", desc: "شامبين وردي + صورتين + تقويم حي",
+      light: true, bg: ["#FBF2EE", "#F4E2DB", "#FDF6F3"],
+      foil: ["#8E5248", "#B37469", "#693830"], accent: "#945047",
+      accentSoft: "rgba(148, 80, 71, 0.24)", text: "#381F1C", subtext: "#734D47"
+    },
+    {
+      id: "bday-neon-magazine", category: "birthday", vip: true, hasPhoto: true, photoCount: 1,
+      layout: "magazine-cover", artSrc: "./assets/tpl-black-artdeco.jpg", icon: "🌟", name: "غلاف مجلة CELEBRATE VIP", desc: "غلاف مجلة مشاهير بصورتك + باركود",
+      light: false, bg: ["#100E13", "#1E1924", "#09080B"],
+      foil: ["#FCECB9", "#E5BE66", "#BD8D32"], accent: "#F2D184",
+      accentSoft: "rgba(242, 209, 132, 0.34)", text: "#FFFFFF", subtext: "#E4DCCB"
     },
     {
       id: "bday-vintage-3", category: "birthday", vip: true, hasPhoto: true, photoCount: 3,
@@ -205,7 +254,7 @@
       accentSoft: "rgba(240, 215, 176, 0.32)", text: "#FAF3E8", subtext: "#D9C7B0"
     },
 
-    // === 4. FRIENDS & MEMORIES (NEW PHASE 1!) ===
+    // === 4. FRIENDS & MEMORIES (8 CREATIVE TEMPLATES: 4 FREE + 4 VIP!) ===
     {
       id: "friends-bestie-dict", category: "friends", vip: false, hasPhoto: true, photoCount: 1,
       layout: "bestfriend-dictionary", artSrc: "", icon: "📖", name: "قاموس أعز صديق Bestie", desc: "تعريف أدبي + بولارويد + قلب مرسوم",
@@ -214,11 +263,39 @@
       accentSoft: "rgba(140, 34, 43, 0.22)", text: "#261E18", subtext: "#5C4E42"
     },
     {
+      id: "friends-spotify-card", category: "friends", vip: false, hasPhoto: true, photoCount: 1,
+      layout: "music-memory-card", artSrc: "", icon: "🎵", name: "كارت مشغّل الذكريات Player", desc: "غلاف أغنية ذكرياتكم + زجاجي مودرن",
+      light: false, bg: ["#141024", "#24193D", "#0B0914"],
+      foil: ["#FCECB9", "#F59E9E", "#D4A3FF"], accent: "#F472B6",
+      accentSoft: "rgba(244, 114, 182, 0.3)", text: "#FFFFFF", subtext: "#D6CEE8"
+    },
+    {
       id: "friends-photobooth", category: "friends", vip: false, hasPhoto: true, photoCount: 4,
       layout: "photobooth-strip", artSrc: "./assets/tpl-scrapbook-photobooth.jpg", icon: "🎞️", name: "شريط صور الصحاب (4 صور)", desc: "4 ذكريات في شريط فيلم 35mm",
       light: true, bg: ["#F5EFE4", "#EBE1D0", "#F3ECE0"],
       foil: ["#3B2A1E", "#5C4230", "#241911"], accent: "#4A3525",
       accentSoft: "rgba(74, 53, 37, 0.24)", text: "#231912", subtext: "#634E3E"
+    },
+    {
+      id: "friends-vintage-ticket", category: "friends", vip: false, hasPhoto: true, photoCount: 3,
+      layout: "vintage-ticket-collage", artSrc: "./assets/tpl-bday-vintage-ticket.jpg", icon: "🎫", name: "تذكرة الصحاب وفينيل (3 صور)", desc: "فراشة + أسطوانة فينيل + 3 بولارويد",
+      light: true, bg: ["#EFE6D8", "#E3D5C0", "#F3ECE0"],
+      foil: ["#4A3322", "#6E4F37", "#2E1E13"], accent: "#6B4A31",
+      accentSoft: "rgba(107, 74, 49, 0.24)", text: "#2A1D14", subtext: "#614A38"
+    },
+    {
+      id: "friends-receipt-memories", category: "friends", vip: true, hasPhoto: true, photoCount: 1,
+      layout: "friendship-receipt", artSrc: "", icon: "🧾", name: "فاتورة الصداقة Receipt", desc: "إيصال ذكريات إبداعي بالباركود وصورتكم",
+      light: true, bg: ["#33261E", "#241A14", "#1A120E"],
+      foil: ["#231B16", "#42342A", "#140F0C"], accent: "#8C222B",
+      accentSoft: "rgba(140, 34, 43, 0.22)", text: "#1F1915", subtext: "#5E5148"
+    },
+    {
+      id: "friends-magazine-duo", category: "friends", vip: true, hasPhoto: true, photoCount: 1,
+      layout: "magazine-cover", artSrc: "./assets/tpl-black-artdeco.jpg", icon: "🌟", name: "غلاف مجلة BESTIES VIP", desc: "أعز صحاب السنة على غلاف مجلة",
+      light: false, bg: ["#100E13", "#1E1924", "#09080B"],
+      foil: ["#FCECB9", "#E5BE66", "#BD8D32"], accent: "#F2D184",
+      accentSoft: "rgba(242, 209, 132, 0.34)", text: "#FFFFFF", subtext: "#E4DCCB"
     },
     {
       id: "friends-polaroid-3", category: "friends", vip: true, hasPhoto: true, photoCount: 3,
@@ -1496,6 +1573,27 @@
     ctx.restore();
   }
 
+  // Crisp Vector UPC Barcode Renderer (for Newspapers, Magazine Covers & Friendship Receipts!)
+  function drawVectorBarcode(ctx, x, y, w, h, color = "#1A1714", label = "BUSHRA 2026", s = 1) {
+    ctx.save();
+    ctx.fillStyle = color;
+    const pattern = [2, 1, 3, 1, 1, 2, 1, 3, 2, 1, 1, 3, 1, 2, 2, 1, 3, 1, 1, 2, 1, 2, 3, 1, 2, 1, 1, 2];
+    const totalUnits = pattern.reduce((a, b) => a + b, 0);
+    const barAreaH = h - 22 * s;
+    let curX = x;
+    pattern.forEach((units, idx) => {
+      const bw = (units / totalUnits) * w;
+      if (idx % 2 === 0) ctx.fillRect(curX, y, Math.max(1.5, bw), barAreaH);
+      curX += bw;
+    });
+    ctx.direction = "ltr";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = `700 ${Math.round(14 * s)}px 'Special Elite', monospace`;
+    ctx.fillText(label, x + w / 2, y + barAreaH + 13 * s, w);
+    ctx.restore();
+  }
+
   function drawPhotoPlaceholder(ctx, x, y, w, h, tpl, label = "أضف صورتك هنا") {
     const grad = ctx.createLinearGradient(x, y, x + w, y + h);
     grad.addColorStop(0, tpl.light ? "#EFE6D6" : "#1B2846");
@@ -2585,6 +2683,584 @@
       }
     }
 
+    // ===== CREATIVE ENGINE 1: VINTAGE TICKET TO HAPPINESS & VINYL SCRAPBOOK (3 PHOTOS!) =====
+    else if (activeLayout === "vintage-ticket-collage") {
+      const imgs = data.subjectImages || [data.subjectImage, null, null, null];
+      const isBday = data.occasion === "birthday";
+      const espresso = "#362316";
+
+      // Top Script Headline + Kraft Ribbon with Names
+      ctx.save();
+      ctx.direction = "ltr";
+      ctx.fillStyle = "#FAF5EC";
+      ctx.strokeStyle = espresso;
+      ctx.lineWidth = 10 * s;
+      ctx.lineJoin = "round";
+      ctx.font = `700 ${Math.round(86 * s)}px 'Dancing Script', serif`;
+      const topScript = isBday ? "Happy Birthday" : "Best Memories";
+      ctx.strokeText(topScript, w * 0.52, h * 0.115);
+      ctx.fillStyle = espresso;
+      ctx.fillText(topScript, w * 0.52, h * 0.115);
+      ctx.restore();
+
+      // Names Pill Badge
+      ctx.save();
+      ctx.fillStyle = "#4A3322";
+      ctx.beginPath(); ctx.roundRect(w * 0.24, h * 0.165, w * 0.52, 52 * s, 999); ctx.fill();
+      ctx.fillStyle = "#FAF2E4";
+      drawFitText(ctx, data.names || "ذكريات لا تُنسى", w / 2, h * 0.165 + 27 * s, w * 0.46, "Tajawal", 800, 26 * s, 15);
+      ctx.restore();
+
+      // Perforated Vintage Kraft Ticket Stub ("TICKET TO HAPPINESS") on middle-left!
+      const tx = w * 0.30, ty = h * 0.34, tw = w * 0.38, th = 112 * s;
+      ctx.save();
+      ctx.translate(tx, ty);
+      ctx.rotate(-0.045);
+      ctx.shadowColor = "rgba(40, 24, 12, 0.22)"; ctx.shadowBlur = 16 * s;
+      ctx.fillStyle = "#C9A982";
+      ctx.beginPath();
+      ctx.roundRect(-tw / 2, -th / 2, tw, th, 8 * s);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      // Scalloped left & right ticket punch notches
+      ctx.fillStyle = "#F4ECE0";
+      ctx.beginPath();
+      ctx.arc(-tw / 2, 0, 14 * s, 0, Math.PI * 2);
+      ctx.arc(tw / 2, 0, 14 * s, 0, Math.PI * 2);
+      ctx.fill();
+      // Dashed inner border
+      ctx.strokeStyle = espresso; ctx.lineWidth = 2 * s; ctx.setLineDash([6 * s, 5 * s]);
+      ctx.strokeRect(-tw / 2 + 16 * s, -th / 2 + 12 * s, tw - 32 * s, th - 24 * s);
+      ctx.setLineDash([]);
+      ctx.direction = "ltr";
+      ctx.fillStyle = espresso;
+      drawFitText(ctx, isBday ? "TICKET TO" : "BESTIES", 0, -16 * s, tw - 48 * s, "Special Elite", 400, 22 * s, 13);
+      drawFitText(ctx, isBday ? "HAPPINESS" : "FOREVER ★", 0, 18 * s, tw - 48 * s, "Special Elite", 400, 26 * s, 14);
+      ctx.restore();
+
+      // 3 Staggered Polaroid Frames (matching Pinterest vintage collage composition!)
+      drawPolaroidCard(ctx, { x: w * 0.69, y: h * 0.37, w: w * 0.40, h: h * 0.25, rot: 0.03, img: imgs[0], tpl, slotLabel: "صورة 1", s, caption: "sweet", zoom: data.photoZoom, offsetY: data.photoOffsetY });
+      drawPolaroidCard(ctx, { x: w * 0.31, y: h * 0.59, w: w * 0.40, h: h * 0.25, rot: -0.04, img: imgs[1], tpl, slotLabel: "صورة 2", s, caption: "moments", zoom: data.photoZoom, offsetY: data.photoOffsetY });
+      drawPolaroidCard(ctx, { x: w * 0.65, y: h * 0.74, w: w * 0.39, h: h * 0.24, rot: 0.025, img: imgs[2], tpl, slotLabel: "صورة 3", s, caption: "always ♥", zoom: data.photoZoom, offsetY: data.photoOffsetY });
+
+      // Vintage Dedication Note at bottom-center (above watermark)
+      if (data.message) {
+        ctx.fillStyle = espresso;
+        drawFitText(ctx, data.message, w * 0.54, h * 0.89, w * 0.64, "Tajawal", 700, 22 * s, 14);
+      }
+    }
+
+    // ===== CREATIVE ENGINE 2: VIRAL EDITORIAL NEWSPAPER FRONT PAGE (BIRTHDAY & WEDDING!) =====
+    else if (activeLayout === "birthday-newspaper" || activeLayout === "wedding-newspaper") {
+      const heroPhoto = (data.subjectImages && data.subjectImages[0]) || data.subjectImage;
+      const isWed = activeLayout === "wedding-newspaper";
+      const parts = parseDateParts(data.date);
+      const ink = "#181512";
+
+      // Warm Authentic Vintage Newsprint Paper Base
+      ctx.fillStyle = "#F3EEE4";
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = ctx.createPattern(getPaperGrainCanvas(), "repeat");
+      ctx.fillRect(0, 0, w, h);
+
+      const m = 54 * s;
+      // Outer Editorial Newspaper Frame
+      ctx.strokeStyle = ink; ctx.lineWidth = 3 * s;
+      ctx.strokeRect(m, m, w - m * 2, h - m * 2 - 44 * s);
+
+      // Top Dateline Header Strip
+      const topY = m + 30 * s;
+      ctx.fillStyle = ink;
+      ctx.save(); ctx.direction = "ltr";
+      ctx.font = `700 ${Math.round(18 * s)}px 'Special Elite', monospace`;
+      ctx.textAlign = "left";
+      ctx.fillText(`VOL. 01 • NO. ${parts.year}`, m + 18 * s, topY);
+      ctx.textAlign = "center";
+      ctx.fillText("SPECIAL COLLECTOR'S EDITION", w / 2, topY);
+      ctx.textAlign = "right";
+      ctx.fillText(`${parts.day}.${parts.monthNum}.${parts.year}`, w - m - 18 * s, topY);
+      ctx.restore();
+
+      // Double Rule Below Dateline
+      ctx.strokeStyle = ink; ctx.lineWidth = 4 * s;
+      ctx.beginPath(); ctx.moveTo(m + 14 * s, topY + 24 * s); ctx.lineTo(w - m - 14 * s, topY + 24 * s); ctx.stroke();
+      ctx.lineWidth = 1.4 * s;
+      ctx.beginPath(); ctx.moveTo(m + 14 * s, topY + 32 * s); ctx.lineTo(w - m - 14 * s, topY + 32 * s); ctx.stroke();
+
+      // Giant Classic Serif Masthead
+      ctx.save();
+      ctx.direction = "ltr";
+      ctx.fillStyle = ink;
+      drawFitText(ctx, isWed ? "THE WEDDING POST" : "THE BIRTHDAY TIMES", w / 2, topY + 96 * s, w - m * 2 - 40 * s, "Playfair Display", 700, 82 * s, 38);
+      ctx.restore();
+
+      // Black Breaking-News Arabic Banner
+      const banY = topY + 148 * s;
+      ctx.fillStyle = ink;
+      ctx.fillRect(m + 14 * s, banY, w - m * 2 - 28 * s, 54 * s);
+      ctx.fillStyle = "#F7F3EB";
+      const arBanner = isWed ? "عـاجـل  ★  خـبـر فـرحـة الـعـمـر  ★  عـدد خـاص" : "خـبـر حـصـري  ★  أجـمـل يـوم في الـسـنـة  ★  عـدد خـاص";
+      drawFitText(ctx, arBanner, w / 2, banY + 28 * s, w - m * 2 - 60 * s, "Tajawal", 800, 26 * s, 15);
+
+      // Giant Bold Feature Headline (Names!)
+      const headY = banY + 114 * s;
+      ctx.fillStyle = ink;
+      drawFitText(ctx, data.names || (isWed ? "أحمد & سارة" : "نور — عيد ميلاد سعيد"), w / 2, headY, w - m * 2 - 44 * s, "Aref Ruqaa", 700, 88 * s, 36);
+      ctx.fillStyle = "#4A423A";
+      drawFitText(ctx, data.subtitle || (isWed ? "يسعدنا دعوتكم لحضور حفل زفافنا" : "الكل يحتفل اليوم بأسعد عيد ميلاد"), w / 2, headY + 62 * s, w - m * 2 - 50 * s, "Tajawal", 700, 28 * s, 16);
+
+      // Large Hero Editorial Portrait Frame
+      const px = m + 28 * s, py = headY + 96 * s, pw = w - (m + 28 * s) * 2, ph = h * 0.34;
+      ctx.save();
+      ctx.beginPath(); ctx.rect(px, py, pw, ph); ctx.clip();
+      if (heroPhoto) drawCoverImage(ctx, heroPhoto, px, py, pw, ph, data.photoZoom, data.photoOffsetY);
+      else drawPhotoPlaceholder(ctx, px, py, pw, ph, { light: true, accent: "#3B322A" }, isWed ? "أضف صورة العروسين للخبر الرئيسي" : "أضف صورتك لغلاف الجريدة");
+      ctx.restore();
+      ctx.strokeStyle = ink; ctx.lineWidth = 3 * s; ctx.strokeRect(px, py, pw, ph);
+
+      // Bottom 2-Column Editorial Story Section
+      const colTop = py + ph + 30 * s;
+      ctx.strokeStyle = ink; ctx.lineWidth = 2 * s;
+      ctx.beginPath(); ctx.moveTo(px, colTop); ctx.lineTo(px + pw, colTop); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(w / 2, colTop + 14 * s); ctx.lineTo(w / 2, h - m - 110 * s); ctx.stroke();
+
+      // Right Column: Arabic Editorial Story + Venue & Time
+      const rCx = w * 0.72, colMaxW = pw * 0.45;
+      ctx.fillStyle = ink;
+      drawFitText(ctx, isWed ? "تفاصيل الحفل" : "كلمة العدد", rCx, colTop + 34 * s, colMaxW, "Tajawal", 800, 28 * s, 16);
+      ctx.fillStyle = "#2E2822";
+      ctx.font = `600 ${Math.round(23 * s)}px 'Tajawal', sans-serif`;
+      wrapText(ctx, data.message || "", colMaxW).slice(0, 4).forEach((ln, idx) => {
+        ctx.fillText(ln, rCx, colTop + 78 * s + idx * 34 * s, colMaxW);
+      });
+      if (data.venue) {
+        ctx.fillStyle = ink;
+        drawFitText(ctx, `📍 ${data.venue}`, rCx, colTop + 232 * s, colMaxW, "Tajawal", 700, 22 * s, 14);
+      }
+      if (data.time) {
+        ctx.fillStyle = "#4A423A";
+        drawFitText(ctx, `⏰ ${data.time}`, rCx, colTop + 266 * s, colMaxW, "Tajawal", 700, 21 * s, 14);
+      }
+
+      // Left Column: Live Mini Heart Calendar (for Wedding) OR Exclusive Stamp + Barcode (for Birthday)
+      const lCx = w * 0.28;
+      if (isWed) {
+        ctx.save(); ctx.direction = "ltr";
+        ctx.fillStyle = ink;
+        drawFitText(ctx, "SAVE THE DATE", lCx, colTop + 30 * s, colMaxW, "Playfair Display", 700, 24 * s, 14);
+        ctx.restore();
+        drawRealMonthlyCalendar(ctx, {
+          isoDate: data.date, cx: lCx, topY: colTop + 68 * s, width: colMaxW * 0.96, s: s * 0.76,
+          textColor: ink, accentColor: "#8C1D28", markStyle: "heart", startSat: false, compact: true
+        });
+      } else {
+        ctx.strokeStyle = ink; ctx.lineWidth = 2.4 * s;
+        ctx.strokeRect(lCx - colMaxW * 0.44, colTop + 24 * s, colMaxW * 0.88, 124 * s);
+        ctx.fillStyle = ink;
+        drawFitText(ctx, "★ EXCLUSIVE ★", lCx, colTop + 56 * s, colMaxW * 0.8, "Special Elite", 400, 22 * s, 13);
+        ctx.fillStyle = "#3A312A";
+        ctx.font = `700 ${Math.round(21 * s)}px 'Tajawal', sans-serif`;
+        wrapText(ctx, data.host || "أغلى هدية من أصحابك", colMaxW * 0.78).slice(0, 2).forEach((ln, idx) => {
+          ctx.fillText(ln, lCx, colTop + 96 * s + idx * 30 * s, colMaxW * 0.8);
+        });
+        drawVectorBarcode(ctx, lCx - 105 * s, colTop + 174 * s, 210 * s, 86 * s, ink, `BIRTHDAY-${parts.year}`, s);
+      }
+    }
+
+    // ===== CREATIVE ENGINE 3: LUXURY GLOSSY MAGAZINE COVER (VOGUE / CELEBRATE / BESTIES / ENGAGED!) =====
+    else if (activeLayout === "magazine-cover") {
+      const heroPhoto = (data.subjectImages && data.subjectImages[0]) || data.subjectImage;
+      const parts = parseDateParts(data.date);
+      const parsedDate = data.date ? new Date(data.date + "T12:00:00") : new Date();
+      const monthEn = !isNaN(parsedDate.getTime())
+        ? new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric" }).format(parsedDate).toUpperCase()
+        : "SPECIAL EDITION";
+
+      // Full-bleed Portrait Cover Photo
+      if (heroPhoto) {
+        drawCoverImage(ctx, heroPhoto, 0, 0, w, h, data.photoZoom, data.photoOffsetY);
+      } else {
+        drawPhotoPlaceholder(ctx, 0, 0, w, h, { light: false, accent: "#F2D184" }, "أضف صورتك لغلاف المجلة العالمية");
+      }
+
+      // Editorial Dark Scrim Top & Bottom for Razor-Sharp Magazine Typography
+      const topScrim = ctx.createLinearGradient(0, 0, 0, h * 0.34);
+      topScrim.addColorStop(0, "rgba(8, 7, 12, 0.82)");
+      topScrim.addColorStop(1, "rgba(8, 7, 12, 0)");
+      ctx.fillStyle = topScrim; ctx.fillRect(0, 0, w, h * 0.34);
+
+      const botScrim = ctx.createLinearGradient(0, h * 0.56, 0, h);
+      botScrim.addColorStop(0, "rgba(8, 7, 12, 0)");
+      botScrim.addColorStop(0.55, "rgba(8, 7, 12, 0.72)");
+      botScrim.addColorStop(1, "rgba(8, 7, 12, 0.94)");
+      ctx.fillStyle = botScrim; ctx.fillRect(0, h * 0.56, w, h * 0.44);
+
+      // Subtle Luxury Gold Editorial Border
+      ctx.strokeStyle = "rgba(249, 230, 162, 0.52)"; ctx.lineWidth = 3 * s;
+      ctx.strokeRect(32 * s, 32 * s, w - 64 * s, h - 64 * s);
+
+      // Giant Glossy Magazine Masthead
+      const magTitle = data.occasion === "engagement" ? "ENGAGED" : (data.occasion === "friends" ? "BESTIES" : "CELEBRATE");
+      const goldGrad = makeFoilGradient(ctx, 0, 40 * s, w, 240 * s, { foil: ["#FFF5D6", "#E8C366", "#B8892D"] });
+      ctx.save();
+      ctx.direction = "ltr";
+      drawEmbossedCalligraphy(ctx, magTitle, w / 2, h * 0.115, w * 0.88, "Playfair Display", 700, 152 * s, 66, goldGrad, false, true);
+      ctx.fillStyle = "#F5E6C4";
+      drawFitText(ctx, `COLLECTOR'S EDITION  •  ${monthEn}`, w / 2, h * 0.175, w * 0.82, "Playfair Display", 600, 24 * s, 14);
+      ctx.restore();
+
+      // Right Margin Editorial Callout Badge ("نجم العدد")
+      ctx.save();
+      ctx.fillStyle = "rgba(249, 230, 162, 0.92)";
+      ctx.beginPath(); ctx.roundRect(w * 0.65, h * 0.23, w * 0.27, 46 * s, 8 * s); ctx.fill();
+      ctx.fillStyle = "#14100C";
+      drawFitText(ctx, data.occasion === "engagement" ? "★ قصة حب العام ★" : "★ نجم الغلاف ★", w * 0.785, h * 0.23 + 24 * s, w * 0.25, "Tajawal", 800, 22 * s, 14);
+      ctx.restore();
+
+      // Lower-Right Big Cover Story Feature (Names + Message)
+      ctx.save();
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#F9E6A2";
+      drawFitText(ctx, data.subtitle || "العدد الحصري الخاص", w - 66 * s, h * 0.645, w * 0.76, "Tajawal", 700, 30 * s, 16);
+      drawEmbossedCalligraphy(ctx, data.names || "نجم العدد", w - 66 * s, h * 0.715, w * 0.82, "Aref Ruqaa", 700, 88 * s, 38, goldGrad, false, true);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = `600 ${Math.round(27 * s)}px 'Tajawal', sans-serif`;
+      wrapText(ctx, data.message || "", w * 0.62).slice(0, 2).forEach((ln, idx) => {
+        ctx.fillText(ln, w - 66 * s, h * 0.785 + idx * 38 * s, w * 0.64);
+      });
+      if (data.venue) {
+        ctx.fillStyle = "#E8C76E";
+        drawFitText(ctx, data.venue, w - 66 * s, h * 0.865, w * 0.60, "Tajawal", 700, 24 * s, 14);
+      }
+      ctx.restore();
+
+      // Bottom-Left Authentic White UPC Barcode Box
+      const bx = 56 * s, by = h * 0.79, bw = 200 * s, bh = 104 * s;
+      ctx.save();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 8 * s); ctx.fill();
+      drawVectorBarcode(ctx, bx + 14 * s, by + 12 * s, bw - 28 * s, bh - 16 * s, "#121212", `9 772026 ${parts.day}${parts.monthNum}`, s);
+      ctx.restore();
+    }
+
+    // ===== CREATIVE ENGINE 4: VIRAL MUSIC / MEMORY PLAYER CARD (FRIENDS!) =====
+    else if (activeLayout === "music-memory-card") {
+      const heroPhoto = (data.subjectImages && data.subjectImages[0]) || data.subjectImage;
+
+      // Blurred Atmospheric Photo Backdrop (or Deep Velvet Rose-Indigo Gradient)
+      ctx.save();
+      if (heroPhoto) {
+        ctx.filter = "blur(26px) brightness(0.45) saturate(1.25)";
+        drawCoverImage(ctx, heroPhoto, -50, -50, w + 100, h + 100, 120, 0);
+        ctx.filter = "none";
+      } else {
+        const bgG = ctx.createLinearGradient(0, 0, w, h);
+        bgG.addColorStop(0, "#1E1433"); bgG.addColorStop(0.5, "#361C3D"); bgG.addColorStop(1, "#0E0D1C");
+        ctx.fillStyle = bgG; ctx.fillRect(0, 0, w, h);
+      }
+      ctx.restore();
+
+      // Top Subtle "NOW PLAYING • OUR MEMORIES" Pill
+      ctx.save();
+      ctx.fillStyle = "rgba(255,255,255,0.12)";
+      ctx.strokeStyle = "rgba(255,255,255,0.28)"; ctx.lineWidth = 1.6 * s;
+      ctx.beginPath(); ctx.roundRect(w * 0.24, h * 0.085, w * 0.52, 48 * s, 999); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#F9E6A2";
+      drawFitText(ctx, "♫  أجـمـل ذكـريـاتـنـا  •  NOW PLAYING", w / 2, h * 0.085 + 25 * s, w * 0.46, "Tajawal", 700, 21 * s, 13);
+      ctx.restore();
+
+      // Centered Frosted Glass Music Player Card
+      const cw = w * 0.80, ch = h * 0.62, cxCard = w / 2 - cw / 2, cyCard = h * 0.145;
+      ctx.save();
+      ctx.shadowColor = "rgba(0,0,0,0.48)"; ctx.shadowBlur = 42 * s;
+      ctx.fillStyle = "rgba(18, 16, 30, 0.72)";
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.22)"; ctx.lineWidth = 2 * s;
+      ctx.beginPath(); ctx.roundRect(cxCard, cyCard, cw, ch, 36 * s); ctx.fill(); ctx.stroke();
+      ctx.restore();
+
+      // Square Album Cover Art inside Glass Card
+      const pad = 42 * s;
+      const artSize = cw - pad * 2;
+      const artX = cxCard + pad, artY = cyCard + pad;
+      ctx.save();
+      ctx.beginPath(); ctx.roundRect(artX, artY, artSize, artSize, 24 * s);
+      ctx.save(); ctx.clip();
+      if (heroPhoto) drawCoverImage(ctx, heroPhoto, artX, artY, artSize, artSize, data.photoZoom, data.photoOffsetY);
+      else drawPhotoPlaceholder(ctx, artX, artY, artSize, artSize, { light: false, accent: "#F472B6" }, "أضف صورتكم كغلاف للأغنية");
+      ctx.restore();
+      ctx.strokeStyle = "rgba(255,255,255,0.18)"; ctx.lineWidth = 2 * s; ctx.stroke();
+      ctx.restore();
+
+      // Track Title + Artist + Glowing Heart Icon
+      const metaY = artY + artSize + 54 * s;
+      ctx.save();
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#FFFFFF";
+      drawFitText(ctx, data.names || "أعز صديق في الدنيا", artX + artSize, metaY, artSize * 0.78, "Tajawal", 800, 42 * s, 22);
+      ctx.fillStyle = "#D4CBE6";
+      drawFitText(ctx, data.subtitle || "ذكرياتنا اللي متتنسيش", artX + artSize, metaY + 46 * s, artSize * 0.78, "Tajawal", 600, 26 * s, 15);
+      ctx.restore();
+      drawHandHeart(ctx, artX + 34 * s, metaY + 18 * s, 56 * s, "#F43F5E", "#FFE4E6", 2 * s);
+
+      // Playback Scrubber Progress Bar
+      const barY = metaY + 104 * s;
+      ctx.fillStyle = "rgba(255,255,255,0.22)";
+      ctx.beginPath(); ctx.roundRect(artX, barY, artSize, 8 * s, 999); ctx.fill();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.beginPath(); ctx.roundRect(artX, barY, artSize * 0.64, 8 * s, 999); ctx.fill();
+      ctx.beginPath(); ctx.arc(artX + artSize * 0.64, barY + 4 * s, 13 * s, 0, Math.PI * 2); ctx.fill();
+
+      ctx.save(); ctx.direction = "ltr"; ctx.fillStyle = "rgba(255,255,255,0.75)";
+      ctx.font = `600 ${Math.round(20 * s)}px 'Tajawal', monospace`;
+      ctx.textAlign = "left"; ctx.fillText("01:48", artX, barY + 32 * s);
+      ctx.textAlign = "right"; ctx.fillText("∞ : ∞", artX + artSize, barY + 32 * s);
+      ctx.restore();
+
+      // Crisp Vector Playback Controls (Prev | White Play Circle | Next)
+      const ctrlY = barY + 96 * s;
+      ctx.save();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.beginPath(); ctx.arc(w / 2, ctrlY, 44 * s, 0, Math.PI * 2); ctx.fill();
+      // Pause / Play icon inside circle
+      ctx.fillStyle = "#161224";
+      ctx.fillRect(w / 2 - 14 * s, ctrlY - 17 * s, 10 * s, 34 * s);
+      ctx.fillRect(w / 2 + 4 * s, ctrlY - 17 * s, 10 * s, 34 * s);
+      // Prev & Next skip triangles
+      ctx.fillStyle = "rgba(255,255,255,0.88)";
+      [-1, 1].forEach((dir) => {
+        const sx = w / 2 + dir * 124 * s;
+        ctx.beginPath();
+        ctx.moveTo(sx + dir * 18 * s, ctrlY);
+        ctx.lineTo(sx - dir * 14 * s, ctrlY - 18 * s);
+        ctx.lineTo(sx - dir * 14 * s, ctrlY + 18 * s);
+        ctx.closePath(); ctx.fill();
+        ctx.fillRect(sx + dir * 18 * s - (dir > 0 ? 0 : 6 * s), ctrlY - 18 * s, 6 * s, 36 * s);
+      });
+      ctx.restore();
+
+      // Dedication Lyric / Quote Below Player Card
+      if (data.message) {
+        ctx.fillStyle = "#FAF5FF";
+        ctx.font = `600 ${Math.round(28 * s)}px 'Tajawal', sans-serif`;
+        wrapText(ctx, `“ ${data.message} ”`, w * 0.80).slice(0, 2).forEach((ln, idx) => {
+          ctx.fillText(ln, w / 2, h * 0.815 + idx * 42 * s, w * 0.82);
+        });
+      }
+      if (data.host) {
+        ctx.fillStyle = "#F9E6A2";
+        drawFitText(ctx, data.host, w / 2, h * 0.895, w * 0.72, "Tajawal", 700, 23 * s, 14);
+      }
+    }
+
+    // ===== CREATIVE ENGINE 5: VIRAL FRIENDSHIP RECEIPT WITH BARCODE (FRIENDS!) =====
+    else if (activeLayout === "friendship-receipt") {
+      const heroPhoto = (data.subjectImages && data.subjectImages[0]) || data.subjectImage;
+      const parts = parseDateParts(data.date);
+
+      // Rich Warm Espresso Kraft Desk Background
+      const deskG = ctx.createLinearGradient(0, 0, w, h);
+      deskG.addColorStop(0, "#382920"); deskG.addColorStop(0.5, "#281D16"); deskG.addColorStop(1, "#1D140F");
+      ctx.fillStyle = deskG; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = ctx.createPattern(getPaperGrainCanvas(), "repeat");
+      ctx.fillRect(0, 0, w, h);
+
+      // Authentic Serrated-Edge Cream Thermal Receipt Paper!
+      const rw = w * 0.76, rh = h * 0.82, rx = w / 2 - rw / 2, ry = h * 0.065;
+      const teeth = 28, toothW = rw / teeth, toothH = 14 * s;
+      ctx.save();
+      ctx.shadowColor = "rgba(0,0,0,0.48)"; ctx.shadowBlur = 38 * s; ctx.shadowOffsetY = 12 * s;
+      ctx.fillStyle = "#FBF8F1";
+      ctx.beginPath();
+      ctx.moveTo(rx, ry + toothH);
+      for (let i = 0; i < teeth; i++) {
+        ctx.lineTo(rx + i * toothW + toothW / 2, ry);
+        ctx.lineTo(rx + (i + 1) * toothW, ry + toothH);
+      }
+      ctx.lineTo(rx + rw, ry + rh - toothH);
+      for (let i = teeth - 1; i >= 0; i--) {
+        ctx.lineTo(rx + i * toothW + toothW / 2, ry + rh);
+        ctx.lineTo(rx + i * toothW, ry + rh - toothH);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      const ink = "#221B16";
+      const dashLine = (ly) => {
+        ctx.save(); ctx.strokeStyle = "rgba(34,27,22,0.45)"; ctx.lineWidth = 2 * s; ctx.setLineDash([7 * s, 7 * s]);
+        ctx.beginPath(); ctx.moveTo(rx + 36 * s, ly); ctx.lineTo(rx + rw - 36 * s, ly); ctx.stroke();
+        ctx.restore();
+      };
+
+      // Receipt Store Masthead
+      ctx.fillStyle = ink;
+      ctx.save(); ctx.direction = "ltr";
+      drawFitText(ctx, "★  BUSHRA MEMORIES RECEIPT  ★", w / 2, ry + 64 * s, rw - 60 * s, "Special Elite", 400, 29 * s, 16);
+      ctx.fillStyle = "#5C4E44";
+      drawFitText(ctx, `ORDER #2026-BFF   •   ${parts.day}/${parts.monthNum}/${parts.year}`, w / 2, ry + 104 * s, rw - 60 * s, "Special Elite", 400, 20 * s, 13);
+      ctx.restore();
+      dashLine(ry + 132 * s);
+
+      // Centered Crisp Square Photo on Receipt with Masking Tape
+      const pSz = 290 * s, px = w / 2 - pSz / 2, py = ry + 158 * s;
+      ctx.save();
+      ctx.beginPath(); ctx.roundRect(px, py, pSz, pSz, 12 * s);
+      ctx.save(); ctx.clip();
+      if (heroPhoto) drawCoverImage(ctx, heroPhoto, px, py, pSz, pSz, data.photoZoom, data.photoOffsetY);
+      else drawPhotoPlaceholder(ctx, px, py, pSz, pSz, { light: true, accent: "#6B503E" }, "صورتكم سوا");
+      ctx.restore();
+      ctx.strokeStyle = "rgba(34,27,22,0.22)"; ctx.lineWidth = 2 * s; ctx.stroke();
+      ctx.restore();
+
+      // Recipient Name
+      ctx.fillStyle = "#8C222B";
+      drawFitText(ctx, data.names || "أعز صديق في حياتي", w / 2, py + pSz + 46 * s, rw - 70 * s, "Aref Ruqaa", 700, 50 * s, 24);
+      dashLine(py + pSz + 84 * s);
+
+      // Itemized Creative Friendship Receipt Rows!
+      const items = [
+        ["01  ضحك لحد الدموع", "100%"],
+        ["02  خروجات ومغامرات", "∞"],
+        ["03  أسرار في بئر غويط", "100%"],
+        ["04  سند وقت الشدة", "PRICELESS"]
+      ];
+      let iy = py + pSz + 124 * s;
+      items.forEach(([label, price]) => {
+        ctx.save();
+        ctx.fillStyle = ink;
+        ctx.font = `700 ${Math.round(25 * s)}px 'Tajawal', sans-serif`;
+        ctx.textAlign = "right"; ctx.fillText(label, rx + rw - 46 * s, iy);
+        ctx.font = `700 ${Math.round(23 * s)}px 'Special Elite', monospace`;
+        ctx.textAlign = "left"; ctx.fillStyle = "#8C222B"; ctx.fillText(price, rx + 46 * s, iy);
+        ctx.restore();
+        iy += 54 * s;
+      });
+      dashLine(iy - 8 * s);
+
+      // TOTAL Line + Personal Message
+      ctx.fillStyle = ink;
+      drawFitText(ctx, "الإجمالي:  صداقة للعمر كله  ♥", w / 2, iy + 36 * s, rw - 70 * s, "Tajawal", 800, 32 * s, 18);
+      if (data.message) {
+        ctx.fillStyle = "#4A3E36";
+        ctx.font = `600 ${Math.round(22 * s)}px 'Tajawal', sans-serif`;
+        wrapText(ctx, data.message, rw - 84 * s).slice(0, 2).forEach((ln, idx) => {
+          ctx.fillText(ln, w / 2, iy + 84 * s + idx * 32 * s, rw - 76 * s);
+        });
+      }
+
+      // Real Crisp Vector Barcode at Bottom of Receipt
+      drawVectorBarcode(ctx, w / 2 - 155 * s, ry + rh - 134 * s, 310 * s, 92 * s, ink, "THANK YOU FOR BEING MY BESTIE", s);
+    }
+
+    // ===== CREATIVE ENGINE 6: BIRTHDAY LIVE HEART CALENDAR + 2 POLAROIDS (CHAMPAGNE SILK!) =====
+    else if (activeLayout === "bday-calendar-duo") {
+      const imgs = data.subjectImages || [data.subjectImage, null, null, null];
+      const roseInk = "#6B3832";
+      const parsedDate = data.date ? new Date(data.date + "T12:00:00") : new Date();
+      const monthEn = !isNaN(parsedDate.getTime())
+        ? new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric" }).format(parsedDate)
+        : "Birthday Month";
+
+      // Top Script "Born to Shine" + Names
+      ctx.save(); ctx.direction = "ltr"; ctx.fillStyle = roseInk;
+      drawFitText(ctx, "Born to Shine ✦", w / 2, h * 0.11, w * 0.72, "Dancing Script", 700, 74 * s, 32);
+      ctx.restore();
+
+      const roseFoil = makeFoilGradient(ctx, 0, h * 0.14, w, h * 0.24, { foil: ["#9C5950", "#6B3832", "#B8786E"] });
+      drawEmbossedCalligraphy(ctx, data.names || "عيد ميلاد سعيد", w / 2, h * 0.185, w * 0.78, "Gulzar", 400, 78 * s, 32, roseFoil, true, false);
+
+      // 2 Overlapping Tilted Polaroids Side-by-Side
+      drawPolaroidCard(ctx, { x: w * 0.34, y: h * 0.375, w: w * 0.41, h: h * 0.255, rot: -0.065, img: imgs[0], tpl, slotLabel: "صورة 1", s, caption: "make a wish", zoom: data.photoZoom, offsetY: data.photoOffsetY });
+      drawPolaroidCard(ctx, { x: w * 0.67, y: h * 0.405, w: w * 0.41, h: h * 0.255, rot: 0.055, img: imgs[1], tpl, slotLabel: "صورة 2", s, caption: "happy day ♥", zoom: data.photoZoom, offsetY: data.photoOffsetY });
+
+      // Translucent Pearl Card Holding Live Automatic Birthday Month Calendar with Heart!
+      const calBoxX = w * 0.12, calBoxY = h * 0.56, calBoxW = w * 0.76, calBoxH = h * 0.275;
+      ctx.save();
+      ctx.fillStyle = "rgba(255, 252, 249, 0.78)";
+      ctx.strokeStyle = "rgba(148, 80, 71, 0.32)"; ctx.lineWidth = 2 * s;
+      ctx.beginPath(); ctx.roundRect(calBoxX, calBoxY, calBoxW, calBoxH, 24 * s); ctx.fill(); ctx.stroke();
+      ctx.restore();
+
+      ctx.save(); ctx.direction = "ltr"; ctx.fillStyle = roseInk;
+      drawFitText(ctx, monthEn, w / 2, calBoxY + 34 * s, calBoxW - 40 * s, "Playfair Display", 700, 32 * s, 18);
+      ctx.restore();
+
+      drawRealMonthlyCalendar(ctx, {
+        isoDate: data.date, cx: w / 2, topY: calBoxY + 78 * s, width: calBoxW * 0.86, s: s * 0.88,
+        textColor: "#4A2925", accentColor: "#B83244", markStyle: "heart", startSat: true, compact: true
+      });
+
+      // Bottom Birthday Wish (cleanly above VIP badge & watermark)
+      if (data.message) {
+        ctx.fillStyle = "#3E211E";
+        ctx.font = `600 ${Math.round(24 * s)}px 'Tajawal', sans-serif`;
+        wrapText(ctx, data.message, w * 0.78).slice(0, 2).forEach((ln, idx) => {
+          ctx.fillText(ln, w / 2, h * 0.862 + idx * 34 * s, w * 0.80);
+        });
+      }
+    }
+
+    // ===== CREATIVE ENGINE 7: 3D EMBOSSED IVORY BROCADE + VERTICAL DATE + PORTRAIT (Reference Image 9!) =====
+    else if (activeLayout === "embossed-floral-arch") {
+      const heroPhoto = (data.subjectImages && data.subjectImages[0]) || data.subjectImage;
+      const parts = parseDateParts(data.date);
+      const ink = "#171412";
+
+      // Top Quranic Verse / Bismillah (clear of left top rose cascade!)
+      ctx.fillStyle = ink;
+      if (data.header) {
+        ctx.font = `700 ${Math.round(30 * s)}px 'Amiri', serif`;
+        wrapText(ctx, data.header, w * 0.64).slice(0, 2).forEach((ln, idx) => {
+          ctx.fillText(ln, w * 0.56, h * 0.145 + idx * 44 * s, w * 0.66);
+        });
+      }
+      if (data.subtitle) {
+        ctx.fillStyle = "#5C4D46";
+        drawFitText(ctx, data.subtitle, w * 0.54, h * 0.235, w * 0.68, "Tajawal", 600, 26 * s, 15);
+      }
+
+      // Dramatic Stacked Arabic Calligraphy Centerpiece (Exact Match to Reference "محمد / رنيم"!)
+      const splitNames = (data.names || "محمد & رنيم").split(/\s*(?:&|♥)\s*|\s+و\s+/);
+      if (splitNames.length >= 2) {
+        ctx.fillStyle = ink;
+        drawFitText(ctx, splitNames[0].trim(), w * 0.52, h * 0.365, w * 0.66, "Aref Ruqaa", 700, 128 * s, 52);
+        ctx.fillStyle = "#4A2A32";
+        drawFitText(ctx, splitNames[1].trim(), w * 0.48, h * 0.305, w * 0.44, "Gulzar", 400, 74 * s, 32);
+      } else {
+        ctx.fillStyle = ink;
+        drawFitText(ctx, data.names || "أحمد & سارة", w * 0.52, h * 0.34, w * 0.72, "Aref Ruqaa", 700, 108 * s, 44);
+      }
+
+      // Vertical Dot-Separated Date Column on Right Margin (22 • 8 • 2026!)
+      const vx = w * 0.80;
+      ctx.save(); ctx.direction = "ltr"; ctx.fillStyle = ink;
+      drawFitText(ctx, String(Number(parts.day) || parts.day), vx, h * 0.545, 140 * s, "Playfair Display", 700, 56 * s, 28);
+      ctx.beginPath(); ctx.arc(vx, h * 0.59, 7 * s, 0, Math.PI * 2); ctx.fill();
+      drawFitText(ctx, String(Number(parts.monthNum) || parts.monthNum), vx, h * 0.635, 140 * s, "Playfair Display", 700, 56 * s, 28);
+      ctx.beginPath(); ctx.arc(vx, h * 0.68, 7 * s, 0, Math.PI * 2); ctx.fill();
+      drawFitText(ctx, parts.year, vx, h * 0.725, 150 * s, "Playfair Display", 700, 46 * s, 24);
+      ctx.restore();
+
+      // Lower-Left Couple Portrait Arch Frame (cleanly nestled beside vertical date!)
+      const px = w * 0.16, py = h * 0.46, pw = w * 0.53, ph = h * 0.36;
+      ctx.save();
+      ctx.beginPath(); ctx.roundRect(px, py, pw, ph, [pw * 0.44, pw * 0.44, 20 * s, 20 * s]);
+      ctx.save(); ctx.clip();
+      if (heroPhoto) drawCoverImage(ctx, heroPhoto, px, py, pw, ph, data.photoZoom, data.photoOffsetY);
+      else drawPhotoPlaceholder(ctx, px, py, pw, ph, { light: true, accent: "#8C5460" }, "أضف صورتكم هنا");
+      ctx.restore();
+      ctx.strokeStyle = "rgba(156, 91, 105, 0.38)"; ctx.lineWidth = 3 * s; ctx.stroke();
+      ctx.restore();
+
+      // Venue & Time Clean Footer Inside Embossed Frame
+      ctx.fillStyle = ink;
+      drawFitText(ctx, data.venue || "قاعة الماسة — القاهرة الجديدة", w * 0.54, h * 0.86, w * 0.68, "Tajawal", 700, 26 * s, 15);
+      if (data.time) {
+        ctx.fillStyle = "#6E444D";
+        drawFitText(ctx, data.time, w * 0.54, h * 0.896, w * 0.60, "Tajawal", 700, 23 * s, 14);
+      }
+    }
+
     // ===== LAYOUT 9: STUDIO ARTWORK CENTERED (All 8 Master Calligraphy Styles + Per-Artwork Scale!) =====
     else {
       const zone = ART_SAFE_ZONES[tpl.artSrc] || { cx: 0.50, top: 0.22, maxW: 0.60, rot: 0, scale: 0.92 };
@@ -3499,7 +4175,7 @@
   // ---------- Smart PWA Install Prompt (Android Chrome + iOS Safari) ----------
   function setupPwaInstall() {
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=10").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
+      navigator.serviceWorker.register("./sw.js?v=11").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
     }
 
     const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
