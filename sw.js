@@ -1,5 +1,5 @@
 // Bushra PWA Service Worker — Same-Origin Only (Never intercepts Google Fonts / QR / External APIs!)
-const CACHE_NAME = "bushra-pwa-v15";
+const CACHE_NAME = "bushra-pwa-v16";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();

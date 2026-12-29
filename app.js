@@ -466,56 +466,64 @@
       layout: "business-card", artSrc: "./assets/tpl-biz-noir-gold.jpg", icon: "💼", name: "كارت شخصي أسود وذهب سائل", desc: "90×50mm وش وضهر • باركود vCard",
       light: false, bg: ["#0B0C10", "#171A24", "#08090D"],
       foil: ["#FCECB9", "#DFB75A", "#B38327"], accent: "#EBC872",
-      accentSoft: "rgba(235, 200, 114, 0.32)", text: "#FAF8F2", subtext: "#C9CDD8"
+      accentSoft: "rgba(235, 200, 114, 0.32)", text: "#FAF8F2", subtext: "#C9CDD8",
+      sampleText: { names: "م. طارق مصطفى", subtitle: "المدير التنفيذي • استوديو إبداع", venue: "القاهرة الجديدة — التجمع الخامس", notes: "www.bushra-studio.com", message: "تصميم هويات بصرية ومطبوعات فاخرة" }
     },
     {
       id: "sticker-round-brand", category: "business", vip: false, hasPhoto: false, defaultRatio: "1:1",
-      layout: "brand-round-sticker", artSrc: "", icon: "⭕", name: "استيكر دائري للمتاجر والبراندات", desc: "5×5سم • خط قص Die-Cut • 12/20 في A4",
-      light: true, bg: ["#FAF7F2", "#F2E9DB", "#FBF9F5"],
-      foil: ["#8A6220", "#B58632", "#634310"], accent: "#8A6220",
-      accentSoft: "rgba(138, 98, 32, 0.24)", text: "#1F1A14", subtext: "#5E5142"
+      layout: "brand-round-sticker", artSrc: "", icon: "⭕", name: "استيكر دائري فاخر للمتاجر", desc: "5×5سم • كتابة دائرية مقوّسة + مونوجرام",
+      light: false, bg: ["#11241E", "#0B1915", "#091410"],
+      foil: ["#FCECB9", "#DFB75A", "#B38327"], accent: "#E8C76E",
+      accentSoft: "rgba(232, 199, 110, 0.28)", text: "#FAF7EE", subtext: "#CFE0D9",
+      sampleText: { names: "دار المسك", subtitle: "عطور وهدايا فاخرة", venue: "THANK YOU FOR YOUR ORDER", notes: "@darmisk.eg  •  01130183152", message: "صُنع بكل حب وإتقان" }
     },
     {
       id: "biz-card-ivory", category: "business", vip: true, hasPhoto: false, hasBack: true, defaultRatio: "16:9",
       layout: "business-card", artSrc: "./assets/tpl-biz-marble-rose.jpg", icon: "✨", name: "كارت رخام كرارا وروز جولد", desc: "90×50mm وش وضهر • للعيادات والبيوتي",
       light: true, bg: ["#FAF7F2", "#F0E8DC", "#FBF9F5"],
       foil: ["#9A5B52", "#784038", "#BD7C72"], accent: "#8C4D44",
-      accentSoft: "rgba(140, 77, 68, 0.24)", text: "#241917", subtext: "#66524E"
+      accentSoft: "rgba(140, 77, 68, 0.24)", text: "#241917", subtext: "#66524E",
+      sampleText: { names: "د. سارة المنصور", subtitle: "أخصائية التجميل والعناية بالبشرة", venue: "الشيخ زايد — مول أركان", notes: "www.saraclinic.com", message: "جمالك بأعلى معايير الدقة الطبية" }
     },
     {
       id: "biz-card-medical", category: "business", vip: true, hasPhoto: false, hasBack: true, defaultRatio: "16:9",
       layout: "business-card-modern", artSrc: "", icon: "🏥", name: "كارت عيادات وشركات هندسية", desc: "90×50mm وش وضهر • أزرق تيل مودرن",
       light: true, bg: ["#FFFFFF", "#F0F7FA", "#FFFFFF"],
       foil: ["#0F5C75", "#1781A3", "#093E52"], accent: "#0F6D8C",
-      accentSoft: "rgba(15, 109, 140, 0.22)", text: "#0F222D", subtext: "#496575"
+      accentSoft: "rgba(15, 109, 140, 0.22)", text: "#0F222D", subtext: "#496575",
+      sampleText: { names: "د. كريم عبد الله", subtitle: "استشاري طب وجراحة الأسنان", venue: "مدينة نصر — شارع عباس العقاد", notes: "www.kareemdental.com", message: "ابتسامة صحية بأحدث التقنيات الرقمية" }
     },
     {
       id: "sticker-perfume-gold", category: "business", vip: true, hasPhoto: false, defaultRatio: "4:5",
-      layout: "perfume-product-label", artSrc: "./assets/tpl-marble-silk.jpg", icon: "🧴", name: "ليبل عطور ومستحضرات ومنتجات", desc: "استيكر فاخر للزجاجات والعبوات والشموع",
+      layout: "perfume-product-label", artSrc: "./assets/tpl-marble-silk.jpg", icon: "🧴", name: "ليبل عطور ومستحضرات ومنتجات", desc: "استيكر نيش فاخر للزجاجات والشموع",
       light: true, bg: ["#FAF8F4", "#EFECE4", "#FAF8F4"],
       foil: ["#9A7024", "#704F14", "#C2953E"], accent: "#8E661E",
-      accentSoft: "rgba(142, 102, 30, 0.24)", text: "#1B1712", subtext: "#5A5248"
+      accentSoft: "rgba(142, 102, 30, 0.24)", text: "#1B1712", subtext: "#5A5248",
+      sampleText: { names: "عود السلطان", subtitle: "EAU DE PARFUM  •  عطر فاخر", venue: "MAISON AL-MISK", notes: "100 ML  e  3.4 FL.OZ", message: "عود كمبودي  •  عنبر ملكي  •  مسك أبيض" }
     },
     {
       id: "event-vip-badge", category: "business", vip: true, hasPhoto: true, photoCount: 1, defaultRatio: "4:5",
-      layout: "event-lanyard-badge", artSrc: "./assets/tpl-royal-navy.jpg", icon: "🪪", name: "باج مؤتمرات وفعاليات VIP", desc: "بصورة + باركود QR • يطبع بالجملة VDP",
-      light: false, bg: ["#09132B", "#13244D", "#070E20"],
-      foil: ["#FFF2C6", "#E3BA59", "#B5872A"], accent: "#EBC872",
-      accentSoft: "rgba(235, 200, 114, 0.34)", text: "#FAF7EE", subtext: "#CBD5E8"
+      layout: "event-lanyard-badge", artSrc: "", icon: "🪪", name: "باج مؤتمرات وفعاليات VIP", desc: "تصميم قمم عالمية + صورة + QR + VDP",
+      light: false, bg: ["#0A0D16", "#13192B", "#080B12"],
+      foil: ["#FCECB9", "#E3BA59", "#B5872A"], accent: "#EBC872",
+      accentSoft: "rgba(235, 200, 114, 0.34)", text: "#FFFFFF", subtext: "#B8C4DC",
+      sampleText: { names: "أ. طارق مصطفى", subtitle: "متحدث رئيسي • SPEAKER", venue: "CAIRO TECH SUMMIT 2026", notes: "VIP-2026-001", message: "قاعة المؤتمرات الكبرى — دخول شامل" }
     },
     {
       id: "suite-welcome-board", category: "business", vip: true, hasPhoto: false, defaultRatio: "4:5",
       layout: "wedding-welcome-board", artSrc: "./assets/tpl-ivory-floral.jpg", icon: "🪧", name: "لوحة ترحيب القاعة (A3 / فوم)", desc: "مقاس كبير للطباعة على حامل القاعة",
       light: true, bg: ["#FCF9F2", "#F4EAD8", "#FAF6EE"],
       foil: ["#B8892D", "#8F6518", "#C89B3C"], accent: "#9E7222",
-      accentSoft: "rgba(158, 114, 34, 0.24)", text: "#241D14", subtext: "#665845"
+      accentSoft: "rgba(158, 114, 34, 0.24)", text: "#241D14", subtext: "#665845",
+      sampleText: { names: "أحمد & سارة", subtitle: "أهلاً وسهلاً بكم في حفل زفاف", venue: "قاعة الماسة — القاهرة الجديدة", notes: "", message: "بحضوركم تكتمل فرحتنا وتزدان ليلتنا" }
     },
     {
       id: "suite-favor-tag", category: "business", vip: true, hasPhoto: false, defaultRatio: "1:1",
       layout: "wedding-favor-tag", artSrc: "./assets/tpl-champagne-crown.jpg", icon: "🎁", name: "استيكر وتاج توزيعات الفرح", desc: "مربع/دائري • 12 استيكر في فرخ A4",
       light: true, bg: ["#FBF7EE", "#F2E6CE", "#FAF5EA"],
       foil: ["#B88628", "#8B5E12", "#D4A33E"], accent: "#9B6D1A",
-      accentSoft: "rgba(155, 109, 26, 0.25)", text: "#2A2013", subtext: "#6B583D"
+      accentSoft: "rgba(155, 109, 26, 0.25)", text: "#2A2013", subtext: "#6B583D",
+      sampleText: { names: "أحمد & سارة", subtitle: "شكراً لحضوركم ومشاركتنا فرحتنا", venue: "توزيعات الفرح", notes: "", message: "دامت دياركم عامرة بالأفراح" }
     }
   ];
 
@@ -1192,7 +1200,85 @@
       ctx.quadraticCurveTo(0, r * 0.95, r * 0.6, r * 0.65); ctx.lineTo(r * 0.6, r * 0.12);
       ctx.stroke();
       ctx.beginPath(); ctx.moveTo(r * 0.9, -r * 0.05); ctx.lineTo(r * 0.9, r * 0.8); ctx.stroke();
+    } else if (type === "phone") {
+      // Crisp Classic Telephone Handset Vector Icon
+      ctx.beginPath();
+      ctx.moveTo(-r * 0.62, -r * 0.78);
+      ctx.lineTo(-r * 0.22, -r * 0.78);
+      ctx.lineTo(-r * 0.08, -r * 0.34);
+      ctx.lineTo(-r * 0.32, -r * 0.16);
+      ctx.quadraticCurveTo(-r * 0.12, r * 0.22, r * 0.22, r * 0.36);
+      ctx.lineTo(r * 0.40, r * 0.12);
+      ctx.lineTo(r * 0.82, r * 0.28);
+      ctx.lineTo(r * 0.82, r * 0.68);
+      ctx.quadraticCurveTo(r * 0.82, r * 0.88, r * 0.56, r * 0.86);
+      ctx.quadraticCurveTo(-r * 0.72, r * 0.72, -r * 0.84, -r * 0.54);
+      ctx.quadraticCurveTo(-r * 0.86, -r * 0.78, -r * 0.62, -r * 0.78);
+      ctx.closePath();
+      ctx.stroke();
+    } else if (type === "globe") {
+      // Crisp World Web Globe Vector Icon
+      ctx.beginPath(); ctx.arc(0, 0, r * 0.88, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(0, 0, r * 0.42, r * 0.88, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(-r * 0.88, 0); ctx.lineTo(r * 0.88, 0);
+      ctx.moveTo(-r * 0.74, -r * 0.44); ctx.lineTo(r * 0.74, -r * 0.44);
+      ctx.moveTo(-r * 0.74, r * 0.44); ctx.lineTo(r * 0.74, r * 0.44);
+      ctx.stroke();
+    } else if (type === "mail") {
+      ctx.beginPath();
+      ctx.roundRect(-r * 0.92, -r * 0.62, r * 1.84, r * 1.24, r * 0.18);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(-r * 0.88, -r * 0.56); ctx.lineTo(0, r * 0.12); ctx.lineTo(r * 0.88, -r * 0.56);
+      ctx.stroke();
     }
+    ctx.restore();
+  }
+
+  // Adobe Illustrator-Style Curved Arc Typography Renderer (For Luxury Round Packaging Stickers!)
+  function drawCurvedArcText(ctx, text, cx, cy, radius, arcSpanRad, isBottom = false, fontStr, color) {
+    if (!text) return;
+    ctx.save();
+    ctx.font = fontStr;
+    ctx.fillStyle = color;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.direction = "ltr";
+    const chars = Array.from(text);
+    const step = chars.length > 1 ? arcSpanRad / (chars.length - 1) : 0;
+    const centerAng = isBottom ? Math.PI / 2 : -Math.PI / 2;
+    const startAng = isBottom ? (centerAng + arcSpanRad / 2) : (centerAng - arcSpanRad / 2);
+
+    chars.forEach((ch, i) => {
+      const ang = isBottom ? (startAng - i * step) : (startAng + i * step);
+      ctx.save();
+      ctx.translate(cx + Math.cos(ang) * radius, cy + Math.sin(ang) * radius);
+      ctx.rotate(isBottom ? (ang - Math.PI / 2) : (ang + Math.PI / 2));
+      ctx.fillText(ch, 0, 0);
+      ctx.restore();
+    });
+    ctx.restore();
+  }
+
+  // Realistic Calligraphic Executive Signature Flourish (For Behance-Grade Official Certificates!)
+  function drawSignatureFlourish(ctx, cx, cy, w, color, s = 1) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2.6 * s;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(cx - w * 0.42, cy + 6 * s);
+    ctx.bezierCurveTo(cx - w * 0.25, cy - 36 * s, cx - w * 0.08, cy - 28 * s, cx - w * 0.14, cy + 4 * s);
+    ctx.bezierCurveTo(cx - w * 0.02, cy - 22 * s, cx + w * 0.12, cy - 18 * s, cx + w * 0.06, cy + 2 * s);
+    ctx.bezierCurveTo(cx + w * 0.18, cy - 14 * s, cx + w * 0.32, cy - 8 * s, cx + w * 0.44, cy - 16 * s);
+    ctx.stroke();
+    ctx.lineWidth = 1.6 * s;
+    ctx.beginPath();
+    ctx.moveTo(cx - w * 0.34, cy + 12 * s);
+    ctx.quadraticCurveTo(cx, cy + 4 * s, cx + w * 0.36, cy + 10 * s);
+    ctx.stroke();
     ctx.restore();
   }
 
@@ -3438,81 +3524,84 @@
       }
     }
 
-    // ===== PHASE 2 ENGINE 1: MUSEUM-GRADE 2K A4 LANDSCAPE CERTIFICATE (NO BASIC STROKE BOXES!) =====
+    // ===== PHASE 2 ENGINE 1: BEHANCE-GRADE 2K A4 LANDSCAPE CERTIFICATE (COMMANDING GOLDEN-RATIO HIERARCHY!) =====
     else if (activeLayout === "certificate-a4") {
       const cx = w / 2;
       const hasBuiltInSeal = tpl.artSrc === "./assets/tpl-cert-royal-guilloche.jpg";
 
-      // Soft inner contrast halo ONLY if artwork is busy floral (keeps 2K guilloche/diploma crisp!)
+      // Soft inner contrast veil ONLY for busy floral/hex artworks (never muddies 2K guilloche or navy diploma!)
       if (tpl.artSrc === "./assets/tpl-ivory-floral.jpg" || tpl.artSrc === "./assets/tpl-hex-teal.jpg") {
         ctx.save();
-        ctx.fillStyle = tpl.light ? "rgba(252, 248, 240, 0.72)" : "rgba(6, 26, 22, 0.62)";
-        ctx.beginPath(); ctx.roundRect(w * 0.11, h * 0.10, w * 0.78, h * 0.80, 22 * s); ctx.fill();
-        ctx.strokeStyle = foil; ctx.lineWidth = 2.6 * s; ctx.stroke();
+        ctx.fillStyle = tpl.light ? "rgba(252, 248, 240, 0.78)" : "rgba(6, 26, 22, 0.68)";
+        ctx.beginPath(); ctx.roundRect(w * 0.10, h * 0.09, w * 0.80, h * 0.82, 22 * s); ctx.fill();
+        ctx.strokeStyle = foil; ctx.lineWidth = 3 * s; ctx.stroke();
         ctx.restore();
       }
 
-      // Top Organization / Academy Name + Optional Shop/Academy Logo
-      let topCursor = h * 0.165;
+      // Optional Shop / Academy Logo Top-Center
+      let yBase = h * 0.155;
       if (data.shopLogoImg && data.useShopBrand) {
-        const lSize = 84 * s;
-        ctx.drawImage(data.shopLogoImg, cx - lSize / 2, h * 0.105, lSize, lSize);
-        topCursor = h * 0.215;
+        const lSize = 94 * s;
+        ctx.drawImage(data.shopLogoImg, cx - lSize / 2, h * 0.085, lSize, lSize);
+        yBase = h * 0.21;
       }
 
+      // Organization / Issuing Entity Name (Crisp Bold Tracked!)
       if (data.venue) {
         ctx.fillStyle = subColor;
-        drawFitText(ctx, data.venue, cx, topCursor, w * 0.64, "IBM Plex Sans Arabic", 700, 26 * s, 16);
+        drawFitText(ctx, data.venue, cx, yBase, w * 0.66, "IBM Plex Sans Arabic", 700, 36 * s, 20);
       }
 
-      // Official Serial Number Badge (Top-Right inside certificate — auto-increments in Bulk VDP!)
+      // Official Serial Number Stamp (Top-Right inside certificate — auto-increments in VDP!)
       if (data.notes) {
         ctx.save();
         ctx.direction = "ltr";
         ctx.fillStyle = subColor;
         ctx.globalAlpha = 0.82;
-        ctx.font = `700 ${Math.round(18 * s)}px 'Special Elite', monospace`;
+        ctx.font = `700 ${Math.round(22 * s)}px 'Special Elite', monospace`;
         ctx.textAlign = "right";
-        ctx.fillText(data.notes, w * 0.855, h * 0.155);
+        ctx.fillText(data.notes, w * 0.865, h * 0.145);
         ctx.restore();
       }
 
-      // Calligraphic Certificate Title ("شهادة شكر وتقدير")
-      drawEmbossedCalligraphy(ctx, data.header || "شهادة شكر وتقدير", cx, topCursor + 72 * s, w * 0.68, "Aref Ruqaa", 700, 82 * s, 38, foil, tpl.light, !tpl.light);
-      drawDividerStyle(ctx, "baroque", cx, topCursor + 132 * s, w * 0.20, s, foil);
+      // LEVEL 1: MASSIVE COMMANDING CALLIGRAPHY TITLE ("شهادة شكر وتقدير")
+      drawEmbossedCalligraphy(ctx, data.header || "شهادة شكر وتقدير", cx, yBase + 92 * s, w * 0.72, "Aref Ruqaa", 700, 114 * s, 52, foil, tpl.light, !tpl.light);
+      drawDividerStyle(ctx, "baroque", cx, yBase + 166 * s, w * 0.24, s * 1.15, foil);
 
-      // Subtitle
+      // Subtitle Clause ("تتقدم الإدارة بخالص الشكر والتقدير إلى")
       ctx.fillStyle = subColor;
-      drawFitText(ctx, data.subtitle || "تتقدم الإدارة بخالص الشكر والتقدير إلى", cx, topCursor + 178 * s, w * 0.70, "IBM Plex Sans Arabic", 600, 27 * s, 16);
+      drawFitText(ctx, data.subtitle || "تتقدم الإدارة بخالص الشكر والتقدير إلى", cx, yBase + 226 * s, w * 0.74, "IBM Plex Sans Arabic", 600, 35 * s, 20);
 
-      // Recipient Name (Variable Data Field for Bulk VDP!)
-      const recName = data.names || "أحمد محمد علي";
-      drawEmbossedCalligraphy(ctx, recName, cx, topCursor + 270 * s, w * 0.70, "Gulzar", 400, 100 * s, 44, foil, tpl.light, !tpl.light);
+      // LEVEL 2: HERO RECIPIENT NAME (Centered Cartouche Framing — Zero Dead Void!)
+      const recName = `❖   ${data.names || "أحمد محمد علي"}   ❖`;
+      drawEmbossedCalligraphy(ctx, recName, cx, yBase + 342 * s, w * 0.76, "Gulzar", 400, 128 * s, 54, foil, tpl.light, !tpl.light);
 
-      // Underline Flourish below Recipient Name
+      // Double Architectural Gold Underline Below Recipient Name
       ctx.save();
-      ctx.strokeStyle = foil; ctx.lineWidth = 2.2 * s;
-      ctx.beginPath(); ctx.moveTo(cx - w * 0.22, topCursor + 325 * s); ctx.lineTo(cx + w * 0.22, topCursor + 325 * s); ctx.stroke();
+      ctx.strokeStyle = foil; ctx.lineWidth = 3 * s;
+      ctx.beginPath(); ctx.moveTo(cx - w * 0.26, yBase + 412 * s); ctx.lineTo(cx + w * 0.26, yBase + 412 * s); ctx.stroke();
+      ctx.lineWidth = 1.2 * s;
+      ctx.beginPath(); ctx.moveTo(cx - w * 0.18, yBase + 422 * s); ctx.lineTo(cx + w * 0.18, yBase + 422 * s); ctx.stroke();
       ctx.restore();
 
-      // Appreciation Body Paragraph
+      // LEVEL 3: APPRECIATION BODY COPY (Rich Legible Classical Editorial Scale!)
       ctx.fillStyle = textColor;
-      ctx.font = `600 ${Math.round(28 * s)}px 'IBM Plex Sans Arabic', 'Tajawal', sans-serif`;
-      wrapText(ctx, data.message || "", w * 0.68).slice(0, 2).forEach((ln, idx) => {
-        ctx.fillText(ln, cx, topCursor + 378 * s + idx * 44 * s, w * 0.70);
+      ctx.font = `700 ${Math.round(37 * s)}px 'Amiri', 'IBM Plex Sans Arabic', serif`;
+      wrapText(ctx, data.message || "", w * 0.72).slice(0, 2).forEach((ln, idx) => {
+        ctx.fillText(ln, cx, yBase + 482 * s + idx * 54 * s, w * 0.74);
       });
 
-      // Official Gold Seal Medallion (only draw vector seal when artwork doesn't already have its own 3D wax seal!)
+      // LEVEL 4: SYMMETRICAL SIGNATURES, CALLIGRAPHIC SIGNATURE FLOURISH & OFFICIAL SEAL!
       if (!hasBuiltInSeal) {
-        const sealY = h * 0.785;
+        const sealY = h * 0.795;
         ctx.save();
         ctx.fillStyle = foil;
         ctx.beginPath();
-        ctx.moveTo(cx - 24 * s, sealY + 16 * s); ctx.lineTo(cx - 38 * s, sealY + 94 * s); ctx.lineTo(cx - 16 * s, sealY + 76 * s); ctx.lineTo(cx - 4 * s, sealY + 94 * s); ctx.closePath(); ctx.fill();
+        ctx.moveTo(cx - 28 * s, sealY + 18 * s); ctx.lineTo(cx - 46 * s, sealY + 112 * s); ctx.lineTo(cx - 18 * s, sealY + 90 * s); ctx.lineTo(cx - 4 * s, sealY + 112 * s); ctx.closePath(); ctx.fill();
         ctx.beginPath();
-        ctx.moveTo(cx + 24 * s, sealY + 16 * s); ctx.lineTo(cx + 38 * s, sealY + 94 * s); ctx.lineTo(cx + 16 * s, sealY + 76 * s); ctx.lineTo(cx + 4 * s, sealY + 94 * s); ctx.closePath(); ctx.fill();
+        ctx.moveTo(cx + 28 * s, sealY + 18 * s); ctx.lineTo(cx + 46 * s, sealY + 112 * s); ctx.lineTo(cx + 18 * s, sealY + 90 * s); ctx.lineTo(cx + 4 * s, sealY + 112 * s); ctx.closePath(); ctx.fill();
         ctx.beginPath();
-        const spikes = 20, outerR = 48 * s, innerR = 40 * s;
+        const spikes = 22, outerR = 56 * s, innerR = 47 * s;
         for (let i = 0; i < spikes * 2; i++) {
           const ang = (i * Math.PI) / spikes;
           const rad = i % 2 === 0 ? outerR : innerR;
@@ -3521,241 +3610,346 @@
         }
         ctx.closePath(); ctx.fill();
         ctx.fillStyle = tpl.light ? "#FAF6EC" : "#09132B";
-        ctx.beginPath(); ctx.arc(cx, sealY, 31 * s, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(cx, sealY, 37 * s, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = foil;
-        drawFitText(ctx, "معتمد", cx, sealY + 1 * s, 54 * s, "Tajawal", 800, 18 * s, 12);
+        drawFitText(ctx, "معتمد", cx, sealY + 2 * s, 62 * s, "Tajawal", 800, 22 * s, 14);
         ctx.restore();
       }
 
-      // Dual Signature & Date Lines Cleanly Inside Frame
+      // Authentic Executive Signature Squiggle + Crisp Dual Footer Columns (Large & Clear!)
+      const sigY = h * 0.805;
+      drawSignatureFlourish(ctx, w * 0.745, sigY - 24 * s, 210 * s, foil, s);
       ctx.save();
-      ctx.strokeStyle = foil; ctx.lineWidth = 1.8 * s;
+      ctx.strokeStyle = foil; ctx.lineWidth = 2.4 * s;
       ctx.beginPath();
-      ctx.moveTo(w * 0.65, h * 0.785); ctx.lineTo(w * 0.83, h * 0.785);
-      ctx.moveTo(w * 0.17, h * 0.785); ctx.lineTo(w * 0.35, h * 0.785);
+      ctx.moveTo(w * 0.635, sigY); ctx.lineTo(w * 0.855, sigY);
+      ctx.moveTo(w * 0.145, sigY); ctx.lineTo(w * 0.365, sigY);
       ctx.stroke();
       ctx.fillStyle = textColor;
-      drawFitText(ctx, data.host || "توقيع المدير العام", w * 0.74, h * 0.822, w * 0.22, "IBM Plex Sans Arabic", 700, 23 * s, 14);
-      drawFitText(ctx, formatArabicDate(data.date) || "التاريخ", w * 0.26, h * 0.822, w * 0.22, "IBM Plex Sans Arabic", 700, 22 * s, 14);
+      drawFitText(ctx, data.host || "توقيع المدير العام", w * 0.745, sigY + 38 * s, w * 0.24, "IBM Plex Sans Arabic", 700, 30 * s, 18);
+      drawFitText(ctx, formatArabicDate(data.date) || "التاريخ", w * 0.255, sigY + 38 * s, w * 0.24, "IBM Plex Sans Arabic", 700, 29 * s, 18);
       ctx.restore();
     }
 
-    // ===== PHASE 2 ENGINE 2: DOUBLE-SIDED (FRONT + BACK!) 90x50mm BUSINESS CARDS + REAL vCard 3.0 QR! =====
+    // ===== PHASE 2 ENGINE 2: BEHANCE-GRADE DOUBLE-SIDED 90x50mm BUSINESS CARDS (ZERO DEAD VOID, REAL ICONS!) =====
     else if (activeLayout === "business-card" || activeLayout === "business-card-modern") {
       const isBack = data.cardSide === "back";
       const isModern = activeLayout === "business-card-modern";
 
-      // If Modern Corporate/Medical template (layered geometric teal-cyan panels on alabaster!)
+      // Layered Corporate/Medical Teal-Cyan Geometric Cardstock (Zero Bland Flat Fill!)
       if (isModern) {
         ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, w, h);
         ctx.save();
-        const g1 = ctx.createLinearGradient(0, 0, w * 0.42, h);
-        g1.addColorStop(0, "#083B4E"); g1.addColorStop(1, "#0E7490");
+        const g1 = ctx.createLinearGradient(0, 0, w * 0.38, h);
+        g1.addColorStop(0, "#073447"); g1.addColorStop(1, "#0E7490");
         ctx.fillStyle = g1;
         ctx.beginPath();
-        ctx.moveTo(0, 0); ctx.lineTo(w * (isBack ? 0.24 : 0.37), 0);
-        ctx.bezierCurveTo(w * (isBack ? 0.32 : 0.42), h * 0.38, w * (isBack ? 0.16 : 0.28), h * 0.68, w * (isBack ? 0.26 : 0.34), h);
+        ctx.moveTo(0, 0); ctx.lineTo(w * 0.31, 0);
+        ctx.bezierCurveTo(w * 0.36, h * 0.35, w * 0.23, h * 0.68, w * 0.29, h);
         ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
-        ctx.fillStyle = "rgba(56, 189, 248, 0.24)";
+        ctx.fillStyle = "rgba(56, 189, 248, 0.25)";
         ctx.beginPath();
-        ctx.moveTo(w * (isBack ? 0.24 : 0.37), 0); ctx.lineTo(w * (isBack ? 0.27 : 0.40), 0);
-        ctx.bezierCurveTo(w * (isBack ? 0.35 : 0.45), h * 0.38, w * (isBack ? 0.19 : 0.31), h * 0.68, w * (isBack ? 0.29 : 0.37), h);
-        ctx.lineTo(w * (isBack ? 0.26 : 0.34), h); ctx.closePath(); ctx.fill();
+        ctx.moveTo(w * 0.31, 0); ctx.lineTo(w * 0.34, 0);
+        ctx.bezierCurveTo(w * 0.39, h * 0.35, w * 0.26, h * 0.68, w * 0.32, h);
+        ctx.lineTo(w * 0.29, h); ctx.closePath(); ctx.fill();
         ctx.restore();
       }
 
       if (isBack) {
-        // === BACK SIDE (الوجه الخلفي — Ultra-Clean Executive Brand Identity!) ===
-        const bCx = isModern ? w * 0.62 : w * 0.56;
+        // === BACK SIDE: COMMANDING EXECUTIVE BRAND IDENTITY (BEHANCE STYLE!) ===
+        const bCx = w * 0.59;
         if (data.shopLogoImg && data.useShopBrand) {
-          const lSz = 210 * s;
-          ctx.drawImage(data.shopLogoImg, bCx - lSz / 2, h * 0.18, lSz, lSz);
+          const lSz = 260 * s;
+          ctx.drawImage(data.shopLogoImg, bCx - lSz / 2, h * 0.14, lSz, lSz);
         } else {
-          // Sleek Monogram Crest Circle
+          // Architectural Double-Diamond Luxury Crest Monogram (Huge, Bold, Zero Empty Feel!)
           ctx.save();
-          ctx.strokeStyle = foil; ctx.lineWidth = 4.5 * s;
-          ctx.beginPath(); ctx.arc(bCx, h * 0.35, 92 * s, 0, Math.PI * 2); ctx.stroke();
-          ctx.lineWidth = 1.6 * s;
-          ctx.beginPath(); ctx.arc(bCx, h * 0.35, 78 * s, 0, Math.PI * 2); ctx.stroke();
-          const monogram = (data.shopName || data.names || "B").trim().slice(0, 2);
-          drawEmbossedCalligraphy(ctx, monogram, bCx, h * 0.355, 130 * s, "Aref Ruqaa", 700, 74 * s, 32, foil, tpl.light, !tpl.light);
+          ctx.translate(bCx, h * 0.31);
+          ctx.strokeStyle = foil; ctx.lineWidth = 5 * s;
+          ctx.beginPath();
+          ctx.moveTo(0, -135 * s); ctx.lineTo(135 * s, 0); ctx.lineTo(0, 135 * s); ctx.lineTo(-135 * s, 0); ctx.closePath();
+          ctx.stroke();
+          ctx.lineWidth = 2 * s;
+          ctx.beginPath();
+          ctx.moveTo(0, -112 * s); ctx.lineTo(112 * s, 0); ctx.lineTo(0, 112 * s); ctx.lineTo(-112 * s, 0); ctx.closePath();
+          ctx.stroke();
+          const monogram = (data.shopName || data.names || "ب").replace(/^(?:أ\.|م\.|د\.)\s*/, "").trim().slice(0, 2);
+          drawEmbossedCalligraphy(ctx, monogram, 0, 6 * s, 160 * s, "Aref Ruqaa", 700, 96 * s, 44, foil, tpl.light, !tpl.light);
           ctx.restore();
         }
-        const brandHead = data.shopName || data.venue || data.names || "بُشرى للتصميم";
-        drawEmbossedCalligraphy(ctx, brandHead, bCx, h * 0.59, w * 0.64, "El Messiri", 700, 68 * s, 30, foil, tpl.light, !tpl.light);
+        const brandHead = data.shopName || data.venue || data.names || "استوديو بُشرى";
+        drawEmbossedCalligraphy(ctx, brandHead, bCx, h * 0.575, w * 0.64, "El Messiri", 700, 86 * s, 38, foil, tpl.light, !tpl.light);
         ctx.fillStyle = subColor;
-        drawFitText(ctx, data.message || data.subtitle || "نصنع التميز في كل تفصيلة", bCx, h * 0.695, w * 0.62, "IBM Plex Sans Arabic", 600, 30 * s, 16);
-        drawDividerStyle(ctx, "double-bar", bCx, h * 0.77, w * 0.16, s, foil);
+        drawFitText(ctx, data.message || data.subtitle || "تصميم هويات بصرية ومطبوعات فاخرة", bCx, h * 0.685, w * 0.64, "IBM Plex Sans Arabic", 600, 38 * s, 20);
+        drawDividerStyle(ctx, "double-bar", bCx, h * 0.77, w * 0.22, s * 1.1, foil);
         ctx.fillStyle = foil;
-        drawFitText(ctx, data.notes || data.shopPhone || data.rsvpPhone || "bushra-invites.pages.dev", bCx, h * 0.84, w * 0.58, "IBM Plex Sans Arabic", 700, 28 * s, 15);
+        drawFitText(ctx, `${data.notes || "www.bushra-studio.com"}   •   ${data.shopPhone || data.rsvpPhone || "01130183152"}`, bCx, h * 0.855, w * 0.64, "IBM Plex Sans Arabic", 700, 34 * s, 18);
       } else {
-        // === FRONT SIDE (الوجه الأمامي — Real Scannable vCard 3.0 QR + Executive Contact Info!) ===
-        const vcard = buildVCardPayload(data);
-        const qrImg = ensureQrLoaded(data, () => { if (!isAnimating) renderInvitation(canvas, data, 1, 0); }, vcard);
-        const qrSz = Math.round(Math.min(w, h) * 0.35);
-        const qx = w * 0.185 - qrSz / 2, qy = h * 0.44 - qrSz / 2;
-        ctx.save();
-        ctx.shadowColor = "rgba(0,0,0,0.28)"; ctx.shadowBlur = 24 * s;
-        ctx.fillStyle = "#FFFFFF";
-        ctx.strokeStyle = isModern ? "#FFFFFF" : foil; ctx.lineWidth = 3.5 * s;
-        ctx.beginPath(); ctx.roundRect(qx - 16 * s, qy - 16 * s, qrSz + 32 * s, qrSz + 32 * s, 20 * s); ctx.fill(); ctx.stroke();
-        ctx.shadowBlur = 0;
-        if (qrImg) ctx.drawImage(qrImg, qx, qy, qrSz, qrSz);
-        ctx.fillStyle = isModern ? "#E0F2FE" : foil;
-        drawFitText(ctx, "امسح لحفظ الرقم تلقائياً", w * 0.185, qy + qrSz + 48 * s, w * 0.28, "IBM Plex Sans Arabic", 700, 23 * s, 14);
-        ctx.restore();
+        // === FRONT SIDE: BALANCED BEHANCE COMPOSITION (CLEAR OF LEFT LIQUID-GOLD ARTWORK!) ===
+        const rightX = w - 108 * s;
 
-        const rightX = w - 90 * s;
-        let yCur = h * 0.23;
+        // Upper-Right: Commanding Executive Name + Tracked Job Title + Gold Architectural Bar
+        let yTop = h * 0.225;
         if (data.shopLogoImg && data.useShopBrand) {
-          const lSz = 92 * s;
-          ctx.drawImage(data.shopLogoImg, rightX - lSz, h * 0.10, lSz, lSz);
-          yCur = h * 0.29;
+          const lSz = 104 * s;
+          ctx.drawImage(data.shopLogoImg, rightX - lSz, h * 0.085, lSz, lSz);
+          yTop = h * 0.285;
         }
 
         ctx.save();
         ctx.textAlign = "right";
-        drawEmbossedCalligraphy(ctx, data.names || "أ. طارق مصطفى", rightX, yCur, w * 0.54, "El Messiri", 700, 84 * s, 38, foil, tpl.light, !tpl.light);
+        drawEmbossedCalligraphy(ctx, data.names || "م. طارق مصطفى", rightX, yTop, w * 0.62, "El Messiri", 700, 118 * s, 52, foil, tpl.light, !tpl.light);
         ctx.fillStyle = subColor;
-        drawFitText(ctx, data.subtitle || "المدير التنفيذي", rightX, yCur + 74 * s, w * 0.54, "IBM Plex Sans Arabic", 600, 32 * s, 18);
+        drawFitText(ctx, data.subtitle || "المدير التنفيذي", rightX, yTop + 96 * s, w * 0.62, "IBM Plex Sans Arabic", 600, 44 * s, 24);
 
+        // Bold Gold Architectural Rule Separating Identity from Contact Block
         ctx.fillStyle = foil;
-        ctx.fillRect(rightX - 180 * s, yCur + 112 * s, 180 * s, 4 * s);
+        ctx.fillRect(rightX - 300 * s, yTop + 148 * s, 300 * s, 6 * s);
 
+        // Lower-Right: Generously Sized Contact Rows with REAL Vector Icons (Phone, Location Pin, Web Globe!)
         const phoneTxt = data.rsvpPhone || data.shopPhone || "01130183152";
         const rows = [
-          { ic: "clock", txt: phoneTxt },
-          { ic: "pin", txt: data.venue || "القاهرة — مصر" },
-          { ic: "camera", txt: data.notes || "bushra-invites.pages.dev" }
+          { ic: "phone", txt: phoneTxt },
+          { ic: "pin", txt: data.venue || "القاهرة الجديدة — مصر" },
+          { ic: "globe", txt: data.notes || "www.bushra-studio.com" }
         ].filter((r) => r.txt);
 
-        let ry = yCur + 182 * s;
+        let ry = h * 0.58;
         rows.forEach((r) => {
-          drawVectorIcon(ctx, r.ic, rightX - 18 * s, ry, 34 * s, foil);
+          // Subtle metallic icon badge circle
+          ctx.save();
+          ctx.fillStyle = tpl.light ? "rgba(140, 77, 68, 0.11)" : "rgba(235, 200, 114, 0.14)";
+          ctx.strokeStyle = foil; ctx.lineWidth = 2 * s;
+          ctx.beginPath(); ctx.arc(rightX - 28 * s, ry, 28 * s, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.restore();
+          drawVectorIcon(ctx, r.ic, rightX - 28 * s, ry, 30 * s, foil);
           ctx.fillStyle = textColor;
-          drawFitText(ctx, r.txt, rightX - 54 * s, ry + 2 * s, w * 0.48, "IBM Plex Sans Arabic", 700, 29 * s, 16);
-          ry += 70 * s;
+          drawFitText(ctx, r.txt, rightX - 76 * s, ry + 2 * s, w * 0.42, "IBM Plex Sans Arabic", 700, 40 * s, 22);
+          ry += 98 * s;
         });
+        ctx.restore();
+
+        // Compact Refined vCard 3.0 QR Badge Nestled Cleanly in Bottom-Left Safe Zone (Clear of Left Waves!)
+        const vcard = buildVCardPayload(data);
+        const qrImg = ensureQrLoaded(data, () => { if (!isAnimating) renderInvitation(canvas, data, 1, 0); }, vcard);
+        const qrSz = 236 * s;
+        const qrCx = isModern ? w * 0.155 : w * 0.305;
+        const qx = qrCx - qrSz / 2, qy = h * 0.69 - qrSz / 2;
+        ctx.save();
+        ctx.shadowColor = "rgba(0,0,0,0.34)"; ctx.shadowBlur = 24 * s;
+        ctx.fillStyle = "#FFFFFF";
+        ctx.strokeStyle = isModern ? "#FFFFFF" : foil; ctx.lineWidth = 4 * s;
+        ctx.beginPath(); ctx.roundRect(qx - 16 * s, qy - 16 * s, qrSz + 32 * s, qrSz + 32 * s, 20 * s); ctx.fill(); ctx.stroke();
+        ctx.shadowBlur = 0;
+        if (qrImg) ctx.drawImage(qrImg, qx, qy, qrSz, qrSz);
+        ctx.fillStyle = isModern ? "#E0F2FE" : foil;
+        drawFitText(ctx, "امسح لحفظ الرقم", qrCx, qy + qrSz + 46 * s, 290 * s, "IBM Plex Sans Arabic", 700, 26 * s, 16);
         ctx.restore();
       }
     }
 
-    // ===== PHASE 2 ENGINE 3A: COMMERCIAL ROUND DIE-CUT BRAND STICKER (12/20-UP ON A4!) =====
+    // ===== PHASE 2 ENGINE 3A: LUXURY CURVED-ARC ROUND PACKAGING STICKER (BEHANCE / FREEPIK FOIL SEAL!) =====
     else if (activeLayout === "brand-round-sticker") {
-      const cx = w / 2, cy = h / 2, r = Math.min(w, h) * 0.44;
-      ctx.fillStyle = "#FAF7F2"; ctx.fillRect(0, 0, w, h);
+      const cx = w / 2, cy = h / 2, r = Math.min(w, h) * 0.455;
+      // Rich matte velvet-emerald packaging backdrop + subtle paper grain
+      const bgG = ctx.createRadialGradient(cx, cy, r * 0.1, cx, cy, r * 1.15);
+      bgG.addColorStop(0, "#17332A"); bgG.addColorStop(1, "#091713");
+      ctx.fillStyle = "#F5EFE6"; ctx.fillRect(0, 0, w, h);
 
-      // Outer Die-Cut Circle Guide + Luxury Inner Rings
+      // Circular Die-Cut Packaging Sticker Disc
       ctx.save();
-      ctx.fillStyle = "#FFFFFF";
-      ctx.shadowColor = "rgba(0,0,0,0.10)"; ctx.shadowBlur = 24 * s;
+      ctx.shadowColor = "rgba(0,0,0,0.28)"; ctx.shadowBlur = 34 * s;
+      ctx.fillStyle = bgG;
       ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
       ctx.shadowBlur = 0;
-      ctx.strokeStyle = foil; ctx.lineWidth = 6 * s; ctx.stroke();
-      ctx.lineWidth = 1.8 * s; ctx.setLineDash([7 * s, 6 * s]);
-      ctx.beginPath(); ctx.arc(cx, cy, r - 20 * s, 0, Math.PI * 2); ctx.stroke();
+      // Triple Gold Foil Rim (Outer Solid + Middle Hairline + Inner Dotted Halo!)
+      ctx.strokeStyle = foil; ctx.lineWidth = 7 * s; ctx.stroke();
+      ctx.lineWidth = 2 * s;
+      ctx.beginPath(); ctx.arc(cx, cy, r - 22 * s, 0, Math.PI * 2); ctx.stroke();
+      ctx.lineWidth = 2.2 * s; ctx.setLineDash([4 * s, 10 * s]);
+      ctx.beginPath(); ctx.arc(cx, cy, r - 118 * s, 0, Math.PI * 2); ctx.stroke();
       ctx.setLineDash([]);
       ctx.restore();
 
+      // REAL ADOBE-ILLUSTRATOR STYLE CURVED ARC TYPOGRAPHY ALONG TOP & BOTTOM PERIMETER!
+      const topArcTxt = (data.venue && isMostlyLatin(data.venue)) ? data.venue.toUpperCase() : "THANK YOU FOR YOUR ORDER";
+      drawCurvedArcText(ctx, `★  ${topArcTxt}  ★`, cx, cy, r - 66 * s, Math.PI * 0.84, false, `700 ${Math.round(30 * s)}px 'Playfair Display', serif`, "#F9E6A2");
+      drawCurvedArcText(ctx, "PREMIUM QUALITY  •  HANDMADE WITH LOVE", cx, cy, r - 64 * s, Math.PI * 0.82, true, `700 ${Math.round(24 * s)}px 'Playfair Display', serif`, "#D8B768");
+
+      // Centerpiece Brand Logo OR Interlocked Serif Monogram Crest
       if (data.shopLogoImg && data.useShopBrand) {
-        const lSz = 140 * s;
-        ctx.drawImage(data.shopLogoImg, cx - lSz / 2, cy - r * 0.68, lSz, lSz);
+        const lSz = 160 * s;
+        ctx.drawImage(data.shopLogoImg, cx - lSz / 2, cy - r * 0.42, lSz, lSz);
       } else {
-        ctx.fillStyle = foil;
-        drawFitText(ctx, "★  HANDMADE WITH LOVE  ★", cx, cy - r * 0.56, r * 1.35, "Playfair Display", 700, 26 * s, 14);
+        ctx.save();
+        ctx.strokeStyle = foil; ctx.lineWidth = 2.4 * s;
+        ctx.beginPath(); ctx.arc(cx, cy - r * 0.25, 62 * s, 0, Math.PI * 2); ctx.stroke();
+        const mono = (data.names || "م").trim().slice(0, 1);
+        drawEmbossedCalligraphy(ctx, mono, cx, cy - r * 0.24, 90 * s, "Aref Ruqaa", 700, 74 * s, 32, foil, false, true);
+        ctx.restore();
       }
 
-      drawEmbossedCalligraphy(ctx, data.names || "اسم متجرك هنا", cx, cy - r * 0.14, r * 1.55, "El Messiri", 700, 86 * s, 34, foil, true, false);
-      ctx.fillStyle = subColor;
-      drawFitText(ctx, data.subtitle || "شكراً لدعمك مشروعنا", cx, cy + r * 0.14, r * 1.45, "IBM Plex Sans Arabic", 600, 30 * s, 16);
-      drawDividerStyle(ctx, "leaf-heart", cx, cy + r * 0.30, r * 0.44, s * 0.85, foil);
-
-      ctx.fillStyle = textColor;
-      drawFitText(ctx, data.rsvpPhone || data.shopPhone || data.notes || "@yourbrand • 01130183152", cx, cy + r * 0.52, r * 1.35, "IBM Plex Sans Arabic", 700, 26 * s, 15);
+      // Bold Brand Name + Arabic Subtitle + Social Handle Pill
+      drawEmbossedCalligraphy(ctx, data.names || "دار المسك", cx, cy + r * 0.04, r * 1.24, "El Messiri", 700, 92 * s, 38, foil, false, true);
+      ctx.fillStyle = "#E4EFEA";
+      drawFitText(ctx, data.subtitle || "عطور وهدايا فاخرة", cx, cy + r * 0.24, r * 1.15, "IBM Plex Sans Arabic", 600, 32 * s, 18);
+      drawDividerStyle(ctx, "leaf-heart", cx, cy + r * 0.36, r * 0.34, s * 0.85, foil);
+      ctx.fillStyle = "#F9E6A2";
+      drawFitText(ctx, data.notes || data.shopPhone || "@darmisk.eg", cx, cy + r * 0.50, r * 1.05, "IBM Plex Sans Arabic", 700, 27 * s, 16);
     }
 
-    // ===== PHASE 2 ENGINE 3B: LUXURY PERFUME / CANDLE / PRODUCT BOTTLE LABEL! =====
+    // ===== PHASE 2 ENGINE 3B: NICHE LUXURY PERFUME / COSMETIC BOTTLE LABEL (BYREDO / JO MALONE STYLE!) =====
     else if (activeLayout === "perfume-product-label") {
       const cx = w / 2;
-      const m = 72 * s;
+      const m = 66 * s;
+      // Rich cotton-paper label with deep dark charcoal architectural outer border & metallic gold inner trim
       ctx.save();
-      ctx.fillStyle = "rgba(255, 253, 249, 0.86)";
+      ctx.shadowColor = "rgba(0,0,0,0.22)"; ctx.shadowBlur = 32 * s;
+      ctx.fillStyle = "#FCF9F2";
       ctx.fillRect(m, m, w - m * 2, h - m * 2);
-      ctx.strokeStyle = "#1E1914"; ctx.lineWidth = 4 * s;
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = "#161310"; ctx.lineWidth = 8 * s;
       ctx.strokeRect(m, m, w - m * 2, h - m * 2);
-      ctx.strokeStyle = foil; ctx.lineWidth = 2 * s;
-      ctx.strokeRect(m + 20 * s, m + 20 * s, w - (m + 20 * s) * 2, h - (m + 20 * s) * 2);
+      ctx.strokeStyle = foil; ctx.lineWidth = 2.4 * s;
+      ctx.strokeRect(m + 24 * s, m + 24 * s, w - (m + 24 * s) * 2, h - (m + 24 * s) * 2);
+      // Four tiny gold corner studs
+      [[m + 38 * s, m + 38 * s], [w - m - 38 * s, m + 38 * s], [m + 38 * s, h - m - 38 * s], [w - m - 38 * s, h - m - 38 * s]].forEach(([dx, dy]) => {
+        ctx.fillStyle = foil; ctx.beginPath(); ctx.arc(dx, dy, 5 * s, 0, Math.PI * 2); ctx.fill();
+      });
       ctx.restore();
 
-      ctx.fillStyle = "#1E1914";
-      drawFitText(ctx, (data.venue || "LUXURY COLLECTION").toUpperCase(), cx, h * 0.18, w * 0.68, "Playfair Display", 700, 30 * s, 16);
-      drawDividerStyle(ctx, "double-bar", cx, h * 0.24, w * 0.18, s, foil);
+      // Top Luxury Maison Header
+      ctx.save(); ctx.direction = "ltr"; ctx.fillStyle = "#161310";
+      drawFitText(ctx, (data.venue || "MAISON AL-MISK").toUpperCase(), cx, h * 0.17, w * 0.68, "Playfair Display", 700, 38 * s, 20);
+      ctx.restore();
+      drawDividerStyle(ctx, "baroque", cx, h * 0.23, w * 0.20, s, foil);
 
-      drawEmbossedCalligraphy(ctx, data.names || "عطر المسك الملكي", cx, h * 0.42, w * 0.72, "Aref Ruqaa", 700, 96 * s, 38, foil, true, false);
-      ctx.fillStyle = "#4A4036";
-      drawFitText(ctx, data.subtitle || "EAU DE PARFUM • عطر فاخر", cx, h * 0.54, w * 0.68, "Playfair Display", 600, 32 * s, 16);
+      // Dramatic Calligraphy Fragrance Title
+      drawEmbossedCalligraphy(ctx, data.names || "عود السلطان", cx, h * 0.39, w * 0.72, "Aref Ruqaa", 700, 122 * s, 48, foil, true, false);
 
-      ctx.fillStyle = "#2A221B";
-      ctx.font = `600 ${Math.round(26 * s)}px 'IBM Plex Sans Arabic', sans-serif`;
-      wrapText(ctx, data.message || "مزيج فاخر من العود والعنبر والمسك الأبيض", w * 0.64).slice(0, 2).forEach((ln, idx) => {
-        ctx.fillText(ln, cx, h * 0.65 + idx * 40 * s, w * 0.66);
+      // Concentration Subtitle in Tracked Black Serif
+      ctx.save(); ctx.direction = "ltr"; ctx.fillStyle = "#161310";
+      drawFitText(ctx, (data.subtitle || "EAU DE PARFUM  •  عطر فاخر").toUpperCase(), cx, h * 0.515, w * 0.70, "Playfair Display", 600, 32 * s, 18);
+      ctx.restore();
+
+      // Fragrance Pyramid / Notes Box
+      ctx.save();
+      ctx.strokeStyle = "rgba(22, 19, 16, 0.22)"; ctx.lineWidth = 1.6 * s;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.22, h * 0.585); ctx.lineTo(w * 0.78, h * 0.585);
+      ctx.moveTo(w * 0.22, h * 0.695); ctx.lineTo(w * 0.78, h * 0.695);
+      ctx.stroke();
+      ctx.fillStyle = "#3A3128";
+      ctx.font = `700 ${Math.round(30 * s)}px 'IBM Plex Sans Arabic', sans-serif`;
+      wrapText(ctx, data.message || "عود كمبودي  •  عنبر ملكي  •  مسك أبيض", w * 0.64).slice(0, 2).forEach((ln, idx) => {
+        ctx.fillText(ln, cx, h * 0.625 + idx * 42 * s, w * 0.66);
       });
+      ctx.restore();
 
-      ctx.save(); ctx.direction = "ltr"; ctx.fillStyle = "#1E1914";
-      drawFitText(ctx, data.notes || "100 ML  •  3.4 FL.OZ", cx, h * 0.80, w * 0.60, "Playfair Display", 700, 28 * s, 16);
+      // Authentic Niche Volume & Batch Micro-Footer
+      ctx.save(); ctx.direction = "ltr"; ctx.fillStyle = "#161310";
+      drawFitText(ctx, data.notes || "100 ML  e  3.4 FL.OZ", cx, h * 0.785, w * 0.64, "Playfair Display", 700, 30 * s, 18);
+      ctx.fillStyle = "#6E6254";
+      drawFitText(ctx, "CRAFTED WITH FINEST ORIENTAL OILS", cx, h * 0.84, w * 0.64, "Playfair Display", 600, 19 * s, 13);
       ctx.restore();
     }
 
-    // ===== PHASE 2 ENGINE 3C: EVENT / CONFERENCE VIP LANYARD BADGE (WITH PHOTO + QR + BULK VDP!) =====
+    // ===== PHASE 2 ENGINE 3C: MODERN DRIBBBLE/BEHANCE CONFERENCE VIP LANYARD PASS (ZERO WEDDING ARCHES!) =====
     else if (activeLayout === "event-lanyard-badge") {
       const cx = w / 2;
       const heroPhoto = (data.subjectImages && data.subjectImages[0]) || data.subjectImage;
 
-      // Top Lanyard Slot Cutout Indicator
+      // 1. Sleek Architectural Dark Obsidian Base + Subtle Diagonal Tech Grid Lines
+      const bgGrad2 = ctx.createLinearGradient(0, 0, w, h);
+      bgGrad2.addColorStop(0, "#0A0E1A"); bgGrad2.addColorStop(0.55, "#11182C"); bgGrad2.addColorStop(1, "#070A12");
+      ctx.fillStyle = bgGrad2; ctx.fillRect(0, 0, w, h);
+
       ctx.save();
-      ctx.fillStyle = "rgba(255,255,255,0.18)";
-      ctx.strokeStyle = foil; ctx.lineWidth = 2.4 * s;
-      ctx.beginPath(); ctx.roundRect(cx - 75 * s, 44 * s, 150 * s, 26 * s, 999); ctx.fill(); ctx.stroke();
-      ctx.restore();
-
-      // Event Title Banner
-      ctx.fillStyle = foil;
-      drawFitText(ctx, data.venue || "مؤتمر القمة السنوي 2026", cx, h * 0.13, w * 0.78, "IBM Plex Sans Arabic", 800, 34 * s, 18);
-
-      // Circular Attendee Portrait
-      const r = 175 * s, py = h * 0.31;
-      ctx.save();
-      ctx.beginPath(); ctx.arc(cx, py, r, 0, Math.PI * 2);
-      ctx.save(); ctx.clip();
-      if (heroPhoto) drawCoverImage(ctx, heroPhoto, cx - r, py - r, r * 2, r * 2, data.photoZoom, data.photoOffsetY);
-      else drawPhotoPlaceholder(ctx, cx - r, py - r, r * 2, r * 2, { light: false, accent: "#F2D184" }, "صورة المشارك");
-      ctx.restore();
-      ctx.strokeStyle = foil; ctx.lineWidth = 6 * s; ctx.stroke();
-      ctx.restore();
-
-      // Attendee Name & Role Pill (VIP / SPEAKER / ORGANIZER)
-      drawEmbossedCalligraphy(ctx, data.names || "أ. طارق مصطفى", cx, h * 0.515, w * 0.82, "El Messiri", 700, 68 * s, 30, foil, false, true);
-      ctx.save();
-      ctx.fillStyle = foil;
-      ctx.beginPath(); ctx.roundRect(cx - 210 * s, h * 0.575, 420 * s, 58 * s, 999); ctx.fill();
-      ctx.fillStyle = "#0B1328";
-      drawFitText(ctx, data.subtitle || "VIP PASS • ضيف شرف", cx, h * 0.575 + 30 * s, 390 * s, "IBM Plex Sans Arabic", 800, 28 * s, 16);
-      ctx.restore();
-
-      // Individual Verification QR Code at Bottom
-      const badgeQr = ensureQrLoaded(data, () => { if (!isAnimating) renderInvitation(canvas, data, 1, 0); }, `BUSHRA-BADGE|${data.names}|${data.subtitle}|${data.notes || "VIP"}`);
-      const qSz = 165 * s;
-      ctx.save();
-      ctx.fillStyle = "#FFFFFF";
-      ctx.beginPath(); ctx.roundRect(cx - qSz / 2 - 10 * s, h * 0.675, qSz + 20 * s, qSz + 20 * s, 16 * s); ctx.fill();
-      if (badgeQr) ctx.drawImage(badgeQr, cx - qSz / 2, h * 0.675 + 10 * s, qSz, qSz);
-      ctx.restore();
-
-      if (data.notes) {
-        ctx.save(); ctx.direction = "ltr"; ctx.fillStyle = subColor;
-        drawFitText(ctx, data.notes, cx, h * 0.855, w * 0.70, "Special Elite", 400, 24 * s, 14);
-        ctx.restore();
+      ctx.strokeStyle = "rgba(249, 230, 162, 0.08)"; ctx.lineWidth = 2 * s;
+      for (let i = -6; i < 16; i++) {
+        ctx.beginPath(); ctx.moveTo(i * 110 * s, 0); ctx.lineTo(i * 110 * s - 320 * s, h * 0.36); ctx.stroke();
       }
+      // Subtle Giant Outlined "VIP" Graphic Watermark behind Header
+      ctx.direction = "ltr";
+      ctx.strokeStyle = "rgba(249, 230, 162, 0.14)";
+      ctx.lineWidth = 3 * s;
+      ctx.font = `800 ${Math.round(240 * s)}px 'Playfair Display', sans-serif`;
+      ctx.strokeText("VIP", cx, h * 0.20);
+      ctx.restore();
+
+      // Die-Cut Realistic Lanyard Punch Slot at Top Center
+      ctx.save();
+      ctx.fillStyle = "#04060A";
+      ctx.strokeStyle = "rgba(249, 230, 162, 0.55)"; ctx.lineWidth = 2.5 * s;
+      ctx.beginPath(); ctx.roundRect(cx - 82 * s, 44 * s, 164 * s, 30 * s, 999); ctx.fill(); ctx.stroke();
+      ctx.restore();
+
+      // Event Brand Masthead
+      ctx.save(); ctx.direction = "ltr"; ctx.fillStyle = "#F9E6A2";
+      drawFitText(ctx, (data.venue || "CAIRO TECH SUMMIT 2026").toUpperCase(), cx, h * 0.13, w * 0.82, "Playfair Display", 700, 38 * s, 20);
+      ctx.restore();
+
+      // 2. Crisp High-Contrast Light Bento Identity Card in Middle (Modular Dribbble Layout!)
+      const cardX = 56 * s, cardY = h * 0.21, cardW = w - 112 * s, cardH = h * 0.56;
+      ctx.save();
+      ctx.shadowColor = "rgba(0,0,0,0.45)"; ctx.shadowBlur = 36 * s;
+      ctx.fillStyle = "#F8FAFC";
+      ctx.beginPath(); ctx.roundRect(cardX, cardY, cardW, cardH, 32 * s); ctx.fill();
+      ctx.restore();
+
+      // Rounded-Square Attendee Portrait (Top-Center of White Bento Card)
+      const pSz = 290 * s, px = cx - pSz / 2, py = cardY + 42 * s;
+      ctx.save();
+      ctx.beginPath(); ctx.roundRect(px, py, pSz, pSz, 28 * s);
+      ctx.save(); ctx.clip();
+      if (heroPhoto) drawCoverImage(ctx, heroPhoto, px, py, pSz, pSz, data.photoZoom, data.photoOffsetY);
+      else drawPhotoPlaceholder(ctx, px, py, pSz, pSz, { light: true, accent: "#0F172A" }, "صورة المشارك");
+      ctx.restore();
+      ctx.strokeStyle = "#D8B256"; ctx.lineWidth = 5 * s; ctx.stroke();
+      ctx.restore();
+
+      // Giant Bold Attendee Name + High-Contrast Role Pill
+      ctx.fillStyle = "#0F172A";
+      drawFitText(ctx, data.names || "أ. طارق مصطفى", cx, py + pSz + 56 * s, cardW - 60 * s, "Cairo", 800, 62 * s, 30);
+
+      ctx.save();
+      ctx.fillStyle = "#0F172A";
+      ctx.beginPath(); ctx.roundRect(cx - 240 * s, py + pSz + 96 * s, 480 * s, 54 * s, 999); ctx.fill();
+      ctx.fillStyle = "#F9E6A2";
+      drawFitText(ctx, data.subtitle || "متحدث رئيسي • SPEAKER", cx, py + pSz + 124 * s, 440 * s, "IBM Plex Sans Arabic", 800, 26 * s, 16);
+      ctx.restore();
+
+      // Modular Bento Tech Footer Inside Card (Left: QR Code | Right: Access Info & Serial ID)
+      const footY = py + pSz + 178 * s;
+      ctx.strokeStyle = "#E2E8F0"; ctx.lineWidth = 2 * s;
+      ctx.beginPath(); ctx.moveTo(cardX + 34 * s, footY); ctx.lineTo(cardX + cardW - 34 * s, footY); ctx.stroke();
+
+      const badgeQr = ensureQrLoaded(data, () => { if (!isAnimating) renderInvitation(canvas, data, 1, 0); }, `BUSHRA-BADGE|${data.names}|${data.subtitle}|${data.notes || "VIP-001"}`);
+      const qSz = 148 * s;
+      if (badgeQr) ctx.drawImage(badgeQr, cardX + 42 * s, footY + 24 * s, qSz, qSz);
+      ctx.strokeStyle = "#CBD5E1"; ctx.lineWidth = 2 * s;
+      ctx.strokeRect(cardX + 38 * s, footY + 20 * s, qSz + 8 * s, qSz + 8 * s);
+
+      ctx.save();
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#64748B";
+      drawFitText(ctx, "تصريح دخول إلكتروني معتمد", cardX + cardW - 42 * s, footY + 56 * s, cardW * 0.56, "IBM Plex Sans Arabic", 700, 23 * s, 14);
+      ctx.fillStyle = "#0F172A";
+      drawFitText(ctx, data.message || "قاعة المؤتمرات الكبرى — دخول شامل", cardX + cardW - 42 * s, footY + 98 * s, cardW * 0.56, "IBM Plex Sans Arabic", 700, 25 * s, 15);
+      ctx.direction = "ltr";
+      ctx.fillStyle = "#9A6E1C";
+      drawFitText(ctx, `ID: ${data.notes || "VIP-2026-001"}`, cardX + cardW - 42 * s, footY + 144 * s, cardW * 0.56, "Special Elite", 400, 26 * s, 16);
+      ctx.restore();
+
+      // 3. Full-Width High-Visibility Gold Access Tier Ribbon at Bottom!
+      const stripY = h * 0.805;
+      ctx.save();
+      ctx.fillStyle = foil;
+      ctx.beginPath(); ctx.roundRect(cardX, stripY, cardW, 74 * s, 18 * s); ctx.fill();
+      ctx.direction = "ltr";
+      ctx.fillStyle = "#0A0E1A";
+      drawFitText(ctx, "★   V I P   •   A L L   A C C E S S   ★", cx, stripY + 38 * s, cardW - 40 * s, "Cairo", 800, 34 * s, 18);
+      ctx.restore();
     }
 
     // ===== PHASE 2 ENGINE 3: WEDDING RECEPTION WELCOME BOARD (A3 / 50x70cm PRINT!) =====
@@ -4972,6 +5166,19 @@
       `;
       btn.addEventListener("click", () => {
         state.templateId = tpl.id;
+        // Apply realistic industry sample text when switching between distinct B2B templates (e.g. Card -> Perfume Label -> VIP Badge!)
+        if (tpl.sampleText) {
+          ["names", "subtitle", "venue", "notes", "message"].forEach((k) => {
+            if (tpl.sampleText[k] !== undefined) {
+              state[k] = tpl.sampleText[k];
+              const inp = $(`input-${k}`);
+              if (inp) inp.value = tpl.sampleText[k];
+            }
+          });
+        }
+        // Reset card side to front when switching templates
+        state.cardSide = "front";
+        document.querySelectorAll("#card-side-switcher .side-pill").forEach((b) => b.classList.toggle("active", b.dataset.side === "front"));
         // Auto-snap ideal aspect ratio for certificates (16:9), business cards (16:9), or favor tags (1:1)!
         if (tpl.defaultRatio && state.ratio !== tpl.defaultRatio) {
           state.ratio = tpl.defaultRatio;
@@ -5613,7 +5820,7 @@
   // ---------- Smart PWA Install Prompt (Android Chrome + iOS Safari) ----------
   function setupPwaInstall() {
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=15").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
+      navigator.serviceWorker.register("./sw.js?v=16").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
     }
 
     const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
