@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&family=Dancing+Script:wght@500;700&family=El+Messiri:wght@500;700&family=Gulzar&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Marhey:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Rakkas&family=Readex+Pro:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&family=Scheherazade+New:wght@400;700&family=Special+Elite&family=Tajawal:wght@400;500;700;800&family=Vibes&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./styles.css?v=40" />
+  <link rel="stylesheet" href="./styles.css?v=41" />
 </head>
 <body>
   <div class="bg-pattern" aria-hidden="true"></div>
@@ -138,7 +138,7 @@
           <span>صحاب وذكريات</span>
         </button>
 
-        <!-- Hub 3: Print Shop, Certificates & Commercial Cards -->
+        <!-- Hub 3: Print Shop, Certificates, Commercial Cards & Dedicated Print Tools Section -->
         <button class="cat-pill cat-pill-pro hidden" data-hub="print" data-occasion="certificates" type="button">
           <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><circle cx="12" cy="14" r="3"/><path d="M10.5 16.5L9 21l3-1.5L15 21l-1.5-4.5"/></svg>
           <span>شهادات تقدير A4</span>
@@ -146,6 +146,10 @@
         <button class="cat-pill cat-pill-pro hidden" data-hub="print" data-occasion="business" type="button">
           <svg class="ic" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M6 10h6M6 14h4"/><rect x="15" y="9" width="4" height="4" rx="0.5"/></svg>
           <span>كروت ومطبوعات</span>
+        </button>
+        <button class="cat-pill cat-pill-pro cat-pill-tools hidden" data-hub="print" data-occasion="print-tools" type="button">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+          <span>أدوات الطباعة الاحترافية</span>
         </button>
       </div>
 
@@ -655,8 +659,18 @@
           </div>
         </div>
 
-        <!-- ===== TAB 4: PRINT SHOP PRO 2.0 STUDIO (6 POWERHOUSE COLLAPSED DRAWERS!) ===== -->
+        <!-- ===== TAB 4: DEDICATED PRINT SHOP PRO 2.0 TOOLS SECTION (CLEAR EXPLANATION UNDER EVERY TOOL!) ===== -->
         <div id="tab-print" class="tab-panel">
+          <div class="print-section-hero">
+            <div class="print-section-hero-title">
+              <svg class="ic ic-gold" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+              <div>
+                <strong>قسم أدوات الطباعة الاحترافية (للمطابع والمصممين)</strong>
+                <small>كل أدوات رصّ الفرخ، الصور الشخصية 4×6، البولارويد، والطباعة بالجملة في مكان واحد — اضغط على أي ميزة لفتحها فوراً.</small>
+              </div>
+            </div>
+          </div>
+
           <div class="drawers-stack" data-acc-group="print">
             <!-- Print Drawer 1: 300 DPI Exact-mm Sheet Imposition + Duplex Front/Back PDF + Crop Marks -->
             <div class="tool-drawer" id="drawer-sheet">
@@ -666,7 +680,7 @@
                 </div>
                 <div class="drawer-copy">
                   <strong>مولّد شيتات الطباعة (A4 / A3 • 300 DPI + وش وضهر)</strong>
-                  <small>رصّ بمقاسات ملليمترية حقيقية (90×50mm للكروت، 5×5سم للاستيكر) + علامات القص + PDF وش وضهر متطابق</small>
+                  <small class="tool-what-desc"><b>بتعمل إيه؟</b> بتاخد التصميم اللي قدامك وترصّه أوتوماتيك على فرخ A4 أو A3 بمقاسه الحقيقي بالمللي (10 كروت 90×50mm أو 12 استيكر) مع علامات قص جاهزة للمقص، وتخرجلك PDF وش وضهر متطابق.</small>
                 </div>
                 <span class="drawer-state-pill" id="summary-sheet">A4 • 4 كروت</span>
                 <svg class="ic drawer-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
@@ -731,7 +745,7 @@
                 </div>
                 <div class="drawer-copy">
                   <strong>استوديو الصور الشخصية 4×6 سم وباسبور (ID Photo Sheet)</strong>
-                  <small>ارفع صورة العميل واطبع 8 صور (4×6 سم على 10×15) أو 24 صورة على A4 بمقاس ملليمتري دقيق وعلامات قص</small>
+                  <small class="tool-what-desc"><b>بتعمل إيه؟</b> ارفع صورة أي عميل واطبع 8 صور رسمية مقاس 4×6 سم على ورق 10×15 أو 24 صورة على فرخ A4 جاهز للقص فوراً بمقاس رسمي دقيق — بدل ما تفتح فوتوشوب!</small>
                 </div>
                 <span class="drawer-state-pill" id="summary-idphoto">4×6 سم</span>
                 <svg class="ic drawer-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
@@ -794,7 +808,7 @@
                 </div>
                 <div class="drawer-copy">
                   <strong>شيت طباعة بولارويد بصور مختلفة (حتى 12 صورة مختلفة)</strong>
-                  <small>ارفع 6 أو 9 أو 12 صورة مختلفة للعميل مرة واحدة ليترصّوا كـ بولارويد في فرخ A4 جاهز للقص فوراً</small>
+                  <small class="tool-what-desc"><b>بتعمل إيه؟</b> ارفع 6 أو 9 أو 12 صورة مختلفة لعميل واحد دفعة واحدة، والنظام هيرصّهم كصور بولارويد بإطار أبيض أو أسود أو كرافت على فرخ A4 واحد جاهز للقص.</small>
                 </div>
                 <span class="drawer-state-pill" id="summary-polbatch">0 صورة</span>
                 <svg class="ic drawer-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
@@ -859,7 +873,7 @@
                 </div>
                 <div class="drawer-copy">
                   <strong>الطباعة المتغيرة بالجملة — VDP متعدد الأعمدة وترقيم تلقائي</strong>
-                  <small>ادخل حتى 60 سطر (الاسم، التقدير/الوظيفة، رقم تسلسلي) أو CSV لتوليد ملف PDF كامل للشهادات والباجات والكروت</small>
+                  <small class="tool-what-desc"><b>بتعمل إيه؟</b> عندك 50 شهادة تقدير أو باج مؤتمر بأسماء مختلفة؟ الصق الأسماء والوظايف أو ارفع ملف CSV وهينزلك ملف PDF واحد فيه كل الشهادات مترقمة تلقائياً بضغطة زر.</small>
                 </div>
                 <span class="drawer-state-pill">حتى 60 صف</span>
                 <svg class="ic drawer-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
@@ -918,8 +932,8 @@
                   <svg class="ic ic-gold" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
                 </div>
                 <div class="drawer-copy">
-                  <strong>وضع المطبعة والمصمم (شعار وبيانات مكتبك)</strong>
-                  <small>ارفع لوجو مطبعتك ورقمك مرة واحدة ليظهر على الكروت (وش وضهر) والشهادات وشيتات الطباعة بدل شعار بُشرى</small>
+                  <strong>وضع المطبعة والمصمم (شعار وبيانات مكتبك White-Label)</strong>
+                  <small class="tool-what-desc"><b>بتعمل إيه؟</b> ارفع لوجو واسم ورقم مطبعتك مرة واحدة ليظهر على كل الكروت والشهادات وشيتات الطباعة كـ براند خاص بمكتبك بدل شعار بُشرى.</small>
                 </div>
                 <span class="drawer-state-pill" id="summary-shop">غير مفعّل</span>
                 <svg class="ic drawer-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
@@ -960,8 +974,8 @@
                   <svg class="ic ic-gold" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
                 </div>
                 <div class="drawer-copy">
-                  <strong>مقاسات الطباعة القياسية الجاهزة</strong>
-                  <small>اضبط مقاس التصميم وتوزيع الفرخ بضغطة زر حسب نوع الشغل (شهادة، كارت 90×50، استيكر، باجات...)</small>
+                  <strong>مقاسات الطباعة القياسية الجاهزة (1-Tap Presets)</strong>
+                  <small class="tool-what-desc"><b>بتعمل إيه؟</b> بتضبط مقاس التصميم وتوزيع الفرخ تلقائياً بضغطة زر حسب نوع الشغل (شهادة A4، كارت 90×50، استيكر دائري 5×5، باج مؤتمر، دعوات 10×15).</small>
                 </div>
                 <span class="drawer-state-pill">6 مقاسات</span>
                 <svg class="ic drawer-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
@@ -1145,6 +1159,6 @@
   <div id="toast" class="toast hidden"></div>
 
   <script src="./config.js?v=38"></script>
-  <script src="./app.js?v=40"></script>
+  <script src="./app.js?v=41"></script>
 </body>
 </html>

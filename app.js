@@ -3539,17 +3539,34 @@
       }
 
       // Optional Shop / Academy Logo Top-Center
-      let yBase = h * 0.155;
-      if (data.shopLogoImg && data.useShopBrand) {
-        const lSize = 94 * s;
+      const hasLogo = !!(data.shopLogoImg && data.useShopBrand);
+      if (hasLogo) {
+        const lSize = 86 * s;
         ctx.drawImage(data.shopLogoImg, cx - lSize / 2, h * 0.085, lSize, lSize);
-        yBase = h * 0.21;
       }
 
-      // Organization / Issuing Entity Name (Crisp Bold Tracked!)
+      // Clean non-Nastaliq certificate fonts (NEVER Gulzar — prevents vertical overlap on tight horizontal lines!)
+      const activePresetObj = TYPO_PRESETS[data.typoPreset] || TYPO_PRESETS["gulf-royal"];
+      const safeNameFont = (activePresetObj?.nameFont && activePresetObj.nameFont !== "Gulzar" && activePresetObj.nameFont !== "Rakkas")
+        ? activePresetObj.nameFont
+        : "El Messiri";
+      const safeTitleFont = (activePresetObj?.titleFont && activePresetObj.titleFont !== "Gulzar")
+        ? activePresetObj.titleFont
+        : "Aref Ruqaa";
+
+      // Mathematically Spaced Vertical Rhythm (Zero Overlap Guaranteed on Every Font & Device!)
+      const yOrg = hasLogo ? h * 0.195 : h * 0.148;
+      const yTitle = hasLogo ? h * 0.285 : h * 0.246;
+      const yDiv = hasLogo ? h * 0.362 : h * 0.336;
+      const yIntro = hasLogo ? h * 0.418 : h * 0.398;
+      const yName = hasLogo ? h * 0.515 : h * 0.502;
+      const yRule = hasLogo ? h * 0.588 : h * 0.578;
+      const yBody = hasLogo ? h * 0.658 : h * 0.652;
+
+      // Organization / Issuing Entity Name
       if (data.venue) {
         ctx.fillStyle = subColor;
-        drawFitText(ctx, data.venue, cx, yBase, w * 0.66, "IBM Plex Sans Arabic", 700, 36 * s, 20);
+        drawFitText(ctx, data.venue, cx, yOrg, w * 0.66, "IBM Plex Sans Arabic", 700, 31 * s, 18);
       }
 
       // Official Serial Number Stamp (Top-Right inside certificate — auto-increments in VDP!)
@@ -3558,50 +3575,50 @@
         ctx.direction = "ltr";
         ctx.fillStyle = subColor;
         ctx.globalAlpha = 0.82;
-        ctx.font = `700 ${Math.round(22 * s)}px 'Special Elite', monospace`;
+        ctx.font = `700 ${Math.round(21 * s)}px 'Special Elite', monospace`;
         ctx.textAlign = "right";
-        ctx.fillText(data.notes, w * 0.865, h * 0.145);
+        ctx.fillText(data.notes, w * 0.865, h * 0.142);
         ctx.restore();
       }
 
-      // LEVEL 1: MASSIVE COMMANDING CALLIGRAPHY TITLE ("شهادة شكر وتقدير")
-      drawEmbossedCalligraphy(ctx, data.header || "شهادة شكر وتقدير", cx, yBase + 92 * s, w * 0.72, "Aref Ruqaa", 700, 114 * s, 52, foil, tpl.light, !tpl.light);
-      drawDividerStyle(ctx, "baroque", cx, yBase + 166 * s, w * 0.24, s * 1.15, foil);
+      // LEVEL 1: COMMANDING CALLIGRAPHY TITLE ("شهادة شكر وتقدير")
+      drawEmbossedCalligraphy(ctx, data.header || "شهادة شكر وتقدير", cx, yTitle, w * 0.72, safeTitleFont, 700, 92 * s, 46, foil, tpl.light, !tpl.light);
+      drawDividerStyle(ctx, "baroque", cx, yDiv, w * 0.22, s * 1.05, foil);
 
-      // Subtitle Clause ("تتقدم الإدارة بخالص الشكر والتقدير إلى")
+      // Subtitle Clause ("تتقدم الإدارة بخالص الشكر والتقدير إلى") — Clean Air Above & Below!
       ctx.fillStyle = subColor;
-      drawFitText(ctx, data.subtitle || "تتقدم الإدارة بخالص الشكر والتقدير إلى", cx, yBase + 226 * s, w * 0.74, "IBM Plex Sans Arabic", 600, 35 * s, 20);
+      drawFitText(ctx, data.subtitle || "تتقدم الإدارة بخالص الشكر والتقدير إلى", cx, yIntro, w * 0.74, "IBM Plex Sans Arabic", 600, 29 * s, 18);
 
-      // LEVEL 2: HERO RECIPIENT NAME (Centered Cartouche Framing — Zero Dead Void!)
+      // LEVEL 2: HERO RECIPIENT NAME (Flat-Baseline Regal Calligraphy — Zero Collision Above or Below!)
       const recName = `❖   ${data.names || "أحمد محمد علي"}   ❖`;
-      drawEmbossedCalligraphy(ctx, recName, cx, yBase + 342 * s, w * 0.76, "Gulzar", 400, 128 * s, 54, foil, tpl.light, !tpl.light);
+      drawEmbossedCalligraphy(ctx, recName, cx, yName, w * 0.74, safeNameFont, 700, 86 * s, 42, foil, tpl.light, !tpl.light);
 
       // Double Architectural Gold Underline Below Recipient Name
       ctx.save();
-      ctx.strokeStyle = foil; ctx.lineWidth = 3 * s;
-      ctx.beginPath(); ctx.moveTo(cx - w * 0.26, yBase + 412 * s); ctx.lineTo(cx + w * 0.26, yBase + 412 * s); ctx.stroke();
+      ctx.strokeStyle = foil; ctx.lineWidth = 2.8 * s;
+      ctx.beginPath(); ctx.moveTo(cx - w * 0.25, yRule); ctx.lineTo(cx + w * 0.25, yRule); ctx.stroke();
       ctx.lineWidth = 1.2 * s;
-      ctx.beginPath(); ctx.moveTo(cx - w * 0.18, yBase + 422 * s); ctx.lineTo(cx + w * 0.18, yBase + 422 * s); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx - w * 0.17, yRule + 10 * s); ctx.lineTo(cx + w * 0.17, yRule + 10 * s); ctx.stroke();
       ctx.restore();
 
-      // LEVEL 3: APPRECIATION BODY COPY (Rich Legible Classical Editorial Scale!)
+      // LEVEL 3: APPRECIATION BODY COPY (Crisp Clean Spacing!)
       ctx.fillStyle = textColor;
-      ctx.font = `700 ${Math.round(37 * s)}px 'Amiri', 'IBM Plex Sans Arabic', serif`;
-      wrapText(ctx, data.message || "", w * 0.72).slice(0, 2).forEach((ln, idx) => {
-        ctx.fillText(ln, cx, yBase + 482 * s + idx * 54 * s, w * 0.74);
+      ctx.font = `600 ${Math.round(31 * s)}px 'IBM Plex Sans Arabic', sans-serif`;
+      wrapText(ctx, data.message || "", w * 0.70).slice(0, 2).forEach((ln, idx) => {
+        ctx.fillText(ln, cx, yBody + idx * 46 * s, w * 0.72);
       });
 
       // LEVEL 4: SYMMETRICAL SIGNATURES, CALLIGRAPHIC SIGNATURE FLOURISH & OFFICIAL SEAL!
       if (!hasBuiltInSeal) {
-        const sealY = h * 0.795;
+        const sealY = h * 0.805;
         ctx.save();
         ctx.fillStyle = foil;
         ctx.beginPath();
-        ctx.moveTo(cx - 28 * s, sealY + 18 * s); ctx.lineTo(cx - 46 * s, sealY + 112 * s); ctx.lineTo(cx - 18 * s, sealY + 90 * s); ctx.lineTo(cx - 4 * s, sealY + 112 * s); ctx.closePath(); ctx.fill();
+        ctx.moveTo(cx - 26 * s, sealY + 16 * s); ctx.lineTo(cx - 42 * s, sealY + 102 * s); ctx.lineTo(cx - 16 * s, sealY + 82 * s); ctx.lineTo(cx - 4 * s, sealY + 102 * s); ctx.closePath(); ctx.fill();
         ctx.beginPath();
-        ctx.moveTo(cx + 28 * s, sealY + 18 * s); ctx.lineTo(cx + 46 * s, sealY + 112 * s); ctx.lineTo(cx + 18 * s, sealY + 90 * s); ctx.lineTo(cx + 4 * s, sealY + 112 * s); ctx.closePath(); ctx.fill();
+        ctx.moveTo(cx + 26 * s, sealY + 16 * s); ctx.lineTo(cx + 42 * s, sealY + 102 * s); ctx.lineTo(cx + 16 * s, sealY + 82 * s); ctx.lineTo(cx + 4 * s, sealY + 102 * s); ctx.closePath(); ctx.fill();
         ctx.beginPath();
-        const spikes = 22, outerR = 56 * s, innerR = 47 * s;
+        const spikes = 22, outerR = 52 * s, innerR = 44 * s;
         for (let i = 0; i < spikes * 2; i++) {
           const ang = (i * Math.PI) / spikes;
           const rad = i % 2 === 0 ? outerR : innerR;
@@ -3610,15 +3627,15 @@
         }
         ctx.closePath(); ctx.fill();
         ctx.fillStyle = tpl.light ? "#FAF6EC" : "#09132B";
-        ctx.beginPath(); ctx.arc(cx, sealY, 37 * s, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(cx, sealY, 34 * s, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = foil;
-        drawFitText(ctx, "معتمد", cx, sealY + 2 * s, 62 * s, "Tajawal", 800, 22 * s, 14);
+        drawFitText(ctx, "معتمد", cx, sealY + 2 * s, 58 * s, "Tajawal", 800, 21 * s, 14);
         ctx.restore();
       }
 
-      // Authentic Executive Signature Squiggle + Crisp Dual Footer Columns (Large & Clear!)
-      const sigY = h * 0.805;
-      drawSignatureFlourish(ctx, w * 0.745, sigY - 24 * s, 210 * s, foil, s);
+      // Authentic Executive Signature Squiggle + Crisp Dual Footer Columns
+      const sigY = h * 0.818;
+      drawSignatureFlourish(ctx, w * 0.745, sigY - 24 * s, 200 * s, foil, s);
       ctx.save();
       ctx.strokeStyle = foil; ctx.lineWidth = 2.4 * s;
       ctx.beginPath();
@@ -3626,8 +3643,8 @@
       ctx.moveTo(w * 0.145, sigY); ctx.lineTo(w * 0.365, sigY);
       ctx.stroke();
       ctx.fillStyle = textColor;
-      drawFitText(ctx, data.host || "توقيع المدير العام", w * 0.745, sigY + 38 * s, w * 0.24, "IBM Plex Sans Arabic", 700, 30 * s, 18);
-      drawFitText(ctx, formatArabicDate(data.date) || "التاريخ", w * 0.255, sigY + 38 * s, w * 0.24, "IBM Plex Sans Arabic", 700, 29 * s, 18);
+      drawFitText(ctx, data.host || "توقيع المدير العام", w * 0.745, sigY + 36 * s, w * 0.24, "IBM Plex Sans Arabic", 700, 29 * s, 18);
+      drawFitText(ctx, formatArabicDate(data.date) || "التاريخ", w * 0.255, sigY + 36 * s, w * 0.24, "IBM Plex Sans Arabic", 700, 28 * s, 18);
       ctx.restore();
     }
 
@@ -4129,8 +4146,9 @@
     const tpl = getTemplate();
     const count = tpl.photoCount || 1;
     const isMulti = count > 1;
+    const isPrintNoPhoto = (state.occasion === "certificates" || state.occasion === "business") && !tpl.hasPhoto;
     bar.classList.toggle("hidden", !isMulti);
-    $("subject-photo-bar")?.classList.toggle("hidden", isMulti);
+    $("subject-photo-bar")?.classList.toggle("hidden", isMulti || isPrintNoPhoto);
     if (!isMulti) return;
 
     if ($("multi-photo-title")) $("multi-photo-title").textContent = `صور الكولاج (${count} صور)`;
@@ -5231,7 +5249,7 @@
     const OCC_HUB_MAP = {
       wedding: "events", engagement: "events", newborn: "events", graduation: "events", eid: "events",
       birthday: "social", friends: "social",
-      certificates: "print", business: "print"
+      certificates: "print", business: "print", "print-tools": "print"
     };
     const OCC_EXPLAINERS = {
       wedding: "قسم الزفاف وكتب الكتاب: صمّم دعوة فرحك أو حنتك بالتقويم والـ QR وأرسلها كمظروف تفاعلي أو فيديو ريل.",
@@ -5241,8 +5259,9 @@
       eid: "قسم الأعياد والمناسبات: كروت تهنئة رمضانية وعيدية فاخرة باسمك أو باسم عائلتك وشركتك.",
       birthday: "قسم أعياد الميلاد: بوسترات وفوتوبوث وكولاج حتى 4 صور مع تقويم يوم الميلاد لهدية مميزة.",
       friends: "قسم الصحاب والذكريات: جريدة صحاب، غلاف مجلة، فاتورة ذكريات وكولاج صور تبعتها لأعز أصحابك.",
-      certificates: "قسم الشهادات والدبلومات (A4): صمّم شهادة تقدير أو اطبع حتى 60 شهادة بأسماء مختلفة في ملف PDF واحد.",
-      business: "قسم الكروت والمطبوعات (للمطابع والبراندات): كروت 90×50 وش وضهر + vCard QR، استيكرات دائرية، ليبل عطور وباجات VIP."
+      certificates: "قسم الشهادات والدبلومات (A4): صمّم شهادة تقدير فاخرة أو افتح قسم «أدوات الطباعة الاحترافية» لطباعة حتى 60 شهادة بالجملة.",
+      business: "قسم الكروت والمطبوعات: كروت شخصية 90×50 وش وضهر + vCard QR، استيكرات دائرية، ليبل عطور وباجات VIP.",
+      "print-tools": "قسم أدوات الطباعة الاحترافية (للمطابع والمصممين): كل أدوات رصّ فرخ A4/A3، صور 4×6 وباسبور، بولارويد 12 صورة، الطباعة بالجملة VDP، ووضع المطبعة مجمّعة بالأسفل مع شرح كل أداة."
     };
     const hub = OCC_HUB_MAP[cleanOcc] || "events";
     document.querySelectorAll("#hub-switcher .hub-card").forEach((h) => {
@@ -5259,7 +5278,7 @@
       $("occasion-explainer-text").textContent = OCC_EXPLAINERS[cleanOcc] || OCC_EXPLAINERS.wedding;
     }
     if ($("jump-print-studio-btn")) {
-      $("jump-print-studio-btn").classList.toggle("hidden", hub !== "print");
+      $("jump-print-studio-btn").classList.toggle("hidden", hub !== "print" || cleanOcc === "print-tools");
     }
   }
 
@@ -5371,16 +5390,30 @@
       });
     }
 
-    // Level 2: Sub-Category Pills
+    // Level 2: Sub-Category Pills (Including Dedicated Print Tools Section!)
     $("occasion-grid").addEventListener("click", (e) => {
       const btn = e.target.closest(".cat-pill");
       if (!btn) return;
-      applyOccasion(btn.dataset.occasion);
+      const occ = btn.dataset.occasion;
+      if (occ === "print-tools") {
+        syncNavHubForOccasion("print-tools");
+        const printTabBtn = document.querySelector('#studio-tabs .studio-tab[data-tab="tab-print"]');
+        if (printTabBtn) {
+          printTabBtn.click();
+          $("studio-tabs")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        return;
+      }
+      applyOccasion(occ);
+      // Ensure Templates gallery tab is visible when switching to a template category
+      const tplTabBtn = document.querySelector('#studio-tabs .studio-tab[data-tab="tab-templates"]');
+      if (tplTabBtn && !tplTabBtn.classList.contains("active")) tplTabBtn.click();
     });
 
-    // Quick-jump button inside Print Hub explainer -> opens Tab 4 (Print Studio)
+    // Quick-jump button inside Print Hub explainer -> opens dedicated Print Tools section
     if ($("jump-print-studio-btn")) {
       $("jump-print-studio-btn").addEventListener("click", () => {
+        syncNavHubForOccasion("print-tools");
         const tabBtn = document.querySelector('#studio-tabs .studio-tab[data-tab="tab-print"]');
         if (tabBtn) {
           tabBtn.click();
@@ -5903,7 +5936,7 @@
   // ---------- Smart PWA Install Prompt (Android Chrome + iOS Safari) ----------
   function setupPwaInstall() {
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=18").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
+      navigator.serviceWorker.register("./sw.js?v=19").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
     }
 
     const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;

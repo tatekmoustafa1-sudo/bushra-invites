@@ -2320,3 +2320,73 @@ body {
     padding: 7px 10px;
   }
 }
+
+/* Dedicated Print Tools Section Header & Plain-Arabic Tool Explanation Box */
+.print-section-hero {
+  background: linear-gradient(135deg, rgba(249, 230, 162, 0.13), rgba(20, 32, 64, 0.92));
+  border: 1px solid rgba(232, 200, 114, 0.36);
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+
+[data-theme="light"] .print-section-hero {
+  background: linear-gradient(135deg, #fffdf8, #f7eedb);
+}
+
+.print-section-hero-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.print-section-hero-title .ic {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.print-section-hero-title strong {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--gold-1);
+  margin-bottom: 3px;
+}
+
+[data-theme="light"] .print-section-hero-title strong {
+  color: #7c560d;
+}
+
+.print-section-hero-title small {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.tool-what-desc {
+  display: block;
+  margin-top: 4px;
+  line-height: 1.55 !important;
+  color: var(--text-muted);
+}
+
+.tool-what-desc b {
+  color: var(--gold-1);
+  font-weight: 800;
+}
+
+[data-theme="light"] .tool-what-desc b {
+  color: #8a6212;
+}
+
+.cat-pill-tools {
+  border-color: rgba(232, 200, 114, 0.55);
+  background: linear-gradient(135deg, rgba(249, 230, 162, 0.14), rgba(20, 32, 64, 0.9));
+}
+
+[data-theme="light"] .cat-pill-tools {
+  background: linear-gradient(135deg, #fffdf6, #f5e8cc);
+}
