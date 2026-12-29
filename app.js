@@ -475,7 +475,7 @@
       light: false, bg: ["#11241E", "#0B1915", "#091410"],
       foil: ["#FCECB9", "#DFB75A", "#B38327"], accent: "#E8C76E",
       accentSoft: "rgba(232, 199, 110, 0.28)", text: "#FAF7EE", subtext: "#CFE0D9",
-      sampleText: { names: "دار المسك", subtitle: "عطور وهدايا فاخرة", venue: "THANK YOU FOR YOUR ORDER", notes: "@darmisk.eg  •  01130183152", message: "صُنع بكل حب وإتقان" }
+      sampleText: { names: "دار المسك", subtitle: "عطور وهدايا فاخرة", venue: "THANK YOU FOR YOUR ORDER", notes: "darmisk.eg  •  01130183152", message: "صُنع بكل حب وإتقان" }
     },
     {
       id: "biz-card-ivory", category: "business", vip: true, hasPhoto: false, hasBack: true, defaultRatio: "16:9",
@@ -3677,13 +3677,14 @@
           drawEmbossedCalligraphy(ctx, monogram, 0, 6 * s, 160 * s, "Aref Ruqaa", 700, 96 * s, 44, foil, tpl.light, !tpl.light);
           ctx.restore();
         }
-        const brandHead = data.shopName || data.venue || data.names || "استوديو بُشرى";
+        const brandHead = (data.useShopBrand && data.shopName) ? data.shopName : (data.names || "استوديو بُشرى");
         drawEmbossedCalligraphy(ctx, brandHead, bCx, h * 0.575, w * 0.64, "El Messiri", 700, 86 * s, 38, foil, tpl.light, !tpl.light);
         ctx.fillStyle = subColor;
-        drawFitText(ctx, data.message || data.subtitle || "تصميم هويات بصرية ومطبوعات فاخرة", bCx, h * 0.685, w * 0.64, "IBM Plex Sans Arabic", 600, 38 * s, 20);
+        drawFitText(ctx, data.subtitle || data.message || "تصميم هويات بصرية ومطبوعات فاخرة", bCx, h * 0.685, w * 0.64, "IBM Plex Sans Arabic", 600, 38 * s, 20);
         drawDividerStyle(ctx, "double-bar", bCx, h * 0.77, w * 0.22, s * 1.1, foil);
-        ctx.fillStyle = foil;
+        ctx.save(); ctx.direction = "ltr"; ctx.fillStyle = foil;
         drawFitText(ctx, `${data.notes || "www.bushra-studio.com"}   •   ${data.shopPhone || data.rsvpPhone || "01130183152"}`, bCx, h * 0.855, w * 0.64, "IBM Plex Sans Arabic", 700, 34 * s, 18);
+        ctx.restore();
       } else {
         // === FRONT SIDE: BALANCED BEHANCE COMPOSITION (CLEAR OF LEFT LIQUID-GOLD ARTWORK!) ===
         const rightX = w - 108 * s;
@@ -3782,20 +3783,28 @@
         ctx.drawImage(data.shopLogoImg, cx - lSz / 2, cy - r * 0.42, lSz, lSz);
       } else {
         ctx.save();
-        ctx.strokeStyle = foil; ctx.lineWidth = 2.4 * s;
-        ctx.beginPath(); ctx.arc(cx, cy - r * 0.25, 62 * s, 0, Math.PI * 2); ctx.stroke();
+        const my = cy - r * 0.26;
+        ctx.fillStyle = "rgba(232, 199, 110, 0.09)";
+        ctx.strokeStyle = foil; ctx.lineWidth = 3.2 * s;
+        ctx.beginPath(); ctx.arc(cx, my, 74 * s, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.lineWidth = 1.6 * s;
+        ctx.beginPath(); ctx.arc(cx, my, 62 * s, 0, Math.PI * 2); ctx.stroke();
+        [[cx, my - 74 * s], [cx, my + 74 * s], [cx - 74 * s, my], [cx + 74 * s, my]].forEach(([dx, dy]) => {
+          ctx.fillStyle = "#FCECB9"; ctx.beginPath(); ctx.arc(dx, dy, 4 * s, 0, Math.PI * 2); ctx.fill();
+        });
         const mono = (data.names || "م").trim().slice(0, 1);
-        drawEmbossedCalligraphy(ctx, mono, cx, cy - r * 0.24, 90 * s, "Aref Ruqaa", 700, 74 * s, 32, foil, false, true);
+        drawEmbossedCalligraphy(ctx, mono, cx, my + 6 * s, 100 * s, "Aref Ruqaa", 700, 82 * s, 36, foil, false, true);
         ctx.restore();
       }
 
       // Bold Brand Name + Arabic Subtitle + Social Handle Pill
-      drawEmbossedCalligraphy(ctx, data.names || "دار المسك", cx, cy + r * 0.04, r * 1.24, "El Messiri", 700, 92 * s, 38, foil, false, true);
+      drawEmbossedCalligraphy(ctx, data.names || "دار المسك", cx, cy + r * 0.05, r * 1.24, "El Messiri", 700, 92 * s, 38, foil, false, true);
       ctx.fillStyle = "#E4EFEA";
-      drawFitText(ctx, data.subtitle || "عطور وهدايا فاخرة", cx, cy + r * 0.24, r * 1.15, "IBM Plex Sans Arabic", 600, 32 * s, 18);
-      drawDividerStyle(ctx, "leaf-heart", cx, cy + r * 0.36, r * 0.34, s * 0.85, foil);
-      ctx.fillStyle = "#F9E6A2";
-      drawFitText(ctx, data.notes || data.shopPhone || "@darmisk.eg", cx, cy + r * 0.50, r * 1.05, "IBM Plex Sans Arabic", 700, 27 * s, 16);
+      drawFitText(ctx, data.subtitle || "عطور وهدايا فاخرة", cx, cy + r * 0.25, r * 1.15, "IBM Plex Sans Arabic", 600, 32 * s, 18);
+      drawDividerStyle(ctx, "leaf-heart", cx, cy + r * 0.37, r * 0.34, s * 0.85, foil);
+      ctx.save(); ctx.direction = "ltr"; ctx.fillStyle = "#F9E6A2";
+      drawFitText(ctx, (data.notes || data.shopPhone || "darmisk.eg  •  01130183152").replace(/^@/, ""), cx, cy + r * 0.51, r * 1.05, "IBM Plex Sans Arabic", 700, 27 * s, 16);
+      ctx.restore();
     }
 
     // ===== PHASE 2 ENGINE 3B: NICHE LUXURY PERFUME / COSMETIC BOTTLE LABEL (BYREDO / JO MALONE STYLE!) =====
@@ -5153,9 +5162,22 @@
       const bgStyle = tpl.artSrc
         ? `background-image:url('${tpl.artSrc}');border-color:${tpl.accent};`
         : `background:linear-gradient(135deg,${tpl.bg[0]},${tpl.bg[1]});border-color:${tpl.accent};`;
+      const getMiniThumb = (t) => {
+        if (t.artSrc) return "";
+        if (t.layout === "brand-round-sticker") {
+          return `<svg viewBox="0 0 180 120" style="width:100%;height:100%;display:block;"><rect width="180" height="120" fill="#F5EFE6"/><circle cx="90" cy="60" r="46" fill="#0F261E" stroke="#DFB75A" stroke-width="3"/><circle cx="90" cy="60" r="40" fill="none" stroke="#DFB75A" stroke-width="0.9"/><circle cx="90" cy="60" r="28" fill="none" stroke="#DFB75A" stroke-width="0.8" stroke-dasharray="2 3"/><circle cx="90" cy="46" r="10" fill="none" stroke="#FCECB9" stroke-width="1"/><rect x="64" y="62" width="52" height="7" rx="3" fill="#DFB75A"/><rect x="72" y="73" width="36" height="3.5" rx="1.5" fill="#CFE0D9"/></svg>`;
+        }
+        if (t.layout === "business-card-modern") {
+          return `<svg viewBox="0 0 180 120" style="width:100%;height:100%;display:block;"><rect width="180" height="120" fill="#FFFFFF"/><path d="M0,0 L56,0 C66,42 42,80 52,120 L0,120 Z" fill="#0B556D"/><path d="M56,0 L62,0 C72,42 48,80 58,120 L52,120 Z" fill="#38BDF8" opacity="0.35"/><rect x="14" y="62" width="24" height="24" rx="3" fill="#FFFFFF"/><rect x="18" y="66" width="16" height="16" fill="#0F222D" opacity="0.8"/><rect x="96" y="24" width="66" height="9" rx="3" fill="#0F6D8C"/><rect x="112" y="38" width="50" height="4.5" rx="2" fill="#64748B"/><rect x="128" y="48" width="34" height="2.5" rx="1" fill="#0F6D8C"/><rect x="108" y="68" width="54" height="4" rx="2" fill="#1E293B"/><rect x="116" y="79" width="46" height="4" rx="2" fill="#1E293B"/><rect x="104" y="90" width="58" height="4" rx="2" fill="#1E293B"/></svg>`;
+        }
+        if (t.layout === "event-lanyard-badge") {
+          return `<svg viewBox="0 0 180 120" style="width:100%;height:100%;display:block;"><rect width="180" height="120" fill="#0B101D"/><rect x="74" y="6" width="32" height="5" rx="2.5" fill="#1E293B" stroke="#EBC872" stroke-width="0.8"/><rect x="34" y="22" width="112" height="68" rx="8" fill="#FFFFFF"/><rect x="74" y="29" width="32" height="26" rx="5" fill="#E8DCCB"/><rect x="58" y="61" width="64" height="7" rx="3" fill="#0F172A"/><rect x="64" y="72" width="52" height="8" rx="4" fill="#13192B"/><rect x="34" y="96" width="112" height="14" rx="4" fill="#DFB75A"/></svg>`;
+        }
+        return `<span>${t.icon}</span>`;
+      };
       btn.innerHTML = `
         <div class="tpl-preview-box" style="${bgStyle}">
-          ${tpl.artSrc ? "" : `<span>${tpl.icon}</span>`}
+          ${getMiniThumb(tpl)}
           <span class="tier-badge ${tpl.vip ? "tier-vip" : "tier-free"}">${tpl.vip ? (state.isVip ? "👑 مفتوح" : "👑 VIP") : "مجاني"}</span>
           ${tpl.hasPhoto ? '<span class="photo-badge">📸 بالصورة</span>' : ""}
         </div>
