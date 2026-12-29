@@ -2149,8 +2149,8 @@
         drawFitText(ctx, data.names || "رانيا & محمد", w / 2, h * 0.355, w * 0.78, "Aref Ruqaa", 700, 78 * s, 34);
       }
 
-      // Soft Portrait Arch Photo Center
-      const pw = w * 0.64, ph = h * 0.37, px = w / 2 - pw / 2, py = h * 0.415;
+      // Soft Portrait Arch Photo Center (generous bottom clearance above VIP badge & watermark)
+      const pw = w * 0.62, ph = h * 0.335, px = w / 2 - pw / 2, py = h * 0.405;
       const heroPhoto = (data.subjectImages && data.subjectImages[0]) || data.subjectImage;
       ctx.save();
       ctx.beginPath();
@@ -2167,11 +2167,11 @@
       ctx.fillStyle = darkBrown;
       ctx.font = `600 ${Math.round(28 * s)}px 'Tajawal', sans-serif`;
       wrapText(ctx, data.message || "ندعوكم لحضور حفل كتب الكتاب بمشيئة الله تعالى", w * 0.80).slice(0, 2).forEach((ln, idx) => {
-        ctx.fillText(ln, w / 2, h * 0.825 + idx * 40 * s, w * 0.82);
+        ctx.fillText(ln, w / 2, h * 0.775 + idx * 38 * s, w * 0.82);
       });
 
-      // Crisp 3-Column Vector Icon Footer (Date | Venue | Time)
-      const fy = h * 0.915;
+      // Crisp 3-Column Vector Icon Footer (Date | Venue | Time) — cleanly above bottom badges
+      const fy = h * 0.865;
       const cols = [
         { ic: "calendar", val: `${parts.day} | ${parts.monthNum} | ${parts.year}` },
         { ic: "pin", val: data.venue || "القاعة" },
@@ -3499,7 +3499,7 @@
   // ---------- Smart PWA Install Prompt (Android Chrome + iOS Safari) ----------
   function setupPwaInstall() {
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=9").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
+      navigator.serviceWorker.register("./sw.js?v=10").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
     }
 
     const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
