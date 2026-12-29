@@ -421,6 +421,59 @@
       light: false, bg: ["#0B152A", "#192C52", "#070E1D"],
       foil: ["#FBF0C4", "#DFB75A", "#B8892D"], accent: "#E8C76E",
       accentSoft: "rgba(232, 199, 110, 0.34)", text: "#FAF7EE", subtext: "#CED6EA"
+    },
+
+    // === 8. CERTIFICATES A4 (PHASE 2 — PRINT SHOP PRO!) ===
+    {
+      id: "cert-royal-gold", category: "certificates", vip: false, hasPhoto: false, defaultRatio: "16:9",
+      layout: "certificate-a4", artSrc: "", icon: "📜", name: "شهادة تقدير ذهبية ملكية", desc: "A4 أفقي • إطار مذهّب + ختم شمعي",
+      light: true, bg: ["#FCF9F1", "#F4EAD3", "#FAF6EC"],
+      foil: ["#B88628", "#8A5E10", "#D6A744"], accent: "#9E701C",
+      accentSoft: "rgba(158, 112, 28, 0.24)", text: "#1E1810", subtext: "#5E503B"
+    },
+    {
+      id: "cert-navy-academy", category: "certificates", vip: true, hasPhoto: false, defaultRatio: "16:9",
+      layout: "certificate-a4", artSrc: "", icon: "🎓", name: "شهادة تفوق أكاديمي كحلي", desc: "A4 أفقي • فخامة للمدارس والدورات",
+      light: false, bg: ["#09132B", "#13244D", "#070E20"],
+      foil: ["#FFF2C6", "#E3BA59", "#B5872A"], accent: "#EBC872",
+      accentSoft: "rgba(235, 200, 114, 0.34)", text: "#FAF7EE", subtext: "#CBD5E8"
+    },
+    {
+      id: "cert-emerald-quran", category: "certificates", vip: true, hasPhoto: false, defaultRatio: "16:9",
+      layout: "certificate-a4", artSrc: "", icon: "🕌", name: "شهادة تكريم وحفظ قرآن زمردي", desc: "A4 أفقي • مثالية لمراكز التحفيظ",
+      light: false, bg: ["#08241E", "#103B32", "#061B16"],
+      foil: ["#FBF0C4", "#DFB75A", "#B5872A"], accent: "#E8C76E",
+      accentSoft: "rgba(232, 199, 110, 0.34)", text: "#F6FAF8", subtext: "#C2DBD4"
+    },
+
+    // === 9. BUSINESS CARDS (90x50mm + vCard QR) & WEDDING PRINT SUITE ===
+    {
+      id: "biz-card-noir", category: "business", vip: false, hasPhoto: false, defaultRatio: "16:9",
+      layout: "business-card", artSrc: "", icon: "💼", name: "كارت شخصي أسود وذهب + vCard", desc: "90×50mm • باركود حفظ الرقم تلقائياً",
+      light: false, bg: ["#0B0C10", "#171A24", "#08090D"],
+      foil: ["#FCECB9", "#DFB75A", "#B38327"], accent: "#EBC872",
+      accentSoft: "rgba(235, 200, 114, 0.32)", text: "#FAF8F2", subtext: "#C9CDD8"
+    },
+    {
+      id: "biz-card-ivory", category: "business", vip: true, hasPhoto: false, defaultRatio: "16:9",
+      layout: "business-card", artSrc: "", icon: "✨", name: "كارت شخصي عاجي وروز جولد", desc: "90×50mm • باركود vCard + لوجو",
+      light: true, bg: ["#FAF7F2", "#F0E8DC", "#FBF9F5"],
+      foil: ["#9A5B52", "#784038", "#BD7C72"], accent: "#8C4D44",
+      accentSoft: "rgba(140, 77, 68, 0.24)", text: "#241917", subtext: "#66524E"
+    },
+    {
+      id: "suite-welcome-board", category: "business", vip: true, hasPhoto: false, defaultRatio: "4:5",
+      layout: "wedding-welcome-board", artSrc: "./assets/tpl-ivory-floral.jpg", icon: "🪧", name: "لوحة ترحيب القاعة (A3 / فوم)", desc: "مقاس كبير للطباعة على حامل القاعة",
+      light: true, bg: ["#FCF9F2", "#F4EAD8", "#FAF6EE"],
+      foil: ["#B8892D", "#8F6518", "#C89B3C"], accent: "#9E7222",
+      accentSoft: "rgba(158, 114, 34, 0.24)", text: "#241D14", subtext: "#665845"
+    },
+    {
+      id: "suite-favor-tag", category: "business", vip: true, hasPhoto: false, defaultRatio: "1:1",
+      layout: "wedding-favor-tag", artSrc: "./assets/tpl-champagne-crown.jpg", icon: "🎁", name: "استيكر وتاج توزيعات الفرح", desc: "مربع/دائري • 12 استيكر في فرخ A4",
+      light: true, bg: ["#FBF7EE", "#F2E6CE", "#FAF5EA"],
+      foil: ["#B88628", "#8B5E12", "#D4A33E"], accent: "#9B6D1A",
+      accentSoft: "rgba(155, 109, 26, 0.25)", text: "#2A2013", subtext: "#6B583D"
     }
   ];
 
@@ -431,7 +484,9 @@
     friends: "قوالب الصحاب والذكريات والسكراب بوك",
     newborn: "قوالب بشارة المولود والسبوع",
     graduation: "قوالب حفلات التخرج والنجاح",
-    eid: "قوالب الأعياد والمناسبات الخاصة"
+    eid: "قوالب الأعياد والمناسبات الخاصة",
+    certificates: "شهادات الشكر والتقدير (A4 أفقي جاهزة للطباعة)",
+    business: "كروت شخصية (90×50mm + vCard QR) وطقم مطبوعات"
   };
 
   const OCCASIONS = {
@@ -544,6 +599,34 @@
         "عساكم من عواده، وجعل الله أيامكم كلها أعياداً وفرحاً",
         "رمضان كريم، أعاده الله علينا وعليكم بالرحمة والمغفرة"
       ]
+    },
+    certificates: {
+      header: "شهادة شكر وتقدير",
+      subtitle: "تتقدم إدارة الأكاديمية بخالص الشكر والتقدير إلى",
+      names: "أحمد محمد علي",
+      message: "تقديراً لجهوده المتميزة وتفوقه المشرف، سائلين الله له دوام التوفيق والنجاح",
+      venue: "أكاديمية النور للتدريب والتفوق",
+      host: "توقيع المدير العام",
+      notes: "معتمد رسمياً",
+      phrases: [
+        "تقديراً لجهوده المتميزة وتفوقه المشرف، سائلين الله له دوام التوفيق والنجاح",
+        "لإتمامه حفظ كتاب الله الكريم بإتقان وتميز، جعله الله في ميزان حسناته",
+        "تقديراً لعطائكم المثمر وتفانيكم في أداء العمل بأعلى معايير الاحترافية"
+      ]
+    },
+    business: {
+      header: "بطاقة أعمال احترافية",
+      subtitle: "المدير التنفيذي ومصمم جرافيك",
+      names: "أ. طارق مصطفى",
+      message: "أهلاً وسهلاً بكم — نصنع التميز في كل تفصيلة",
+      venue: "استوديو بُشرى للتصميم والطباعة — القاهرة",
+      host: "إدارة المبيعات",
+      notes: "bushra-invites.pages.dev",
+      phrases: [
+        "أهلاً وسهلاً بكم في حفل زفافنا — حضوركم يسعدنا",
+        "شكراً لمشاركتنا فرحتنا — دامت دياركم عامرة بالأفراح",
+        "تصميم وطباعة فاخرة بأعلى دقة وجودة احترافية"
+      ]
     }
   };
 
@@ -596,7 +679,16 @@
     vipTier: localStorage.getItem("bushra_vip_tier") || "",
     vipExp: Number(localStorage.getItem("bushra_vip_exp") || 0),
     selectedPlan: "plus",
-    selectedDays: 90
+    selectedDays: 90,
+    // Phase 2: Print Shop Pro State (White-Label Persisted Locally!)
+    printPaper: "A4",
+    printGrid: "2x2",
+    printCropMarks: true,
+    shopName: localStorage.getItem("bushra_shop_name") || "",
+    shopPhone: localStorage.getItem("bushra_shop_phone") || "",
+    shopLogoDataUrl: localStorage.getItem("bushra_shop_logo") || "",
+    shopLogoImg: null,
+    useShopBrand: localStorage.getItem("bushra_use_shop_brand") === "1"
   };
 
   let grainCanvas = null;
@@ -1609,16 +1701,29 @@
     ctx.fillText(label, x + w / 2, y + h * 0.60, w * 0.85);
   }
 
-  function ensureQrLoaded(data, onLoaded) {
-    if (!data.showQr) return null;
-    const qrPayload = data.mapUrl ? data.mapUrl : `BUSHRA|${data.names || "VIP"}|${data.guestName || "GUEST"}|${data.date || ""}`;
-    const url = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&color=111827&bgcolor=ffffff&data=${encodeURIComponent(qrPayload)}`;
+  function ensureQrLoaded(data, onLoaded, customPayload = null) {
+    if (!data.showQr && !customPayload) return null;
+    const qrPayload = customPayload || (data.mapUrl ? data.mapUrl : `BUSHRA|${data.names || "VIP"}|${data.guestName || "GUEST"}|${data.date || ""}`);
+    const url = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&color=111827&bgcolor=ffffff&data=${encodeURIComponent(qrPayload)}`;
     if (qrImgCache.url === url && qrImgCache.img && qrImgCache.img.complete) return qrImgCache.img;
     const img = new Image();
     img.crossOrigin = "anonymous";
     img.onload = () => { qrImgCache = { url, img }; if (onLoaded) onLoaded(); };
     img.src = url;
     return qrImgCache.img && qrImgCache.img.complete ? qrImgCache.img : null;
+  }
+
+  function hasPrintProAccess() {
+    return Boolean(state.isVip && state.vipTier === "printpro");
+  }
+
+  function buildVCardPayload(data) {
+    const fn = (data.names || "Bushra Studio").replace(/[\r\n]/g, " ");
+    const title = (data.subtitle || "").replace(/[\r\n]/g, " ");
+    const org = (data.venue || "").replace(/[\r\n]/g, " ");
+    const tel = (data.rsvpPhone || data.shopPhone || "01130183152").replace(/[^\d+]/g, "");
+    const url = data.mapUrl || (data.notes && data.notes.includes(".") ? `https://${data.notes.replace(/^https?:\/\//, "")}` : "https://bushra-invites.pages.dev");
+    return `BEGIN:VCARD\nVERSION:3.0\nFN:${fn}\nTITLE:${title}\nORG:${org}\nTEL;TYPE=CELL:${tel}\nURL:${url}\nEND:VCARD`;
   }
 
   function drawDetailsRow(ctx, cx, y, boxW, s, tpl, foil, data, textColor, bodyFont = "Tajawal") {
@@ -3280,6 +3385,235 @@
       }
     }
 
+    // ===== PHASE 2 ENGINE 1: OFFICIAL A4 LANDSCAPE CERTIFICATE (PRINT-READY!) =====
+    else if (activeLayout === "certificate-a4") {
+      const m = 48 * s;
+      const cx = w / 2;
+
+      // Triple Ornate Guilloche Certificate Border
+      ctx.save();
+      ctx.strokeStyle = foil;
+      ctx.lineWidth = 6 * s;
+      ctx.strokeRect(m, m, w - m * 2, h - m * 2);
+      ctx.lineWidth = 2 * s;
+      ctx.strokeRect(m + 18 * s, m + 18 * s, w - (m + 18 * s) * 2, h - (m + 18 * s) * 2);
+      ctx.setLineDash([8 * s, 6 * s]);
+      ctx.lineWidth = 1.4 * s;
+      ctx.strokeRect(m + 30 * s, m + 30 * s, w - (m + 30 * s) * 2, h - (m + 30 * s) * 2);
+      ctx.setLineDash([]);
+
+      // Geometric Royal Corner Rosettes
+      const cLen = 78 * s;
+      [[m + 18 * s, m + 18 * s, 1, 1], [w - m - 18 * s, m + 18 * s, -1, 1],
+       [m + 18 * s, h - m - 18 * s, 1, -1], [w - m - 18 * s, h - m - 18 * s, -1, -1]].forEach(([x0, y0, dx, dy]) => {
+        ctx.fillStyle = foil;
+        ctx.beginPath();
+        ctx.moveTo(x0, y0); ctx.lineTo(x0 + dx * cLen, y0); ctx.lineTo(x0, y0 + dy * cLen); ctx.closePath();
+        ctx.globalAlpha = 0.22; ctx.fill(); ctx.globalAlpha = 1;
+        ctx.beginPath(); ctx.arc(x0 + dx * 26 * s, y0 + dy * 26 * s, 8 * s, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.restore();
+
+      // Optional Shop/Academy Logo at Top Center
+      let topCursor = h * 0.145;
+      if (data.shopLogoImg && data.useShopBrand) {
+        const lSize = 88 * s;
+        ctx.drawImage(data.shopLogoImg, cx - lSize / 2, h * 0.085, lSize, lSize);
+        topCursor = h * 0.21;
+      }
+
+      // Organization / Academy Name
+      if (data.venue) {
+        ctx.fillStyle = subColor;
+        drawFitText(ctx, data.venue, cx, topCursor, w * 0.68, "IBM Plex Sans Arabic", 700, 26 * s, 16);
+      }
+
+      // Calligraphic Certificate Title ("شهادة شكر وتقدير")
+      drawEmbossedCalligraphy(ctx, data.header || "شهادة شكر وتقدير", cx, topCursor + 76 * s, w * 0.74, "Aref Ruqaa", 700, 82 * s, 38, foil, tpl.light, !tpl.light);
+      drawDividerStyle(ctx, "baroque", cx, topCursor + 136 * s, w * 0.22, s, foil);
+
+      // Subtitle
+      ctx.fillStyle = subColor;
+      drawFitText(ctx, data.subtitle || "تتقدم الإدارة بخالص الشكر والتقدير إلى", cx, topCursor + 186 * s, w * 0.76, "IBM Plex Sans Arabic", 600, 28 * s, 16);
+
+      // Recipient Name (Variable Data Field for Bulk VDP!)
+      const recName = data.names || "أحمد محمد علي";
+      drawEmbossedCalligraphy(ctx, recName, cx, topCursor + 286 * s, w * 0.76, "Gulzar", 400, 102 * s, 44, foil, tpl.light, !tpl.light);
+
+      // Underline Flourish below Recipient Name
+      ctx.save();
+      ctx.strokeStyle = foil; ctx.lineWidth = 2.4 * s;
+      ctx.beginPath(); ctx.moveTo(cx - w * 0.24, topCursor + 344 * s); ctx.lineTo(cx + w * 0.24, topCursor + 344 * s); ctx.stroke();
+      ctx.restore();
+
+      // Appreciation Body Paragraph
+      ctx.fillStyle = textColor;
+      ctx.font = `600 ${Math.round(30 * s)}px 'IBM Plex Sans Arabic', 'Tajawal', sans-serif`;
+      wrapText(ctx, data.message || "", w * 0.74).slice(0, 2).forEach((ln, idx) => {
+        ctx.fillText(ln, cx, topCursor + 402 * s + idx * 46 * s, w * 0.76);
+      });
+
+      // Official Gold Seal Medallion & Ribbons (Bottom Center)
+      const sealY = h * 0.805;
+      ctx.save();
+      ctx.fillStyle = foil;
+      // Twin ribbons
+      ctx.beginPath();
+      ctx.moveTo(cx - 26 * s, sealY + 18 * s); ctx.lineTo(cx - 42 * s, sealY + 104 * s); ctx.lineTo(cx - 18 * s, sealY + 84 * s); ctx.lineTo(cx - 4 * s, sealY + 104 * s); ctx.closePath(); ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(cx + 26 * s, sealY + 18 * s); ctx.lineTo(cx + 42 * s, sealY + 104 * s); ctx.lineTo(cx + 18 * s, sealY + 84 * s); ctx.lineTo(cx + 4 * s, sealY + 104 * s); ctx.closePath(); ctx.fill();
+      // Scalloped starburst seal
+      ctx.beginPath();
+      const spikes = 20, outerR = 52 * s, innerR = 44 * s;
+      for (let i = 0; i < spikes * 2; i++) {
+        const ang = (i * Math.PI) / spikes;
+        const rad = i % 2 === 0 ? outerR : innerR;
+        const sx = cx + Math.cos(ang) * rad, sy = sealY + Math.sin(ang) * rad;
+        if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+      }
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = tpl.light ? "#FAF6EC" : "#09132B";
+      ctx.beginPath(); ctx.arc(cx, sealY, 34 * s, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = foil;
+      drawFitText(ctx, data.notes || "معتمد", cx, sealY + 1 * s, 60 * s, "Tajawal", 800, 19 * s, 12);
+      ctx.restore();
+
+      // Right Signature Block & Left Date Block
+      ctx.save();
+      ctx.strokeStyle = foil; ctx.lineWidth = 1.8 * s;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.68, h * 0.815); ctx.lineTo(w * 0.86, h * 0.815);
+      ctx.moveTo(w * 0.14, h * 0.815); ctx.lineTo(w * 0.32, h * 0.815);
+      ctx.stroke();
+      ctx.fillStyle = textColor;
+      drawFitText(ctx, data.host || "توقيع المدير العام", w * 0.77, h * 0.85, w * 0.22, "IBM Plex Sans Arabic", 700, 24 * s, 14);
+      drawFitText(ctx, formatArabicDate(data.date) || "التاريخ", w * 0.23, h * 0.85, w * 0.22, "IBM Plex Sans Arabic", 700, 23 * s, 14);
+      ctx.restore();
+    }
+
+    // ===== PHASE 2 ENGINE 2: EXECUTIVE BUSINESS CARD (90x50mm + REAL vCard 3.0 QR!) =====
+    else if (activeLayout === "business-card") {
+      // Diagonal luxury foil accent stripe on left edge
+      ctx.save();
+      ctx.fillStyle = foil;
+      ctx.globalAlpha = tpl.light ? 0.12 : 0.16;
+      ctx.beginPath();
+      ctx.moveTo(0, 0); ctx.lineTo(w * 0.34, 0); ctx.lineTo(w * 0.24, h); ctx.lineTo(0, h); ctx.closePath();
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      // Sleek metallic gold frame
+      ctx.strokeStyle = foil; ctx.lineWidth = 4 * s;
+      ctx.strokeRect(36 * s, 36 * s, w - 72 * s, h - 72 * s);
+      ctx.restore();
+
+      // LEFT SIDE: Real Scannable vCard 3.0 QR Code (Auto-Saves Contact to Phone!)
+      const vcard = buildVCardPayload(data);
+      const qrImg = ensureQrLoaded(data, () => { if (!isAnimating) renderInvitation(canvas, data, 1, 0); }, vcard);
+      const qrSz = Math.round(Math.min(w, h) * 0.36);
+      const qx = w * 0.18 - qrSz / 2, qy = h * 0.44 - qrSz / 2;
+      ctx.save();
+      ctx.shadowColor = "rgba(0,0,0,0.28)"; ctx.shadowBlur = 24 * s;
+      ctx.fillStyle = "#FFFFFF";
+      ctx.strokeStyle = foil; ctx.lineWidth = 3.5 * s;
+      ctx.beginPath(); ctx.roundRect(qx - 18 * s, qy - 18 * s, qrSz + 36 * s, qrSz + 36 * s, 22 * s); ctx.fill(); ctx.stroke();
+      ctx.shadowBlur = 0;
+      if (qrImg) ctx.drawImage(qrImg, qx, qy, qrSz, qrSz);
+      ctx.fillStyle = foil;
+      drawFitText(ctx, "امسح لحفظ الرقم تلقائياً", w * 0.18, qy + qrSz + 52 * s, w * 0.28, "IBM Plex Sans Arabic", 700, 24 * s, 14);
+      ctx.restore();
+
+      // RIGHT SIDE: Company Logo + Executive Name + Title + Contact Icons
+      const rightX = w - 92 * s;
+      let yCur = h * 0.22;
+
+      if (data.shopLogoImg && data.useShopBrand) {
+        const lSz = 96 * s;
+        ctx.drawImage(data.shopLogoImg, rightX - lSz, h * 0.10, lSz, lSz);
+        yCur = h * 0.28;
+      }
+
+      ctx.save();
+      ctx.textAlign = "right";
+      drawEmbossedCalligraphy(ctx, data.names || "أ. طارق مصطفى", rightX, yCur, w * 0.56, "El Messiri", 700, 86 * s, 38, foil, tpl.light, !tpl.light);
+      ctx.fillStyle = subColor;
+      drawFitText(ctx, data.subtitle || "المدير التنفيذي", rightX, yCur + 76 * s, w * 0.56, "IBM Plex Sans Arabic", 600, 34 * s, 18);
+
+      // Metallic divider bar
+      ctx.fillStyle = foil;
+      ctx.fillRect(rightX - 180 * s, yCur + 114 * s, 180 * s, 4 * s);
+
+      // Contact Details Rows
+      const phoneTxt = data.rsvpPhone || data.shopPhone || "01130183152";
+      const rows = [
+        { ic: "clock", txt: phoneTxt },
+        { ic: "pin", txt: data.venue || "القاهرة — مصر" },
+        { ic: "camera", txt: data.notes || "bushra-invites.pages.dev" }
+      ].filter((r) => r.txt);
+
+      let ry = yCur + 186 * s;
+      rows.forEach((r) => {
+        drawVectorIcon(ctx, r.ic, rightX - 18 * s, ry, 34 * s, foil);
+        ctx.fillStyle = textColor;
+        drawFitText(ctx, r.txt, rightX - 54 * s, ry + 2 * s, w * 0.50, "IBM Plex Sans Arabic", 700, 30 * s, 16);
+        ry += 72 * s;
+      });
+      ctx.restore();
+    }
+
+    // ===== PHASE 2 ENGINE 3: WEDDING RECEPTION WELCOME BOARD (A3 / 50x70cm PRINT!) =====
+    else if (activeLayout === "wedding-welcome-board") {
+      const cx = w / 2;
+      ctx.save();
+      ctx.fillStyle = "rgba(252, 248, 240, 0.72)";
+      ctx.beginPath(); ctx.roundRect(w * 0.12, h * 0.10, w * 0.76, h * 0.80, 28 * s); ctx.fill();
+      ctx.strokeStyle = foil; ctx.lineWidth = 3.2 * s; ctx.stroke();
+      ctx.restore();
+
+      ctx.save(); ctx.direction = "ltr"; ctx.fillStyle = foil;
+      drawFitText(ctx, "WELCOME TO OUR WEDDING", cx, h * 0.21, w * 0.66, "Playfair Display", 600, 34 * s, 18);
+      ctx.restore();
+
+      ctx.fillStyle = subColor;
+      drawFitText(ctx, "أهلاً وسهلاً بضيوفنا الكرام في حفل زفاف", cx, h * 0.285, w * 0.68, "IBM Plex Sans Arabic", 700, 32 * s, 16);
+
+      drawEmbossedCalligraphy(ctx, (data.names || "أحمد & سارة").replace(/\s*&\s*/g, "  و  "), cx, h * 0.44, w * 0.70, "Gulzar", 400, 124 * s, 48, foil, true, false);
+      drawDividerStyle(ctx, "baroque", cx, h * 0.555, w * 0.26, s, foil);
+
+      ctx.fillStyle = textColor;
+      drawFitText(ctx, formatArabicDate(data.date), cx, h * 0.65, w * 0.66, "IBM Plex Sans Arabic", 700, 36 * s, 18);
+      if (data.venue) {
+        ctx.fillStyle = subColor;
+        drawFitText(ctx, data.venue, cx, h * 0.725, w * 0.66, "IBM Plex Sans Arabic", 600, 30 * s, 16);
+      }
+      ctx.fillStyle = foil;
+      drawFitText(ctx, data.message || "بحضوركم تكتمل فرحتنا وتزدان ليلتنا", cx, h * 0.805, w * 0.66, "Aref Ruqaa", 700, 40 * s, 20);
+    }
+
+    // ===== PHASE 2 ENGINE 4: ROUND/SQUARE WEDDING FAVOR TAG & STICKER (12-UP ON A4!) =====
+    else if (activeLayout === "wedding-favor-tag") {
+      const cx = w / 2, cy = h / 2;
+      const r = Math.min(w, h) * 0.42;
+
+      ctx.save();
+      ctx.fillStyle = "rgba(252, 248, 240, 0.88)";
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = foil; ctx.lineWidth = 5 * s; ctx.stroke();
+      ctx.lineWidth = 1.6 * s;
+      ctx.beginPath(); ctx.arc(cx, cy, r - 18 * s, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = subColor;
+      drawFitText(ctx, "شكراً لحضوركم ومشاركتنا فرحتنا", cx, cy - r * 0.46, r * 1.45, "IBM Plex Sans Arabic", 700, 30 * s, 16);
+
+      drawEmbossedCalligraphy(ctx, (data.names || "أحمد & سارة").replace(/\s*&\s*/g, " ♥ "), cx, cy - r * 0.04, r * 1.5, "Gulzar", 400, 96 * s, 38, foil, true, false);
+      drawDividerStyle(ctx, "leaf-heart", cx, cy + r * 0.25, r * 0.46, s * 0.9, foil);
+
+      const parts = parseDateParts(data.date);
+      ctx.save(); ctx.direction = "ltr"; ctx.fillStyle = textColor;
+      drawFitText(ctx, `${parts.day} • ${parts.monthNum} • ${parts.year}`, cx, cy + r * 0.46, r * 1.2, "Playfair Display", 700, 36 * s, 18);
+      ctx.restore();
+    }
+
     // ===== LAYOUT 9: STUDIO ARTWORK CENTERED (All 8 Master Calligraphy Styles + Per-Artwork Scale!) =====
     else {
       const zone = ART_SAFE_ZONES[tpl.artSrc] || { cx: 0.50, top: 0.22, maxW: 0.60, rot: 0, scale: 0.92 };
@@ -3339,7 +3673,13 @@
       ctx.restore();
     }
 
-    if (data.showWatermark) {
+    if (data.useShopBrand && (data.shopName || data.shopPhone)) {
+      ctx.globalAlpha = 0.85;
+      ctx.font = `700 ${Math.round(21 * s)}px 'Tajawal', sans-serif`;
+      ctx.fillStyle = foil;
+      const shopLine = [data.shopName, data.shopPhone].filter(Boolean).join("  •  ");
+      ctx.fillText(shopLine, w / 2, h - 50 * s);
+    } else if (data.showWatermark) {
       ctx.globalAlpha = 0.76;
       ctx.font = `700 ${Math.round(22 * s)}px 'Tajawal', sans-serif`;
       ctx.fillStyle = foil;
@@ -3432,6 +3772,325 @@
 
     if ($("summary-voice")) $("summary-voice").textContent = state.voiceBlob ? "مجهّز ✓" : "حصري";
     if ($("summary-qr")) $("summary-qr").textContent = (state.showQr || state.guestName || state.mapUrl) ? "مفعّل ✓" : "اختياري";
+    const gridNames = { "2x2": "4 كروت", "2x3": "6 صور", "3x3": "9 صور", "2x5": "10 كروت", "3x4": "12 استيكر", "1x1": "صفحة كاملة" };
+    if ($("summary-sheet")) $("summary-sheet").textContent = `${state.printPaper} • ${gridNames[state.printGrid] || state.printGrid}`;
+    if ($("summary-shop")) $("summary-shop").textContent = state.useShopBrand && (state.shopName || state.shopLogoDataUrl) ? "مفعّل ✓" : "غير مفعّل";
+  }
+
+  // ---------- PHASE 2: REAL 300 DPI PRINT SHEET IMPOSITION + NATIVE MULTI-PAGE PDF 1.4 BUILDER + BULK VDP ----------
+  const PAPER_SPECS = {
+    A4:  { wMm: 210, hMm: 297, fullW: 2480, fullH: 3508, prevW: 620, prevH: 877 },
+    A3:  { wMm: 297, hMm: 420, fullW: 2806, fullH: 3968, prevW: 620, prevH: 877 }, // ~240 DPI A3 (safe RAM on mobile + ultra crisp!)
+    A4L: { wMm: 297, hMm: 210, fullW: 3508, fullH: 2480, prevW: 877, prevH: 620 }
+  };
+
+  function parseGridSpec(gridStr) {
+    const [c, r] = (gridStr || "2x2").split("x").map(Number);
+    return { cols: Math.max(1, c || 2), rows: Math.max(1, r || 2) };
+  }
+
+  function drawCropMarks(ctx, x, y, w, h, len, gap, lineW) {
+    ctx.save();
+    ctx.strokeStyle = "#111111";
+    ctx.lineWidth = lineW;
+    ctx.beginPath();
+    // Top-left
+    ctx.moveTo(x - gap - len, y); ctx.lineTo(x - gap, y);
+    ctx.moveTo(x, y - gap - len); ctx.lineTo(x, y - gap);
+    // Top-right
+    ctx.moveTo(x + w + gap, y); ctx.lineTo(x + w + gap + len, y);
+    ctx.moveTo(x + w, y - gap - len); ctx.lineTo(x + w, y - gap);
+    // Bottom-left
+    ctx.moveTo(x - gap - len, y + h); ctx.lineTo(x - gap, y + h);
+    ctx.moveTo(x, y + h + gap); ctx.lineTo(x, y + h + gap + len);
+    // Bottom-right
+    ctx.moveTo(x + w + gap, y + h); ctx.lineTo(x + w + gap + len, y + h);
+    ctx.moveTo(x + w, y + h + gap); ctx.lineTo(x + w, y + h + gap + len);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function renderPrintSheetCanvas(targetCanvas, cardCanvases, opts = {}) {
+    const paperKey = opts.paper || state.printPaper || "A4";
+    const spec = PAPER_SPECS[paperKey] || PAPER_SPECS.A4;
+    const isFull = Boolean(opts.fullRes);
+    const W = isFull ? spec.fullW : spec.prevW;
+    const H = isFull ? spec.fullH : spec.prevH;
+    targetCanvas.width = W;
+    targetCanvas.height = H;
+    const ctx = targetCanvas.getContext("2d");
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(0, 0, W, H);
+
+    const { cols, rows } = parseGridSpec(opts.grid || state.printGrid || "2x2");
+    const showCrops = opts.cropMarks !== undefined ? opts.cropMarks : state.printCropMarks;
+    const pxPerMm = W / spec.wMm;
+
+    const marginX = (cols === 1 && rows === 1 ? 8 : 12) * pxPerMm;
+    const marginY = (cols === 1 && rows === 1 ? 8 : 14) * pxPerMm;
+    const bleedGap = (showCrops ? 6 : 4) * pxPerMm;
+
+    const availW = W - marginX * 2 - bleedGap * (cols - 1);
+    const availH = H - marginY * 2 - bleedGap * (rows - 1) - (isFull ? 10 : 8) * pxPerMm;
+    const cellW = availW / cols;
+    const cellH = availH / rows;
+
+    const cropLen = 4.2 * pxPerMm;
+    const cropGap = 1.4 * pxPerMm;
+    const lineW = Math.max(0.8, 0.28 * pxPerMm);
+
+    let idx = 0;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const card = cardCanvases[idx % cardCanvases.length];
+        if (!card) continue;
+        if (opts.noRepeat && idx >= cardCanvases.length) break;
+
+        const cx0 = marginX + c * (cellW + bleedGap);
+        const cy0 = marginY + r * (cellH + bleedGap);
+
+        // Fit card cleanly inside cell while preserving exact aspect ratio!
+        const ar = card.width / card.height;
+        let dw = cellW, dh = cellW / ar;
+        if (dh > cellH) { dh = cellH; dw = cellH * ar; }
+        const dx = cx0 + (cellW - dw) / 2;
+        const dy = cy0 + (cellH - dh) / 2;
+
+        ctx.drawImage(card, dx, dy, dw, dh);
+        if (showCrops) {
+          drawCropMarks(ctx, dx, dy, dw, dh, cropLen, cropGap, lineW);
+        }
+        idx++;
+      }
+    }
+
+    // Discreet Print Shop Footer Registration Line
+    ctx.save();
+    ctx.fillStyle = "#555555";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = `700 ${Math.round(3.1 * pxPerMm)}px 'Tajawal', sans-serif`;
+    const brandFoot = (state.useShopBrand && (state.shopName || state.shopPhone))
+      ? [state.shopName, state.shopPhone].filter(Boolean).join(" • ")
+      : `BUSHRA PRINT PRO • ${paperKey} (${spec.wMm}×${spec.hMm}mm) • 300 DPI${showCrops ? " • CROP MARKS" : ""}`;
+    ctx.fillText(brandFoot, W / 2, H - 5.2 * pxPerMm);
+    ctx.restore();
+  }
+
+  function updatePrintSheetPreview() {
+    const prevCanvas = $("print-sheet-preview");
+    const mainCanvas = $("invite-canvas");
+    if (!prevCanvas || !mainCanvas) return;
+    renderPrintSheetCanvas(prevCanvas, [mainCanvas], {
+      paper: state.printPaper,
+      grid: state.printGrid,
+      cropMarks: state.printCropMarks,
+      fullRes: false
+    });
+  }
+
+  // Zero-Dependency Real Multi-Page PDF 1.4 Binary Builder (Exact Physical mm -> pt MediaBox!)
+  function dataUrlToUint8Array(dataUrl) {
+    const base64 = dataUrl.split(",")[1];
+    const bin = atob(base64);
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return arr;
+  }
+
+  function buildMultiPagePdfBlob(pages) {
+    // pages: [{ jpegBytes: Uint8Array, imgW, imgH, wMm, hMm }]
+    const enc = new TextEncoder();
+    const chunks = [];
+    const offsets = [0];
+    let byteLen = 0;
+
+    const pushBytes = (u8) => { chunks.push(u8); byteLen += u8.length; };
+    const pushStr = (s) => pushBytes(enc.encode(s));
+
+    pushStr("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+
+    // Object 1: Catalog, Object 2: Pages
+    const pageObjIds = [];
+    const firstPageObj = 3;
+    for (let i = 0; i < pages.length; i++) pageObjIds.push(firstPageObj + i * 3);
+
+    offsets.push(byteLen);
+    pushStr("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+
+    offsets.push(byteLen);
+    pushStr(`2 0 obj\n<< /Type /Pages /Count ${pages.length} /Kids [${pageObjIds.map((id) => `${id} 0 R`).join(" ")}] >>\nendobj\n`);
+
+    pages.forEach((pg, i) => {
+      const pageId = firstPageObj + i * 3;
+      const imgId = pageId + 1;
+      const contentId = pageId + 2;
+      const wPt = (pg.wMm * 72 / 25.4).toFixed(2);
+      const hPt = (pg.hMm * 72 / 25.4).toFixed(2);
+
+      // Page object
+      offsets.push(byteLen);
+      pushStr(
+        `${pageId} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${wPt} ${hPt}] ` +
+        `/Resources << /XObject << /Im0 ${imgId} 0 R >> >> /Contents ${contentId} 0 R >>\nendobj\n`
+      );
+
+      // Embedded 300 DPI JPEG Image XObject
+      offsets.push(byteLen);
+      pushStr(
+        `${imgId} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${pg.imgW} /Height ${pg.imgH} ` +
+        `/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${pg.jpegBytes.length} >>\nstream\n`
+      );
+      pushBytes(pg.jpegBytes);
+      pushStr("\nendstream\nendobj\n");
+
+      // Page Drawing Content Stream (fills exact physical MediaBox 1:1)
+      const streamStr = `q\n${wPt} 0 0 ${hPt} 0 0 cm\n/Im0 Do\nQ\n`;
+      offsets.push(byteLen);
+      pushStr(`${contentId} 0 obj\n<< /Length ${streamStr.length} >>\nstream\n${streamStr}endstream\nendobj\n`);
+    });
+
+    // Valid Cross-Reference Table (xref)
+    const xrefOffset = byteLen;
+    const totalObjs = offsets.length;
+    pushStr(`xref\n0 ${totalObjs}\n0000000000 65535 f \n`);
+    for (let i = 1; i < totalObjs; i++) {
+      pushStr(String(offsets[i]).padStart(10, "0") + " 00000 n \n");
+    }
+    pushStr(`trailer\n<< /Size ${totalObjs} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`);
+    return new Blob(chunks, { type: "application/pdf" });
+  }
+
+  function requirePrintProPlan(actionLabel) {
+    if (hasPrintProAccess()) return true;
+    state.selectedPlan = "printpro";
+    renderVipModalPlans();
+    openModal("vip-modal");
+    trackEvent("vip_modal_open", { source: "printpro_" + actionLabel });
+    showToast("🖨️ هذه الميزة ضمن باقة «مكاتب الطباعة والمصممين Pro» — اختر المدة المناسبة وفعّلها الآن!");
+    return false;
+  }
+
+  function exportPrintSheet(format = "pdf") {
+    if (!requirePrintProPlan("sheet_" + format)) return;
+    showToast("⏳ جاري تجهيز فرخ الطباعة بدقة 300 DPI...");
+    const offCard = document.createElement("canvas");
+    renderInvitation(offCard, { ...state, showWatermark: false }, 1, 0);
+
+    const sheetCanvas = document.createElement("canvas");
+    renderPrintSheetCanvas(sheetCanvas, [offCard], {
+      paper: state.printPaper,
+      grid: state.printGrid,
+      cropMarks: state.printCropMarks,
+      fullRes: true
+    });
+
+    const spec = PAPER_SPECS[state.printPaper] || PAPER_SPECS.A4;
+    if (format === "png") {
+      const a = document.createElement("a");
+      a.download = `bushra-sheet-${state.printPaper}-${state.printGrid}-300dpi.png`;
+      a.href = sheetCanvas.toDataURL("image/png", 1.0);
+      a.click();
+      trackEvent("print_sheet_png");
+      showToast("✅ تم تحميل شيت الطباعة 300 DPI بنجاح!");
+      return;
+    }
+
+    const jpegBytes = dataUrlToUint8Array(sheetCanvas.toDataURL("image/jpeg", 0.94));
+    const pdfBlob = buildMultiPagePdfBlob([{ jpegBytes, imgW: sheetCanvas.width, imgH: sheetCanvas.height, wMm: spec.wMm, hMm: spec.hMm }]);
+    const url = URL.createObjectURL(pdfBlob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `bushra-print-${state.printPaper}-${state.printGrid}.pdf`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    trackEvent("print_sheet_pdf");
+    showToast("🖨️ تم تصدير ملف PDF جاهز للمطبعة بدقة 300 DPI!");
+  }
+
+  async function runBulkVdpPdfExport() {
+    if (!requirePrintProPlan("bulk_vdp")) return;
+    const raw = ($("vdp-names-input")?.value || "").trim();
+    const names = raw.split(/\r?\n/).map((line) => line.split(",")[0].trim()).filter(Boolean).slice(0, 60);
+    if (!names.length) {
+      showToast("⚠️ اكتب أسماء الطلاب أو الضيوف أولاً (كل اسم في سطر) أو ارفع ملف CSV.");
+      return;
+    }
+
+    const targetField = $("vdp-target-field")?.value || "names";
+    const outputMode = $("vdp-output-mode")?.value || "single";
+    const btn = $("run-vdp-pdf-btn");
+    const progWrap = $("vdp-progress-wrap");
+    const progBar = $("vdp-progress-bar");
+    const progTxt = $("vdp-progress-text");
+
+    btn.disabled = true;
+    progWrap?.classList.remove("hidden");
+
+    const pdfPages = [];
+    const spec = PAPER_SPECS[state.printPaper] || PAPER_SPECS.A4;
+    const { cols, rows } = parseGridSpec(state.printGrid || "2x2");
+    const perSheet = cols * rows;
+
+    if (outputMode === "single") {
+      // 1 Full-Page HD Card/Certificate per Name -> exact physical A4/A4L PDF Page!
+      const isLandscape = state.ratio === "16:9";
+      const pageWMm = isLandscape ? 297 : 210;
+      const pageHMm = isLandscape ? 210 : 297;
+      const off = document.createElement("canvas");
+
+      for (let i = 0; i < names.length; i++) {
+        const pct = Math.round(((i + 1) / names.length) * 100);
+        if (progBar) progBar.style.width = `${pct}%`;
+        if (progTxt) progTxt.textContent = `جاري التوليد ${i + 1} / ${names.length} (${names[i]})...`;
+        await new Promise((r) => setTimeout(r, 12));
+
+        const itemData = { ...state, showWatermark: false, [targetField]: names[i] };
+        renderInvitation(off, itemData, 1, 0);
+        const jpegBytes = dataUrlToUint8Array(off.toDataURL("image/jpeg", 0.92));
+        pdfPages.push({ jpegBytes, imgW: off.width, imgH: off.height, wMm: pageWMm, hMm: pageHMm });
+      }
+    } else {
+      // Impose multiple unique names onto A4/A3 print sheets with Crop Marks!
+      const totalSheets = Math.ceil(names.length / perSheet);
+      const sheetCanvas = document.createElement("canvas");
+      for (let sIdx = 0; sIdx < totalSheets; sIdx++) {
+        const slice = names.slice(sIdx * perSheet, (sIdx + 1) * perSheet);
+        const pct = Math.round(((sIdx + 1) / totalSheets) * 100);
+        if (progBar) progBar.style.width = `${pct}%`;
+        if (progTxt) progTxt.textContent = `جاري رص الفرخ ${sIdx + 1} / ${totalSheets}...`;
+        await new Promise((r) => setTimeout(r, 16));
+
+        const cardCanvases = slice.map((nm) => {
+          const c = document.createElement("canvas");
+          renderInvitation(c, { ...state, showWatermark: false, [targetField]: nm }, 1, 0);
+          return c;
+        });
+        renderPrintSheetCanvas(sheetCanvas, cardCanvases, {
+          paper: state.printPaper,
+          grid: state.printGrid,
+          cropMarks: state.printCropMarks,
+          fullRes: true,
+          noRepeat: true
+        });
+        const jpegBytes = dataUrlToUint8Array(sheetCanvas.toDataURL("image/jpeg", 0.92));
+        pdfPages.push({ jpegBytes, imgW: sheetCanvas.width, imgH: sheetCanvas.height, wMm: spec.wMm, hMm: spec.hMm });
+      }
+    }
+
+    const pdfBlob = buildMultiPagePdfBlob(pdfPages);
+    const url = URL.createObjectURL(pdfBlob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `bushra-vdp-${names.length}-names.pdf`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 6000);
+
+    btn.disabled = false;
+    setTimeout(() => progWrap?.classList.add("hidden"), 1800);
+    trackEvent("vdp_bulk_pdf", { count: names.length });
+    showToast(`🎉 تم توليد ملف PDF بـ ${names.length} اسم (${pdfPages.length} صفحة) بنجاح!`);
   }
 
   function redraw() {
@@ -3450,6 +4109,7 @@
     $("clear-subject-btn").classList.toggle("hidden", !state.subjectImage);
     renderMultiPhotoSlots();
     updateDrawerSummaries();
+    if ($("drawer-sheet")?.classList.contains("open")) updatePrintSheetPreview();
   }
 
   function toggleAnimationPreview() {
@@ -3801,6 +4461,14 @@
       `;
       btn.addEventListener("click", () => {
         state.templateId = tpl.id;
+        // Auto-snap ideal aspect ratio for certificates (16:9), business cards (16:9), or favor tags (1:1)!
+        if (tpl.defaultRatio && state.ratio !== tpl.defaultRatio) {
+          state.ratio = tpl.defaultRatio;
+          document.querySelectorAll("#ratio-grid .ratio-card").forEach((c) => c.classList.toggle("active", c.dataset.ratio === state.ratio));
+        } else if (!tpl.defaultRatio && (state.ratio === "16:9" && tpl.category !== "certificates" && tpl.category !== "business")) {
+          state.ratio = "9:16";
+          document.querySelectorAll("#ratio-grid .ratio-card").forEach((c) => c.classList.toggle("active", c.dataset.ratio === "9:16"));
+        }
         // Reset photo layout override to template default unless user explicitly has a photo uploaded on a non-photo template
         state.photoLayout = "auto";
         document.querySelectorAll("#photo-style-bar .photo-wf-card").forEach((b) => {
@@ -3839,6 +4507,13 @@
     if (catTemplates.length && !catTemplates.some((t) => t.id === state.templateId)) {
       state.templateId = catTemplates[0].id;
     }
+    const chosenTpl = getTemplate(state.templateId);
+    if (chosenTpl.defaultRatio) {
+      state.ratio = chosenTpl.defaultRatio;
+    } else if (state.occasion !== "certificates" && state.occasion !== "business" && state.ratio === "16:9") {
+      state.ratio = "9:16";
+    }
+    document.querySelectorAll("#ratio-grid .ratio-card").forEach((c) => c.classList.toggle("active", c.dataset.ratio === state.ratio));
     renderTemplatesGrid();
     redraw();
   }
@@ -3937,7 +4612,8 @@
     const TAB_GUIDES = {
       "tab-templates": "اختر التصميم المناسب من المعرض، واضغط على أي أداة بالأسفل لو حابب تغيّر الخط أو شكل الصورة أو المقاس.",
       "tab-content": "اكتب الأسماء والتاريخ والمكان براحتك — كل حرف بتعدّله بيظهر فوراً على التصميم قدامك.",
-      "tab-guests": "اضغط على أي أداة بالأسفل لإضافة رسالة صوتية بصوتك أو باركود QR أو توليد روابط واتساب بالاسم."
+      "tab-guests": "اضغط على أي أداة بالأسفل لإضافة رسالة صوتية بصوتك أو باركود QR أو توليد روابط واتساب بالاسم.",
+      "tab-print": "استوديو مكاتب الطباعة Pro — اضغط على أي أداة لتوليد فرخ A4/A3 بعلامات القص، أو طباعة شهادات وكروت بالجملة PDF!"
     };
     $("studio-tabs").addEventListener("click", (e) => {
       const btn = e.target.closest(".studio-tab");
@@ -3949,6 +4625,7 @@
       if ($("studio-guide-text") && TAB_GUIDES[btn.dataset.tab]) {
         $("studio-guide-text").textContent = TAB_GUIDES[btn.dataset.tab];
       }
+      if (btn.dataset.tab === "tab-print") updatePrintSheetPreview();
     });
 
     // Clean Single-Open Accordion Tool Drawers (All Collapsed by Default!)
@@ -3968,7 +4645,111 @@
         }
         drawer.classList.toggle("open", willOpen);
         trigger.setAttribute("aria-expanded", String(willOpen));
+        if (willOpen && drawer.id === "drawer-sheet") updatePrintSheetPreview();
       });
+    });
+
+    // Phase 2: Print Shop Pro Controls (300 DPI Sheet, Bulk VDP, White-Label Shop Mode, Print Presets)
+    $("print-paper-size")?.addEventListener("change", (e) => { state.printPaper = e.target.value; updateDrawerSummaries(); updatePrintSheetPreview(); });
+    $("print-grid-mode")?.addEventListener("change", (e) => { state.printGrid = e.target.value; updateDrawerSummaries(); updatePrintSheetPreview(); });
+    $("toggle-crop-marks")?.addEventListener("change", (e) => { state.printCropMarks = e.target.checked; updatePrintSheetPreview(); });
+    $("export-sheet-pdf-btn")?.addEventListener("click", () => exportPrintSheet("pdf"));
+    $("export-sheet-png-btn")?.addEventListener("click", () => exportPrintSheet("png"));
+
+    $("vdp-names-input")?.addEventListener("input", (e) => {
+      const cnt = e.target.value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean).length;
+      if ($("vdp-count-label")) $("vdp-count-label").textContent = `${cnt} اسم`;
+    });
+    $("vdp-csv-input")?.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const lines = String(reader.result || "").split(/\r?\n/).map((l) => l.split(",")[0].replace(/^"|"$/g, "").trim()).filter(Boolean);
+        if ($("vdp-names-input")) {
+          $("vdp-names-input").value = lines.slice(0, 60).join("\n");
+          $("vdp-names-input").dispatchEvent(new Event("input"));
+          showToast(`📄 تم استيراد ${Math.min(60, lines.length)} اسم من الملف!`);
+        }
+      };
+      reader.readAsText(file, "UTF-8");
+      e.target.value = "";
+    });
+    $("run-vdp-pdf-btn")?.addEventListener("click", runBulkVdpPdfExport);
+
+    // White-Label Shop Mode (Persisted Locally!)
+    if ($("input-shop-name")) $("input-shop-name").value = state.shopName;
+    if ($("input-shop-phone")) $("input-shop-phone").value = state.shopPhone;
+    if ($("toggle-shop-brand")) $("toggle-shop-brand").checked = state.useShopBrand;
+    const loadShopLogoImg = (dataUrl) => {
+      if (!dataUrl) {
+        state.shopLogoImg = null;
+        $("shop-logo-thumb")?.classList.add("hidden");
+        $("clear-shop-logo-btn")?.classList.add("hidden");
+        return;
+      }
+      const img = new Image();
+      img.onload = () => {
+        state.shopLogoImg = img;
+        if ($("shop-logo-thumb")) { $("shop-logo-thumb").src = dataUrl; $("shop-logo-thumb").classList.remove("hidden"); }
+        $("clear-shop-logo-btn")?.classList.remove("hidden");
+        redraw();
+      };
+      img.src = dataUrl;
+    };
+    if (state.shopLogoDataUrl) loadShopLogoImg(state.shopLogoDataUrl);
+
+    $("shop-logo-input")?.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.shopLogoDataUrl = String(reader.result || "");
+        try { localStorage.setItem("bushra_shop_logo", state.shopLogoDataUrl); } catch {}
+        loadShopLogoImg(state.shopLogoDataUrl);
+        showToast("🏪 تم حفظ لوجو مطبعتك بنجاح!");
+      };
+      reader.readAsDataURL(file);
+    });
+    $("clear-shop-logo-btn")?.addEventListener("click", () => {
+      state.shopLogoDataUrl = ""; localStorage.removeItem("bushra_shop_logo"); loadShopLogoImg(""); redraw();
+    });
+    $("input-shop-name")?.addEventListener("input", (e) => {
+      state.shopName = e.target.value; localStorage.setItem("bushra_shop_name", state.shopName); redraw();
+    });
+    $("input-shop-phone")?.addEventListener("input", (e) => {
+      state.shopPhone = e.target.value; localStorage.setItem("bushra_shop_phone", state.shopPhone); redraw();
+    });
+    $("toggle-shop-brand")?.addEventListener("change", (e) => {
+      if (e.target.checked && !hasPrintProAccess()) {
+        // Let them preview it live on screen with a friendly Print Pro note!
+        showToast("👁️ معاينة وضع المطبعة مفعّلة — التصدير النهائي متاح في باقة مكاتب الطباعة Pro");
+      }
+      state.useShopBrand = e.target.checked;
+      localStorage.setItem("bushra_use_shop_brand", state.useShopBrand ? "1" : "0");
+      redraw();
+    });
+
+    // 1-Tap Print Size Presets
+    $("print-presets-row")?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-ppreset]");
+      if (!btn) return;
+      const map = {
+        "cert-a4": { ratio: "16:9", paper: "A4L", grid: "1x1", label: "شهادة A4 أفقي (1×1)" },
+        "biz-9x5": { ratio: "16:9", paper: "A4", grid: "2x5", label: "كارت شخصي 9×5 سم (10 في A4)" },
+        "polaroid-9": { ratio: "4:5", paper: "A4", grid: "3x3", label: "بولارويد هدايا (9 في A4)" },
+        "invite-4": { ratio: "4:5", paper: "A4", grid: "2x2", label: "دعوات A5/10×15 (4 في A4)" },
+        "favor-12": { ratio: "1:1", paper: "A4", grid: "3x4", label: "استيكر توزيعات (12 في A4)" }
+      };
+      const p = map[btn.dataset.ppreset];
+      if (!p) return;
+      state.ratio = p.ratio; state.printPaper = p.paper; state.printGrid = p.grid;
+      if ($("print-paper-size")) $("print-paper-size").value = p.paper;
+      if ($("print-grid-mode")) $("print-grid-mode").value = p.grid;
+      document.querySelectorAll("#ratio-grid .ratio-card").forEach((c) => c.classList.toggle("active", c.dataset.ratio === state.ratio));
+      redraw();
+      updatePrintSheetPreview();
+      showToast(`📐 تم الضبط على: ${p.label}`);
     });
 
     $("demo-envelope-btn").addEventListener("click", () => mountRsvpGuestView({ ...state }, true));
@@ -4244,7 +5025,7 @@
   // ---------- Smart PWA Install Prompt (Android Chrome + iOS Safari) ----------
   function setupPwaInstall() {
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=13").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
+      navigator.serviceWorker.register("./sw.js?v=14").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
     }
 
     const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;

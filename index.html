@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&family=Dancing+Script:wght@500;700&family=El+Messiri:wght@500;700&family=Gulzar&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Marhey:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Rakkas&family=Readex+Pro:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&family=Scheherazade+New:wght@400;700&family=Special+Elite&family=Tajawal:wght@400;500;700;800&family=Vibes&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./styles.css?v=35" />
+  <link rel="stylesheet" href="./styles.css?v=36" />
 </head>
 <body>
   <div class="bg-pattern" aria-hidden="true"></div>
@@ -105,6 +105,14 @@
           <svg class="ic" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 119.5 4a6.5 6.5 0 0010.5 10.5z"/><path d="M17 5l.8 1.8L19.6 7.6l-1.8.8L17 10.2l-.8-1.8-1.8-.8 1.8-.8L17 5z"/></svg>
           <span>أعياد ومناسبات</span>
         </button>
+        <button class="cat-pill cat-pill-pro" data-occasion="certificates" type="button">
+          <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><circle cx="12" cy="14" r="3"/><path d="M10.5 16.5L9 21l3-1.5L15 21l-1.5-4.5"/></svg>
+          <span>شهادات تقدير</span>
+        </button>
+        <button class="cat-pill cat-pill-pro" data-occasion="business" type="button">
+          <svg class="ic" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M6 10h6M6 14h4"/><rect x="15" y="9" width="4" height="4" rx="0.5"/></svg>
+          <span>كروت ومطبوعات</span>
+        </button>
       </div>
     </section>
 
@@ -166,18 +174,22 @@
 
       <!-- Tabbed Pro Studio Controls (Clean, Guided, Collapsed-by-Default Drawers!) -->
       <section class="controls-column">
-        <nav class="studio-tabs" id="studio-tabs" role="tablist">
+        <nav class="studio-tabs studio-tabs-4" id="studio-tabs" role="tablist">
           <button class="studio-tab active" data-tab="tab-templates" type="button">
             <span class="tab-num">1</span>
-            <span>القوالب والتصميم</span>
+            <span>القوالب</span>
           </button>
           <button class="studio-tab" data-tab="tab-content" type="button">
             <span class="tab-num">2</span>
-            <span>النصوص والبيانات</span>
+            <span>النصوص</span>
           </button>
           <button class="studio-tab" data-tab="tab-guests" type="button">
             <span class="tab-num">3</span>
             <span>الصوت والضيوف</span>
+          </button>
+          <button class="studio-tab" data-tab="tab-print" type="button">
+            <span class="tab-num">4</span>
+            <span>استوديو الطباعة</span>
           </button>
         </nav>
 
@@ -586,6 +598,191 @@
             </div>
           </div>
         </div>
+
+        <!-- ===== TAB 4: PRINT SHOP PRO STUDIO (PHASE 2 — ALL COLLAPSED BY DEFAULT!) ===== -->
+        <div id="tab-print" class="tab-panel">
+          <div class="drawers-stack" data-acc-group="print">
+            <!-- Print Drawer 1: 300 DPI A4/A3 Print Sheet Imposition + Crop Marks + Real PDF -->
+            <div class="tool-drawer" id="drawer-sheet">
+              <button class="drawer-trigger" type="button" aria-expanded="false">
+                <div class="drawer-icon-box">
+                  <svg class="ic ic-gold" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+                </div>
+                <div class="drawer-copy">
+                  <strong>مولّد شيتات الطباعة (A4 / A3 • 300 DPI)</strong>
+                  <small>رصّ تصميمك تلقائياً في فرخ A4 أو A3 مع علامات القص (Crop Marks) وتصدير PDF للمطبعة</small>
+                </div>
+                <span class="drawer-state-pill" id="summary-sheet">A4 • 4 كروت</span>
+                <svg class="ic drawer-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="drawer-body">
+                <div class="form-stack">
+                  <div class="field-row">
+                    <label class="field">
+                      <span>مقاس الفرخ (الورق)</span>
+                      <select id="print-paper-size" class="select-input">
+                        <option value="A4">A4 قياسي (210×297mm)</option>
+                        <option value="A3">A3 كبير (297×420mm)</option>
+                        <option value="A4L">A4 أفقي للشهادات (297×210mm)</option>
+                      </select>
+                    </label>
+                    <label class="field">
+                      <span>توزيع الكروت في الفرخ</span>
+                      <select id="print-grid-mode" class="select-input">
+                        <option value="2x2">4 كروت في الفرخ (2×2)</option>
+                        <option value="2x3">6 بولارويد / صور (2×3)</option>
+                        <option value="3x3">9 بولارويد / صور (3×3)</option>
+                        <option value="2x5">10 كروت شخصية 90×50mm (2×5)</option>
+                        <option value="3x4">12 استيكر توزيعات (3×4)</option>
+                        <option value="1x1">صفحة كاملة (1×1 شهادة / بوستر)</option>
+                      </select>
+                    </label>
+                  </div>
+
+                  <label class="switch-label">
+                    <input id="toggle-crop-marks" type="checkbox" checked />
+                    <span>إظهار علامات القص الاحترافية (Crop Marks + 3mm Bleed) للمقص</span>
+                  </label>
+
+                  <div class="print-preview-stage">
+                    <canvas id="print-sheet-preview" width="620" height="877"></canvas>
+                  </div>
+
+                  <div class="voice-controls-row">
+                    <button id="export-sheet-pdf-btn" class="btn-primary-gold" type="button">
+                      <svg class="ic" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M12 18v-6m0 6l-3-3m3 3l3-3"/></svg>
+                      <span>تصدير PDF جاهز للطباعة</span>
+                    </button>
+                    <button id="export-sheet-png-btn" class="btn-secondary-gold" type="button">
+                      <span>تحميل شيت PNG (300 DPI)</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Print Drawer 2: Bulk Variable Data Printing (VDP) by Names / CSV -> Multi-Page PDF! -->
+            <div class="tool-drawer" id="drawer-vdp">
+              <button class="drawer-trigger" type="button" aria-expanded="false">
+                <div class="drawer-icon-box">
+                  <svg class="ic ic-gold" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+                </div>
+                <div class="drawer-copy">
+                  <strong>الطباعة المتغيرة بالجملة بالأسماء (VDP)</strong>
+                  <small>اكتب قائمة أسماء الطلاب أو الضيوف أو ارفع ملف CSV ليخرج ملف PDF كامل بكل الأسماء في ثواني</small>
+                </div>
+                <span class="drawer-state-pill">حتى 60 اسم</span>
+                <svg class="ic drawer-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="drawer-body">
+                <div class="form-stack">
+                  <div class="field-row">
+                    <label class="field">
+                      <span>مكان وضع الاسم المتغير</span>
+                      <select id="vdp-target-field" class="select-input">
+                        <option value="names">الاسم الرئيسي (شهادات / كروت شخصية)</option>
+                        <option value="guestName">اسم الضيف (دعوات زفاف ومناسبات)</option>
+                      </select>
+                    </label>
+                    <label class="field">
+                      <span>نظام الإخراج في ملف الـ PDF</span>
+                      <select id="vdp-output-mode" class="select-input">
+                        <option value="single">صفحة كاملة لكل اسم (شهادات A4 / كروت)</option>
+                        <option value="sheet">تجميع تلقائي في شيتات A4 بالقص</option>
+                      </select>
+                    </label>
+                  </div>
+
+                  <div class="bg-mini-row">
+                    <label class="upload-box-sm" for="vdp-csv-input">
+                      <svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                      <span>استيراد ملف CSV / TXT بالأسماء</span>
+                      <input id="vdp-csv-input" type="file" accept=".csv,.txt" hidden />
+                    </label>
+                    <span id="vdp-count-label" class="card-hint">0 اسم</span>
+                  </div>
+
+                  <textarea id="vdp-names-input" rows="4" placeholder="اكتب كل اسم في سطر مستقل، مثال:&#10;أحمد محمد علي&#10;سارة محمود حسن&#10;يوسف إبراهيم سالم"></textarea>
+
+                  <div id="vdp-progress-wrap" class="vdp-progress hidden">
+                    <div id="vdp-progress-bar" class="vdp-progress-fill"></div>
+                    <span id="vdp-progress-text">جاري التجهيز...</span>
+                  </div>
+
+                  <button id="run-vdp-pdf-btn" class="btn-primary-gold" type="button">
+                    <span>⚡ توليد ملف PDF متعدد الصفحات بكل الأسماء</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Print Drawer 3: White-Label Print Shop Mode -->
+            <div class="tool-drawer" id="drawer-whitelabel">
+              <button class="drawer-trigger" type="button" aria-expanded="false">
+                <div class="drawer-icon-box">
+                  <svg class="ic ic-gold" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                </div>
+                <div class="drawer-copy">
+                  <strong>وضع المطبعة والمصمم (شعار وبيانات مكتبك)</strong>
+                  <small>ارفع لوجو مطبعتك ورقمك مرة واحدة ليظهر على الكروت وشيتات الطباعة بدل شعار بُشرى</small>
+                </div>
+                <span class="drawer-state-pill" id="summary-shop">غير مفعّل</span>
+                <svg class="ic drawer-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="drawer-body">
+                <div class="form-stack">
+                  <div class="bg-mini-row">
+                    <label class="upload-box-sm" for="shop-logo-input">
+                      <svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                      <span>رفع لوجو المكتب / المطبعة (PNG)</span>
+                      <input id="shop-logo-input" type="file" accept="image/*" hidden />
+                    </label>
+                    <img id="shop-logo-thumb" class="shop-logo-thumb hidden" alt="لوجو المكتب" />
+                    <button id="clear-shop-logo-btn" class="text-btn hidden" type="button">حذف</button>
+                  </div>
+                  <div class="field-row">
+                    <label class="field">
+                      <span>اسم المطبعة / الاستوديو</span>
+                      <input id="input-shop-name" type="text" placeholder="مثال: مطبعة النور للدعاية والطباعة" maxlength="55" />
+                    </label>
+                    <label class="field">
+                      <span>رقم واتساب / هاتف المطبعة</span>
+                      <input id="input-shop-phone" type="tel" placeholder="مثال: 01012345678" maxlength="25" />
+                    </label>
+                  </div>
+                  <label class="switch-label">
+                    <input id="toggle-shop-brand" type="checkbox" />
+                    <span>تفعيل وضع المطبعة (استبدال شعار بُشرى بشعار وبيانات مكتبي)</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Print Drawer 4: 1-Tap Industry Print Size Presets -->
+            <div class="tool-drawer" id="drawer-print-presets">
+              <button class="drawer-trigger" type="button" aria-expanded="false">
+                <div class="drawer-icon-box">
+                  <svg class="ic ic-gold" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+                </div>
+                <div class="drawer-copy">
+                  <strong>مقاسات الطباعة القياسية الجاهزة</strong>
+                  <small>اضبط مقاس التصميم وتوزيع الفرخ بضغطة زر حسب نوع الشغل (شهادة، كارت شخصي، توزيعات...)</small>
+                </div>
+                <span class="drawer-state-pill">5 مقاسات</span>
+                <svg class="ic drawer-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="drawer-body">
+                <div class="pill-row" id="print-presets-row">
+                  <button class="mini-pill" data-ppreset="cert-a4" type="button">📜 شهادة A4 أفقي (1×1)</button>
+                  <button class="mini-pill" data-ppreset="biz-9x5" type="button">💼 كارت شخصي 9×5 سم (10 في A4)</button>
+                  <button class="mini-pill" data-ppreset="polaroid-9" type="button">📸 بولارويد هدايا (9 في A4)</button>
+                  <button class="mini-pill" data-ppreset="invite-4" type="button">💌 دعوات A5/10×15 (4 في A4)</button>
+                  <button class="mini-pill" data-ppreset="favor-12" type="button">🎁 استيكر توزيعات (12 في A4)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
 
@@ -751,7 +948,7 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="./config.js?v=35"></script>
-  <script src="./app.js?v=35"></script>
+  <script src="./config.js?v=36"></script>
+  <script src="./app.js?v=36"></script>
 </body>
 </html>
