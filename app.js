@@ -426,10 +426,10 @@
     // === 8. CERTIFICATES A4 (5 MUSEUM-GRADE 2K PRINT TEMPLATES: 2 FREE + 3 VIP!) ===
     {
       id: "cert-royal-gold", category: "certificates", vip: false, hasPhoto: false, defaultRatio: "16:9",
-      layout: "certificate-a4", artSrc: "./assets/tpl-cert-royal-guilloche.jpg", icon: "📜", name: "شهادة Guilloché ذهبية ملكية", desc: "A4 أفقي • إطار مذهّب 2K + ختم شمعي",
-      light: true, bg: ["#FCF9F1", "#F4EAD3", "#FAF6EC"],
-      foil: ["#9A6E1C", "#724E0E", "#C49533"], accent: "#8C6216",
-      accentSoft: "rgba(140, 98, 22, 0.24)", text: "#1E1810", subtext: "#5A4B35"
+      layout: "certificate-a4", artSrc: "./assets/tpl-cert-executive-navy-gold.jpg", icon: "📜", name: "شهادة تميّز ملكية (كحلي × ذهب)", desc: "A4 أفقي • تصميم تنفيذي فاخر + أرابيسك",
+      light: true, bg: ["#FAF8F3", "#F3EFE6", "#FCFBF8"],
+      foil: ["#B88926", "#8C6214", "#D9B04E"], accent: "#0B2147",
+      accentSoft: "rgba(11, 33, 71, 0.16)", text: "#0B1E3D", subtext: "#4A5C78"
     },
     {
       id: "cert-ivory-floral", category: "certificates", vip: false, hasPhoto: false, defaultRatio: "16:9",
@@ -3541,7 +3541,8 @@
     // ===== PHASE 2 ENGINE 1: BEHANCE-GRADE 2K A4 LANDSCAPE CERTIFICATE (COMMANDING GOLDEN-RATIO HIERARCHY!) =====
     else if (activeLayout === "certificate-a4") {
       const cx = w / 2;
-      const hasBuiltInSeal = tpl.artSrc === "./assets/tpl-cert-royal-guilloche.jpg";
+      const isExecutiveWhite = tpl.artSrc === "./assets/tpl-cert-executive-navy-gold.jpg";
+      const hasBuiltInSeal = false;
 
       // Soft inner contrast veil ONLY for busy floral/hex artworks (never muddies 2K guilloche or navy diploma!)
       if (tpl.artSrc === "./assets/tpl-ivory-floral.jpg" || tpl.artSrc === "./assets/tpl-hex-teal.jpg") {
@@ -3595,9 +3596,15 @@
         ctx.restore();
       }
 
-      // LEVEL 1: COMMANDING CALLIGRAPHY TITLE ("شهادة شكر وتقدير")
-      drawEmbossedCalligraphy(ctx, data.header || "شهادة شكر وتقدير", cx, yTitle, w * 0.72, safeTitleFont, 700, 92 * s, 46, foil, tpl.light, !tpl.light);
-      drawDividerStyle(ctx, "baroque", cx, yDiv, w * 0.22, s * 1.05, foil);
+      // LEVEL 1: COMMANDING CALLIGRAPHY TITLE ("شهادة شكر وتقدير") + Refined Bilingual English Sub-Tag
+      drawEmbossedCalligraphy(ctx, data.header || "شهادة شكر وتقدير", cx, yTitle, w * 0.72, safeTitleFont, 700, 92 * s, 46, isExecutiveWhite ? "#0B2147" : foil, tpl.light, !tpl.light);
+      if (isExecutiveWhite) {
+        ctx.save(); ctx.direction = "ltr"; ctx.fillStyle = "#B88926";
+        drawFitText(ctx, "C E R T I F I C A T E   O F   A P P R E C I A T I O N", cx, yDiv - 6 * s, w * 0.56, "Playfair Display", 700, 18 * s, 12);
+        ctx.restore();
+      } else {
+        drawDividerStyle(ctx, "baroque", cx, yDiv, w * 0.22, s * 1.05, foil);
+      }
 
       // Subtitle Clause ("تتقدم الإدارة بخالص الشكر والتقدير إلى") — Clean Air Above & Below!
       ctx.fillStyle = subColor;
@@ -6087,7 +6094,7 @@
   // ---------- Smart PWA Install Prompt (Android Chrome + iOS Safari) ----------
   function setupPwaInstall() {
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=20").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
+      navigator.serviceWorker.register("./sw.js?v=21").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
     }
 
     const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
