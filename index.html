@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&family=Dancing+Script:wght@500;700&family=El+Messiri:wght@500;700&family=Gulzar&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Marhey:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Rakkas&family=Readex+Pro:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&family=Scheherazade+New:wght@400;700&family=Special+Elite&family=Tajawal:wght@400;500;700;800&family=Vibes&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./styles.css?v=42" />
+  <link rel="stylesheet" href="./styles.css?v=44" />
 </head>
 <body>
   <div class="bg-pattern" aria-hidden="true"></div>
@@ -428,14 +428,48 @@
                   <svg class="ic ic-gold" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 17h8"/></svg>
                 </div>
                 <div class="drawer-copy">
-                  <strong>المقاس والخلفية المخصصة</strong>
-                  <small>بدّل بين ستوري، منشور، مربع، وعرضي — أو ارفع خلفية خاصة بك</small>
+                  <strong>المقاسات الحقيقية (A4 / A3 / A5 / 90×50mm / موبايل) والخلفية</strong>
+                  <small>اختار مقاس الطباعة الحقيقي بالمللي (300 DPI) أو مقاس الموبايل والسوشيال، أو ارفع خلفية خاصة</small>
                 </div>
                 <span class="drawer-state-pill" id="summary-ratio">9:16 • ستوري</span>
                 <svg class="ic drawer-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
               </button>
               <div class="drawer-body">
-                <div class="ratio-grid" id="ratio-grid">
+                <div class="ratio-group-title">مقاسات الطباعة الحقيقية (ISO • 300 DPI بالملليمتر):</div>
+                <div class="ratio-grid ratio-grid-print" id="ratio-grid">
+                  <button class="ratio-card" data-ratio="A4-L" type="button">
+                    <span class="ratio-box r-16-9"></span>
+                    <strong>A4 أفقي</strong>
+                    <small>297×210mm</small>
+                  </button>
+                  <button class="ratio-card" data-ratio="A4-P" type="button">
+                    <span class="ratio-box r-4-5"></span>
+                    <strong>A4 طولي</strong>
+                    <small>210×297mm</small>
+                  </button>
+                  <button class="ratio-card" data-ratio="A5-P" type="button">
+                    <span class="ratio-box r-4-5"></span>
+                    <strong>A5 دعوة</strong>
+                    <small>148×210mm</small>
+                  </button>
+                  <button class="ratio-card" data-ratio="A3-P" type="button">
+                    <span class="ratio-box r-4-5"></span>
+                    <strong>A3 كبير</strong>
+                    <small>297×420mm</small>
+                  </button>
+                  <button class="ratio-card" data-ratio="CARD-90x50" type="button">
+                    <span class="ratio-box r-16-9"></span>
+                    <strong>كارت شخصي</strong>
+                    <small>90×50mm</small>
+                  </button>
+                  <button class="ratio-card" data-ratio="STICKER-50" type="button">
+                    <span class="ratio-box r-1-1"></span>
+                    <strong>استيكر</strong>
+                    <small>5×5 سم</small>
+                  </button>
+
+                  <div class="ratio-group-divider">مقاسات الموبايل والسوشيال (HD):</div>
+
                   <button class="ratio-card active" data-ratio="9:16" type="button">
                     <span class="ratio-box r-9-16"></span>
                     <strong>9:16</strong>
@@ -1225,9 +1259,67 @@
     </div>
   </div>
 
+  <!-- ================= REAL 300 DPI PRINT & DIGITAL EXPORT MODAL (V20) ================= -->
+  <div id="export-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-export-card">
+      <div class="modal-head">
+        <div>
+          <h3>تحميل وتصدير التصميم بالمقاس الحقيقي</h3>
+          <small class="export-sub-head">اختر مقاس الورق أو الموبايل ثم حمّل ملف PDF جاهز للمطبعة (300 DPI) أو صورة PNG/JPG</small>
+        </div>
+        <button class="modal-close" data-close="export-modal" type="button">✕</button>
+      </div>
+
+      <div id="export-live-spec" class="export-live-spec"></div>
+
+      <div class="export-size-block">
+        <span class="export-block-label">تأكيد أو تغيير المقاس قبل التحميل:</span>
+        <div class="export-size-pills" id="export-size-pills">
+          <button class="mini-pill" data-ratio="A4-L" type="button">A4 أفقي (297×210mm)</button>
+          <button class="mini-pill" data-ratio="A4-P" type="button">A4 طولي (210×297mm)</button>
+          <button class="mini-pill" data-ratio="A5-P" type="button">A5 (148×210mm)</button>
+          <button class="mini-pill" data-ratio="A3-P" type="button">A3 (297×420mm)</button>
+          <button class="mini-pill" data-ratio="CARD-90x50" type="button">كارت 90×50mm</button>
+          <button class="mini-pill" data-ratio="STICKER-50" type="button">استيكر 5×5سم</button>
+          <button class="mini-pill" data-ratio="9:16" type="button">9:16 موبايل</button>
+          <button class="mini-pill" data-ratio="4:5" type="button">4:5 بوست</button>
+          <button class="mini-pill" data-ratio="1:1" type="button">1:1 مربع</button>
+        </div>
+      </div>
+
+      <div class="export-options-box">
+        <label class="switch-label">
+          <input id="export-include-crops" type="checkbox" />
+          <span>إضافة علامات القص للمطبعة (Crop Marks + هامش قص) حول المقاس الحقيقي</span>
+        </label>
+        <label class="switch-label hidden" id="export-duplex-wrap">
+          <input id="export-include-back" type="checkbox" checked />
+          <span>تضمين الوجه الخلفي (Back) في صفحة 2 داخل نفس ملف الـ PDF (كارت وش وضهر)</span>
+        </label>
+      </div>
+
+      <div class="export-actions-stack">
+        <button id="export-do-pdf-btn" class="btn-primary-gold" type="button">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M12 18v-6m0 6l-3-3m3 3l3-3"/></svg>
+          <span>تحميل PDF جاهز للطباعة (300 DPI)</span>
+        </button>
+        <button id="export-do-png-btn" class="btn-secondary-gold" type="button">
+          <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span>تحميل PNG بأعلى دقة 300 DPI</span>
+        </button>
+        <button id="export-do-jpg-btn" class="secondary-pill export-jpg-btn" type="button">
+          <span>📱 تحميل صورة JPG خفيفة للمشاركة السريعة على واتساب</span>
+        </button>
+        <button id="export-jump-sheet-btn" class="text-btn export-sheet-link" type="button">
+          🖨️ عايز ترصّ 10 كروت أو 12 استيكر في فرخ A4 واحد؟ افتح مولّد الشيتات ↗
+        </button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast hidden"></div>
 
   <script src="./config.js?v=38"></script>
-  <script src="./app.js?v=43"></script>
+  <script src="./app.js?v=44"></script>
 </body>
 </html>

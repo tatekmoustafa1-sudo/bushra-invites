@@ -425,36 +425,36 @@
 
     // === 8. CERTIFICATES A4 (5 MUSEUM-GRADE 2K PRINT TEMPLATES: 2 FREE + 3 VIP!) ===
     {
-      id: "cert-royal-gold", category: "certificates", vip: false, hasPhoto: false, defaultRatio: "16:9",
-      layout: "certificate-a4", artSrc: "./assets/tpl-cert-executive-navy-gold.jpg", icon: "📜", name: "شهادة تميّز ملكية (كحلي × ذهب)", desc: "A4 أفقي • تصميم تنفيذي فاخر + أرابيسك",
+      id: "cert-royal-gold", category: "certificates", vip: false, hasPhoto: false, defaultRatio: "A4-L",
+      layout: "certificate-a4", artSrc: "./assets/tpl-cert-executive-navy-gold.jpg", icon: "📜", name: "شهادة تميّز ملكية (كحلي × ذهب)", desc: "A4 أفقي (297×210mm) • 300 DPI",
       light: true, bg: ["#FAF8F3", "#F3EFE6", "#FCFBF8"],
       foil: ["#B88926", "#8C6214", "#D9B04E"], accent: "#0B2147",
       accentSoft: "rgba(11, 33, 71, 0.16)", text: "#0B1E3D", subtext: "#4A5C78"
     },
     {
-      id: "cert-ivory-floral", category: "certificates", vip: false, hasPhoto: false, defaultRatio: "16:9",
-      layout: "certificate-a4", artSrc: "./assets/tpl-ivory-floral.jpg", icon: "🌸", name: "شهادة عاجية بالورود 3D", desc: "A4 أفقي • مثالية للمدارس والأكاديميات",
+      id: "cert-ivory-floral", category: "certificates", vip: false, hasPhoto: false, defaultRatio: "A4-L",
+      layout: "certificate-a4", artSrc: "./assets/tpl-ivory-floral.jpg", icon: "🌸", name: "شهادة عاجية بالورود 3D", desc: "A4 أفقي (297×210mm) • للمدارس والأكاديميات",
       light: true, bg: ["#FCF9F2", "#F4EAD8", "#FAF6EE"],
       foil: ["#9C7022", "#755213", "#C4953A"], accent: "#8E651C",
       accentSoft: "rgba(142, 101, 28, 0.24)", text: "#231B12", subtext: "#5E503E"
     },
     {
-      id: "cert-navy-academy", category: "certificates", vip: true, hasPhoto: false, defaultRatio: "16:9",
-      layout: "certificate-a4", artSrc: "./assets/tpl-cert-navy-diploma.jpg", icon: "🎓", name: "دبلوم تفوق أكاديمي كحلي وذهب", desc: "A4 أفقي • شرائط ذهب 3D وأوراق غار",
+      id: "cert-navy-academy", category: "certificates", vip: true, hasPhoto: false, defaultRatio: "A4-L",
+      layout: "certificate-a4", artSrc: "./assets/tpl-cert-navy-diploma.jpg", icon: "🎓", name: "دبلوم تفوق أكاديمي كحلي وذهب", desc: "A4 أفقي (297×210mm) • شرائط ذهب 3D",
       light: false, bg: ["#09132B", "#13244D", "#070E20"],
       foil: ["#FFF2C6", "#E3BA59", "#B5872A"], accent: "#EBC872",
       accentSoft: "rgba(235, 200, 114, 0.34)", text: "#FAF7EE", subtext: "#CBD5E8"
     },
     {
-      id: "cert-emerald-quran", category: "certificates", vip: true, hasPhoto: false, defaultRatio: "16:9",
-      layout: "certificate-a4", artSrc: "./assets/tpl-hex-teal.jpg", icon: "🕌", name: "شهادة حفظ قرآن وتكريم زمردي", desc: "A4 أفقي • فخامة لمراكز التحفيظ",
+      id: "cert-emerald-quran", category: "certificates", vip: true, hasPhoto: false, defaultRatio: "A4-L",
+      layout: "certificate-a4", artSrc: "./assets/tpl-hex-teal.jpg", icon: "🕌", name: "شهادة حفظ قرآن وتكريم زمردي", desc: "A4 أفقي (297×210mm) • لمراكز التحفيظ",
       light: false, bg: ["#08241E", "#103B32", "#061B16"],
       foil: ["#FBF0C4", "#DFB75A", "#B5872A"], accent: "#E8C76E",
       accentSoft: "rgba(232, 199, 110, 0.34)", text: "#F6FAF8", subtext: "#C2DBD4"
     },
     {
-      id: "cert-black-vip", category: "certificates", vip: true, hasPhoto: false, defaultRatio: "16:9",
-      layout: "certificate-a4", artSrc: "./assets/tpl-black-artdeco.jpg", icon: "🖤", name: "شهادة تميز شركات Art Deco", desc: "A4 أفقي • أسود مخملي × ذهب 18K",
+      id: "cert-black-vip", category: "certificates", vip: true, hasPhoto: false, defaultRatio: "A4-L",
+      layout: "certificate-a4", artSrc: "./assets/tpl-black-artdeco.jpg", icon: "🖤", name: "شهادة تميز شركات Art Deco", desc: "A4 أفقي (297×210mm) • أسود × ذهب 18K",
       light: false, bg: ["#09090B", "#141418", "#070709"],
       foil: ["#FCECB9", "#E5BE66", "#BD8D32"], accent: "#F2D184",
       accentSoft: "rgba(242, 209, 132, 0.34)", text: "#FAF8F2", subtext: "#CFCBC0"
@@ -462,7 +462,7 @@
 
     // === 9. BUSINESS CARDS (FRONT+BACK 90x50mm + vCard), PRODUCT STICKERS, EVENT BADGES & PRINT SUITE ===
     {
-      id: "biz-card-noir", category: "business", vip: false, hasPhoto: false, hasBack: true, defaultRatio: "16:9",
+      id: "biz-card-noir", category: "business", vip: false, hasPhoto: false, hasBack: true, defaultRatio: "CARD-90x50",
       layout: "business-card", artSrc: "./assets/tpl-biz-noir-gold.jpg", icon: "💼", name: "كارت شخصي أسود وذهب سائل", desc: "90×50mm وش وضهر • باركود vCard",
       light: false, bg: ["#0B0C10", "#171A24", "#08090D"],
       foil: ["#FCECB9", "#DFB75A", "#B38327"], accent: "#EBC872",
@@ -470,15 +470,15 @@
       sampleText: { names: "م. طارق مصطفى", subtitle: "المدير التنفيذي • استوديو إبداع", venue: "القاهرة الجديدة — التجمع الخامس", notes: "www.bushra-studio.com", message: "تصميم هويات بصرية ومطبوعات فاخرة" }
     },
     {
-      id: "sticker-round-brand", category: "business", vip: false, hasPhoto: false, defaultRatio: "1:1",
-      layout: "brand-round-sticker", artSrc: "", icon: "⭕", name: "استيكر دائري فاخر للمتاجر", desc: "5×5سم • كتابة دائرية مقوّسة + مونوجرام",
+      id: "sticker-round-brand", category: "business", vip: false, hasPhoto: false, defaultRatio: "STICKER-50",
+      layout: "brand-round-sticker", artSrc: "", icon: "⭕", name: "استيكر دائري فاخر للمتاجر", desc: "5×5سم (50×50mm) • كتابة دائرية مقوّسة",
       light: false, bg: ["#11241E", "#0B1915", "#091410"],
       foil: ["#FCECB9", "#DFB75A", "#B38327"], accent: "#E8C76E",
       accentSoft: "rgba(232, 199, 110, 0.28)", text: "#FAF7EE", subtext: "#CFE0D9",
       sampleText: { names: "دار المسك", subtitle: "عطور وهدايا فاخرة", venue: "THANK YOU FOR YOUR ORDER", notes: "darmisk.eg  •  01130183152", message: "صُنع بكل حب وإتقان" }
     },
     {
-      id: "biz-card-ivory", category: "business", vip: true, hasPhoto: false, hasBack: true, defaultRatio: "16:9",
+      id: "biz-card-ivory", category: "business", vip: true, hasPhoto: false, hasBack: true, defaultRatio: "CARD-90x50",
       layout: "business-card", artSrc: "./assets/tpl-biz-marble-rose.jpg", icon: "✨", name: "كارت رخام كرارا وروز جولد", desc: "90×50mm وش وضهر • للعيادات والبيوتي",
       light: true, bg: ["#FAF7F2", "#F0E8DC", "#FBF9F5"],
       foil: ["#9A5B52", "#784038", "#BD7C72"], accent: "#8C4D44",
@@ -486,7 +486,7 @@
       sampleText: { names: "د. سارة المنصور", subtitle: "أخصائية التجميل والعناية بالبشرة", venue: "الشيخ زايد — مول أركان", notes: "www.saraclinic.com", message: "جمالك بأعلى معايير الدقة الطبية" }
     },
     {
-      id: "biz-card-medical", category: "business", vip: true, hasPhoto: false, hasBack: true, defaultRatio: "16:9",
+      id: "biz-card-medical", category: "business", vip: true, hasPhoto: false, hasBack: true, defaultRatio: "CARD-90x50",
       layout: "business-card-modern", artSrc: "", icon: "🏥", name: "كارت عيادات وشركات هندسية", desc: "90×50mm وش وضهر • أزرق تيل مودرن",
       light: true, bg: ["#FFFFFF", "#F0F7FA", "#FFFFFF"],
       foil: ["#0F5C75", "#1781A3", "#093E52"], accent: "#0F6D8C",
@@ -510,8 +510,8 @@
       sampleText: { names: "أ. طارق مصطفى", subtitle: "متحدث رئيسي • SPEAKER", venue: "CAIRO TECH SUMMIT 2026", notes: "VIP-2026-001", message: "قاعة المؤتمرات الكبرى — دخول شامل" }
     },
     {
-      id: "suite-welcome-board", category: "business", vip: true, hasPhoto: false, defaultRatio: "4:5",
-      layout: "wedding-welcome-board", artSrc: "./assets/tpl-ivory-floral.jpg", icon: "🪧", name: "لوحة ترحيب القاعة (A3 / فوم)", desc: "مقاس كبير للطباعة على حامل القاعة",
+      id: "suite-welcome-board", category: "business", vip: true, hasPhoto: false, defaultRatio: "A3-P",
+      layout: "wedding-welcome-board", artSrc: "./assets/tpl-ivory-floral.jpg", icon: "🪧", name: "لوحة ترحيب القاعة (A3 / فوم)", desc: "A3 حقيقي (297×420mm) • 300 DPI",
       light: true, bg: ["#FCF9F2", "#F4EAD8", "#FAF6EE"],
       foil: ["#B8892D", "#8F6518", "#C89B3C"], accent: "#9E7222",
       accentSoft: "rgba(158, 114, 34, 0.24)", text: "#241D14", subtext: "#665845",
@@ -680,11 +680,20 @@
     }
   };
 
+  // TRUE DIGITAL + PHYSICAL ISO 216 & PRINT-SHOP DIMENSIONS (Real mm + Real 300 DPI Export Pixels!)
   const RATIOS = {
-    "9:16": { w: 1080, h: 1920 },
-    "4:5":  { w: 1080, h: 1350 },
-    "1:1":  { w: 1080, h: 1080 },
-    "16:9": { w: 1920, h: 1080 }
+    // Social / Mobile HD
+    "9:16":       { w: 1080, h: 1920, expW: 1080, expH: 1920, wMm: 108, hMm: 192, label: "9:16 ستوري", badge: "9:16 • HD", isPrint: false },
+    "4:5":        { w: 1080, h: 1350, expW: 1080, expH: 1350, wMm: 120, hMm: 150, label: "4:5 منشور", badge: "4:5 • HD", isPrint: false },
+    "1:1":        { w: 1080, h: 1080, expW: 1080, expH: 1080, wMm: 120, hMm: 120, label: "1:1 مربع", badge: "1:1 • HD", isPrint: false },
+    "16:9":       { w: 1920, h: 1080, expW: 1920, expH: 1080, wMm: 192, hMm: 108, label: "16:9 عرضي", badge: "16:9 • HD", isPrint: false },
+    // Real Physical Print Sizes (Exact ISO 216 mm + True 300 DPI Export Pixel Matrix!)
+    "A4-L":       { w: 1754, h: 1240, expW: 3508, expH: 2480, wMm: 297, hMm: 210, label: "A4 أفقي (297×210mm)", badge: "A4 أفقي • 297×210mm", isPrint: true },
+    "A4-P":       { w: 1240, h: 1754, expW: 2480, expH: 3508, wMm: 210, hMm: 297, label: "A4 طولي (210×297mm)", badge: "A4 طولي • 210×297mm", isPrint: true },
+    "A5-P":       { w: 1240, h: 1754, expW: 1748, expH: 2480, wMm: 148, hMm: 210, label: "A5 (148×210mm)", badge: "A5 • 148×210mm", isPrint: true },
+    "A3-P":       { w: 1240, h: 1754, expW: 3508, expH: 4961, wMm: 297, hMm: 420, label: "A3 كبير (297×420mm)", badge: "A3 • 297×420mm", isPrint: true },
+    "CARD-90x50": { w: 1800, h: 1000, expW: 2126, expH: 1181, wMm: 90,  hMm: 50,  label: "كارت 90×50mm", badge: "90×50mm • 300 DPI", isPrint: true },
+    "STICKER-50": { w: 1200, h: 1200, expW: 1181, expH: 1181, wMm: 50,  hMm: 50,  label: "استيكر 5×5سم", badge: "50×50mm • 300 DPI", isPrint: true }
   };
 
   const defaultFutureDate = new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10);
@@ -2053,8 +2062,10 @@
   // ---------- Master Multi-Layout Canvas Renderer ----------
   function renderInvitation(canvas, data, animProgress = 1, timeMs = 0) {
     const ratioDim = RATIOS[data.ratio] || RATIOS["9:16"];
-    if (canvas.width !== ratioDim.w || canvas.height !== ratioDim.h) {
-      canvas.width = ratioDim.w; canvas.height = ratioDim.h;
+    const targetW = (data._fullPrintRes && ratioDim.expW) ? ratioDim.expW : ratioDim.w;
+    const targetH = (data._fullPrintRes && ratioDim.expH) ? ratioDim.expH : ratioDim.h;
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW; canvas.height = targetH;
     }
     const ctx = canvas.getContext("2d");
     const w = canvas.width, h = canvas.height;
@@ -2073,7 +2084,12 @@
 
     const artImg = getTemplateArt(tpl.artSrc, () => { if (!isAnimating) renderInvitation(canvas, data, 1, 0); });
     if (artImg) {
-      drawCoverImage(ctx, artImg, 0, 0, w, h);
+      // Preserve all 4 corners & borders cleanly on framed A4 certificates and 90x50 business cards!
+      if (tpl.layout === "certificate-a4" || tpl.layout === "business-card") {
+        ctx.drawImage(artImg, 0, 0, w, h);
+      } else {
+        drawCoverImage(ctx, artImg, 0, 0, w, h);
+      }
     } else {
       ctx.fillStyle = ctx.createPattern(getPaperGrainCanvas(), "repeat");
       ctx.fillRect(0, 0, w, h);
@@ -4242,8 +4258,8 @@
     };
     if ($("summary-photo")) $("summary-photo").textContent = photoLabels[state.photoLayout] || "قالب فني";
 
-    const ratioLabels = { "9:16": "9:16 • ستوري", "4:5": "4:5 • منشور", "1:1": "1:1 • مربع", "16:9": "16:9 • عرضي" };
-    if ($("summary-ratio")) $("summary-ratio").textContent = ratioLabels[state.ratio] || state.ratio;
+    const rObj = RATIOS[state.ratio] || RATIOS["9:16"];
+    if ($("summary-ratio")) $("summary-ratio").textContent = rObj.label || state.ratio;
 
     if ($("summary-voice")) $("summary-voice").textContent = state.voiceBlob ? "مجهّز ✓" : "حصري";
     const tplForQr = getTemplate(state.templateId);
@@ -4900,7 +4916,17 @@
     const canvas = $("invite-canvas");
     if (!canvas) return;
     renderInvitation(canvas, state, 1, 0);
-    $("preview-ratio-badge").textContent = `${state.ratio} • HD`;
+    const rObj = RATIOS[state.ratio] || RATIOS["9:16"];
+    $("preview-ratio-badge").textContent = rObj.badge || `${state.ratio} • HD`;
+    const mainBtnSpan = $("export-main-btn")?.querySelector("span");
+    if (mainBtnSpan) {
+      if (state.ratio === "A4-L" || state.ratio === "A4-P") mainBtnSpan.textContent = "حمّل A4 (PDF / PNG)";
+      else if (state.ratio === "A3-P") mainBtnSpan.textContent = "حمّل A3 (PDF / PNG)";
+      else if (state.ratio === "A5-P") mainBtnSpan.textContent = "حمّل A5 (PDF / PNG)";
+      else if (state.ratio === "CARD-90x50") mainBtnSpan.textContent = "حمّل الكارت 90×50 (PDF / PNG)";
+      else if (state.ratio === "STICKER-50") mainBtnSpan.textContent = "حمّل الاستيكر 5×5سم (PDF / PNG)";
+      else mainBtnSpan.textContent = "حمّل التصميم (HD / PDF)";
+    }
     const activePreset = TYPO_PRESETS[state.typoPreset] || TYPO_PRESETS["gulf-royal"];
     if ($("preview-style-badge")) $("preview-style-badge").textContent = activePreset.label;
     $("preview-frame-wrap").classList.toggle("wide-mode", state.ratio === "16:9");
@@ -4934,7 +4960,116 @@
     animFrameId = requestAnimationFrame(loop);
   }
 
-  function downloadHDImage(canvasEl = $("invite-canvas"), customData = state) {
+  function updateExportModalSummary() {
+    const rObj = RATIOS[state.ratio] || RATIOS["9:16"];
+    const tpl = getTemplate(state.templateId);
+    if ($("export-live-spec")) {
+      $("export-live-spec").innerHTML = `المقاس المختار: <b>${rObj.label}</b> — أبعاد الملف الفعلية: <b>${rObj.wMm} × ${rObj.hMm} mm</b> • دقة التصدير: <b>${rObj.expW} × ${rObj.expH} px (${rObj.isPrint ? "300 DPI طباعة" : "HD"})</b>`;
+    }
+    document.querySelectorAll("#export-size-pills .mini-pill").forEach((b) => {
+      b.classList.toggle("active", b.dataset.ratio === state.ratio);
+    });
+    const duplexWrap = $("export-duplex-wrap");
+    if (duplexWrap) duplexWrap.classList.toggle("hidden", !tpl.hasBack);
+    const pdfBtnTxt = $("export-do-pdf-btn")?.querySelector("span");
+    if (pdfBtnTxt) pdfBtnTxt.textContent = `تحميل PDF جاهز للطباعة (${rObj.wMm}×${rObj.hMm}mm — 300 DPI)`;
+    const pngBtnTxt = $("export-do-png-btn")?.querySelector("span");
+    if (pngBtnTxt) pngBtnTxt.textContent = `تحميل PNG بدقة ${rObj.expW}×${rObj.expH} px (${rObj.isPrint ? "300 DPI" : "HD"})`;
+  }
+
+  function openExportModal() {
+    const tpl = getTemplate(state.templateId);
+    if (tpl.vip && !state.isVip) {
+      openModal("vip-modal");
+      trackEvent("vip_modal_open", { source: "vip_template_download" });
+      showToast("👑 هذا القالب ضمن باقة VIP — فعّل الكود لتحميله بدون علامة مائية!");
+      return;
+    }
+    updateExportModalSummary();
+    openModal("export-modal");
+  }
+
+  function buildSingleDesignExportCanvas(customData, { withBleedCrops = false, forPrint300 = true } = {}) {
+    const rObj = RATIOS[customData.ratio] || RATIOS["9:16"];
+    const baseCanvas = document.createElement("canvas");
+    renderInvitation(baseCanvas, { ...customData, _forExport: true, _fullPrintRes: forPrint300 }, 1, 0);
+
+    if (!withBleedCrops) {
+      return { canvas: baseCanvas, wMm: rObj.wMm, hMm: rObj.hMm };
+    }
+    const pxPerMm = baseCanvas.width / rObj.wMm;
+    const marginMm = 7;
+    const marginPx = Math.round(marginMm * pxPerMm);
+    const out = document.createElement("canvas");
+    out.width = baseCanvas.width + marginPx * 2;
+    out.height = baseCanvas.height + marginPx * 2;
+    const octx = out.getContext("2d");
+    octx.fillStyle = "#FFFFFF";
+    octx.fillRect(0, 0, out.width, out.height);
+    octx.drawImage(baseCanvas, marginPx, marginPx);
+
+    const x1 = marginPx, y1 = marginPx, x2 = marginPx + baseCanvas.width, y2 = marginPx + baseCanvas.height;
+    const gap = Math.max(8, Math.round(1.5 * pxPerMm));
+    const len = Math.max(20, Math.round(4.5 * pxPerMm));
+    octx.strokeStyle = "#000000";
+    octx.lineWidth = Math.max(1.5, Math.round(0.25 * pxPerMm));
+    octx.beginPath();
+    octx.moveTo(x1 - gap - len, y1); octx.lineTo(x1 - gap, y1);
+    octx.moveTo(x1, y1 - gap - len); octx.lineTo(x1, y1 - gap);
+    octx.moveTo(x2 + gap, y1); octx.lineTo(x2 + gap + len, y1);
+    octx.moveTo(x2, y1 - gap - len); octx.lineTo(x2, y1 - gap);
+    octx.moveTo(x1 - gap - len, y2); octx.lineTo(x1 - gap, y2);
+    octx.moveTo(x1, y2 + gap); octx.lineTo(x1, y2 + gap + len);
+    octx.moveTo(x2 + gap, y2); octx.lineTo(x2 + gap + len, y2);
+    octx.moveTo(x2, y2 + gap); octx.lineTo(x2, y2 + gap + len);
+    octx.stroke();
+
+    return { canvas: out, wMm: rObj.wMm + marginMm * 2, hMm: rObj.hMm + marginMm * 2 };
+  }
+
+  function exportRealPdfDesign() {
+    const tpl = getTemplate(state.templateId);
+    if (tpl.vip && !state.isVip) { openModal("vip-modal"); return; }
+    const withCrops = !!$("export-include-crops")?.checked;
+    const includeBack = tpl.hasBack && !!$("export-include-back")?.checked;
+    const rObj = RATIOS[state.ratio] || RATIOS["9:16"];
+    showToast(`⏳ جاري بناء ملف PDF حقيقي بمقاس ${rObj.wMm}×${rObj.hMm}mm (300 DPI)...`);
+
+    setTimeout(() => {
+      const pages = [];
+      const frontRes = buildSingleDesignExportCanvas({ ...state, cardSide: "front" }, { withBleedCrops: withCrops, forPrint300: true });
+      pages.push({
+        jpegBytes: dataUrlToUint8Array(frontRes.canvas.toDataURL("image/jpeg", 0.96)),
+        imgW: frontRes.canvas.width,
+        imgH: frontRes.canvas.height,
+        wMm: frontRes.wMm,
+        hMm: frontRes.hMm
+      });
+      if (includeBack) {
+        const backRes = buildSingleDesignExportCanvas({ ...state, cardSide: "back" }, { withBleedCrops: withCrops, forPrint300: true });
+        pages.push({
+          jpegBytes: dataUrlToUint8Array(backRes.canvas.toDataURL("image/jpeg", 0.96)),
+          imgW: backRes.canvas.width,
+          imgH: backRes.canvas.height,
+          wMm: backRes.wMm,
+          hMm: backRes.hMm
+        });
+      }
+      const pdfBlob = buildMultiPagePdfBlob(pages);
+      const url = URL.createObjectURL(pdfBlob);
+      const safeName = (state.names || "bushra").replace(/[^\w\u0600-\u06FF]+/g, "-");
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `bushra-${safeName}-${state.ratio.replace(":", "x")}-${rObj.wMm}x${rObj.hMm}mm-300dpi.pdf`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      trackEvent("export_real_pdf", { ratio: state.ratio, pages: pages.length });
+      closeModal("export-modal");
+      showToast(`📄 تم تحميل ملف PDF حقيقي (${rObj.wMm}×${rObj.hMm}mm • 300 DPI${includeBack ? " • وش وضهر" : ""})!`);
+    }, 60);
+  }
+
+  function downloadHDImage(canvasEl = $("invite-canvas"), customData = state, format = "png") {
     const tpl = getTemplate(customData.templateId);
     if (tpl.vip && !state.isVip && customData === state) {
       openModal("vip-modal");
@@ -4942,15 +5077,24 @@
       showToast("👑 هذا القالب ضمن باقة VIP — فعّل الكود لتحميله بدون علامة مائية!");
       return;
     }
-    renderInvitation(canvasEl, { ...customData, _forExport: true }, 1, 0);
+    const withCrops = customData === state && format === "png" && !!$("export-include-crops")?.checked;
+    const built = customData === state
+      ? buildSingleDesignExportCanvas(customData, { withBleedCrops: withCrops, forPrint300: format === "png" })
+      : (() => { renderInvitation(canvasEl, { ...customData, _forExport: true }, 1, 0); return { canvas: canvasEl }; })();
+
     const link = document.createElement("a");
     const safeName = (customData.names || "bushra-invite").replace(/[^\w\u0600-\u06FF]+/g, "-");
-    link.download = `bushra-${safeName}-${customData.ratio.replace(":", "x")}.png`;
-    link.href = canvasEl.toDataURL("image/png", 1.0);
+    if (format === "jpg") {
+      link.download = `bushra-${safeName}-${customData.ratio.replace(":", "x")}-mobile.jpg`;
+      link.href = built.canvas.toDataURL("image/jpeg", 0.92);
+    } else {
+      link.download = `bushra-${safeName}-${customData.ratio.replace(":", "x")}-${built.canvas.width}x${built.canvas.height}px.png`;
+      link.href = built.canvas.toDataURL("image/png", 1.0);
+    }
     link.click();
-    if (customData === state) redraw();
-    trackEvent("download_hd");
-    showToast("✅ تم تحميل الدعوة بأعلى جودة HD!");
+    if (customData === state) { redraw(); closeModal("export-modal"); }
+    trackEvent("download_hd", { ratio: customData.ratio, format });
+    showToast(`✅ تم التحميل بدقة حقيقية (${built.canvas.width}×${built.canvas.height} px)!`);
   }
 
   async function exportAnimatedVideo() {
@@ -5380,7 +5524,7 @@
     const chosenTpl = getTemplate(state.templateId);
     if (chosenTpl.defaultRatio) {
       state.ratio = chosenTpl.defaultRatio;
-    } else if (state.occasion !== "certificates" && state.occasion !== "business" && state.ratio === "16:9") {
+    } else if (state.occasion !== "certificates" && state.occasion !== "business" && (state.ratio === "16:9" || state.ratio === "A4-L" || state.ratio === "CARD-90x50" || state.ratio === "STICKER-50")) {
       state.ratio = "9:16";
     }
     document.querySelectorAll("#ratio-grid .ratio-card").forEach((c) => c.classList.toggle("active", c.dataset.ratio === state.ratio));
@@ -5717,12 +5861,12 @@
       const btn = e.target.closest("[data-ppreset]");
       if (!btn) return;
       const map = {
-        "cert-a4": { ratio: "16:9", paper: "A4L", grid: "1x1", label: "شهادة A4 أفقي (1×1)" },
-        "biz-9x5": { ratio: "16:9", paper: "A4", grid: "2x5", label: "كارت 90×50mm دقيق (10 في A4)" },
+        "cert-a4": { ratio: "A4-L", paper: "A4L", grid: "1x1", label: "شهادة A4 أفقي حقيقي (297×210mm)" },
+        "biz-9x5": { ratio: "CARD-90x50", paper: "A4", grid: "2x5", label: "كارت 90×50mm دقيق (10 في A4)" },
         "badge-6": { ratio: "4:5", paper: "A4", grid: "2x3", label: "باجات مؤتمرات VIP (6 في A4)" },
-        "sticker-12": { ratio: "1:1", paper: "A4", grid: "3x4", label: "استيكر دائري 5×5سم (12 في A4)" },
-        "sticker-20": { ratio: "1:1", paper: "A4", grid: "4x5", label: "استيكر ميني 4×4سم (20 في A4)" },
-        "invite-4": { ratio: "4:5", paper: "A4", grid: "2x2", label: "دعوات A5 / 10×15 (4 في A4)" }
+        "sticker-12": { ratio: "STICKER-50", paper: "A4", grid: "3x4", label: "استيكر دائري 5×5سم (12 في A4)" },
+        "sticker-20": { ratio: "STICKER-50", paper: "A4", grid: "4x5", label: "استيكر ميني 4×4سم (20 في A4)" },
+        "invite-4": { ratio: "A5-P", paper: "A4", grid: "2x2", label: "دعوات A5 حقيقي (4 في A4)" }
       };
       const p = map[btn.dataset.ppreset];
       if (!p) return;
@@ -6055,7 +6199,31 @@
 
     $("preview-animate-btn").addEventListener("click", toggleAnimationPreview);
     $("surprise-btn").addEventListener("click", surpriseMe);
-    $("export-main-btn").addEventListener("click", () => downloadHDImage());
+    $("export-main-btn").addEventListener("click", openExportModal);
+    $("export-size-pills")?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-ratio]");
+      if (!btn) return;
+      state.ratio = btn.dataset.ratio;
+      document.querySelectorAll("#ratio-grid .ratio-card").forEach((c) => c.classList.toggle("active", c.dataset.ratio === state.ratio));
+      redraw();
+      updateExportModalSummary();
+    });
+    $("export-do-pdf-btn")?.addEventListener("click", exportRealPdfDesign);
+    $("export-do-png-btn")?.addEventListener("click", () => downloadHDImage($("invite-canvas"), state, "png"));
+    $("export-do-jpg-btn")?.addEventListener("click", () => downloadHDImage($("invite-canvas"), state, "jpg"));
+    $("export-jump-sheet-btn")?.addEventListener("click", () => {
+      closeModal("export-modal");
+      syncNavHubForOccasion("print-tools");
+      const tab4 = document.querySelector('#studio-tabs .studio-tab[data-tab="tab-print"]');
+      if (tab4) tab4.click();
+      const sheetDr = $("drawer-sheet");
+      if (sheetDr) {
+        sheetDr.classList.add("open");
+        sheetDr.querySelector(".drawer-trigger")?.setAttribute("aria-expanded", "true");
+        updatePrintSheetPreview();
+        setTimeout(() => sheetDr.scrollIntoView({ behavior: "smooth", block: "center" }), 80);
+      }
+    });
     $("quick-video-btn").addEventListener("click", exportAnimatedVideo);
     $("quick-rsvp-btn").addEventListener("click", openRsvpLinkModal);
     $("vip-badge-btn").addEventListener("click", () => { trackEvent("vip_modal_open", { source: "header_badge" }); openModal("vip-modal"); });
@@ -6094,7 +6262,7 @@
   // ---------- Smart PWA Install Prompt (Android Chrome + iOS Safari) ----------
   function setupPwaInstall() {
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=21").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
+      navigator.serviceWorker.register("./sw.js?v=22").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
     }
 
     const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;

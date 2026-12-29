@@ -2517,3 +2517,128 @@ body {
   border-top: 1px solid var(--border-subtle);
   margin: 4px 0;
 }
+
+/* ================= V20: REAL PRINT SIZES, EXPORT MODAL & MOBILE HEADER FIX ================= */
+@media (max-width: 640px) {
+  .card-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .filter-pills {
+    justify-content: flex-start;
+  }
+}
+
+.ratio-group-title {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--gold-1);
+  margin-bottom: 8px;
+}
+
+[data-theme="light"] .ratio-group-title {
+  color: #7c560d;
+}
+
+.ratio-grid-print {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+@media (min-width: 560px) {
+  .ratio-grid-print {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  }
+}
+
+.ratio-group-divider {
+  grid-column: 1 / -1;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  padding-top: 8px;
+  margin-top: 4px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.modal-export-card {
+  max-width: 520px;
+}
+
+.export-sub-head {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.export-live-spec {
+  background: rgba(232, 200, 114, 0.1);
+  border: 1px solid rgba(232, 200, 114, 0.36);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.export-live-spec b {
+  color: var(--gold-1);
+}
+
+[data-theme="light"] .export-live-spec b {
+  color: #7c560d;
+}
+
+.export-size-block {
+  margin-bottom: 12px;
+}
+
+.export-block-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 7px;
+}
+
+.export-size-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.export-size-pills .mini-pill {
+  padding: 7px 10px;
+  font-size: 0.75rem;
+}
+
+.export-options-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+}
+
+.export-actions-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.export-jpg-btn {
+  width: 100%;
+  justify-content: center;
+  padding: 10px 12px;
+}
+
+.export-sheet-link {
+  text-align: center;
+  font-size: 0.78rem;
+  padding: 6px;
+}
