@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&family=Dancing+Script:wght@500;700&family=El+Messiri:wght@500;700&family=Gulzar&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Marhey:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Rakkas&family=Readex+Pro:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&family=Scheherazade+New:wght@400;700&family=Special+Elite&family=Tajawal:wght@400;500;700;800&family=Vibes&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./styles.css?v=36" />
+  <link rel="stylesheet" href="./styles.css?v=37" />
 </head>
 <body>
   <div class="bg-pattern" aria-hidden="true"></div>
@@ -159,6 +159,19 @@
           <label class="mini-slider"><span>تكبير</span><input id="input-photo-zoom" type="range" min="100" max="175" value="100" /></label>
           <label class="mini-slider"><span>أعلى/أسفل</span><input id="input-photo-y" type="range" min="-35" max="35" value="0" /></label>
         </div>
+
+        <!-- Double-Sided Business Card Switcher (Front / Back) + Pre-Press Bleed/Safe-Zone Toggle -->
+        <div id="card-side-bar" class="card-side-bar hidden">
+          <div class="side-pills" id="card-side-switcher">
+            <button class="side-pill active" data-side="front" type="button">الوجه الأمامي (Front)</button>
+            <button class="side-pill" data-side="back" type="button">الوجه الخلفي (Back)</button>
+          </div>
+        </div>
+
+        <label id="bleed-guide-bar" class="bleed-toggle-bar hidden">
+          <input id="toggle-bleed-guides" type="checkbox" />
+          <span>إظهار خطوط الأمان والقص (Bleed 3mm + Safe Zone) على المعاينة</span>
+        </label>
 
         <div class="quick-export-row">
           <button id="quick-rsvp-btn" class="secondary-pill pill-glow" type="button">
@@ -599,24 +612,25 @@
           </div>
         </div>
 
-        <!-- ===== TAB 4: PRINT SHOP PRO STUDIO (PHASE 2 — ALL COLLAPSED BY DEFAULT!) ===== -->
+        <!-- ===== TAB 4: PRINT SHOP PRO 2.0 STUDIO (6 POWERHOUSE COLLAPSED DRAWERS!) ===== -->
         <div id="tab-print" class="tab-panel">
           <div class="drawers-stack" data-acc-group="print">
-            <!-- Print Drawer 1: 300 DPI A4/A3 Print Sheet Imposition + Crop Marks + Real PDF -->
+            <!-- Print Drawer 1: 300 DPI Exact-mm Sheet Imposition + Duplex Front/Back PDF + Crop Marks -->
             <div class="tool-drawer" id="drawer-sheet">
               <button class="drawer-trigger" type="button" aria-expanded="false">
                 <div class="drawer-icon-box">
                   <svg class="ic ic-gold" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
                 </div>
                 <div class="drawer-copy">
-                  <strong>مولّد شيتات الطباعة (A4 / A3 • 300 DPI)</strong>
-                  <small>رصّ تصميمك تلقائياً في فرخ A4 أو A3 مع علامات القص (Crop Marks) وتصدير PDF للمطبعة</small>
+                  <strong>مولّد شيتات الطباعة (A4 / A3 • 300 DPI + وش وضهر)</strong>
+                  <small>رصّ بمقاسات ملليمترية حقيقية (90×50mm للكروت، 5×5سم للاستيكر) + علامات القص + PDF وش وضهر متطابق</small>
                 </div>
                 <span class="drawer-state-pill" id="summary-sheet">A4 • 4 كروت</span>
                 <svg class="ic drawer-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
               </button>
               <div class="drawer-body">
                 <div class="form-stack">
+                  <div class="preflight-strip" id="preflight-strip">300 DPI ✓ • فائض قص 3mm • جاهز للطباعة</div>
                   <div class="field-row">
                     <label class="field">
                       <span>مقاس الفرخ (الورق)</span>
@@ -627,13 +641,14 @@
                       </select>
                     </label>
                     <label class="field">
-                      <span>توزيع الكروت في الفرخ</span>
+                      <span>توزيع الكروت بالمقاس الحقيقي</span>
                       <select id="print-grid-mode" class="select-input">
-                        <option value="2x2">4 كروت في الفرخ (2×2)</option>
-                        <option value="2x3">6 بولارويد / صور (2×3)</option>
+                        <option value="2x2">4 دعوات / كروت A5 (2×2)</option>
+                        <option value="2x3">6 باجات / بولارويد (2×3)</option>
                         <option value="3x3">9 بولارويد / صور (3×3)</option>
-                        <option value="2x5">10 كروت شخصية 90×50mm (2×5)</option>
-                        <option value="3x4">12 استيكر توزيعات (3×4)</option>
+                        <option value="2x5">10 كروت شخصية 90×50mm دقيق (2×5)</option>
+                        <option value="3x4">12 استيكر دائري 5×5سم (3×4)</option>
+                        <option value="4x5">20 استيكر متاجر 4×4سم (4×5)</option>
                         <option value="1x1">صفحة كاملة (1×1 شهادة / بوستر)</option>
                       </select>
                     </label>
@@ -651,58 +666,195 @@
                   <div class="voice-controls-row">
                     <button id="export-sheet-pdf-btn" class="btn-primary-gold" type="button">
                       <svg class="ic" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M12 18v-6m0 6l-3-3m3 3l3-3"/></svg>
-                      <span>تصدير PDF جاهز للطباعة</span>
+                      <span>تصدير PDF جاهز للمطبعة</span>
                     </button>
                     <button id="export-sheet-png-btn" class="btn-secondary-gold" type="button">
-                      <span>تحميل شيت PNG (300 DPI)</span>
+                      <span>شيت PNG (300 DPI)</span>
+                    </button>
+                  </div>
+
+                  <button id="export-duplex-pdf-btn" class="btn-secondary-gold hidden" type="button">
+                    <span>🔄 تصدير PDF وش وضهر متطابق (Duplex — صفحتين معكوسة تلقائياً للطباعة المزدوجة)</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Print Drawer 2: 4x6 & 3.5x4.5 Passport / ID Photo Sheet Maker (#1 Copy Center Cash Cow!) -->
+            <div class="tool-drawer" id="drawer-idphoto">
+              <button class="drawer-trigger" type="button" aria-expanded="false">
+                <div class="drawer-icon-box">
+                  <svg class="ic ic-gold" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="10" cy="10" r="2.5"/><path d="M6.5 17c.5-2 1.8-3 3.5-3s3 1 3.5 3M16 9h2M16 13h2"/></svg>
+                </div>
+                <div class="drawer-copy">
+                  <strong>استوديو الصور الشخصية 4×6 سم وباسبور (ID Photo Sheet)</strong>
+                  <small>ارفع صورة العميل واطبع 8 صور (4×6 سم على 10×15) أو 24 صورة على A4 بمقاس ملليمتري دقيق وعلامات قص</small>
+                </div>
+                <span class="drawer-state-pill" id="summary-idphoto">4×6 سم</span>
+                <svg class="ic drawer-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="drawer-body">
+                <div class="form-stack">
+                  <div class="bg-mini-row">
+                    <label class="upload-box-sm" for="id-photo-input">
+                      <svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                      <span>ارفع صورة العميل الشخصية</span>
+                      <input id="id-photo-input" type="file" accept="image/*" hidden />
+                    </label>
+                    <span id="id-photo-status" class="card-hint">لم يتم رفع صورة بعد</span>
+                  </div>
+
+                  <div class="field-row">
+                    <label class="field">
+                      <span>المقاس الرسمي للصورة</span>
+                      <select id="id-photo-size" class="select-input">
+                        <option value="40x60">4×6 سم (مصر والسعودية — رسمي)</option>
+                        <option value="35x45">3.5×4.5 سم (باسبور / شنجن / تأشيرات)</option>
+                        <option value="50x50">5×5 سم (تأشيرة أمريكا / حج وعمرة)</option>
+                      </select>
+                    </label>
+                    <label class="field">
+                      <span>مقاس ورق الطباعة</span>
+                      <select id="id-paper-size" class="select-input">
+                        <option value="10x15">ورق صور 10×15 سم (كارت فوري)</option>
+                        <option value="A4">فرخ A4 كامل (210×297mm)</option>
+                      </select>
+                    </label>
+                  </div>
+
+                  <div class="field-row">
+                    <label class="mini-slider"><span>تكبير</span><input id="id-zoom" type="range" min="100" max="180" value="105" /></label>
+                    <label class="mini-slider"><span>إضاءة</span><input id="id-bright" type="range" min="85" max="130" value="104" /></label>
+                  </div>
+
+                  <div class="print-preview-stage">
+                    <canvas id="id-sheet-preview" width="600" height="400"></canvas>
+                  </div>
+
+                  <div class="voice-controls-row">
+                    <button id="export-id-pdf-btn" class="btn-primary-gold" type="button">
+                      <span>تصدير شيت 4×6 PDF (300 DPI)</span>
+                    </button>
+                    <button id="export-id-png-btn" class="btn-secondary-gold" type="button">
+                      <span>تحميل PNG جاهز للطابعة</span>
                     </button>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- Print Drawer 2: Bulk Variable Data Printing (VDP) by Names / CSV -> Multi-Page PDF! -->
+            <!-- Print Drawer 3: Multi-Photo Different Polaroids A4 Print Sheet (Up to 12 Different Photos!) -->
+            <div class="tool-drawer" id="drawer-polaroid-batch">
+              <button class="drawer-trigger" type="button" aria-expanded="false">
+                <div class="drawer-icon-box">
+                  <svg class="ic ic-gold" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="6" y="6" width="12" height="9" rx="1"/><path d="M9 18h6"/></svg>
+                </div>
+                <div class="drawer-copy">
+                  <strong>شيت طباعة بولارويد بصور مختلفة (حتى 12 صورة مختلفة)</strong>
+                  <small>ارفع 6 أو 9 أو 12 صورة مختلفة للعميل مرة واحدة ليترصّوا كـ بولارويد في فرخ A4 جاهز للقص فوراً</small>
+                </div>
+                <span class="drawer-state-pill" id="summary-polbatch">0 صورة</span>
+                <svg class="ic drawer-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="drawer-body">
+                <div class="form-stack">
+                  <div class="bg-mini-row">
+                    <label class="upload-box-sm" for="polbatch-files-input">
+                      <svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                      <span>اختر حتى 12 صورة مختلفة معاً</span>
+                      <input id="polbatch-files-input" type="file" accept="image/*" multiple hidden />
+                    </label>
+                    <button id="polbatch-clear-btn" class="text-btn hidden" type="button">مسح الكل</button>
+                  </div>
+
+                  <div class="field-row">
+                    <label class="field">
+                      <span>عدد الصور في فرخ A4</span>
+                      <select id="polbatch-grid" class="select-input">
+                        <option value="2x3">6 صور بولارويد كبير (2×3)</option>
+                        <option value="3x3" selected>9 صور بولارويد قياسي (3×3)</option>
+                        <option value="3x4">12 صورة ميني بولارويد (3×4)</option>
+                      </select>
+                    </label>
+                    <label class="field">
+                      <span>ستايل إطار البولارويد</span>
+                      <select id="polbatch-style" class="select-input">
+                        <option value="white">أبيض كلاسيك أصلي</option>
+                        <option value="black">أسود سينمائي فخم</option>
+                        <option value="kraft">كرافت فينتاج دافئ</option>
+                        <option value="full">صور كاملة بدون إطار</option>
+                      </select>
+                    </label>
+                  </div>
+
+                  <label class="field">
+                    <span>كتابة اختيارية أسفل كل صورة (تُترك فارغة للطباعة بدون نص)</span>
+                    <input id="polbatch-caption" type="text" placeholder="مثال: Memories ♥  أو  أجمل ذكريات 2026" maxlength="40" />
+                  </label>
+
+                  <div class="print-preview-stage">
+                    <canvas id="polbatch-sheet-preview" width="620" height="877"></canvas>
+                  </div>
+
+                  <div class="voice-controls-row">
+                    <button id="export-polbatch-pdf-btn" class="btn-primary-gold" type="button">
+                      <span>تصدير فرخ البولارويد PDF (300 DPI)</span>
+                    </button>
+                    <button id="export-polbatch-png-btn" class="btn-secondary-gold" type="button">
+                      <span>تحميل PNG جاهز للقص</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Print Drawer 4: Bulk Multi-Column CSV Variable Data Printing (VDP + Auto Serial!) -->
             <div class="tool-drawer" id="drawer-vdp">
               <button class="drawer-trigger" type="button" aria-expanded="false">
                 <div class="drawer-icon-box">
                   <svg class="ic ic-gold" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
                 </div>
                 <div class="drawer-copy">
-                  <strong>الطباعة المتغيرة بالجملة بالأسماء (VDP)</strong>
-                  <small>اكتب قائمة أسماء الطلاب أو الضيوف أو ارفع ملف CSV ليخرج ملف PDF كامل بكل الأسماء في ثواني</small>
+                  <strong>الطباعة المتغيرة بالجملة — VDP متعدد الأعمدة وترقيم تلقائي</strong>
+                  <small>ادخل حتى 60 سطر (الاسم، التقدير/الوظيفة، رقم تسلسلي) أو CSV لتوليد ملف PDF كامل للشهادات والباجات والكروت</small>
                 </div>
-                <span class="drawer-state-pill">حتى 60 اسم</span>
+                <span class="drawer-state-pill">حتى 60 صف</span>
                 <svg class="ic drawer-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
               </button>
               <div class="drawer-body">
                 <div class="form-stack">
                   <div class="field-row">
                     <label class="field">
-                      <span>مكان وضع الاسم المتغير</span>
+                      <span>مكان وضع العمود الأول (الاسم)</span>
                       <select id="vdp-target-field" class="select-input">
-                        <option value="names">الاسم الرئيسي (شهادات / كروت شخصية)</option>
+                        <option value="names">الاسم الرئيسي (شهادات / باجات / كروت)</option>
                         <option value="guestName">اسم الضيف (دعوات زفاف ومناسبات)</option>
                       </select>
                     </label>
                     <label class="field">
                       <span>نظام الإخراج في ملف الـ PDF</span>
                       <select id="vdp-output-mode" class="select-input">
-                        <option value="single">صفحة كاملة لكل اسم (شهادات A4 / كروت)</option>
+                        <option value="single">صفحة كاملة لكل اسم (شهادات A4 / دعوات)</option>
                         <option value="sheet">تجميع تلقائي في شيتات A4 بالقص</option>
                       </select>
                     </label>
                   </div>
 
+                  <label class="switch-label">
+                    <input id="vdp-auto-serial" type="checkbox" checked />
+                    <span>توليد رقم تسلسلي فريد تلقائياً على كل شهادة / باج (CERT-2026-001, 002...)</span>
+                  </label>
+
                   <div class="bg-mini-row">
                     <label class="upload-box-sm" for="vdp-csv-input">
                       <svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
-                      <span>استيراد ملف CSV / TXT بالأسماء</span>
+                      <span>استيراد ملف CSV / TXT (حتى 3 أعمدة)</span>
                       <input id="vdp-csv-input" type="file" accept=".csv,.txt" hidden />
                     </label>
-                    <span id="vdp-count-label" class="card-hint">0 اسم</span>
+                    <span id="vdp-count-label" class="card-hint">0 صف</span>
                   </div>
 
-                  <textarea id="vdp-names-input" rows="4" placeholder="اكتب كل اسم في سطر مستقل، مثال:&#10;أحمد محمد علي&#10;سارة محمود حسن&#10;يوسف إبراهيم سالم"></textarea>
+                  <textarea id="vdp-names-input" rows="4" placeholder="صيغة السطر: الاسم, التقدير أو الوظيفة (اختياري)&#10;أحمد محمد علي, بتقدير امتياز مع مرتبة الشرف&#10;سارة محمود حسن, بتقدير جيد جداً&#10;يوسف إبراهيم سالم, الأول على الدفعة"></textarea>
 
                   <div id="vdp-progress-wrap" class="vdp-progress hidden">
                     <div id="vdp-progress-bar" class="vdp-progress-fill"></div>
@@ -710,13 +862,13 @@
                   </div>
 
                   <button id="run-vdp-pdf-btn" class="btn-primary-gold" type="button">
-                    <span>⚡ توليد ملف PDF متعدد الصفحات بكل الأسماء</span>
+                    <span>⚡ توليد ملف PDF متعدد الصفحات بكل الصفوف</span>
                   </button>
                 </div>
               </div>
             </div>
 
-            <!-- Print Drawer 3: White-Label Print Shop Mode -->
+            <!-- Print Drawer 5: White-Label Print Shop Mode -->
             <div class="tool-drawer" id="drawer-whitelabel">
               <button class="drawer-trigger" type="button" aria-expanded="false">
                 <div class="drawer-icon-box">
@@ -724,7 +876,7 @@
                 </div>
                 <div class="drawer-copy">
                   <strong>وضع المطبعة والمصمم (شعار وبيانات مكتبك)</strong>
-                  <small>ارفع لوجو مطبعتك ورقمك مرة واحدة ليظهر على الكروت وشيتات الطباعة بدل شعار بُشرى</small>
+                  <small>ارفع لوجو مطبعتك ورقمك مرة واحدة ليظهر على الكروت (وش وضهر) والشهادات وشيتات الطباعة بدل شعار بُشرى</small>
                 </div>
                 <span class="drawer-state-pill" id="summary-shop">غير مفعّل</span>
                 <svg class="ic drawer-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
@@ -758,7 +910,7 @@
               </div>
             </div>
 
-            <!-- Print Drawer 4: 1-Tap Industry Print Size Presets -->
+            <!-- Print Drawer 6: 1-Tap Industry Print Size Presets -->
             <div class="tool-drawer" id="drawer-print-presets">
               <button class="drawer-trigger" type="button" aria-expanded="false">
                 <div class="drawer-icon-box">
@@ -766,18 +918,19 @@
                 </div>
                 <div class="drawer-copy">
                   <strong>مقاسات الطباعة القياسية الجاهزة</strong>
-                  <small>اضبط مقاس التصميم وتوزيع الفرخ بضغطة زر حسب نوع الشغل (شهادة، كارت شخصي، توزيعات...)</small>
+                  <small>اضبط مقاس التصميم وتوزيع الفرخ بضغطة زر حسب نوع الشغل (شهادة، كارت 90×50، استيكر، باجات...)</small>
                 </div>
-                <span class="drawer-state-pill">5 مقاسات</span>
+                <span class="drawer-state-pill">6 مقاسات</span>
                 <svg class="ic drawer-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
               </button>
               <div class="drawer-body">
                 <div class="pill-row" id="print-presets-row">
                   <button class="mini-pill" data-ppreset="cert-a4" type="button">📜 شهادة A4 أفقي (1×1)</button>
-                  <button class="mini-pill" data-ppreset="biz-9x5" type="button">💼 كارت شخصي 9×5 سم (10 في A4)</button>
-                  <button class="mini-pill" data-ppreset="polaroid-9" type="button">📸 بولارويد هدايا (9 في A4)</button>
-                  <button class="mini-pill" data-ppreset="invite-4" type="button">💌 دعوات A5/10×15 (4 في A4)</button>
-                  <button class="mini-pill" data-ppreset="favor-12" type="button">🎁 استيكر توزيعات (12 في A4)</button>
+                  <button class="mini-pill" data-ppreset="biz-9x5" type="button">💼 كارت 90×50mm (10 في A4)</button>
+                  <button class="mini-pill" data-ppreset="badge-6" type="button">🪪 باجات مؤتمرات VIP (6 في A4)</button>
+                  <button class="mini-pill" data-ppreset="sticker-12" type="button">⭕ استيكر دائري 5×5سم (12 في A4)</button>
+                  <button class="mini-pill" data-ppreset="sticker-20" type="button">🏷️ استيكر ميني 4×4سم (20 في A4)</button>
+                  <button class="mini-pill" data-ppreset="invite-4" type="button">💌 دعوات A5 / 10×15 (4 في A4)</button>
                 </div>
               </div>
             </div>
@@ -948,7 +1101,7 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="./config.js?v=36"></script>
-  <script src="./app.js?v=36"></script>
+  <script src="./config.js?v=37"></script>
+  <script src="./app.js?v=37"></script>
 </body>
 </html>
