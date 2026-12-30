@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&family=Dancing+Script:wght@500;700&family=El+Messiri:wght@500;700&family=Gulzar&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Marhey:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Rakkas&family=Readex+Pro:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&family=Scheherazade+New:wght@400;700&family=Special+Elite&family=Tajawal:wght@400;500;700;800&family=Vibes&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./styles.css?v=52" />
+  <link rel="stylesheet" href="./styles.css?v=53" />
 </head>
 <body>
   <div class="bg-pattern" aria-hidden="true"></div>
@@ -1701,6 +1701,31 @@
         <button class="modal-close" data-close="vip-modal" type="button">✕</button>
       </div>
 
+      <!-- Logged-in Active Account Bar (Auto-Login Identity + Logout) -->
+      <div id="vip-account-bar" class="vip-account-bar hidden">
+        <div class="vip-acc-info">
+          <span class="vip-acc-badge">👤 <strong id="vip-acc-username">—</strong></span>
+          <small id="vip-acc-device-note">دخول تلقائي مفعّل • حتى جهازين نشطين</small>
+        </div>
+        <button id="vip-logout-btn" class="vip-logout-btn" type="button">تسجيل الخروج</button>
+      </div>
+
+      <!-- Bold Save-Credentials Alert (Shown Immediately After First-Time Activation) -->
+      <div id="credentials-saved-alert" class="creds-save-alert hidden" role="alert">
+        <div class="creds-alert-title">⚠️ تنبيه هام — احفظ بيانات حسابك الآن!</div>
+        <p class="creds-alert-msg">
+          <strong>احفظ اسم المستخدم وكلمة المرور جيداً؛ ستحتاجهما إذا أردت فتح اشتراكك من أي جهاز آخر (كمبيوتر أو موبايل).</strong>
+        </p>
+        <div class="creds-box-values">
+          <div><span>اسم المستخدم:</span> <strong id="saved-cred-user" dir="ltr"></strong></div>
+          <div><span>كلمة المرور:</span> <strong id="saved-cred-pass" dir="ltr"></strong></div>
+        </div>
+        <div class="creds-alert-actions">
+          <button id="copy-creds-btn" class="btn-primary-gold" type="button">📋 نسخ اسم المستخدم وكلمة المرور</button>
+          <button id="dismiss-creds-btn" class="btn-secondary-gold" type="button">حفظتها، ابدأ التصميم الآن ✓</button>
+        </div>
+      </div>
+
       <!-- Coordinated 1 / 2 / 3 Month Duration Switcher -->
       <div class="duration-switcher" id="vip-duration-switcher" role="tablist">
         <button class="dur-btn" data-days="30" type="button">
@@ -1740,10 +1765,37 @@
           أرسل إيصال التحويل على تليجرام واستلم كود التفعيل فوراً
         </a>
       </div>
-      <div class="divider-line"><span>أدخل كود التفعيل أو كود التجربة المجانية (3 أيام)</span></div>
-      <div class="copy-row">
-        <input id="vip-code-input" type="text" placeholder="مثال: BSH-XXXX-XXXX أو كود تجربة TRY-XXXX-XXXX" autocomplete="off" />
-        <button id="activate-vip-btn" class="btn-small-gold" type="button">تفعيل</button>
+      <div class="divider-line"><span>حسابك والاشتراك — دخول تلقائي بدون إيميل</span></div>
+
+      <!-- Hybrid Auth Mode Switcher: Activate Code OR Login From Another Device -->
+      <div class="vip-auth-tabs" id="vip-auth-tabs" role="tablist">
+        <button class="vip-auth-tab active" data-authmode="redeem" type="button">🔑 تفعيل كود (جديد / تجديد)</button>
+        <button class="vip-auth-tab" data-authmode="login" type="button">📱 دخول من جهاز آخر</button>
+      </div>
+
+      <!-- Panel A: Activate Code + Create Simple Username/Password (No Email!) -->
+      <div id="vip-redeem-panel" class="vip-auth-panel">
+        <div class="vip-auth-fields">
+          <input id="vip-code-input" type="text" placeholder="كود التفعيل أو التجربة (BSH-... أو TRY-...)" autocomplete="off" dir="ltr" />
+          <div id="vip-new-creds-row" class="vip-creds-grid">
+            <input id="vip-new-username" type="text" placeholder="اختر اسم مستخدم (بدون إيميل)" autocomplete="username" maxlength="32" />
+            <input id="vip-new-password" type="password" placeholder="اختر كلمة مرور (6 أحرف فأكثر)" autocomplete="new-password" maxlength="64" />
+          </div>
+          <small id="vip-redeem-hint" class="vip-auth-hint">ستدخل تلقائياً من هذا الجهاز في كل مرة، واسم المستخدم وكلمة المرور لفتح اشتراكك من جهاز آخر (حتى جهازين معاً).</small>
+          <button id="activate-vip-btn" class="btn-primary-gold" type="button">تفعيل الكود وإنشاء الحساب</button>
+        </div>
+      </div>
+
+      <!-- Panel B: Lightweight Login From Another Device (Username + Password Only) -->
+      <div id="vip-login-panel" class="vip-auth-panel hidden">
+        <div class="vip-auth-fields">
+          <div class="vip-creds-grid">
+            <input id="vip-login-username" type="text" placeholder="اسم المستخدم" autocomplete="username" maxlength="32" />
+            <input id="vip-login-password" type="password" placeholder="كلمة المرور" autocomplete="current-password" maxlength="64" />
+          </div>
+          <small class="vip-auth-hint">يدعم حتى جهازين نشطين في نفس الوقت (كمبيوتر + موبايل) — الدخول من جهاز ثالث يخرج أقدم جهاز تلقائياً.</small>
+          <button id="vip-login-btn" class="btn-primary-gold" type="button">تسجيل الدخول لحسابي</button>
+        </div>
       </div>
       <p id="vip-feedback" class="vip-feedback"></p>
     </div>
@@ -1817,7 +1869,7 @@
   <div id="toast" class="toast hidden"></div>
 
   <script src="./config.js?v=39"></script>
-  <script src="./app.js?v=52"></script>
-  <script src="./print-tools-pro.js?v=52"></script>
+  <script src="./app.js?v=53"></script>
+  <script src="./print-tools-pro.js?v=53"></script>
 </body>
 </html>
