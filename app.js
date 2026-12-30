@@ -845,6 +845,74 @@
   }));
 
   const $ = (id) => document.getElementById(id);
+  const escHtml = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // Closure-Isolated Server-Verified Subscription & 3-Day Trial State (Unreachable from window / DevTools Console!)
+  const _auth = {
+    verified: false,
+    tier: "",
+    isTrial: false,
+    exp: 0,
+    serverClockDelta: 0,
+    token: localStorage.getItem("bushra_vip_token") || "",
+    lastCheckedAt: 0
+  };
+
+  function serverNowMs() {
+    return Date.now() + (_auth.serverClockDelta || 0);
+  }
+
+  function isVipActiveNow() {
+    if (!_auth.verified || !_auth.token) return false;
+    if (_auth.exp > 0 && serverNowMs() >= _auth.exp) {
+      handleAccessExpired(_auth.isTrial);
+      return false;
+    }
+    return true;
+  }
+
+  function isPrintProActiveNow() {
+    return Boolean(isVipActiveNow() && (_auth.tier === "printpro" || _auth.isTrial));
+  }
+
+  function clearAuthState() {
+    _auth.verified = false;
+    _auth.tier = "";
+    _auth.isTrial = false;
+    _auth.exp = 0;
+    _auth.token = "";
+    state.isVip = false;
+    state.vipTier = "";
+    state.vipExp = 0;
+    state.vipToken = "";
+    state.showWatermark = true;
+    if ($("toggle-watermark")) $("toggle-watermark").checked = true;
+    if ($("print-id-show-watermark")) $("print-id-show-watermark").checked = true;
+    localStorage.removeItem("bushra_vip_token");
+    localStorage.removeItem("bushra_vip_tier");
+    localStorage.removeItem("bushra_vip_exp");
+    localStorage.removeItem("bushra_vip_trial");
+  }
+
+  function handleAccessExpired(wasTrial = false) {
+    const hadAuth = _auth.verified || Boolean(_auth.token);
+    clearAuthState();
+    updateVipUI();
+    renderTemplatesGrid();
+    renderVipModalPlans();
+    redraw();
+    if (hadAuth) {
+      const fb = $("vip-feedback");
+      if (fb) {
+        fb.style.color = "#FDE68A";
+        fb.textContent = wasTrial
+          ? "⏰ انتهت فترتك التجريبية المجانية (3 أيام) — اختر الباقة المناسبة الآن لمواصلة استخدام جميع الأدوات!"
+          : "⏰ انتهت صلاحية اشتراكك — جدّد اشتراكك الآن للاستمرار بدون علامة مائية.";
+      }
+      openModal("vip-modal");
+      showToast(wasTrial ? "⏰ انتهت فترة التجربة (3 أيام) — اشترك للاستمرار!" : "⏰ انتهت صلاحية الكود — يرجى التجديد.");
+    }
+  }
 
   function showToast(msg) {
     const t = $("toast");
@@ -900,35 +968,63 @@
     } catch {}
   }
 
-  async function verifyStoredVipToken() {
+  async function verifyStoredVipToken(openModalOnExpire = false) {
     const base = (CFG.apiBaseUrl || "").replace(/\/+$/, "");
-    if (!base || !state.vipToken) { state.isVip = false; state.vipTier = ""; state.vipExp = 0; updateVipUI(); return; }
+    if (!base || !_auth.token) {
+      clearAuthState();
+      updateVipUI();
+      return false;
+    }
     try {
       const res = await fetch(`${base}/api/verify-token`, {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ token: state.vipToken })
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token: _auth.token })
       });
       const data = await res.json();
-      state.isVip = Boolean(res.ok && data.valid);
-      if (state.isVip) {
-        state.vipTier = data.tier || state.vipTier || "plus";
-        state.vipExp = Number(data.exp || state.vipExp || 0);
-        localStorage.setItem("bushra_vip_tier", state.vipTier);
-        if (state.vipExp) localStorage.setItem("bushra_vip_exp", String(state.vipExp));
-      } else {
-        localStorage.removeItem("bushra_vip_token");
-        localStorage.removeItem("bushra_vip_tier");
-        localStorage.removeItem("bushra_vip_exp");
-        state.vipToken = ""; state.vipTier = ""; state.vipExp = 0;
+      if (data && typeof data.serverNow === "number" && data.serverNow > 0) {
+        _auth.serverClockDelta = data.serverNow - Date.now();
       }
-    } catch { state.isVip = false; }
-    updateVipUI(); renderTemplatesGrid(); renderVipModalPlans(); redraw();
+      _auth.lastCheckedAt = Date.now();
+      if (res.ok && data.valid) {
+        _auth.verified = true;
+        _auth.tier = data.tier || "plus";
+        _auth.isTrial = Boolean(data.isTrial);
+        _auth.exp = Number(data.exp || 0);
+        state.isVip = true;
+        state.vipTier = _auth.tier;
+        state.vipExp = _auth.exp;
+        localStorage.setItem("bushra_vip_tier", _auth.tier);
+        localStorage.setItem("bushra_vip_trial", _auth.isTrial ? "1" : "0");
+        if (_auth.exp) localStorage.setItem("bushra_vip_exp", String(_auth.exp));
+        updateVipUI(); renderTemplatesGrid(); renderVipModalPlans(); redraw();
+        return true;
+      } else {
+        const wasTrial = Boolean(data.isTrial || _auth.isTrial || localStorage.getItem("bushra_vip_trial") === "1");
+        if (openModalOnExpire || data.expired || data.revoked) {
+          handleAccessExpired(wasTrial);
+        } else {
+          clearAuthState();
+          updateVipUI(); renderTemplatesGrid(); renderVipModalPlans(); redraw();
+        }
+        return false;
+      }
+    } catch {
+      // Fail-closed if never verified; keep only if already verified & within server-synced expiry
+      if (!_auth.verified || (_auth.exp > 0 && serverNowMs() >= _auth.exp)) {
+        _auth.verified = false;
+        state.isVip = false;
+        updateVipUI(); renderTemplatesGrid(); redraw();
+        return false;
+      }
+      return true;
+    }
   }
 
   async function redeemVipCodeServer(rawCode) {
     const base = (CFG.apiBaseUrl || "").replace(/\/+$/, "");
     const code = (rawCode || "").trim().toUpperCase();
-    if (!code) return { ok: false, error: "أدخل كود التفعيل أولاً." };
+    if (!code) return { ok: false, error: "أدخل كود التفعيل أو كود التجربة أولاً." };
     if (!base) return { ok: false, error: "خدمة التحقق غير مفعّلة حالياً." };
     try {
       const res = await fetch(`${base}/api/redeem`, {
@@ -936,36 +1032,66 @@
         body: JSON.stringify({ code })
       });
       const data = await res.json();
+      if (data && typeof data.serverNow === "number" && data.serverNow > 0) {
+        _auth.serverClockDelta = data.serverNow - Date.now();
+      }
       if (res.ok && data.valid && data.token) {
+        _auth.verified = true;
+        _auth.token = data.token;
+        _auth.tier = data.tier || "plus";
+        _auth.isTrial = Boolean(data.isTrial);
+        _auth.exp = Number(data.exp || 0);
+        _auth.lastCheckedAt = Date.now();
         state.isVip = true;
         state.vipToken = data.token;
-        state.vipTier = data.tier || "plus";
-        state.vipExp = Number(data.exp || 0);
+        state.vipTier = _auth.tier;
+        state.vipExp = _auth.exp;
         localStorage.setItem("bushra_vip_token", data.token);
-        localStorage.setItem("bushra_vip_tier", state.vipTier);
-        if (state.vipExp) localStorage.setItem("bushra_vip_exp", String(state.vipExp));
-        return { ok: true, tier: state.vipTier, durationDays: data.durationDays || 90 };
+        localStorage.setItem("bushra_vip_tier", _auth.tier);
+        localStorage.setItem("bushra_vip_trial", _auth.isTrial ? "1" : "0");
+        if (_auth.exp) localStorage.setItem("bushra_vip_exp", String(_auth.exp));
+        return { ok: true, tier: _auth.tier, isTrial: _auth.isTrial, durationDays: data.durationDays || (_auth.isTrial ? 3 : 90) };
       }
       return { ok: false, error: data.error || "الكود غير صحيح أو تم استخدامه مسبقاً." };
     } catch { return { ok: false, error: "تعذر الاتصال بخادم التحقق، حاول مرة أخرى." }; }
   }
 
   function updateVipUI() {
+    const active = isVipActiveNow();
+    state.isVip = active;
     const label = $("vip-status-label");
     const tierShort = { plus: "بلس ✓", royal: "ملكي ✓", printpro: "Pro ✓" };
-    if (label) label.textContent = state.isVip ? (tierShort[state.vipTier] || "VIP مفعّل ✓") : "الباقات";
+    if (label) {
+      label.textContent = active
+        ? (_auth.isTrial ? "تجربة 3 أيام ✓" : (tierShort[_auth.tier] || "VIP مفعّل ✓"))
+        : "الباقات";
+    }
     const summaryEl = $("vip-active-summary");
     if (summaryEl) {
-      if (state.isVip) {
-        const planTitle = CFG.plans?.[state.vipTier]?.name || "باقة VIP";
-        const daysLeft = state.vipExp ? Math.max(1, Math.ceil((state.vipExp - Date.now()) / 86400000)) : 90;
-        summaryEl.textContent = `مفعّل حالياً: ${planTitle} — متبقي ${daysLeft} يوم`;
+      if (active) {
+        const remMs = Math.max(0, (_auth.exp || 0) - serverNowMs());
+        if (_auth.isTrial) {
+          const hrsLeft = Math.max(1, Math.ceil(remMs / 3600000));
+          summaryEl.textContent = `🎁 فترة تجريبية مجانية شاملة (72 ساعة) — متبقي ${hrsLeft} ساعة`;
+        } else {
+          const planTitle = CFG.plans?.[_auth.tier]?.name || "باقة VIP";
+          const daysLeft = _auth.exp ? Math.max(1, Math.ceil(remMs / 86400000)) : 90;
+          summaryEl.textContent = `مفعّل حالياً: ${planTitle} — متبقي ${daysLeft} يوم`;
+        }
         summaryEl.classList.remove("hidden");
       } else {
         summaryEl.classList.add("hidden");
       }
     }
-    if (state.isVip) { $("toggle-watermark").checked = false; state.showWatermark = false; }
+    if (active) {
+      if ($("toggle-watermark")) $("toggle-watermark").checked = false;
+      if ($("print-id-show-watermark")) $("print-id-show-watermark").checked = false;
+      state.showWatermark = false;
+    } else {
+      if ($("toggle-watermark")) $("toggle-watermark").checked = true;
+      if ($("print-id-show-watermark")) $("print-id-show-watermark").checked = true;
+      state.showWatermark = true;
+    }
   }
 
   function renderVipModalPlans() {
@@ -1943,7 +2069,7 @@
   }
 
   function hasPrintProAccess() {
-    return Boolean(state.isVip && state.vipTier === "printpro");
+    return isPrintProActiveNow();
   }
 
   function buildVCardPayload(data) {
@@ -4594,14 +4720,18 @@
       ctx.restore();
     }
 
+    // Anti-Tamper Server-Verified VIP & Watermark Enforcement (Immune to DevTools Inspect!)
+    const verifiedVipNow = isVipActiveNow();
+    const verifiedProNow = isPrintProActiveNow();
+
     // Watermark (Free version) or VIP Preview Ribbon (cleanly positioned above watermark — zero top overlap!)
-    if (tpl.vip && !data.isVip) {
+    if (tpl.vip && !verifiedVipNow) {
       ctx.save();
       ctx.fillStyle = "rgba(7, 13, 31, 0.84)";
       ctx.strokeStyle = "rgba(249, 230, 162, 0.55)";
       ctx.lineWidth = 1.6 * s;
       const pillW = 450 * s, pillH = 46 * s;
-      const pillY = h - (data.showWatermark ? 136 : 86) * s;
+      const pillY = h - 136 * s;
       ctx.beginPath(); ctx.roundRect(w / 2 - pillW / 2, pillY, pillW, pillH, 999); ctx.fill(); ctx.stroke();
       ctx.fillStyle = "#F9E6A2";
       ctx.font = `800 ${Math.round(22 * s)}px 'Tajawal', sans-serif`;
@@ -4609,7 +4739,12 @@
       ctx.restore();
     }
 
-    if (data.useShopBrand && (data.shopName || data.shopPhone)) {
+    // White-Label Brand allowed on export ONLY for verified PrintPro / Trial users (preview allowed on screen!)
+    const allowShopBrandHere = Boolean(data.useShopBrand && (data.shopName || data.shopPhone) && (!data._forExport || verifiedProNow));
+    // Non-VIP users ALWAYS get Bushra watermark (cannot be bypassed by toggling checkbox via Inspect Element!)
+    const mustDrawBushraWatermark = !allowShopBrandHere && (Boolean(data.showWatermark) || (!verifiedVipNow && !data._proofWatermarkBypass));
+
+    if (allowShopBrandHere) {
       const wmY = activeLayout === "cover-academic-research"
         ? (h - 90 * s)
         : (activeLayout === "cover-teacher-notes"
@@ -4624,7 +4759,7 @@
       ctx.fillStyle = foil;
       const shopLine = [data.shopName, data.shopPhone].filter(Boolean).join("  •  ");
       ctx.fillText(shopLine, w / 2, wmY);
-    } else if (data.showWatermark) {
+    } else if (mustDrawBushraWatermark) {
       const wmY = activeLayout === "cover-academic-research"
         ? (h - 90 * s)
         : (activeLayout === "cover-teacher-notes"
@@ -5686,10 +5821,10 @@
 
   function openExportModal() {
     const tpl = getTemplate(state.templateId);
-    if (tpl.vip && !state.isVip) {
+    if (tpl.vip && !isVipActiveNow()) {
       openModal("vip-modal");
       trackEvent("vip_modal_open", { source: "vip_template_download" });
-      showToast("👑 هذا القالب ضمن باقة VIP — فعّل الكود لتحميله بدون علامة مائية!");
+      showToast("👑 هذا القالب ضمن باقة VIP — فعّل الكود أو كود التجربة (3 أيام) للتحميل!");
       return;
     }
     updateExportModalSummary();
@@ -5748,7 +5883,7 @@
   // SAFE WATERMARKED CLIENT PROOF EXPORTER (Low-Res WhatsApp Preview Stamped with Print Shop Name!)
   function exportClientProofWatermark() {
     const src = document.createElement("canvas");
-    renderInvitation(src, { ...state, showWatermark: false, _forExport: true, _fullPrintRes: false }, 1, 0);
+    renderInvitation(src, { ...state, showWatermark: false, _proofWatermarkBypass: true, _forExport: true, _fullPrintRes: false }, 1, 0);
 
     const maxSide = 980;
     const scale = Math.min(1, maxSide / Math.max(src.width, src.height));
@@ -5799,13 +5934,20 @@
     a.download = `PROOF-بروفة-مراجعة-${safeName}.jpg`;
     a.href = out.toDataURL("image/jpeg", 0.76);
     a.click();
+    trackEvent("export_client_proof");
     closeModal("export-modal");
     showToast("🛡️ تم تحميل «بروفة المراجعة» بعلامة مائية باسم مطبعتك — جاهزة للإرسال للعميل على واتساب بأمان!");
   }
 
-  function exportRealPdfDesign() {
+  async function exportRealPdfDesign() {
     const tpl = getTemplate(state.templateId);
-    if (tpl.vip && !state.isVip) { openModal("vip-modal"); return; }
+    if (tpl.vip) {
+      if (!isVipActiveNow()) { openModal("vip-modal"); return; }
+      if (Date.now() - _auth.lastCheckedAt > 45000) {
+        const stillValid = await verifyStoredVipToken(true);
+        if (!stillValid) return;
+      }
+    }
     const withCrops = !!$("export-include-crops")?.checked;
     const includeBack = tpl.hasBack && !!$("export-include-back")?.checked;
     const doMirror = !!$("export-mirror-print")?.checked || Boolean(state.mirrorPrint);
@@ -5846,13 +5988,19 @@
     }, 60);
   }
 
-  function downloadHDImage(canvasEl = $("invite-canvas"), customData = state, format = "png") {
+  async function downloadHDImage(canvasEl = $("invite-canvas"), customData = state, format = "png") {
     const tpl = getTemplate(customData.templateId);
-    if (tpl.vip && !state.isVip && customData === state) {
-      openModal("vip-modal");
-      trackEvent("vip_modal_open", { source: "vip_template_download" });
-      showToast("👑 هذا القالب ضمن باقة VIP — فعّل الكود لتحميله بدون علامة مائية!");
-      return;
+    if (tpl.vip && customData === state) {
+      if (!isVipActiveNow()) {
+        openModal("vip-modal");
+        trackEvent("vip_modal_open", { source: "vip_template_download" });
+        showToast("👑 هذا القالب ضمن باقة VIP — فعّل الكود أو كود التجربة (3 أيام) للتحميل!");
+        return;
+      }
+      if (Date.now() - _auth.lastCheckedAt > 45000) {
+        const stillValid = await verifyStoredVipToken(true);
+        if (!stillValid) return;
+      }
     }
     const withCrops = customData === state && format === "png" && !!$("export-include-crops")?.checked;
     const doMirror = customData === state && (!!$("export-mirror-print")?.checked || Boolean(state.mirrorPrint));
@@ -6002,7 +6150,7 @@
       const waText = encodeURIComponent(`✉️ دعوة خاصة إلى ${guest}\n${state.subtitle} ${state.names}\n\nاضغط لفتح المظروف الملكي:\n${url}`);
       const row = document.createElement("div");
       row.className = "guest-row";
-      row.innerHTML = `<strong>👤 ${guest}</strong><div class="guest-row-btns"><a class="guest-wa-btn" href="https://wa.me/?text=${waText}" target="_blank" rel="noopener">واتساب</a><button class="guest-copy-btn" type="button">نسخ</button></div>`;
+      row.innerHTML = `<strong>👤 ${escHtml(guest)}</strong><div class="guest-row-btns"><a class="guest-wa-btn" href="https://wa.me/?text=${waText}" target="_blank" rel="noopener">واتساب</a><button class="guest-copy-btn" type="button">نسخ</button></div>`;
       row.querySelector(".guest-copy-btn").addEventListener("click", async () => {
         await navigator.clipboard.writeText(url);
         showToast(`✅ تم نسخ رابط دعوة «${guest}»!`);
@@ -6478,8 +6626,8 @@
       const row = document.createElement("div");
       row.className = "free-layer-row" + (layer.id === state.selectedFreeTextId ? " active" : "");
       row.innerHTML = `
-        <span>#${idx + 1} • ${layer.text}</span>
-        <button type="button" class="tap-edit-del-btn" data-del-layer="${layer.id}" title="حذف">×</button>
+        <span>#${idx + 1} • ${escHtml(layer.text)}</span>
+        <button type="button" class="tap-edit-del-btn" data-del-layer="${escHtml(layer.id)}" title="حذف">×</button>
       `;
       row.addEventListener("click", (e) => {
         const delBtn = e.target.closest("[data-del-layer]");
@@ -7424,7 +7572,7 @@
     $("toggle-shop-brand")?.addEventListener("change", (e) => setUseShopBrand(e.target.checked));
     $("print-id-use-brand")?.addEventListener("change", (e) => setUseShopBrand(e.target.checked));
     $("print-id-show-watermark")?.addEventListener("change", (e) => {
-      if (!e.target.checked && !state.isVip) { e.target.checked = true; openModal("vip-modal"); return; }
+      if (!e.target.checked && !isVipActiveNow()) { e.target.checked = true; openModal("vip-modal"); return; }
       state.showWatermark = e.target.checked;
       if ($("toggle-watermark")) $("toggle-watermark").checked = state.showWatermark;
       redraw();
@@ -7732,8 +7880,10 @@
     });
 
     $("toggle-watermark").addEventListener("change", (e) => {
-      if (!e.target.checked && !state.isVip) { e.target.checked = true; openModal("vip-modal"); return; }
-      state.showWatermark = e.target.checked; redraw();
+      if (!e.target.checked && !isVipActiveNow()) { e.target.checked = true; openModal("vip-modal"); return; }
+      state.showWatermark = e.target.checked;
+      if ($("print-id-show-watermark")) $("print-id-show-watermark").checked = state.showWatermark;
+      redraw();
     });
 
     $("toggle-qr").addEventListener("change", (e) => { state.showQr = e.target.checked; redraw(); });
@@ -7905,10 +8055,16 @@
       const result = await redeemVipCodeServer($("vip-code-input").value);
       btn.disabled = false;
       if (result.ok) {
-        const planTitle = CFG.plans?.[result.tier]?.name || "باقة VIP";
-        fb.style.color = "#6EE7B7"; fb.textContent = `🎉 مبروك! تم تفعيل ${planTitle} (${result.durationDays || 90} يوم) بنجاح.`;
+        if (result.isTrial) {
+          fb.style.color = "#6EE7B7";
+          fb.textContent = "🎁 مبروك! تم تفعيل الفترة التجريبية المجانية (3 أيام / 72 ساعة) — كل القوالب وأدوات المطابع مفتوحة لك الآن!";
+        } else {
+          const planTitle = CFG.plans?.[result.tier]?.name || "باقة VIP";
+          fb.style.color = "#6EE7B7";
+          fb.textContent = `🎉 مبروك! تم تفعيل ${planTitle} (${result.durationDays || 90} يوم) بنجاح.`;
+        }
         updateVipUI(); renderTemplatesGrid(); renderVipModalPlans(); redraw();
-        setTimeout(() => closeModal("vip-modal"), 1200);
+        setTimeout(() => closeModal("vip-modal"), 1400);
       } else {
         fb.style.color = "#FCA5A5"; fb.textContent = "❌ " + result.error;
       }
@@ -7928,7 +8084,7 @@
   // ---------- Smart PWA Install Prompt (Android Chrome + iOS Safari) ----------
   function setupPwaInstall() {
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=29").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
+      navigator.serviceWorker.register("./sw.js?v=30").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
     }
 
     const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
@@ -7997,28 +8153,37 @@
     renderTemplatesGrid();
     updateVipUI();
     wireEditorEvents();
-    verifyStoredVipToken();
+    verifyStoredVipToken(false);
+    // Periodic server-side token & 72h expiry re-verification (zero trust in client clock!)
+    setInterval(() => { if (_auth.token) verifyStoredVipToken(true); }, 4 * 60 * 1000);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && _auth.token) verifyStoredVipToken(true);
+    });
     trackEvent("page_view");
     redraw();
     document.fonts.ready.then(() => redraw());
     preloadAllArabicFonts(() => redraw());
   }
 
-  // Expose clean bridge for modular Print-Shop & Copy-Center Daily Tools (`print-tools-pro.js`)
-  window.BushraPrintBridge = {
-    state,
+  // Hardened, Frozen Bridge for `print-tools-pro.js` — ZERO raw state or auth exposure to window / DevTools!
+  window.BushraPrintBridge = Object.freeze({
     PAPER_SPECS,
     RATIOS,
     $,
     showToast,
+    getIdPhoto: () => state.idPhotoImg,
+    getIdPhotoOrig: () => state.idPhotoOrigImg,
+    setIdPhoto: (img) => { state.idPhotoImg = img; },
+    renderCurrentDesignToCanvas: (targetCanvas) => {
+      renderInvitation(targetCanvas, { ...state, showWatermark: !isVipActiveNow(), _forExport: true, _fullPrintRes: true }, 1, 0);
+    },
     requirePrintProPlan,
     buildMultiPagePdfBlob,
     dataUrlToUint8Array,
     drawCropMarks,
-    renderInvitation,
     updateIdPhotoPreview,
     trackEvent
-  };
+  });
 
   init();
 })();

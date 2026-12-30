@@ -13,7 +13,8 @@
 
   const B = window.BushraPrintBridge;
   if (!B) return;
-  const { $, state, showToast, requirePrintProPlan, buildMultiPagePdfBlob, dataUrlToUint8Array, drawCropMarks, renderInvitation, updateIdPhotoPreview, trackEvent } = B;
+  const { $, getIdPhoto, getIdPhotoOrig, setIdPhoto, renderCurrentDesignToCanvas, showToast, requirePrintProPlan, buildMultiPagePdfBlob, dataUrlToUint8Array, drawCropMarks, updateIdPhotoPreview, trackEvent } = B;
+  const escHtml = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   // ============================================================================
   // ENGINE 1: AI PORTRAIT WHITE-BACKGROUND CUTOUT FOR 4x6 / PASSPORT PHOTOS
@@ -107,7 +108,7 @@
   }
 
   async function runAiWhiteBgForIdPhoto() {
-    const srcImg = state.idPhotoOrigImg || state.idPhotoImg;
+    const srcImg = getIdPhotoOrig() || getIdPhoto();
     if (!srcImg) {
       showToast("⚠️ ارفع صورة العميل الشخصية أولاً.");
       return;
@@ -186,7 +187,7 @@
       if (outCanvas) {
         const cleanImg = new Image();
         cleanImg.onload = () => {
-          state.idPhotoImg = cleanImg;
+          setIdPhoto(cleanImg);
           $("id-reset-bg-btn")?.classList.remove("hidden");
           updateIdPhotoPreview();
           showToast("✨ تم تفريغ الخلفية لأبيض نقي وتفتيح الوجه تلقائياً!");
@@ -788,7 +789,7 @@
     const sample2 = plan.sides[1];
     const fmt = (n) => (n ? `ص${n}` : "فارغة");
     infoEl.innerHTML =
-      `ملفك: <b>${bookletState.fileName}</b> (${bookletState.pageCount} صفحة) ← سيتم طباعته على <b>${plan.numSheets} ورقة وش وضهر</b> (${plan.sides.length} أوجه).<br>` +
+      `ملفك: <b>${escHtml(bookletState.fileName)}</b> (${bookletState.pageCount} صفحة) ← سيتم طباعته على <b>${plan.numSheets} ورقة وش وضهر</b> (${plan.sides.length} أوجه).<br>` +
       `<small>مثال ترتيب الورقة 1: الوش [${fmt(sample1.right)} يمين | ${fmt(sample1.left)} يسار] • الضهر [${fmt(sample2.right)} يمين | ${fmt(sample2.left)} يسار]</small>`;
     if ($("summary-booklet")) $("summary-booklet").textContent = `${plan.numSheets} ورقة`;
   }
@@ -911,7 +912,7 @@
       return c;
     }
     const c = document.createElement("canvas");
-    renderInvitation(c, { ...state, showWatermark: false, _forExport: true, _fullPrintRes: true }, 1, 0);
+    renderCurrentDesignToCanvas(c);
     return c;
   }
 
@@ -1090,8 +1091,9 @@
   function initIdPhotoAiButtons() {
     $("id-ai-whitebg-btn")?.addEventListener("click", runAiWhiteBgForIdPhoto);
     $("id-reset-bg-btn")?.addEventListener("click", () => {
-      if (state.idPhotoOrigImg) {
-        state.idPhotoImg = state.idPhotoOrigImg;
+      const orig = getIdPhotoOrig();
+      if (orig) {
+        setIdPhoto(orig);
         $("id-reset-bg-btn")?.classList.add("hidden");
         updateIdPhotoPreview();
         showToast("تم الرجوع للصورة الأصلية.");
