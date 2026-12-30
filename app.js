@@ -1704,24 +1704,24 @@
     return 94 * s;
   }
 
-  // Per-Artwork Calibrated Safe Zones (cx, top, maxW, scale, compact) — Guarantees 100% Fit on ALL 16 Artworks!
+  // Per-Artwork Calibrated Safe Zones (cx, top, midY, maxW, scale, compact) — Mathematically Centered Inside Every Wedding & Event Frame!
   const ART_SAFE_ZONES = {
-    "./assets/tpl-champagne-crown.jpg":   { cx: 0.50, top: 0.23, maxW: 0.52, scale: 0.84 },
-    "./assets/tpl-pearl-roses.jpg":       { cx: 0.50, top: 0.26, maxW: 0.54, scale: 0.80 },
-    "./assets/tpl-baby-boy-boutique.jpg": { cx: 0.50, top: 0.29, maxW: 0.72, scale: 0.84, compact: true },
-    "./assets/tpl-pink-magnolia-ring.jpg":{ cx: 0.50, top: 0.30, maxW: 0.58, scale: 0.84 },
-    "./assets/tpl-ivory-floral.jpg":      { cx: 0.50, top: 0.23, maxW: 0.55, scale: 0.86 },
-    "./assets/tpl-hex-teal.jpg":          { cx: 0.50, top: 0.29, maxW: 0.50, scale: 0.78 },
-    "./assets/tpl-royal-navy.jpg":        { cx: 0.50, top: 0.23, maxW: 0.62, scale: 0.92 },
-    "./assets/tpl-mandala-split.jpg":     { cx: 0.34, top: 0.14, maxW: 0.56, scale: 0.88 },
-    "./assets/tpl-grad-pampas.jpg":       { cx: 0.52, top: 0.21, maxW: 0.66, scale: 0.92 },
-    "./assets/tpl-baby-botanical.jpg":    { cx: 0.50, top: 0.26, maxW: 0.58, scale: 0.84 },
-    "./assets/tpl-baby-blue.jpg":         { cx: 0.50, top: 0.22, maxW: 0.68, scale: 0.90 },
-    "./assets/tpl-baby-pink.jpg":         { cx: 0.50, top: 0.24, maxW: 0.66, scale: 0.90 },
-    "./assets/tpl-acrylic-arch.jpg":      { cx: 0.49, top: 0.30, maxW: 0.43, rot: -0.175, scale: 0.60, compact: true },
-    "./assets/tpl-black-artdeco.jpg":     { cx: 0.50, top: 0.18, maxW: 0.66, scale: 0.94 },
-    "./assets/tpl-marble-silk.jpg":       { cx: 0.52, top: 0.24, maxW: 0.66, scale: 0.92 },
-    "./assets/tpl-baby-clouds.jpg":       { cx: 0.50, top: 0.29, maxW: 0.54, scale: 0.80 }
+    "./assets/tpl-champagne-crown.jpg":   { cx: 0.50, top: 0.24, midY: 0.505, maxW: 0.54, scale: 0.88 },
+    "./assets/tpl-pearl-roses.jpg":       { cx: 0.50, top: 0.25, midY: 0.505, maxW: 0.55, scale: 0.84 },
+    "./assets/tpl-baby-boy-boutique.jpg": { cx: 0.50, top: 0.29, midY: 0.52,  maxW: 0.72, scale: 0.84, compact: true },
+    "./assets/tpl-pink-magnolia-ring.jpg":{ cx: 0.50, top: 0.29, midY: 0.51,  maxW: 0.58, scale: 0.84 },
+    "./assets/tpl-ivory-floral.jpg":      { cx: 0.50, top: 0.22, midY: 0.50,  maxW: 0.56, scale: 0.88 },
+    "./assets/tpl-hex-teal.jpg":          { cx: 0.50, top: 0.27, midY: 0.505, maxW: 0.52, scale: 0.82 },
+    "./assets/tpl-royal-navy.jpg":        { cx: 0.50, top: 0.22, midY: 0.505, maxW: 0.62, scale: 0.92 },
+    "./assets/tpl-mandala-split.jpg":     { cx: 0.34, top: 0.14, midY: 0.49,  maxW: 0.56, scale: 0.88 },
+    "./assets/tpl-grad-pampas.jpg":       { cx: 0.52, top: 0.21, midY: 0.50,  maxW: 0.66, scale: 0.92 },
+    "./assets/tpl-baby-botanical.jpg":    { cx: 0.50, top: 0.26, midY: 0.51,  maxW: 0.58, scale: 0.84 },
+    "./assets/tpl-baby-blue.jpg":         { cx: 0.50, top: 0.22, midY: 0.50,  maxW: 0.68, scale: 0.90 },
+    "./assets/tpl-baby-pink.jpg":         { cx: 0.50, top: 0.24, midY: 0.50,  maxW: 0.66, scale: 0.90 },
+    "./assets/tpl-acrylic-arch.jpg":      { cx: 0.49, top: 0.30, midY: 0.50,  maxW: 0.43, rot: -0.175, scale: 0.60, compact: true },
+    "./assets/tpl-black-artdeco.jpg":     { cx: 0.50, top: 0.18, midY: 0.50,  maxW: 0.66, scale: 0.94 },
+    "./assets/tpl-marble-silk.jpg":       { cx: 0.52, top: 0.24, midY: 0.505, maxW: 0.66, scale: 0.92 },
+    "./assets/tpl-baby-clouds.jpg":       { cx: 0.50, top: 0.29, midY: 0.51,  maxW: 0.54, scale: 0.80 }
   };
 
   function resolveTones(tpl, tone) {
@@ -2003,127 +2003,169 @@
     return { px, ascent, descent };
   }
 
-  // Unified Preset-Aware Master Calligraphy Block (Real Bounding-Box Spacing — Mathematically Zero Overlap!)
+  // Unified Preset-Aware Master Calligraphy Block (Real Bounding-Box Spacing + Exact Vertical Auto-Centering Inside Wedding Frames!)
   function drawUnifiedTypographyBlock(ctx, opts) {
     const {
-      cx, startY, maxW, s, isWide, tpl, foil, data, textColor, subColor,
-      compact = false, hideHeader = false, showOrnament = true
+      cx, startY, centerY = null, maxW, s, isWide, tpl, foil, data, textColor, subColor,
+      compact = false, hideHeader = false, showOrnament = true, pushHit = null
     } = opts;
     const preset = TYPO_PRESETS[data.typoPreset] || TYPO_PRESETS["gulf-royal"];
     const fScale = (data.fontScale || 100) / 100;
-    const sp = compact ? 0.92 : 1.06;
+    const sp = compact ? 0.92 : 1.04;
 
-    let y = startY;
-    const blockTopY = y;
+    // Pre-measure exact vertical span when centerY is provided so the block sits DEAD-CENTER inside the wedding frame (zero empty middle/bottom void!)
+    const runPass = (originY, dryRun) => {
+      let y = originY;
+      const blockTopY = y;
 
-    // 1. Calligraphic Crown Title ("دعوة زفاف" / "دعوة" in embossed Aref Ruqaa)
-    if (preset.crownText) {
-      const cm = measureFittedMetrics(ctx, preset.crownText, maxW * 0.76, "Aref Ruqaa", 700, (isWide ? 44 : 58) * s * fScale * sp, 26);
-      drawEmbossedCalligraphy(ctx, preset.crownText, cx, y, maxW * 0.76, "Aref Ruqaa", 700, cm.px, 26, foil, tpl.light, !tpl.light);
-      y += cm.descent + 26 * s * sp;
-      if (preset.ornament === "crown-title") {
-        drawDividerStyle(ctx, "baroque", cx, y, maxW * 0.28, s * 0.85, foil);
-        y += 44 * s * sp;
-      } else {
-        y += 14 * s * sp;
-      }
-    }
-
-    if (data.guestName) {
-      ctx.fillStyle = foil;
-      drawFitText(ctx, `دعوة خاصة إلى: ${data.guestName}`, cx, y, maxW, preset.subFont, 700, 27 * s * fScale * sp, 16);
-      y += 48 * s * sp;
-    }
-
-    if (!hideHeader && data.header) {
-      ctx.fillStyle = foil;
-      const topNarrowW = maxW * 0.84;
-      const hLines = wrapText(ctx, data.header, topNarrowW).slice(0, 2);
-      hLines.forEach((ln) => {
-        const hm = measureFittedMetrics(ctx, ln, topNarrowW, preset.headerFont, 700, (isWide ? 27 : 35) * s * fScale * sp, 16);
-        drawFitText(ctx, ln, cx, y, topNarrowW, preset.headerFont, 700, hm.px, 16);
-        y += hm.descent + 30 * s * sp;
-      });
-      y += 10 * s * sp;
-    }
-
-    if (data.subtitle) {
-      ctx.fillStyle = subColor;
-      const sm = measureFittedMetrics(ctx, data.subtitle, maxW * 0.88, preset.subFont, 600, (isWide ? 24 : 30) * s * fScale * sp, 16);
-      drawFitText(ctx, data.subtitle, cx, y, maxW * 0.88, preset.subFont, 600, sm.px, 16);
-      y += sm.descent + 22 * s * sp;
-    }
-
-    // 2. Centerpiece Calligraphy Names (Real Pixel Ascent/Descent — NEVER collides with subtitle or divider!)
-    if (data.names) {
-      const kashidaParts = data.names.split(/\s*&\s*/).map((part) =>
-        preset.kashida ? applyArabicKashida(part.trim(), preset.kashida) : part.trim()
-      );
-      const prettyNames = kashidaParts.join(preset.joiner || "  &  ");
-      const rawIdeal = (isWide ? 70 : 100) * (preset.nameBoost || 1) * s * fScale * sp;
-      const idealNamePx = Math.min(rawIdeal, (isWide ? 86 : 122) * s * fScale);
-      const lines = wrapText(ctx, prettyNames, maxW * 0.96).slice(0, 2);
-      lines.forEach((ln) => {
-        const nm = measureFittedMetrics(ctx, ln, maxW * 0.96, preset.nameFont, preset.nameWeight || 400, idealNamePx, 36);
-        // Advance to clear the EXACT top ascender/hamza/dots of this calligraphy font!
-        y += nm.ascent + 16 * s * sp;
-        if (preset.emboss) {
-          drawEmbossedCalligraphy(ctx, ln, cx, y, maxW * 0.96, preset.nameFont, preset.nameWeight || 400, nm.px, 36, foil, tpl.light, data.typoPreset === "cinematic-dotted");
+      // 1. Calligraphic Crown Title ("دعوة زفاف" / "دعوة" in embossed Aref Ruqaa)
+      if (preset.crownText) {
+        const cm = measureFittedMetrics(ctx, preset.crownText, maxW * 0.76, "Aref Ruqaa", 700, (isWide ? 44 : 58) * s * fScale * sp, 26);
+        if (!dryRun) drawEmbossedCalligraphy(ctx, preset.crownText, cx, y, maxW * 0.76, "Aref Ruqaa", 700, cm.px, 26, foil, tpl.light, !tpl.light);
+        y += cm.descent + 24 * s * sp;
+        if (preset.ornament === "crown-title") {
+          if (!dryRun) drawDividerStyle(ctx, "baroque", cx, y, maxW * 0.28, s * 0.85, foil);
+          y += 40 * s * sp;
         } else {
-          ctx.save();
-          ctx.shadowColor = tpl.accentSoft; ctx.shadowBlur = 14 * s;
-          ctx.fillStyle = foil;
-          drawFitText(ctx, ln, cx, y, maxW * 0.96, preset.nameFont, preset.nameWeight || 700, nm.px, 36);
-          ctx.restore();
+          y += 14 * s * sp;
         }
-        // Advance past the EXACT bottom descender before the next line or divider!
-        y += nm.descent + 22 * s * sp;
-      });
-    }
+      }
 
-    // 3. Hand-Crafted Ornamental Bezier Divider (Guaranteed clean gap below names!)
-    drawDividerStyle(ctx, preset.divider, cx, y, maxW * 0.42, s, foil);
-    y += 46 * s * sp;
+      if (data.guestName) {
+        if (!dryRun) {
+          ctx.fillStyle = foil;
+          drawFitText(ctx, `دعوة خاصة إلى: ${data.guestName}`, cx, y, maxW, preset.subFont, 700, 27 * s * fScale * sp, 16);
+        }
+        y += 44 * s * sp;
+      }
 
-    // 4. Poetic Invitation Message
-    if (data.message) {
-      ctx.font = `500 ${Math.round((isWide ? 23 : 29) * s * fScale * sp)}px '${preset.bodyFont}', 'Tajawal', sans-serif`;
-      ctx.fillStyle = textColor;
-      wrapText(ctx, data.message, maxW * 0.94).slice(0, compact ? 2 : 3).forEach((ln) => {
-        ctx.fillText(ln, cx, y, maxW * 0.94);
-        y += (isWide ? 36 : 46) * s * sp;
-      });
-      y += (isWide ? 34 : 52) * s * sp;
-    }
+      if (!hideHeader && data.header) {
+        const topNarrowW = maxW * 0.86;
+        const hLines = wrapText(ctx, data.header, topNarrowW).slice(0, 2);
+        const hStartY = y;
+        hLines.forEach((ln) => {
+          const hm = measureFittedMetrics(ctx, ln, topNarrowW, preset.headerFont, 700, (isWide ? 27 : 34) * s * fScale * sp, 16);
+          if (!dryRun) {
+            ctx.fillStyle = foil;
+            withFieldStyle(ctx, data, "header", () => drawFitText(ctx, ln, cx, y, topNarrowW, preset.headerFont, 700, hm.px, 16));
+          }
+          y += hm.descent + 26 * s * sp;
+        });
+        if (!dryRun && pushHit) pushHit("header", "العبارة الافتتاحية", cx, (hStartY + y) / 2 - 10 * s, topNarrowW, Math.max(44 * s, y - hStartY));
+        y += 8 * s * sp;
+      }
 
-    // 5. Reference-Matched Designer Details Block
-    y += drawDesignerDetails(ctx, preset.detailsMode, cx, y, maxW, s * sp, tpl, foil, data, textColor, subColor, preset.bodyFont);
-    y += 28 * s * sp;
+      if (data.subtitle) {
+        const sm = measureFittedMetrics(ctx, data.subtitle, maxW * 0.90, preset.subFont, 600, (isWide ? 24 : 30) * s * fScale * sp, 16);
+        if (!dryRun) {
+          ctx.fillStyle = subColor;
+          withFieldStyle(ctx, data, "subtitle", () => drawFitText(ctx, data.subtitle, cx, y, maxW * 0.90, preset.subFont, 600, sm.px, 16));
+          if (pushHit) pushHit("subtitle", "مقدمة الدعوة", cx, y, maxW * 0.88, 44 * s);
+        }
+        y += sm.descent + 20 * s * sp;
+      }
 
-    // 6. Host / Notes
-    if (data.host && !compact) {
-      ctx.fillStyle = subColor;
-      drawFitText(ctx, data.host, cx, y, maxW, preset.subFont, 600, 25 * s * fScale * sp, 15);
-      y += 40 * s * sp;
-    }
-    if (data.notes) {
-      ctx.fillStyle = foil;
-      drawFitText(ctx, data.notes, cx, y, maxW, preset.bodyFont, 600, 22 * s * fScale * sp, 14);
-      y += 38 * s * sp;
-    }
+      // 2. Centerpiece Calligraphy Names (Real Pixel Ascent/Descent — NEVER collides with subtitle or divider!)
+      if (data.names) {
+        const kashidaParts = data.names.split(/\s*&\s*/).map((part) =>
+          preset.kashida ? applyArabicKashida(part.trim(), preset.kashida) : part.trim()
+        );
+        const prettyNames = kashidaParts.join(preset.joiner || "  &  ");
+        const rawIdeal = (isWide ? 70 : 102) * (preset.nameBoost || 1) * s * fScale * sp;
+        const idealNamePx = Math.min(rawIdeal, (isWide ? 86 : 124) * s * fScale);
+        const lines = wrapText(ctx, prettyNames, maxW * 0.96).slice(0, 2);
+        const nameTop = y;
+        lines.forEach((ln) => {
+          const nm = measureFittedMetrics(ctx, ln, maxW * 0.96, preset.nameFont, preset.nameWeight || 400, idealNamePx, 36);
+          y += nm.ascent + 14 * s * sp;
+          if (!dryRun) {
+            if (preset.emboss) {
+              withFieldStyle(ctx, data, "names", () => drawEmbossedCalligraphy(ctx, ln, cx, y, maxW * 0.96, preset.nameFont, preset.nameWeight || 400, nm.px, 36, foil, tpl.light, data.typoPreset === "cinematic-dotted"));
+            } else {
+              ctx.save();
+              ctx.shadowColor = tpl.accentSoft; ctx.shadowBlur = 14 * s;
+              ctx.fillStyle = foil;
+              withFieldStyle(ctx, data, "names", () => drawFitText(ctx, ln, cx, y, maxW * 0.96, preset.nameFont, preset.nameWeight || 700, nm.px, 36));
+              ctx.restore();
+            }
+          }
+          y += nm.descent + 20 * s * sp;
+        });
+        if (!dryRun && pushHit) pushHit("names", "الأسماء الرئيسية", cx, (nameTop + y) / 2, maxW * 0.94, Math.max(84 * s, y - nameTop));
+      }
 
-    // 7. Sweeping Calligraphic Closing Footer
-    if (preset.closingText && !compact) {
-      y += 12 * s * sp;
-      drawEmbossedCalligraphy(ctx, preset.closingText, cx, y, maxW * 0.88, "Aref Ruqaa", 700, 35 * s * fScale * sp, 20, foil, tpl.light, false);
-      y += 34 * s * sp;
-    }
+      // 3. Hand-Crafted Ornamental Bezier Divider
+      if (!dryRun) drawDividerStyle(ctx, preset.divider, cx, y, maxW * 0.42, s, foil);
+      y += 42 * s * sp;
 
-    // 8. Tightly Fitted Frame Ornament (Corners / Dashed Frame / Architectural Bars)
-    if (showOrnament) {
-      const actualBoxH = Math.max(260 * s, y - blockTopY + 14 * s);
-      drawPresetFrameOrnament(ctx, preset.ornament, cx, blockTopY, maxW, actualBoxH, s, foil);
+      // 4. Poetic Invitation Message
+      if (data.message) {
+        const msgOv = (data.fieldStyles && data.fieldStyles.message) || null;
+        const msgFont = (msgOv && msgOv.font && msgOv.font !== "auto") ? msgOv.font : preset.bodyFont;
+        const msgPx = Math.round((isWide ? 23 : 29) * s * fScale * sp * ((msgOv && msgOv.sizeScale) || 1));
+        ctx.font = `500 ${msgPx}px '${msgFont}', 'Tajawal', sans-serif`;
+        const mLines = wrapText(ctx, data.message, maxW * 0.94).slice(0, compact ? 2 : 3);
+        const mStart = y;
+        mLines.forEach((ln) => {
+          if (!dryRun) {
+            ctx.fillStyle = (msgOv && msgOv.color) ? msgOv.color : textColor;
+            ctx.fillText(ln, cx, y, maxW * 0.94);
+          }
+          y += (isWide ? 36 : 44) * s * sp;
+        });
+        if (!dryRun && pushHit) pushHit("message", "نص الدعوة", cx, (mStart + y) / 2 - 14 * s, maxW * 0.92, Math.max(54 * s, y - mStart));
+        y += (isWide ? 32 : 46) * s * sp;
+      }
+
+      // 5. Reference-Matched Designer Details Block
+      const detStart = y;
+      const detH = dryRun
+        ? (preset.detailsMode === "editorial-hearts" ? 270 * s * sp : 112 * s * sp)
+        : drawDesignerDetails(ctx, preset.detailsMode, cx, y, maxW, s * sp, tpl, foil, data, textColor, subColor, preset.bodyFont);
+      if (!dryRun && pushHit) pushHit("venue", "المكان والتفاصيل", cx, detStart + detH * 0.35, maxW * 0.94, Math.max(88 * s, detH));
+      y += detH + 24 * s * sp;
+
+      // 6. Host / Notes
+      if (data.host && !compact) {
+        if (!dryRun) {
+          ctx.fillStyle = subColor;
+          withFieldStyle(ctx, data, "host", () => drawFitText(ctx, data.host, cx, y, maxW, preset.subFont, 600, 25 * s * fScale * sp, 15));
+          if (pushHit) pushHit("host", "الداعي / العائلة", cx, y, maxW * 0.85, 38 * s);
+        }
+        y += 36 * s * sp;
+      }
+      if (data.notes) {
+        if (!dryRun) {
+          ctx.fillStyle = foil;
+          withFieldStyle(ctx, data, "notes", () => drawFitText(ctx, data.notes, cx, y, maxW, preset.bodyFont, 600, 22 * s * fScale * sp, 14));
+          if (pushHit) pushHit("notes", "ملاحظات الحفل", cx, y, maxW * 0.85, 36 * s);
+        }
+        y += 34 * s * sp;
+      }
+
+      // 7. Sweeping Calligraphic Closing Footer
+      if (preset.closingText && !compact) {
+        y += 8 * s * sp;
+        if (!dryRun) drawEmbossedCalligraphy(ctx, preset.closingText, cx, y, maxW * 0.88, "Aref Ruqaa", 700, 35 * s * fScale * sp, 20, foil, tpl.light, false);
+        y += 30 * s * sp;
+      }
+
+      // 8. Tightly Fitted Frame Ornament
+      if (!dryRun && showOrnament) {
+        const actualBoxH = Math.max(260 * s, y - blockTopY + 14 * s);
+        drawPresetFrameOrnament(ctx, preset.ornament, cx, blockTopY, maxW, actualBoxH, s, foil);
+      }
+      return y - blockTopY;
+    };
+
+    let finalStartY = startY;
+    if (centerY !== null && !isWide) {
+      const measuredH = runPass(startY, true);
+      const minSafeTop = startY * 0.86;
+      const centeredTop = centerY - measuredH / 2 + 24 * s;
+      finalStartY = Math.max(minSafeTop, centeredTop);
     }
+    runPass(finalStartY, false);
   }
 
   // ---------- Master Multi-Layout Canvas Renderer ----------
@@ -3631,18 +3673,31 @@
       }
     }
 
-    // ===== PHASE 2 ENGINE 1: BEHANCE-GRADE 2K A4 LANDSCAPE CERTIFICATE (COMMANDING GOLDEN-RATIO HIERARCHY!) =====
+    // ===== PHASE 2 ENGINE 1: BEHANCE-GRADE 2K A4 LANDSCAPE CERTIFICATE (HIGH-CONTRAST DARK & LIGHT PALETTES!) =====
     else if (activeLayout === "certificate-a4") {
       const cx = w / 2;
       const isExecutiveWhite = tpl.artSrc === "./assets/tpl-cert-executive-navy-gold.jpg";
       const hasBuiltInSeal = false;
 
-      // Soft inner contrast veil ONLY for busy floral/hex artworks (never muddies 2K guilloche or navy diploma!)
+      // High-Contrast Certificate Palette (100% Legible on BOTH Dark Emerald/Navy/Black AND White/Ivory Paper!)
+      const certFoil = tpl.light
+        ? makeFoilGradient(ctx, 0, 0, w, h, { foil: ["#8A6A1C", "#6E5010", "#9E7A24"] })
+        : makeFoilGradient(ctx, 0, 0, w, h, { foil: ["#FFFFFF", "#F5E6C8", "#E6C77E"] });
+      const certTitleColor = tpl.light
+        ? (isExecutiveWhite ? "#1B2A4A" : "#7A5512")
+        : "#F5E6C8";
+      const certNameColor = tpl.light
+        ? (isExecutiveWhite ? "#8A6A1C" : "#1B2A4A")
+        : certFoil;
+      const certTextColor = tpl.light ? "#1B2A4A" : "#FFFFFF";
+      const certSubColor = tpl.light ? "#334155" : "#F5E6C8";
+
+      // Soft inner contrast veil ONLY for busy floral/hex artworks (deep velvet emerald on dark green for 100% text clarity!)
       if (tpl.artSrc === "./assets/tpl-ivory-floral.jpg" || tpl.artSrc === "./assets/tpl-hex-teal.jpg") {
         ctx.save();
-        ctx.fillStyle = tpl.light ? "rgba(252, 248, 240, 0.78)" : "rgba(6, 26, 22, 0.68)";
+        ctx.fillStyle = tpl.light ? "rgba(252, 248, 240, 0.84)" : "rgba(6, 26, 22, 0.88)";
         ctx.beginPath(); ctx.roundRect(w * 0.10, h * 0.09, w * 0.80, h * 0.82, 22 * s); ctx.fill();
-        ctx.strokeStyle = foil; ctx.lineWidth = 3 * s; ctx.stroke();
+        ctx.strokeStyle = certFoil; ctx.lineWidth = 3 * s; ctx.stroke();
         ctx.restore();
       }
 
@@ -3673,7 +3728,7 @@
 
       // Organization / Issuing Entity Name
       if (data.venue) {
-        ctx.fillStyle = subColor;
+        ctx.fillStyle = certSubColor;
         withFieldStyle(ctx, data, "venue", () => drawFitText(ctx, data.venue, cx, yOrg, w * 0.66, "IBM Plex Sans Arabic", 700, 31 * s, 18));
         pushHit("venue", "الجهة المانحة", cx, yOrg, w * 0.56, 48 * s);
       }
@@ -3682,8 +3737,8 @@
       if (data.notes) {
         ctx.save();
         ctx.direction = "ltr";
-        ctx.fillStyle = subColor;
-        ctx.globalAlpha = 0.82;
+        ctx.fillStyle = certSubColor;
+        ctx.globalAlpha = 0.90;
         withFieldStyle(ctx, data, "notes", (ov) => {
           const nf = (ov && ov.font && ov.font !== "auto") ? ov.font : "Special Elite";
           const ns = Math.round(21 * s * ((ov && ov.sizeScale) || 1));
@@ -3697,29 +3752,29 @@
       }
 
       // LEVEL 1: COMMANDING CALLIGRAPHY TITLE ("شهادة شكر وتقدير") + Refined Bilingual English Sub-Tag
-      withFieldStyle(ctx, data, "header", () => drawEmbossedCalligraphy(ctx, data.header || "شهادة شكر وتقدير", cx, yTitle, w * 0.72, safeTitleFont, 700, 92 * s, 46, isExecutiveWhite ? "#0B2147" : foil, tpl.light, !tpl.light));
+      withFieldStyle(ctx, data, "header", () => drawEmbossedCalligraphy(ctx, data.header || "شهادة شكر وتقدير", cx, yTitle, w * 0.72, safeTitleFont, 700, 92 * s, 46, certTitleColor, tpl.light, !tpl.light));
       pushHit("header", "عنوان الشهادة", cx, yTitle, w * 0.66, 98 * s);
       if (isExecutiveWhite) {
-        ctx.save(); ctx.direction = "ltr"; ctx.fillStyle = "#B88926";
+        ctx.save(); ctx.direction = "ltr"; ctx.fillStyle = "#8A6A1C";
         drawFitText(ctx, "C E R T I F I C A T E   O F   A P P R E C I A T I O N", cx, yDiv - 6 * s, w * 0.56, "Playfair Display", 700, 18 * s, 12);
         ctx.restore();
       } else {
-        drawDividerStyle(ctx, "baroque", cx, yDiv, w * 0.22, s * 1.05, foil);
+        drawDividerStyle(ctx, "baroque", cx, yDiv, w * 0.22, s * 1.05, certFoil);
       }
 
       // Subtitle Clause ("تتقدم الإدارة بخالص الشكر والتقدير إلى") — Clean Air Above & Below!
-      ctx.fillStyle = subColor;
+      ctx.fillStyle = certSubColor;
       withFieldStyle(ctx, data, "subtitle", () => drawFitText(ctx, data.subtitle || "تتقدم الإدارة بخالص الشكر والتقدير إلى", cx, yIntro, w * 0.74, "IBM Plex Sans Arabic", 600, 29 * s, 18));
       pushHit("subtitle", "عبارة التقديم", cx, yIntro, w * 0.68, 44 * s);
 
-      // LEVEL 2: HERO RECIPIENT NAME (Flat-Baseline Regal Calligraphy — Zero Collision Above or Below!)
+      // LEVEL 2: HERO RECIPIENT NAME (High-Contrast Dark Gold/Navy on White OR Bright Champagne-White on Dark!)
       const recName = `❖   ${data.names || "أحمد محمد علي"}   ❖`;
-      withFieldStyle(ctx, data, "names", () => drawEmbossedCalligraphy(ctx, recName, cx, yName, w * 0.74, safeNameFont, 700, 86 * s, 42, foil, tpl.light, !tpl.light));
+      withFieldStyle(ctx, data, "names", () => drawEmbossedCalligraphy(ctx, recName, cx, yName, w * 0.74, safeNameFont, 700, 86 * s, 42, certNameColor, tpl.light, !tpl.light));
       pushHit("names", "اسم المكرّم", cx, yName, w * 0.70, 96 * s);
 
       // Double Architectural Gold Underline Below Recipient Name
       ctx.save();
-      ctx.strokeStyle = foil; ctx.lineWidth = 2.8 * s;
+      ctx.strokeStyle = certFoil; ctx.lineWidth = 2.8 * s;
       ctx.beginPath(); ctx.moveTo(cx - w * 0.25, yRule); ctx.lineTo(cx + w * 0.25, yRule); ctx.stroke();
       ctx.lineWidth = 1.2 * s;
       ctx.beginPath(); ctx.moveTo(cx - w * 0.17, yRule + 10 * s); ctx.lineTo(cx + w * 0.17, yRule + 10 * s); ctx.stroke();
@@ -3729,7 +3784,7 @@
       withFieldStyle(ctx, data, "message", (ov) => {
         const mf = (ov && ov.font && ov.font !== "auto") ? ov.font : "IBM Plex Sans Arabic";
         const ms = Math.round(31 * s * ((ov && ov.sizeScale) || 1));
-        ctx.fillStyle = (ov && ov.color) ? ov.color : textColor;
+        ctx.fillStyle = (ov && ov.color) ? ov.color : certTextColor;
         ctx.font = `600 ${ms}px '${mf}', sans-serif`;
         wrapText(ctx, data.message || "", w * 0.70).slice(0, 2).forEach((ln, idx) => {
           ctx.fillText(ln, cx, yBody + idx * 46 * s, w * 0.72);
@@ -3741,7 +3796,7 @@
       if (!hasBuiltInSeal) {
         const sealY = h * 0.805;
         ctx.save();
-        ctx.fillStyle = foil;
+        ctx.fillStyle = certFoil;
         ctx.beginPath();
         ctx.moveTo(cx - 26 * s, sealY + 16 * s); ctx.lineTo(cx - 42 * s, sealY + 102 * s); ctx.lineTo(cx - 16 * s, sealY + 82 * s); ctx.lineTo(cx - 4 * s, sealY + 102 * s); ctx.closePath(); ctx.fill();
         ctx.beginPath();
@@ -3757,21 +3812,21 @@
         ctx.closePath(); ctx.fill();
         ctx.fillStyle = tpl.light ? "#FAF6EC" : "#09132B";
         ctx.beginPath(); ctx.arc(cx, sealY, 34 * s, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = foil;
+        ctx.fillStyle = certFoil;
         drawFitText(ctx, "معتمد", cx, sealY + 2 * s, 58 * s, "Tajawal", 800, 21 * s, 14);
         ctx.restore();
       }
 
       // Authentic Executive Signature Squiggle + Crisp Dual Footer Columns
       const sigY = h * 0.818;
-      drawSignatureFlourish(ctx, w * 0.745, sigY - 24 * s, 200 * s, foil, s);
+      drawSignatureFlourish(ctx, w * 0.745, sigY - 24 * s, 200 * s, certFoil, s);
       ctx.save();
-      ctx.strokeStyle = foil; ctx.lineWidth = 2.4 * s;
+      ctx.strokeStyle = certFoil; ctx.lineWidth = 2.4 * s;
       ctx.beginPath();
       ctx.moveTo(w * 0.635, sigY); ctx.lineTo(w * 0.855, sigY);
       ctx.moveTo(w * 0.145, sigY); ctx.lineTo(w * 0.365, sigY);
       ctx.stroke();
-      ctx.fillStyle = textColor;
+      ctx.fillStyle = certTextColor;
       withFieldStyle(ctx, data, "host", () => drawFitText(ctx, data.host || "توقيع المدير العام", w * 0.745, sigY + 36 * s, w * 0.24, "IBM Plex Sans Arabic", 700, 29 * s, 18));
       pushHit("host", "التوقيع", w * 0.745, sigY + 36 * s, w * 0.24, 52 * s);
       withFieldStyle(ctx, data, "date", () => drawFitText(ctx, formatArabicDate(data.date) || "التاريخ", w * 0.255, sigY + 36 * s, w * 0.24, "IBM Plex Sans Arabic", 700, 28 * s, 18));
@@ -4486,12 +4541,13 @@
       ctx.restore();
     }
 
-    // ===== LAYOUT 9: STUDIO ARTWORK CENTERED (All 8 Master Calligraphy Styles + Per-Artwork Scale!) =====
+    // ===== LAYOUT 9: STUDIO ARTWORK CENTERED (Mathematically Centered Inside Every Wedding Frame + Exact Tap-to-Edit Hits!) =====
     else {
-      const zone = ART_SAFE_ZONES[tpl.artSrc] || { cx: 0.50, top: 0.22, maxW: 0.60, rot: 0, scale: 0.92 };
+      const zone = ART_SAFE_ZONES[tpl.artSrc] || { cx: 0.50, top: 0.22, midY: 0.50, maxW: 0.60, rot: 0, scale: 0.92 };
       const cx = w * zone.cx;
       const maxW = w * (isWide ? Math.min(0.70, zone.maxW + 0.08) : zone.maxW);
       const startY = h * (isWide ? 0.16 : zone.top);
+      const centerY = (!isWide && zone.midY) ? (h * zone.midY) : null;
       const zoneScale = s * (isWide ? 0.88 : (zone.scale || 0.92));
 
       ctx.save();
@@ -4501,8 +4557,9 @@
         ctx.translate(-cx, -h * 0.47);
       }
       drawUnifiedTypographyBlock(ctx, {
-        cx, startY, maxW, s: zoneScale, isWide, tpl, foil, data, textColor, subColor,
-        compact: isWide || Boolean(zone.compact), hideHeader: false, showOrnament: !zone.rot
+        cx, startY, centerY, maxW, s: zoneScale, isWide, tpl, foil, data, textColor, subColor,
+        compact: isWide || Boolean(zone.compact), hideHeader: false, showOrnament: !zone.rot,
+        pushHit: !zone.rot ? pushHit : null
       });
       ctx.restore();
     }
@@ -5570,16 +5627,12 @@
     renderInvitation(canvas, state, 1, 0);
     const rObj = RATIOS[state.ratio] || RATIOS["9:16"];
     $("preview-ratio-badge").textContent = rObj.badge || `${state.ratio} • HD`;
-    const mainBtnSpan = $("export-main-btn")?.querySelector("span");
+    const mainBtnSpan = $("export-main-btn")?.querySelector(".export-btn-text") || $("export-main-btn")?.querySelector("span");
     if (mainBtnSpan) {
       const isPrintModeNow = state.occasion === "certificates" || state.occasion === "business";
-      if (isPrintModeNow) mainBtnSpan.textContent = "حمّل PDF / PNG";
-      else if (state.ratio === "A4-L" || state.ratio === "A4-P") mainBtnSpan.textContent = "حمّل A4 (PDF / PNG)";
-      else if (state.ratio === "A3-P") mainBtnSpan.textContent = "حمّل A3 (PDF / PNG)";
-      else if (state.ratio === "A5-P") mainBtnSpan.textContent = "حمّل A5 (PDF / PNG)";
-      else if (state.ratio === "CARD-90x50") mainBtnSpan.textContent = "حمّل الكارت 90×50 (PDF / PNG)";
-      else if (state.ratio === "STICKER-50") mainBtnSpan.textContent = "حمّل الاستيكر 5×5سم (PDF / PNG)";
-      else mainBtnSpan.textContent = "حمّل التصميم (HD / PDF)";
+      mainBtnSpan.innerHTML = isPrintModeNow
+        ? `حمّل <span dir="ltr">(PDF / PNG)</span>`
+        : `حمّل التصميم <span dir="ltr">(HD / PDF)</span>`;
     }
     const activePreset = TYPO_PRESETS[state.typoPreset] || TYPO_PRESETS["gulf-royal"];
     if ($("preview-style-badge")) $("preview-style-badge").textContent = activePreset.label;
@@ -6903,7 +6956,7 @@
 
     if (chosenTpl.defaultRatio) {
       state.ratio = chosenTpl.defaultRatio;
-    } else if (state.occasion !== "certificates" && state.occasion !== "business" && (state.ratio === "16:9" || state.ratio === "A4-L" || state.ratio === "A4-P" || state.ratio === "CARD-90x50" || state.ratio === "STICKER-50" || state.ratio === "TAG-30x20" || state.ratio === "LABEL-62x32")) {
+    } else if (state.occasion !== "certificates" && state.occasion !== "business" && (RATIOS[state.ratio]?.isPrint || state.ratio === "16:9")) {
       state.ratio = "9:16";
     }
     document.querySelectorAll("#ratio-grid .ratio-card").forEach((c) => c.classList.toggle("active", c.dataset.ratio === state.ratio));
@@ -7435,7 +7488,13 @@
         setTimeout(() => sh.scrollIntoView({ behavior: "smooth", block: "center" }), 70);
       }
     });
-    $("quick-stage-proof-btn")?.addEventListener("click", exportClientProofWatermark);
+    $("quick-stage-shop-btn")?.addEventListener("click", () => {
+      const tab3 = document.querySelector('#studio-tabs .studio-tab[data-tab="tab-guests"]');
+      if (tab3) tab3.click();
+      setTimeout(() => {
+        $("print-identity-card")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 70);
+    });
 
     $("ratio-grid").addEventListener("click", (e) => {
       const btn = e.target.closest(".ratio-card");
@@ -7869,7 +7928,7 @@
   // ---------- Smart PWA Install Prompt (Android Chrome + iOS Safari) ----------
   function setupPwaInstall() {
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=28").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
+      navigator.serviceWorker.register("./sw.js?v=29").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
     }
 
     const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;

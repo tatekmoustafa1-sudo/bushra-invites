@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&family=Dancing+Script:wght@500;700&family=El+Messiri:wght@500;700&family=Gulzar&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Marhey:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Rakkas&family=Readex+Pro:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&family=Scheherazade+New:wght@400;700&family=Special+Elite&family=Tajawal:wght@400;500;700;800&family=Vibes&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./styles.css?v=50" />
+  <link rel="stylesheet" href="./styles.css?v=51" />
 </head>
 <body>
   <div class="bg-pattern" aria-hidden="true"></div>
@@ -136,7 +136,7 @@
           <span>صحاب وذكريات</span>
         </button>
 
-        <!-- Hub 3: Print Shop Single Slim Row (شهادات وأغلفة | كروت واستيكرات | أدوات الفرخ والطباعة) -->
+        <!-- Hub 3: Print Shop Single Clean Row (شهادات وأغلفة | كروت واستيكرات | أدوات الطباعة) -->
         <button class="cat-pill cat-pill-pro hidden" data-hub="print" data-occasion="certificates" type="button">
           <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><circle cx="12" cy="14" r="3"/><path d="M10.5 16.5L9 21l3-1.5L15 21l-1.5-4.5"/></svg>
           <span>شهادات وأغلفة</span>
@@ -147,7 +147,7 @@
         </button>
         <button class="cat-pill cat-pill-pro cat-pill-tools hidden" data-hub="print" data-occasion="print-tools" type="button">
           <svg class="ic" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
-          <span>أدوات الفرخ والطباعة</span>
+          <span>أدوات الطباعة</span>
         </button>
       </div>
     </section>
@@ -284,15 +284,15 @@
           </button>
         </div>
 
-        <!-- Context-Aware Quick Actions: Print Shop Mode (Safe Watermarked Proof + Print Sheet A4/33x48!) -->
+        <!-- Context-Aware Quick Actions: Print Shop Mode (Sheet Preview + Print Shop Identity — Zero Duplicate Proof Button!) -->
         <div id="quick-export-print" class="quick-export-row hidden">
           <button id="quick-print-sheet-btn" class="secondary-pill pill-glow" type="button">
             <svg class="ic" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
-            <span>معاينة الفرخ A4 / 33×48</span>
+            <span>معاينة الفرخ <span dir="ltr">A4 / 33×48</span></span>
           </button>
-          <button id="quick-stage-proof-btn" class="secondary-pill" type="button">
-            <svg class="ic" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            <span>بروفة مراجعة للعميل</span>
+          <button id="quick-stage-shop-btn" class="secondary-pill" type="button">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span>وضع المطبعة</span>
           </button>
         </div>
       </section>
@@ -1595,9 +1595,9 @@
         <svg id="surprise-ic-shield" class="ic ic-gold hidden" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         <span id="surprise-btn-label">فاجئني</span>
       </button>
-      <button id="export-main-btn" class="btn-primary-gold" type="button">
+      <button id="export-main-btn" class="btn-primary-gold" type="button" dir="rtl">
         <svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
-        <span>حمّل الدعوة HD</span>
+        <span class="export-btn-text" dir="rtl">حمّل التصميم <span dir="ltr">(HD / PDF)</span></span>
       </button>
     </div>
   </div>
@@ -1817,7 +1817,7 @@
   <div id="toast" class="toast hidden"></div>
 
   <script src="./config.js?v=38"></script>
-  <script src="./app.js?v=50"></script>
-  <script src="./print-tools-pro.js?v=50"></script>
+  <script src="./app.js?v=51"></script>
+  <script src="./print-tools-pro.js?v=51"></script>
 </body>
 </html>
