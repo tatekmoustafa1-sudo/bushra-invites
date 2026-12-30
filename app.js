@@ -736,6 +736,7 @@
     theme: "dark",
     occasion: "wedding",
     tierFilter: "all",
+    businessSubFilter: "all",
     ratio: "9:16",
     templateId: "champagne-crown",
     font: "Gulzar",
@@ -5867,10 +5868,21 @@
 
     const filtered = TEMPLATES.filter((t) => {
       if (t.category !== state.occasion) return false;
+      if (state.occasion === "business" && state.businessSubFilter && state.businessSubFilter !== "all") {
+        const subMap = {
+          cards: ["biz-card-noir", "biz-card-ivory", "biz-card-medical"],
+          stickers: ["sticker-round-brand", "sticker-perfume-gold", "suite-favor-tag", "print-price-barcode"],
+          school: ["print-school-label", "print-cover-research", "print-cover-teacher"],
+          events: ["event-vip-badge", "suite-welcome-board"]
+        };
+        const allowed = subMap[state.businessSubFilter] || [];
+        if (!allowed.includes(t.id)) return false;
+      }
       if (state.tierFilter === "free") return !t.vip;
       if (state.tierFilter === "vip") return t.vip;
       return true;
     });
+    $("business-subfilter")?.classList.toggle("hidden", state.occasion !== "business");
     if ($("gallery-count-pill")) $("gallery-count-pill").textContent = `${filtered.length} قالب`;
 
     filtered.forEach((tpl) => {
@@ -5989,8 +6001,21 @@
     if ($("occasion-explainer-text")) {
       $("occasion-explainer-text").textContent = OCC_EXPLAINERS[cleanOcc] || OCC_EXPLAINERS.wedding;
     }
+    const isPrintHub = hub === "print";
     if ($("jump-print-studio-btn")) {
-      $("jump-print-studio-btn").classList.toggle("hidden", hub !== "print" || cleanOcc === "print-tools");
+      $("jump-print-studio-btn").classList.toggle("hidden", !isPrintHub || cleanOcc === "print-tools");
+    }
+    // Context-Aware UI Adaptation: Transform Envelope/Video Buttons -> Print Shop / Proof / Sheet Buttons inside Print Hub!
+    if ($("demo-envelope-label")) {
+      $("demo-envelope-label").textContent = isPrintHub ? "وضع المطبعة" : "معاينة المظروف";
+    }
+    $("demo-btn-ic-env")?.classList.toggle("hidden", isPrintHub);
+    $("demo-btn-ic-print")?.classList.toggle("hidden", !isPrintHub);
+    $("quick-export-events")?.classList.toggle("hidden", isPrintHub);
+    $("quick-export-print")?.classList.toggle("hidden", !isPrintHub);
+    $("preview-animate-btn")?.classList.toggle("hidden", isPrintHub);
+    if ($("demo-envelope-btn")) {
+      $("demo-envelope-btn").dataset.mode = isPrintHub ? "print" : "envelope";
     }
   }
 
@@ -6133,6 +6158,45 @@
         }
       });
     }
+
+    // Commercial Template Sub-Filter inside Business/Print Gallery
+    $("business-subfilter")?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-bsub]");
+      if (!btn) return;
+      state.businessSubFilter = btn.dataset.bsub || "all";
+      document.querySelectorAll("#business-subfilter .mini-pill").forEach((b) => b.classList.toggle("active", b === btn));
+      renderTemplatesGrid();
+    });
+
+    // Print Tools Focused 4-Category Filter inside Tab 4
+    $("print-tools-filter")?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-pcat]");
+      if (!btn) return;
+      const cat = btn.dataset.pcat || "all";
+      document.querySelectorAll("#print-tools-filter .mini-pill").forEach((b) => b.classList.toggle("active", b === btn));
+      document.querySelectorAll('#tab-print .tool-drawer[data-print-cat]').forEach((dr) => {
+        dr.classList.toggle("hidden", cat !== "all" && dr.dataset.printCat !== cat);
+      });
+      document.querySelectorAll('#tab-print .print-group-divider[data-print-group]').forEach((dv) => {
+        dv.classList.toggle("hidden", cat !== "all" && dv.dataset.printGroup !== cat);
+      });
+    });
+
+    // Dismissible Explainers (Saves Precious Vertical Space on Mobile Phones!)
+    if (localStorage.getItem("bushra_explainer_dismissed") === "1") {
+      $("occasion-explainer")?.classList.add("hidden");
+    }
+    if (localStorage.getItem("bushra_guide_dismissed") === "1") {
+      $("studio-guide-tip")?.classList.add("hidden");
+    }
+    $("dismiss-explainer-btn")?.addEventListener("click", () => {
+      $("occasion-explainer")?.classList.add("hidden");
+      localStorage.setItem("bushra_explainer_dismissed", "1");
+    });
+    $("dismiss-guide-btn")?.addEventListener("click", () => {
+      $("studio-guide-tip")?.classList.add("hidden");
+      localStorage.setItem("bushra_guide_dismissed", "1");
+    });
 
     // Tier filter (All / Free / VIP)
     $("tier-filter").addEventListener("click", (e) => {
@@ -6383,7 +6447,40 @@
       showToast(`📐 تم الضبط على: ${p.label}`);
     });
 
-    $("demo-envelope-btn").addEventListener("click", () => mountRsvpGuestView({ ...state }, true));
+    $("demo-envelope-btn").addEventListener("click", () => {
+      if ($("demo-envelope-btn").dataset.mode === "print") {
+        syncNavHubForOccasion("print-tools");
+        const tab4 = document.querySelector('#studio-tabs .studio-tab[data-tab="tab-print"]');
+        if (tab4) tab4.click();
+        // Reset filter to All or Shop and open White-Label Print Shop Mode drawer cleanly!
+        const shopPill = document.querySelector('#print-tools-filter .mini-pill[data-pcat="shop"]');
+        if (shopPill) shopPill.click();
+        const wl = $("drawer-whitelabel");
+        if (wl) {
+          wl.classList.add("open");
+          wl.querySelector(".drawer-trigger")?.setAttribute("aria-expanded", "true");
+          setTimeout(() => wl.scrollIntoView({ behavior: "smooth", block: "center" }), 70);
+        }
+        return;
+      }
+      mountRsvpGuestView({ ...state }, true);
+    });
+
+    $("quick-print-sheet-btn")?.addEventListener("click", () => {
+      syncNavHubForOccasion("print-tools");
+      const tab4 = document.querySelector('#studio-tabs .studio-tab[data-tab="tab-print"]');
+      if (tab4) tab4.click();
+      const pressPill = document.querySelector('#print-tools-filter .mini-pill[data-pcat="press"]');
+      if (pressPill) pressPill.click();
+      const sh = $("drawer-sheet");
+      if (sh) {
+        sh.classList.add("open");
+        sh.querySelector(".drawer-trigger")?.setAttribute("aria-expanded", "true");
+        updatePrintSheetPreview();
+        setTimeout(() => sh.scrollIntoView({ behavior: "smooth", block: "center" }), 70);
+      }
+    });
+    $("quick-stage-proof-btn")?.addEventListener("click", exportClientProofWatermark);
 
     $("ratio-grid").addEventListener("click", (e) => {
       const btn = e.target.closest(".ratio-card");
@@ -6787,7 +6884,7 @@
   // ---------- Smart PWA Install Prompt (Android Chrome + iOS Safari) ----------
   function setupPwaInstall() {
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=25").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
+      navigator.serviceWorker.register("./sw.js?v=26").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
     }
 
     const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;

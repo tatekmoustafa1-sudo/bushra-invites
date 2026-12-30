@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&family=Dancing+Script:wght@500;700&family=El+Messiri:wght@500;700&family=Gulzar&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Marhey:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Rakkas&family=Readex+Pro:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&family=Scheherazade+New:wght@400;700&family=Special+Elite&family=Tajawal:wght@400;500;700;800&family=Vibes&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./styles.css?v=46" />
+  <link rel="stylesheet" href="./styles.css?v=48" />
 </head>
 <body>
   <div class="bg-pattern" aria-hidden="true"></div>
@@ -43,8 +43,9 @@
           <span>تثبيت التطبيق</span>
         </button>
         <button id="demo-envelope-btn" class="pill-btn pill-envelope" type="button">
-          <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-          <span>معاينة المظروف</span>
+          <svg id="demo-btn-ic-env" class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          <svg id="demo-btn-ic-print" class="ic hidden" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span id="demo-envelope-label">معاينة المظروف</span>
         </button>
         <button id="vip-badge-btn" class="pill-btn pill-vip" type="button">
           <svg class="ic ic-fill" viewBox="0 0 24 24"><path d="M3 18h18v2H3v-2zm0-2l2-9 4.5 4L12 5l2.5 6L19 7l2 9H3z"/></svg>
@@ -153,13 +154,16 @@
         </button>
       </div>
 
-      <!-- Level 3: Plain-Arabic Section Explainer (Tells User Exactly What This Section Does!) -->
+      <!-- Level 3: Dismissible Plain-Arabic Section Explainer (Compact on Mobile + Close × Button!) -->
       <div class="occasion-explainer" id="occasion-explainer">
         <div class="occasion-explainer-main">
           <svg class="ic ic-gold" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
           <span id="occasion-explainer-text">قسم الزفاف وكتب الكتاب: صمّم دعوة فرحك أو حنتك بالتقويم والـ QR وأرسلها كمظروف تفاعلي أو فيديو ريل.</span>
         </div>
-        <button id="jump-print-studio-btn" class="explainer-jump-btn hidden" type="button">افتح أدوات الطباعة A4/PDF</button>
+        <div class="explainer-actions">
+          <button id="jump-print-studio-btn" class="explainer-jump-btn hidden" type="button">افتح أدوات الطباعة A4/PDF</button>
+          <button id="dismiss-explainer-btn" class="explainer-close-btn" type="button" title="إخفاء التوضيح لتوسيع الشاشة" aria-label="إخفاء التوضيح">×</button>
+        </div>
       </div>
     </section>
 
@@ -167,14 +171,18 @@
     <main class="workspace">
       <!-- Live Preview Stage -->
       <section class="preview-stage">
+        <!-- Clean External Preview Meta Bar (Sits ABOVE Canvas — ZERO Overlap with Round Stickers or Artwork!) -->
+        <div class="preview-meta-bar">
+          <span class="preview-badge" id="preview-ratio-badge">9:16 • HD</span>
+          <span class="preview-style-pill" id="preview-style-badge">فخامة الخليج</span>
+        </div>
+
         <div class="preview-frame-wrap" id="preview-frame-wrap">
           <canvas id="invite-canvas" width="1080" height="1920"></canvas>
           <button id="preview-animate-btn" class="play-overlay-btn" type="button" title="معاينة الحركة">
             <svg id="play-icon-svg" class="ic ic-fill" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             <svg id="stop-icon-svg" class="ic ic-fill hidden" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
           </button>
-          <div class="preview-badge" id="preview-ratio-badge">9:16 • HD</div>
-          <div class="preview-style-pill" id="preview-style-badge">الملكي الخليجي</div>
         </div>
 
         <!-- Always-Accessible Quick Photo Upload + Multi-Photo Scrapbook Slots -->
@@ -232,7 +240,8 @@
           <span>إظهار خطوط الأمان والقص (Bleed 3mm + Safe Zone) على المعاينة</span>
         </label>
 
-        <div class="quick-export-row">
+        <!-- Context-Aware Quick Actions: Events/Social Mode (Envelope + Video) -->
+        <div id="quick-export-events" class="quick-export-row">
           <button id="quick-rsvp-btn" class="secondary-pill pill-glow" type="button">
             <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
             <span>رابط المظروف التفاعلي</span>
@@ -240,6 +249,18 @@
           <button id="quick-video-btn" class="secondary-pill" type="button">
             <svg class="ic" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="M16 10l6-3v10l-6-3v-4z"/></svg>
             <span>فيديو ريل HD</span>
+          </button>
+        </div>
+
+        <!-- Context-Aware Quick Actions: Print Shop Mode (Safe Watermarked Proof + Print Sheet A4/33x48!) -->
+        <div id="quick-export-print" class="quick-export-row hidden">
+          <button id="quick-print-sheet-btn" class="secondary-pill pill-glow" type="button">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+            <span>معاينة الفرخ A4 / 33×48</span>
+          </button>
+          <button id="quick-stage-proof-btn" class="secondary-pill" type="button">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>بروفة مراجعة للعميل</span>
           </button>
         </div>
       </section>
@@ -265,10 +286,11 @@
           </button>
         </nav>
 
-        <!-- Dynamic Contextual Micro-Guide (Explains what user can do right here!) -->
+        <!-- Dynamic Contextual Micro-Guide (Dismissible with × for Extra Screen Space!) -->
         <div class="studio-guide-tip" id="studio-guide-tip">
           <svg class="ic ic-gold" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
           <span id="studio-guide-text">اختر التصميم المناسب من المعرض، واضغط على أي أداة بالأسفل لو حابب تغيّر الخط أو شكل الصورة أو المقاس.</span>
+          <button id="dismiss-guide-btn" class="explainer-close-btn" type="button" title="إخفاء" aria-label="إخفاء التوجيه">×</button>
         </div>
 
         <!-- ===== TAB 1: TEMPLATES + COLLAPSED-BY-DEFAULT DESIGN DRAWERS ===== -->
@@ -289,6 +311,15 @@
                 <button class="mini-pill" data-tier="vip" type="button">VIP</button>
               </div>
             </div>
+            <!-- Commercial Sub-Category Filter (Auto-Shows in Business/Print Gallery to Eliminate Clutter!) -->
+            <div id="business-subfilter" class="subfilter-pills hidden">
+              <button class="mini-pill active" data-bsub="all" type="button">الكل (12)</button>
+              <button class="mini-pill" data-bsub="cards" type="button">💼 كروت شخصية</button>
+              <button class="mini-pill" data-bsub="stickers" type="button">🏷️ استيكرات وباركود</button>
+              <button class="mini-pill" data-bsub="school" type="button">📚 مدارس وأغلفة A4</button>
+              <button class="mini-pill" data-bsub="events" type="button">🪪 باجات ولوحات</button>
+            </div>
+
             <div class="templates-grid-v3 templates-scroll-box" id="templates-grid"></div>
           </div>
 
@@ -768,18 +799,25 @@
             <div class="print-section-hero-title">
               <svg class="ic ic-gold" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
               <div>
-                <strong>قسم أدوات الطباعة الاحترافية (للمطابع والمصممين)</strong>
-                <small>كل أدوات رصّ الفرخ، الصور الشخصية 4×6، البولارويد، والطباعة بالجملة في مكان واحد — اضغط على أي ميزة لفتحها فوراً.</small>
+                <strong>قسم أدوات الطباعة الاحترافية (للمكتبات والمطابع)</strong>
+                <small>اختار التصنيف المناسب لشغلك بالأسفل، واضغط على أي أداة لفتحها وتشغيلها فوراً.</small>
               </div>
+            </div>
+            <!-- Focused 4-Tab Category Filter for Print Tools (Zero Scroll Overwhelm!) -->
+            <div class="print-tools-filter" id="print-tools-filter" role="tablist">
+              <button class="mini-pill active" data-pcat="all" type="button">الكل (10)</button>
+              <button class="mini-pill" data-pcat="copycenter" type="button">🏪 مكتبات التصوير (5)</button>
+              <button class="mini-pill" data-pcat="press" type="button">🖨️ مطابع ديجيتال (3)</button>
+              <button class="mini-pill" data-pcat="shop" type="button">🏠 المطبعة والمقاسات (2)</button>
             </div>
           </div>
 
           <div class="drawers-stack" data-acc-group="print">
             <!-- GROUP 1: COPY-CENTER DAILY WORKHORSES (MOST REQUESTED EVERY DAY!) -->
-            <div class="print-group-divider">🏪 أدوات الشغل اليومي لمكتبات التصوير (تُطلب عشرات المرات يومياً)</div>
+            <div class="print-group-divider" data-print-group="copycenter">🏪 أدوات الشغل اليومي لمكتبات التصوير (تُطلب عشرات المرات يومياً)</div>
 
             <!-- Copy-Center Tool A: WhatsApp Crooked ID Card 4-Corner Homography Rectifier + A4 Front/Back -->
-            <div class="tool-drawer" id="drawer-idcard-wa">
+            <div class="tool-drawer" id="drawer-idcard-wa" data-print-cat="copycenter">
               <button class="drawer-trigger" type="button" aria-expanded="false">
                 <div class="drawer-icon-box">
                   <svg class="ic ic-gold" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.2"/><path d="M13 10h5M13 14h4"/></svg>
@@ -847,7 +885,7 @@
             </div>
 
             <!-- Copy-Center Tool B: Ink-Saver Mobile Photo Cleaner (CamScanner Pro!) -->
-            <div class="tool-drawer" id="drawer-ink-saver">
+            <div class="tool-drawer" id="drawer-ink-saver" data-print-cat="copycenter">
               <button class="drawer-trigger" type="button" aria-expanded="false">
                 <div class="drawer-icon-box">
                   <svg class="ic ic-gold" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg>
@@ -902,7 +940,7 @@
             </div>
 
             <!-- Copy-Center Tool C: Lossless Vector PDF Booklet Imposition -->
-            <div class="tool-drawer" id="drawer-booklet">
+            <div class="tool-drawer" id="drawer-booklet" data-print-cat="copycenter">
               <button class="drawer-trigger" type="button" aria-expanded="false">
                 <div class="drawer-icon-box">
                   <svg class="ic ic-gold" viewBox="0 0 24 24"><path d="M2 5a2 2 0 012-2h6a3 3 0 013 3v14a2 2 0 00-2-2H4a2 2 0 01-2-2V5zM22 5a2 2 0 00-2-2h-6a3 3 0 00-3 3v14a2 2 0 012-2h7a2 2 0 002-2V5z"/></svg>
@@ -956,7 +994,7 @@
             </div>
 
             <!-- Print Drawer 2: 4x6 & 3.5x4.5 Passport / ID Photo Sheet Maker + AI White-Background Cutout! -->
-            <div class="tool-drawer" id="drawer-idphoto">
+            <div class="tool-drawer" id="drawer-idphoto" data-print-cat="copycenter">
               <button class="drawer-trigger" type="button" aria-expanded="false">
                 <div class="drawer-icon-box">
                   <svg class="ic ic-gold" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="10" cy="10" r="2.5"/><path d="M6.5 17c.5-2 1.8-3 3.5-3s3 1 3.5 3M16 9h2M16 13h2"/></svg>
@@ -1026,7 +1064,7 @@
             </div>
 
             <!-- Print Drawer 3: Multi-Photo Different Polaroids A4 Print Sheet (Up to 12 Different Photos!) -->
-            <div class="tool-drawer" id="drawer-polaroid-batch">
+            <div class="tool-drawer" id="drawer-polaroid-batch" data-print-cat="copycenter">
               <button class="drawer-trigger" type="button" aria-expanded="false">
                 <div class="drawer-icon-box">
                   <svg class="ic ic-gold" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="6" y="6" width="12" height="9" rx="1"/><path d="M9 18h6"/></svg>
@@ -1091,10 +1129,10 @@
             </div>
 
             <!-- GROUP 2: DIGITAL PRINT SHOPS & PRESS PRO (KONICA / XEROX / RICOH / SUBLIMATION!) -->
-            <div class="print-group-divider">🖨️ أدوات المطابع الديجيتال والمحترفين (ربع كوشيه 33×48 / سبليميشن / VDP / بوستر)</div>
+            <div class="print-group-divider" data-print-group="press">🖨️ أدوات المطابع الديجيتال والمحترفين (ربع كوشيه 33×48 / سبليميشن / VDP / بوستر)</div>
 
             <!-- Print Drawer 1: 300 DPI Exact-mm Sheet Imposition (A4 / A3 / SRA3 33×48cm) + Mirror Print + Duplex -->
-            <div class="tool-drawer" id="drawer-sheet">
+            <div class="tool-drawer" id="drawer-sheet" data-print-cat="press">
               <button class="drawer-trigger" type="button" aria-expanded="false">
                 <div class="drawer-icon-box">
                   <svg class="ic ic-gold" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
@@ -1170,7 +1208,7 @@
             </div>
 
             <!-- Print Drawer 4: Bulk VDP (CSV + Zero-Excel Auto-Sequential Numbering 001 -> 500!) -->
-            <div class="tool-drawer" id="drawer-vdp">
+            <div class="tool-drawer" id="drawer-vdp" data-print-cat="press">
               <button class="drawer-trigger" type="button" aria-expanded="false">
                 <div class="drawer-icon-box">
                   <svg class="ic ic-gold" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
@@ -1273,7 +1311,7 @@
             </div>
 
             <!-- Pro Tool D: Giant Poster Tiling on A4/A3 (No Plotter Needed!) -->
-            <div class="tool-drawer" id="drawer-poster-tile">
+            <div class="tool-drawer" id="drawer-poster-tile" data-print-cat="press">
               <button class="drawer-trigger" type="button" aria-expanded="false">
                 <div class="drawer-icon-box">
                   <svg class="ic ic-gold" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
@@ -1336,7 +1374,8 @@
             </div>
 
             <!-- Print Drawer 5: White-Label Print Shop Mode + Watermarked Client Proof -->
-            <div class="tool-drawer" id="drawer-whitelabel">
+            <div class="print-group-divider" data-print-group="shop">🏠 هوية مطبعتك (White-Label) والمقاسات القياسية السريعة</div>
+            <div class="tool-drawer" id="drawer-whitelabel" data-print-cat="shop">
               <button class="drawer-trigger" type="button" aria-expanded="false">
                 <div class="drawer-icon-box">
                   <svg class="ic ic-gold" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -1381,7 +1420,7 @@
             </div>
 
             <!-- Print Drawer 6: 1-Tap Industry Print Size Presets -->
-            <div class="tool-drawer" id="drawer-print-presets">
+            <div class="tool-drawer" id="drawer-print-presets" data-print-cat="shop">
               <button class="drawer-trigger" type="button" aria-expanded="false">
                 <div class="drawer-icon-box">
                   <svg class="ic ic-gold" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
@@ -1639,7 +1678,7 @@
   <div id="toast" class="toast hidden"></div>
 
   <script src="./config.js?v=38"></script>
-  <script src="./app.js?v=47"></script>
-  <script src="./print-tools-pro.js?v=47"></script>
+  <script src="./app.js?v=48"></script>
+  <script src="./print-tools-pro.js?v=48"></script>
 </body>
 </html>
