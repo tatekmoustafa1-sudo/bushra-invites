@@ -542,7 +542,7 @@
       sampleText: { names: "آدم طارق مصطفى", subtitle: "الصف الرابع الابتدائي", venue: "مدرسة النور الحديثة", notes: "2026 / 2027", message: "اللغة العربية" }
     },
     {
-      id: "print-cover-research", category: "business", vip: true, hasPhoto: false, defaultRatio: "A4-P",
+      id: "print-cover-research", category: "certificates", vip: true, hasPhoto: false, defaultRatio: "A4-P",
       layout: "cover-academic-research", artSrc: "", icon: "📘", name: "غلاف بحث جامعي أكاديمي (A4)", desc: "A4 طولي 300 DPI • جاهز للجامعات والمدارس",
       light: true, bg: ["#FCFBF8", "#F4F0E8", "#FFFFFF"],
       foil: ["#B88926", "#8C6214", "#D9B04E"], accent: "#0B2147",
@@ -550,7 +550,7 @@
       sampleText: { names: "دور الذكاء الاصطناعي في تطوير التعليم", subtitle: "إعداد الطالب / أحمد محمد علي", venue: "جامعة القاهرة — كلية الهندسة", notes: "العام الجامعي 2026 / 2027", message: "تحت إشراف الأستاذ الدكتور / محمود عبد الرحمن" }
     },
     {
-      id: "print-cover-teacher", category: "business", vip: true, hasPhoto: true, photoCount: 1, defaultRatio: "A4-P",
+      id: "print-cover-teacher", category: "certificates", vip: true, hasPhoto: true, photoCount: 1, defaultRatio: "A4-P",
       layout: "cover-teacher-notes", artSrc: "", icon: "📚", name: "غلاف ملزمة ومذكرة مدرس (A4)", desc: "A4 طولي • مع صورة المدرس ورقم التواصل",
       light: true, bg: ["#FFFFFF", "#F8FAFC", "#FFFFFF"],
       foil: ["#D9A844", "#B38222", "#F3D27A"], accent: "#0F4C5C",
@@ -567,8 +567,8 @@
     newborn: "قوالب بشارة المولود والسبوع",
     graduation: "قوالب حفلات التخرج والنجاح",
     eid: "قوالب الأعياد والمناسبات الخاصة",
-    certificates: "شهادات الشكر والتقدير (A4 أفقي جاهزة للطباعة)",
-    business: "كروت شخصية (90×50mm + vCard QR) وطقم مطبوعات"
+    certificates: "شهادات التقدير وأغلفة الأبحاث والملازم (A4)",
+    business: "الكروت الشخصية والاستيكرات والتيكت (300 DPI)"
   };
 
   const OCCASIONS = {
@@ -797,12 +797,26 @@
     polBatchGrid: "3x3",
     polBatchStyle: "white",
     polBatchCaption: "",
+    polBatchSheetTitle: "",
+    polBatchPerCaptions: [],
+    sheetCustomImg: null,
+    sheetCardFreeText: "",
+    sheetMarginText: "",
+    // V23: Tap-to-Edit Per-Field Style Overrides & Draggable Free Text Layers (Synced across Preview, PNG, PDF & Print Sheets!)
+    fieldStyles: {},
+    activeTapField: null,
+    freeTextLayers: [],
+    selectedFreeTextId: null,
     shopName: localStorage.getItem("bushra_shop_name") || "",
     shopPhone: localStorage.getItem("bushra_shop_phone") || "",
     shopLogoDataUrl: localStorage.getItem("bushra_shop_logo") || "",
     shopLogoImg: null,
     useShopBrand: localStorage.getItem("bushra_use_shop_brand") === "1"
   };
+
+  let canvasHitRegions = [];
+  let activeFreeTextDeleteBtn = null;
+  let freeTextSeq = 1;
 
   let grainCanvas = null;
   let qrImgCache = { url: "", img: null };
@@ -1042,17 +1056,28 @@
     ctx.drawImage(img, dx, dy, dw, dh);
   }
 
-  // Pixel-accurate auto-fit text (Guarantees ZERO overflow outside any frame!)
+  // Pixel-accurate auto-fit text (Guarantees ZERO overflow outside any frame + Supports V23 Tap-to-Edit Field Overrides!)
   function drawFitText(ctx, text, x, y, maxW, fontFamily, weight, idealPx, minPx = 18) {
     if (!text) return 0;
-    let px = Math.round(idealPx);
-    ctx.font = `${weight} ${px}px '${fontFamily}', 'Tajawal', sans-serif`;
+    const ov = ctx._fieldOverride;
+    const useFont = (ov && ov.font && ov.font !== "auto") ? ov.font : fontFamily;
+    const useIdeal = (ov && ov.sizeScale) ? idealPx * ov.sizeScale : idealPx;
+    let px = Math.round(useIdeal);
+    if (ov && ov.color) ctx.fillStyle = ov.color;
+    ctx.font = `${weight} ${px}px '${useFont}', 'Tajawal', sans-serif`;
     while (px > minPx && ctx.measureText(text).width > maxW) {
       px -= 2;
-      ctx.font = `${weight} ${px}px '${fontFamily}', 'Tajawal', sans-serif`;
+      ctx.font = `${weight} ${px}px '${useFont}', 'Tajawal', sans-serif`;
     }
     ctx.fillText(text, x, y, maxW);
     return px;
+  }
+
+  // Helper to apply per-field Tap-to-Edit style override cleanly around any draw block
+  function withFieldStyle(ctx, data, key, fn) {
+    const prev = ctx._fieldOverride;
+    ctx._fieldOverride = (data && data.fieldStyles && data.fieldStyles[key]) ? data.fieldStyles[key] : null;
+    try { fn(ctx._fieldOverride); } finally { ctx._fieldOverride = prev; }
   }
 
   // Authentic Arabic Orthographic Kashida Engine (Elongates names like أحمـــد / نيـــرة / عثمـــان / سميـــرة!)
@@ -1074,14 +1099,18 @@
     }).join(" ");
   }
 
-  // 3D Embossed Metallic Gold Foil Calligraphy Renderer (100% Seamless — ZERO strokeText glyph seams!)
+  // 3D Embossed Metallic Gold Foil Calligraphy Renderer (100% Seamless — ZERO strokeText glyph seams + V23 Field Override!)
   function drawEmbossedCalligraphy(ctx, text, x, y, maxW, fontFamily, weight, idealPx, minPx, foilGrad, isLight, dramaticGlow = false) {
     if (!text) return;
-    let px = Math.round(idealPx);
-    ctx.font = `${weight} ${px}px '${fontFamily}', 'Tajawal', sans-serif`;
+    const ov = ctx._fieldOverride;
+    const useFont = (ov && ov.font && ov.font !== "auto") ? ov.font : fontFamily;
+    const useIdeal = (ov && ov.sizeScale) ? idealPx * ov.sizeScale : idealPx;
+    const useFill = (ov && ov.color) ? ov.color : foilGrad;
+    let px = Math.round(useIdeal);
+    ctx.font = `${weight} ${px}px '${useFont}', 'Tajawal', sans-serif`;
     while (px > minPx && ctx.measureText(text).width > maxW) {
       px -= 2;
-      ctx.font = `${weight} ${px}px '${fontFamily}', 'Tajawal', sans-serif`;
+      ctx.font = `${weight} ${px}px '${useFont}', 'Tajawal', sans-serif`;
     }
     ctx.save();
     // 1. Subtle metallic top bevel highlight (pure fillText — seamlessly fuses connected Arabic glyphs!)
@@ -1092,7 +1121,7 @@
     ctx.shadowBlur = dramaticGlow ? 22 : 10;
     ctx.shadowOffsetX = 0;
     ctx.shadowOffsetY = isLight ? 3.5 : 4.5;
-    ctx.fillStyle = foilGrad;
+    ctx.fillStyle = useFill;
     ctx.fillText(text, x, y, maxW);
     ctx.restore();
   }
@@ -2151,6 +2180,16 @@
 
     // Resolve active layout — works on ANY template when user picks a 1-click photo placement style!
     const activeLayout = (data.photoLayout && data.photoLayout !== "auto") ? data.photoLayout : tpl.layout;
+    const trackHits = (canvas === $("invite-canvas") && !data._forExport);
+    if (trackHits) {
+      canvasHitRegions = [];
+      activeFreeTextDeleteBtn = null;
+    }
+    const pushHit = (key, label, cxPos, cyPos, bw, bh, align = "center") => {
+      if (!trackHits) return;
+      const rx = align === "right" ? (cxPos - bw) : (align === "left" ? cxPos : (cxPos - bw / 2));
+      canvasHitRegions.push({ type: "field", key, label, x: rx, y: cyPos - bh / 2, w: bw, h: bh });
+    };
 
     // ===== LAYOUT 0A: GROOM LUXURY SIDE SPLIT (Exact Match to Reference Image 3 "حميد"!) =====
     if (activeLayout === "groom-side-split") {
@@ -3635,7 +3674,8 @@
       // Organization / Issuing Entity Name
       if (data.venue) {
         ctx.fillStyle = subColor;
-        drawFitText(ctx, data.venue, cx, yOrg, w * 0.66, "IBM Plex Sans Arabic", 700, 31 * s, 18);
+        withFieldStyle(ctx, data, "venue", () => drawFitText(ctx, data.venue, cx, yOrg, w * 0.66, "IBM Plex Sans Arabic", 700, 31 * s, 18));
+        pushHit("venue", "الجهة المانحة", cx, yOrg, w * 0.56, 48 * s);
       }
 
       // Official Serial Number Stamp (Top-Right inside certificate — auto-increments in VDP!)
@@ -3644,14 +3684,21 @@
         ctx.direction = "ltr";
         ctx.fillStyle = subColor;
         ctx.globalAlpha = 0.82;
-        ctx.font = `700 ${Math.round(21 * s)}px 'Special Elite', monospace`;
-        ctx.textAlign = "right";
-        ctx.fillText(data.notes, w * 0.865, h * 0.142);
+        withFieldStyle(ctx, data, "notes", (ov) => {
+          const nf = (ov && ov.font && ov.font !== "auto") ? ov.font : "Special Elite";
+          const ns = Math.round(21 * s * ((ov && ov.sizeScale) || 1));
+          if (ov && ov.color) ctx.fillStyle = ov.color;
+          ctx.font = `700 ${ns}px '${nf}', monospace`;
+          ctx.textAlign = "right";
+          ctx.fillText(data.notes, w * 0.865, h * 0.142);
+        });
         ctx.restore();
+        pushHit("notes", "الرقم التسلسلي", w * 0.865, h * 0.142, w * 0.24, 42 * s, "right");
       }
 
       // LEVEL 1: COMMANDING CALLIGRAPHY TITLE ("شهادة شكر وتقدير") + Refined Bilingual English Sub-Tag
-      drawEmbossedCalligraphy(ctx, data.header || "شهادة شكر وتقدير", cx, yTitle, w * 0.72, safeTitleFont, 700, 92 * s, 46, isExecutiveWhite ? "#0B2147" : foil, tpl.light, !tpl.light);
+      withFieldStyle(ctx, data, "header", () => drawEmbossedCalligraphy(ctx, data.header || "شهادة شكر وتقدير", cx, yTitle, w * 0.72, safeTitleFont, 700, 92 * s, 46, isExecutiveWhite ? "#0B2147" : foil, tpl.light, !tpl.light));
+      pushHit("header", "عنوان الشهادة", cx, yTitle, w * 0.66, 98 * s);
       if (isExecutiveWhite) {
         ctx.save(); ctx.direction = "ltr"; ctx.fillStyle = "#B88926";
         drawFitText(ctx, "C E R T I F I C A T E   O F   A P P R E C I A T I O N", cx, yDiv - 6 * s, w * 0.56, "Playfair Display", 700, 18 * s, 12);
@@ -3662,11 +3709,13 @@
 
       // Subtitle Clause ("تتقدم الإدارة بخالص الشكر والتقدير إلى") — Clean Air Above & Below!
       ctx.fillStyle = subColor;
-      drawFitText(ctx, data.subtitle || "تتقدم الإدارة بخالص الشكر والتقدير إلى", cx, yIntro, w * 0.74, "IBM Plex Sans Arabic", 600, 29 * s, 18);
+      withFieldStyle(ctx, data, "subtitle", () => drawFitText(ctx, data.subtitle || "تتقدم الإدارة بخالص الشكر والتقدير إلى", cx, yIntro, w * 0.74, "IBM Plex Sans Arabic", 600, 29 * s, 18));
+      pushHit("subtitle", "عبارة التقديم", cx, yIntro, w * 0.68, 44 * s);
 
       // LEVEL 2: HERO RECIPIENT NAME (Flat-Baseline Regal Calligraphy — Zero Collision Above or Below!)
       const recName = `❖   ${data.names || "أحمد محمد علي"}   ❖`;
-      drawEmbossedCalligraphy(ctx, recName, cx, yName, w * 0.74, safeNameFont, 700, 86 * s, 42, foil, tpl.light, !tpl.light);
+      withFieldStyle(ctx, data, "names", () => drawEmbossedCalligraphy(ctx, recName, cx, yName, w * 0.74, safeNameFont, 700, 86 * s, 42, foil, tpl.light, !tpl.light));
+      pushHit("names", "اسم المكرّم", cx, yName, w * 0.70, 96 * s);
 
       // Double Architectural Gold Underline Below Recipient Name
       ctx.save();
@@ -3677,11 +3726,16 @@
       ctx.restore();
 
       // LEVEL 3: APPRECIATION BODY COPY (Crisp Clean Spacing!)
-      ctx.fillStyle = textColor;
-      ctx.font = `600 ${Math.round(31 * s)}px 'IBM Plex Sans Arabic', sans-serif`;
-      wrapText(ctx, data.message || "", w * 0.70).slice(0, 2).forEach((ln, idx) => {
-        ctx.fillText(ln, cx, yBody + idx * 46 * s, w * 0.72);
+      withFieldStyle(ctx, data, "message", (ov) => {
+        const mf = (ov && ov.font && ov.font !== "auto") ? ov.font : "IBM Plex Sans Arabic";
+        const ms = Math.round(31 * s * ((ov && ov.sizeScale) || 1));
+        ctx.fillStyle = (ov && ov.color) ? ov.color : textColor;
+        ctx.font = `600 ${ms}px '${mf}', sans-serif`;
+        wrapText(ctx, data.message || "", w * 0.70).slice(0, 2).forEach((ln, idx) => {
+          ctx.fillText(ln, cx, yBody + idx * 46 * s, w * 0.72);
+        });
       });
+      pushHit("message", "سبب التكريم", cx, yBody + 18 * s, w * 0.68, 92 * s);
 
       // LEVEL 4: SYMMETRICAL SIGNATURES, CALLIGRAPHIC SIGNATURE FLOURISH & OFFICIAL SEAL!
       if (!hasBuiltInSeal) {
@@ -3718,8 +3772,9 @@
       ctx.moveTo(w * 0.145, sigY); ctx.lineTo(w * 0.365, sigY);
       ctx.stroke();
       ctx.fillStyle = textColor;
-      drawFitText(ctx, data.host || "توقيع المدير العام", w * 0.745, sigY + 36 * s, w * 0.24, "IBM Plex Sans Arabic", 700, 29 * s, 18);
-      drawFitText(ctx, formatArabicDate(data.date) || "التاريخ", w * 0.255, sigY + 36 * s, w * 0.24, "IBM Plex Sans Arabic", 700, 28 * s, 18);
+      withFieldStyle(ctx, data, "host", () => drawFitText(ctx, data.host || "توقيع المدير العام", w * 0.745, sigY + 36 * s, w * 0.24, "IBM Plex Sans Arabic", 700, 29 * s, 18));
+      pushHit("host", "التوقيع", w * 0.745, sigY + 36 * s, w * 0.24, 52 * s);
+      withFieldStyle(ctx, data, "date", () => drawFitText(ctx, formatArabicDate(data.date) || "التاريخ", w * 0.255, sigY + 36 * s, w * 0.24, "IBM Plex Sans Arabic", 700, 28 * s, 18));
       ctx.restore();
     }
 
@@ -3791,9 +3846,11 @@
 
         ctx.save();
         ctx.textAlign = "right";
-        drawEmbossedCalligraphy(ctx, data.names || "م. طارق مصطفى", rightX, yTop, w * 0.62, "El Messiri", 700, 118 * s, 52, foil, tpl.light, !tpl.light);
+        withFieldStyle(ctx, data, "names", () => drawEmbossedCalligraphy(ctx, data.names || "م. طارق مصطفى", rightX, yTop, w * 0.62, "El Messiri", 700, 118 * s, 52, foil, tpl.light, !tpl.light));
+        pushHit("names", "الاسم الكامل", rightX, yTop, w * 0.56, 118 * s, "right");
         ctx.fillStyle = subColor;
-        drawFitText(ctx, data.subtitle || "المدير التنفيذي", rightX, yTop + 96 * s, w * 0.62, "IBM Plex Sans Arabic", 600, 44 * s, 24);
+        withFieldStyle(ctx, data, "subtitle", () => drawFitText(ctx, data.subtitle || "المدير التنفيذي", rightX, yTop + 96 * s, w * 0.62, "IBM Plex Sans Arabic", 600, 44 * s, 24));
+        pushHit("subtitle", "المسمى الوظيفي", rightX, yTop + 96 * s, w * 0.56, 62 * s, "right");
 
         // Bold Gold Architectural Rule Separating Identity from Contact Block
         ctx.fillStyle = foil;
@@ -3802,9 +3859,9 @@
         // Lower-Right: Generously Sized Contact Rows with REAL Vector Icons (Phone, Location Pin, Web Globe!)
         const phoneTxt = data.rsvpPhone || data.shopPhone || "01130183152";
         const rows = [
-          { ic: "phone", txt: phoneTxt },
-          { ic: "pin", txt: data.venue || "القاهرة الجديدة — مصر" },
-          { ic: "globe", txt: data.notes || "www.bushra-studio.com" }
+          { ic: "phone", key: "rsvpPhone", lbl: "رقم الهاتف", txt: phoneTxt },
+          { ic: "pin", key: "venue", lbl: "العنوان", txt: data.venue || "القاهرة الجديدة — مصر" },
+          { ic: "globe", key: "notes", lbl: "الموقع / رابط الـ QR", txt: data.notes || "www.bushra-studio.com" }
         ].filter((r) => r.txt);
 
         let ry = h * 0.58;
@@ -3817,7 +3874,8 @@
           ctx.restore();
           drawVectorIcon(ctx, r.ic, rightX - 28 * s, ry, 30 * s, foil);
           ctx.fillStyle = textColor;
-          drawFitText(ctx, r.txt, rightX - 76 * s, ry + 2 * s, w * 0.42, "IBM Plex Sans Arabic", 700, 40 * s, 22);
+          withFieldStyle(ctx, data, r.key, () => drawFitText(ctx, r.txt, rightX - 76 * s, ry + 2 * s, w * 0.42, "IBM Plex Sans Arabic", 700, 40 * s, 22));
+          pushHit(r.key, r.lbl, rightX, ry, w * 0.46, 66 * s, "right");
           ry += 98 * s;
         });
         ctx.restore();
@@ -3893,12 +3951,15 @@
       }
 
       // Bold Brand Name + Arabic Subtitle + Social Handle Pill
-      drawEmbossedCalligraphy(ctx, data.names || "دار المسك", cx, cy + r * 0.05, r * 1.24, "El Messiri", 700, 92 * s, 38, foil, false, true);
+      withFieldStyle(ctx, data, "names", () => drawEmbossedCalligraphy(ctx, data.names || "دار المسك", cx, cy + r * 0.05, r * 1.24, "El Messiri", 700, 92 * s, 38, foil, false, true));
+      pushHit("names", "اسم البراند", cx, cy + r * 0.05, r * 1.24, 96 * s);
       ctx.fillStyle = "#E4EFEA";
-      drawFitText(ctx, data.subtitle || "عطور وهدايا فاخرة", cx, cy + r * 0.25, r * 1.15, "IBM Plex Sans Arabic", 600, 32 * s, 18);
+      withFieldStyle(ctx, data, "subtitle", () => drawFitText(ctx, data.subtitle || "عطور وهدايا فاخرة", cx, cy + r * 0.25, r * 1.15, "IBM Plex Sans Arabic", 600, 32 * s, 18));
+      pushHit("subtitle", "وصف البراند", cx, cy + r * 0.25, r * 1.1, 48 * s);
       drawDividerStyle(ctx, "leaf-heart", cx, cy + r * 0.37, r * 0.34, s * 0.85, foil);
       ctx.save(); ctx.direction = "ltr"; ctx.fillStyle = "#F9E6A2";
-      drawFitText(ctx, (data.notes || data.shopPhone || "darmisk.eg  •  01130183152").replace(/^@/, ""), cx, cy + r * 0.51, r * 1.05, "IBM Plex Sans Arabic", 700, 27 * s, 16);
+      withFieldStyle(ctx, data, "notes", () => drawFitText(ctx, (data.notes || data.shopPhone || "darmisk.eg  •  01130183152").replace(/^@/, ""), cx, cy + r * 0.51, r * 1.05, "IBM Plex Sans Arabic", 700, 27 * s, 16));
+      pushHit("notes", "رقم التواصل / الحساب", cx, cy + r * 0.51, r * 1.05, 44 * s);
       ctx.restore();
     }
 
@@ -4141,15 +4202,18 @@
       ctx.fillStyle = "#0F172A";
       ctx.beginPath(); ctx.roundRect(pillX, pillY, pillW, pillH, 18 * s); ctx.fill();
       ctx.fillStyle = "#FDE68A";
-      drawFitText(ctx, priceTxt, pillX + pillW / 2, pillY + pillH / 2 + 2 * s, pillW * 0.88, "Cairo", 800, 74 * s, 32);
+      withFieldStyle(ctx, data, "subtitle", () => drawFitText(ctx, priceTxt, pillX + pillW / 2, pillY + pillH / 2 + 2 * s, pillW * 0.88, "Cairo", 800, 74 * s, 32));
+      pushHit("subtitle", "السعر", pillX + pillW / 2, pillY + pillH / 2, pillW, pillH);
       ctx.restore();
 
       ctx.save();
       ctx.textAlign = "right";
       ctx.fillStyle = "#0F172A";
-      drawFitText(ctx, data.names || "عود ملكي فاخر 100ml", w - pad * 1.5, h * 0.365, w * 0.54, "Cairo", 800, 62 * s, 28);
+      withFieldStyle(ctx, data, "names", () => drawFitText(ctx, data.names || "عود ملكي فاخر 100ml", w - pad * 1.5, h * 0.365, w * 0.54, "Cairo", 800, 62 * s, 28));
+      pushHit("names", "اسم المنتج", w - pad * 1.5, h * 0.365, w * 0.54, 72 * s, "right");
       ctx.fillStyle = "#64748B";
-      drawFitText(ctx, data.message || "صُنع في مصر • جودة أصلية", w - pad * 1.5, h * 0.465, w * 0.54, "IBM Plex Sans Arabic", 600, 34 * s, 18);
+      withFieldStyle(ctx, data, "message", () => drawFitText(ctx, data.message || "صُنع في مصر • جودة أصلية", w - pad * 1.5, h * 0.465, w * 0.54, "IBM Plex Sans Arabic", 600, 34 * s, 18));
+      pushHit("message", "الوصف / الوزن", w - pad * 1.5, h * 0.465, w * 0.54, 52 * s, "right");
       ctx.restore();
 
       // Subtle dashed separator
@@ -4273,7 +4337,8 @@
       ctx.restore();
 
       ctx.fillStyle = "#FAF7EE";
-      drawFitText(ctx, data.venue || "جامعة القاهرة — كلية الهندسة", cx, m + 24 * s + h * 0.065, w * 0.80, "Cairo", 800, 44 * s, 22);
+      withFieldStyle(ctx, data, "venue", () => drawFitText(ctx, data.venue || "جامعة القاهرة — كلية الهندسة", cx, m + 24 * s + h * 0.065, w * 0.80, "Cairo", 800, 44 * s, 22));
+      pushHit("venue", "الجامعة والكلية", cx, m + 24 * s + h * 0.065, w * 0.78, 76 * s);
 
       const crestY = h * 0.275;
       if (data.shopLogoImg && data.useShopBrand) {
@@ -4303,11 +4368,16 @@
       ctx.fillStyle = "rgba(11, 33, 71, 0.045)";
       ctx.strokeStyle = "#0B2147"; ctx.lineWidth = 3 * s;
       ctx.beginPath(); ctx.roundRect(w * 0.11, boxY, w * 0.78, boxH, 18 * s); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = "#0B2147";
-      ctx.font = `800 ${Math.round(52 * s)}px 'El Messiri', 'Cairo', sans-serif`;
-      const titleLines = wrapText(ctx, data.names || "عنوان البحث الأكاديمي", w * 0.70).slice(0, 3);
-      const tStart = boxY + boxH / 2 - ((titleLines.length - 1) * 68 * s) / 2;
-      titleLines.forEach((ln, i) => ctx.fillText(ln, cx, tStart + i * 68 * s, w * 0.72));
+      withFieldStyle(ctx, data, "names", (ov) => {
+        const nf = (ov && ov.font && ov.font !== "auto") ? ov.font : "El Messiri";
+        const ns = Math.round(52 * s * ((ov && ov.sizeScale) || 1));
+        ctx.fillStyle = (ov && ov.color) ? ov.color : "#0B2147";
+        ctx.font = `800 ${ns}px '${nf}', 'Cairo', sans-serif`;
+        const titleLines = wrapText(ctx, data.names || "عنوان البحث الأكاديمي", w * 0.70).slice(0, 3);
+        const tStart = boxY + boxH / 2 - ((titleLines.length - 1) * 68 * s) / 2;
+        titleLines.forEach((ln, i) => ctx.fillText(ln, cx, tStart + i * 68 * s, w * 0.72));
+      });
+      pushHit("names", "عنوان البحث", cx, boxY + boxH / 2, w * 0.76, boxH);
       ctx.restore();
 
       const infoY = h * 0.675;
@@ -4315,18 +4385,21 @@
       ctx.fillStyle = "#FFFFFF"; ctx.strokeStyle = "#CBD5E1"; ctx.lineWidth = 2.4 * s;
       ctx.beginPath(); ctx.roundRect(w * 0.14, infoY, w * 0.72, h * 0.165, 16 * s); ctx.fill(); ctx.stroke();
       ctx.fillStyle = "#0B2147";
-      drawFitText(ctx, data.subtitle || "إعداد الطالب / أحمد محمد علي", cx, infoY + h * 0.052, w * 0.66, "Cairo", 800, 34 * s, 18);
+      withFieldStyle(ctx, data, "subtitle", () => drawFitText(ctx, data.subtitle || "إعداد الطالب / أحمد محمد علي", cx, infoY + h * 0.052, w * 0.66, "Cairo", 800, 34 * s, 18));
+      pushHit("subtitle", "اسم الطالب", cx, infoY + h * 0.052, w * 0.68, 62 * s);
       ctx.strokeStyle = "#E2E8F0"; ctx.lineWidth = 2 * s;
       ctx.beginPath(); ctx.moveTo(w * 0.22, infoY + h * 0.088); ctx.lineTo(w * 0.78, infoY + h * 0.088); ctx.stroke();
       ctx.fillStyle = "#475569";
-      drawFitText(ctx, data.message || "تحت إشراف الأستاذ الدكتور / محمود عبد الرحمن", cx, infoY + h * 0.125, w * 0.66, "IBM Plex Sans Arabic", 700, 29 * s, 16);
+      withFieldStyle(ctx, data, "message", () => drawFitText(ctx, data.message || "تحت إشراف الأستاذ الدكتور / محمود عبد الرحمن", cx, infoY + h * 0.125, w * 0.66, "IBM Plex Sans Arabic", 700, 29 * s, 16));
+      pushHit("message", "اسم المشرف", cx, infoY + h * 0.125, w * 0.68, 60 * s);
       ctx.restore();
 
       ctx.save();
       ctx.fillStyle = "#0B2147";
       ctx.beginPath(); ctx.roundRect(w * 0.24, h * 0.875, w * 0.52, 54 * s, 999); ctx.fill();
       ctx.fillStyle = "#F9E6A2";
-      drawFitText(ctx, data.notes || "العام الدراسي 2026 / 2027", cx, h * 0.875 + 28 * s, w * 0.46, "Cairo", 700, 26 * s, 16);
+      withFieldStyle(ctx, data, "notes", () => drawFitText(ctx, data.notes || "العام الدراسي 2026 / 2027", cx, h * 0.875 + 28 * s, w * 0.46, "Cairo", 700, 26 * s, 16));
+      pushHit("notes", "العام الدراسي", cx, h * 0.875 + 28 * s, w * 0.52, 58 * s);
       ctx.restore();
     }
 
@@ -4359,10 +4432,15 @@
       ctx.restore();
 
       ctx.save();
-      ctx.fillStyle = "#FFFFFF";
-      ctx.font = `800 ${Math.round(78 * s)}px 'Cairo', sans-serif`;
-      const subjLines = wrapText(ctx, data.names || "سلسلة المتفوق في اللغة العربية", w * 0.84).slice(0, 2);
-      subjLines.forEach((ln, idx) => ctx.fillText(ln, cx, h * 0.168 + idx * 96 * s, w * 0.86));
+      withFieldStyle(ctx, data, "names", (ov) => {
+        const nf = (ov && ov.font && ov.font !== "auto") ? ov.font : "Cairo";
+        const ns = Math.round(78 * s * ((ov && ov.sizeScale) || 1));
+        ctx.fillStyle = (ov && ov.color) ? ov.color : "#FFFFFF";
+        ctx.font = `800 ${ns}px '${nf}', sans-serif`;
+        const subjLines = wrapText(ctx, data.names || "سلسلة المتفوق في اللغة العربية", w * 0.84).slice(0, 2);
+        subjLines.forEach((ln, idx) => ctx.fillText(ln, cx, h * 0.168 + idx * 96 * s, w * 0.86));
+      });
+      pushHit("names", "عنوان المادة", cx, h * 0.21, w * 0.84, 170 * s);
       ctx.restore();
 
       const pR = 160 * s, pY = h * 0.465;
@@ -4384,14 +4462,17 @@
       ctx.fillStyle = "#0F5B6B";
       ctx.beginPath(); ctx.roundRect(w * 0.14, h * 0.625, w * 0.72, 66 * s, 16 * s); ctx.fill();
       ctx.fillStyle = "#FFFFFF";
-      drawFitText(ctx, data.subtitle || "الصف الثالث الثانوي — الفصل الدراسي الأول", cx, h * 0.625 + 34 * s, w * 0.66, "Cairo", 800, 34 * s, 18);
+      withFieldStyle(ctx, data, "subtitle", () => drawFitText(ctx, data.subtitle || "الصف الثالث الثانوي — الفصل الدراسي الأول", cx, h * 0.625 + 34 * s, w * 0.66, "Cairo", 800, 34 * s, 18));
+      pushHit("subtitle", "الصف الدراسي", cx, h * 0.625 + 34 * s, w * 0.72, 68 * s);
       ctx.restore();
 
       ctx.fillStyle = "#0A2540";
-      drawFitText(ctx, data.venue || "إعداد الأستاذ / طارق مصطفى", cx, h * 0.725, w * 0.82, "El Messiri", 700, 56 * s, 26);
+      withFieldStyle(ctx, data, "venue", () => drawFitText(ctx, data.venue || "إعداد الأستاذ / طارق مصطفى", cx, h * 0.725, w * 0.82, "El Messiri", 700, 56 * s, 26));
+      pushHit("venue", "اسم الأستاذ", cx, h * 0.725, w * 0.80, 68 * s);
 
       ctx.fillStyle = "#475569";
-      drawFitText(ctx, data.message || "شرح مبسّط • تدريبات شاملة • نماذج امتحانات", cx, h * 0.79, w * 0.82, "IBM Plex Sans Arabic", 700, 30 * s, 16);
+      withFieldStyle(ctx, data, "message", () => drawFitText(ctx, data.message || "شرح مبسّط • تدريبات شاملة • نماذج امتحانات", cx, h * 0.79, w * 0.82, "IBM Plex Sans Arabic", 700, 30 * s, 16));
+      pushHit("message", "مميزات المذكرة", cx, h * 0.79, w * 0.80, 52 * s);
 
       ctx.fillStyle = "#0A2540";
       ctx.fillRect(0, h * 0.885, w, h * 0.115);
@@ -4400,7 +4481,8 @@
       const tPhone = data.notes || data.rsvpPhone || data.shopPhone || "01130183152";
       drawVectorIcon(ctx, "phone", cx + 220 * s, h * 0.942, 34 * s, "#FDE68A");
       ctx.save(); ctx.direction = "rtl"; ctx.fillStyle = "#FFFFFF";
-      drawFitText(ctx, `للحجز والاستفسار:  \u2066${tPhone}\u2069`, cx - 12 * s, h * 0.944, w * 0.78, "Cairo", 800, 36 * s, 20);
+      withFieldStyle(ctx, data, "notes", () => drawFitText(ctx, `للحجز والاستفسار:  \u2066${tPhone}\u2069`, cx - 12 * s, h * 0.944, w * 0.78, "Cairo", 800, 36 * s, 20));
+      pushHit("notes", "رقم التواصل", cx, h * 0.944, w * 0.78, 66 * s);
       ctx.restore();
     }
 
@@ -4471,17 +4553,123 @@
     }
 
     if (data.useShopBrand && (data.shopName || data.shopPhone)) {
-      ctx.globalAlpha = 0.85;
+      const wmY = activeLayout === "cover-academic-research"
+        ? (h - 90 * s)
+        : (activeLayout === "cover-teacher-notes"
+          ? (h * 0.855)
+          : (activeLayout === "certificate-a4"
+            ? (h - 76 * s)
+            : (activeLayout === "perfume-product-label"
+              ? (h - 112 * s)
+              : (activeLayout === "school-notebook-label" ? (h - 84 * s) : (h - 50 * s)))));
+      ctx.globalAlpha = 0.86;
       ctx.font = `700 ${Math.round(21 * s)}px 'Tajawal', sans-serif`;
       ctx.fillStyle = foil;
       const shopLine = [data.shopName, data.shopPhone].filter(Boolean).join("  •  ");
-      ctx.fillText(shopLine, w / 2, h - 50 * s);
+      ctx.fillText(shopLine, w / 2, wmY);
     } else if (data.showWatermark) {
-      ctx.globalAlpha = 0.76;
+      const wmY = activeLayout === "cover-academic-research"
+        ? (h - 90 * s)
+        : (activeLayout === "cover-teacher-notes"
+          ? (h * 0.855)
+          : (activeLayout === "certificate-a4"
+            ? (h - 76 * s)
+            : (activeLayout === "perfume-product-label"
+              ? (h - 112 * s)
+              : (activeLayout === "school-notebook-label" ? (h - 84 * s) : (h - 54 * s)))));
+      ctx.globalAlpha = 0.78;
       ctx.font = `700 ${Math.round(22 * s)}px 'Tajawal', sans-serif`;
       ctx.fillStyle = foil;
-      ctx.fillText(`✨ صُمم عبر ${CFG.brandNameAr || "بُشرى"} • ${CFG.domainLabel || "bushra-invites.pages.dev"}`, w / 2, h - 54 * s);
+      ctx.fillText(`✨ صُمم عبر ${CFG.brandNameAr || "بُشرى"} • ${CFG.domainLabel || "bushra-invites.pages.dev"}`, w / 2, wmY);
     }
+
+    // Fallback Tap-to-Edit Hit Regions for Templates that didn't register custom print regions (Covers Events, Stickers, Teacher Cover, Retail Tags, Badges!)
+    if (trackHits && canvasHitRegions.length === 0) {
+      pushHit("venue", "العنوان / الجهة / المكان", w * 0.5, h * 0.14, w * 0.78, h * 0.12);
+      pushHit("names", "الاسم / العنوان الرئيسي", w * 0.5, h * 0.38, w * 0.82, h * 0.18);
+      pushHit("subtitle", "الوصف / السعر / الصفة", w * 0.5, h * 0.56, w * 0.78, h * 0.12);
+      pushHit("message", "التفاصيل / النص", w * 0.5, h * 0.72, w * 0.78, h * 0.12);
+      pushHit("notes", "رقم التواصل / الكود / الملاحظات", w * 0.5, h * 0.88, w * 0.78, h * 0.11);
+    }
+
+    // Highlight Tapped Template Field cleanly on Live Preview Only (NEVER exported!)
+    if (trackHits && state.activeTapField) {
+      const hitReg = canvasHitRegions.find((r) => r.key === state.activeTapField);
+      if (hitReg) {
+        ctx.save();
+        ctx.strokeStyle = "rgba(249, 230, 162, 0.92)";
+        ctx.lineWidth = Math.max(2, 3 * s);
+        ctx.setLineDash([10 * s, 6 * s]);
+        ctx.beginPath();
+        ctx.roundRect(hitReg.x - 8 * s, hitReg.y - 6 * s, hitReg.w + 16 * s, hitReg.h + 12 * s, 12 * s);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    // V23: Draggable Free Text Overlay Layers (Rendered at Full 300 DPI in Preview, PNG, PDF, Client Proof & Print Sheets!)
+    const layers = Array.isArray(data.freeTextLayers) ? data.freeTextLayers : [];
+    layers.forEach((layer) => {
+      if (!layer || !layer.text) return;
+      const lx = Math.max(0.05, Math.min(0.95, Number(layer.x ?? 0.5))) * w;
+      const ly = Math.max(0.05, Math.min(0.95, Number(layer.y ?? 0.5))) * h;
+      const fontPx = Math.round((Number(layer.size) || 44) * s);
+      const fontFam = (layer.font && layer.font !== "auto") ? layer.font : "Cairo";
+      ctx.save();
+      ctx.globalAlpha = 1;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.direction = "rtl";
+      ctx.font = `800 ${fontPx}px '${fontFam}', 'Cairo', 'Tajawal', sans-serif`;
+      const metrics = ctx.measureText(layer.text);
+      const textW = Math.min(w * 0.88, Math.max(80 * s, metrics.width));
+      const padX = 24 * s, padY = 14 * s;
+      const boxW = textW + padX * 2;
+      const boxH = fontPx * 1.32 + padY * 2;
+      const bx = lx - boxW / 2;
+      const by = ly - boxH / 2;
+
+      if (layer.hasBg) {
+        ctx.fillStyle = layer.bgColor || "#0B152A";
+        ctx.shadowColor = "rgba(0,0,0,0.28)";
+        ctx.shadowBlur = 14 * s;
+        ctx.beginPath();
+        ctx.roundRect(bx, by, boxW, boxH, 16 * s);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.strokeStyle = "rgba(249, 230, 162, 0.45)";
+        ctx.lineWidth = Math.max(1.5, 2 * s);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = layer.color || "#FFFFFF";
+      ctx.fillText(layer.text, lx, ly + 1 * s, w * 0.86);
+
+      if (trackHits) {
+        canvasHitRegions.push({ type: "free", id: layer.id, x: bx, y: by, w: boxW, h: boxH });
+        if (layer.id === state.selectedFreeTextId) {
+          ctx.strokeStyle = "#F9E6A2";
+          ctx.lineWidth = Math.max(2.2, 3 * s);
+          ctx.setLineDash([8 * s, 5 * s]);
+          ctx.beginPath();
+          ctx.roundRect(bx - 6 * s, by - 6 * s, boxW + 12 * s, boxH + 12 * s, 18 * s);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          // Corner Delete (×) Badge
+          const delR = 19 * s;
+          const delX = bx - 4 * s;
+          const delY = by - 4 * s;
+          ctx.fillStyle = "#DC2626";
+          ctx.beginPath(); ctx.arc(delX, delY, delR, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 2.5 * s; ctx.stroke();
+          ctx.fillStyle = "#FFFFFF";
+          ctx.font = `800 ${Math.round(24 * s)}px 'Cairo', sans-serif`;
+          ctx.fillText("×", delX, delY + 1 * s);
+          activeFreeTextDeleteBtn = { id: layer.id, cx: delX, cy: delY, r: delR * 1.45 };
+        }
+      }
+      ctx.restore();
+    });
 
     // VistaPrint / InDesign-Grade Live Pre-Press Bleed (3mm) & Safe-Zone Overlay (NEVER exported to file!)
     if (data.showBleedGuides && !data._forExport) {
@@ -4643,7 +4831,7 @@
     $("card-side-bar")?.classList.toggle("hidden", !tpl.hasBack);
     $("export-duplex-pdf-btn")?.classList.toggle("hidden", !tpl.hasBack);
     const showBleedOption = tpl.category === "certificates" || tpl.category === "business" || $("tab-print")?.classList.contains("active");
-    $("bleed-guide-bar")?.classList.toggle("hidden", !showBleedOption);
+    $("bleed-inline-toggle")?.classList.toggle("hidden", !showBleedOption);
     if ($("preflight-strip")) {
       const mmHints = { "2x5": "10 كروت 90×50mm", "3x7": "21 كارت 90×50mm", "3x4": "12 استيكر 5×5سم", "4x5": "20 استيكر 4×4سم", "3x8": "24 تيكت كراسة", "5x8": "40 تيكت سعر", "6x10": "60 تيكت سعر", "1x1": "صفحة كاملة", "2x2": "4 دعوات A5", "2x3": "6 كروت/باجات", "3x3": "9 بولارويد" };
       $("preflight-strip").textContent = `300 DPI ✓  •  ${state.printPaper}  •  ${mmHints[state.printGrid] || state.printGrid}  •  Bleed 3mm ✓${state.mirrorPrint ? "  •  MIRROR ⇄" : ""}`;
@@ -4814,6 +5002,24 @@
         } else {
           ctx.drawImage(card, dx, dy, dw, dh);
         }
+        // Optional V23 Free Text Overlay on EVERY Card in the Sheet (Price / Phone / Order Code!)
+        const cardOverlay = (opts.cardFreeText !== undefined ? opts.cardFreeText : (state.sheetCardFreeText || "")).trim();
+        if (cardOverlay) {
+          ctx.save();
+          const pillH = Math.max(12, Math.min(dh * 0.17, 7.2 * pxPerMm));
+          const pillW = Math.min(dw * 0.90, Math.max(dw * 0.42, cardOverlay.length * pillH * 0.48 + pillH));
+          const px0 = dx + (dw - pillW) / 2;
+          const py0 = dy + dh - pillH - Math.max(3, 1.8 * pxPerMm);
+          ctx.fillStyle = "rgba(11, 21, 42, 0.88)";
+          ctx.beginPath(); ctx.roundRect(px0, py0, pillW, pillH, pillH * 0.35); ctx.fill();
+          ctx.fillStyle = "#F9E6A2";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.direction = "rtl";
+          ctx.font = `800 ${Math.round(pillH * 0.58)}px 'Cairo', 'Tajawal', sans-serif`;
+          ctx.fillText(cardOverlay, dx + dw / 2, py0 + pillH / 2 + 0.5, pillW - 6);
+          ctx.restore();
+        }
         if (showCrops) {
           drawCropMarks(ctx, dx, dy, dw, dh, cropLen, cropGap, lineW);
         }
@@ -4821,16 +5027,19 @@
       }
     }
 
-    // Discreet Print Shop Footer Registration Line
+    // Discreet Print Shop Footer Registration Line + Optional Custom Sheet Margin Text (Phone / Order # / Shop Name!)
     ctx.save();
-    ctx.fillStyle = "#555555";
+    ctx.fillStyle = "#334155";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.font = `700 ${Math.round(3.1 * pxPerMm)}px 'Tajawal', sans-serif`;
-    const brandFoot = (state.useShopBrand && (state.shopName || state.shopPhone))
+    ctx.direction = "rtl";
+    ctx.font = `700 ${Math.round(3.2 * pxPerMm)}px 'Cairo', 'Tajawal', sans-serif`;
+    const customMargin = (opts.marginText !== undefined ? opts.marginText : (state.sheetMarginText || "")).trim();
+    const defaultFoot = (state.useShopBrand && (state.shopName || state.shopPhone))
       ? [state.shopName, state.shopPhone].filter(Boolean).join(" • ")
       : `BUSHRA PRINT PRO • ${paperKey} (${spec.wMm}×${spec.hMm}mm) • 300 DPI${showCrops ? " • CROP MARKS" : ""}`;
-    ctx.fillText(brandFoot, W / 2, H - 5.2 * pxPerMm);
+    const finalFoot = customMargin ? `${customMargin}   |   ${paperKey} • 300 DPI` : defaultFoot;
+    ctx.fillText(finalFoot, W / 2, H - 5.2 * pxPerMm, W - 16 * pxPerMm);
     ctx.restore();
   }
 
@@ -4838,7 +5047,15 @@
     const prevCanvas = $("print-sheet-preview");
     const mainCanvas = $("invite-canvas");
     if (!prevCanvas || !mainCanvas) return;
-    renderPrintSheetCanvas(prevCanvas, [mainCanvas], {
+    let sourceCard = mainCanvas;
+    if (state.sheetCustomImg) {
+      const c = document.createElement("canvas");
+      c.width = state.sheetCustomImg.naturalWidth || state.sheetCustomImg.width || 1200;
+      c.height = state.sheetCustomImg.naturalHeight || state.sheetCustomImg.height || 800;
+      c.getContext("2d").drawImage(state.sheetCustomImg, 0, 0, c.width, c.height);
+      sourceCard = c;
+    }
+    renderPrintSheetCanvas(prevCanvas, [sourceCard], {
       paper: state.printPaper,
       grid: state.printGrid,
       cropMarks: state.printCropMarks,
@@ -4932,7 +5149,13 @@
     if (!requirePrintProPlan("sheet_" + format)) return;
     showToast("⏳ جاري تجهيز فرخ الطباعة بدقة 300 DPI...");
     const offCard = document.createElement("canvas");
-    renderInvitation(offCard, { ...state, showWatermark: false, _forExport: true }, 1, 0);
+    if (state.sheetCustomImg) {
+      offCard.width = state.sheetCustomImg.naturalWidth || state.sheetCustomImg.width || 1600;
+      offCard.height = state.sheetCustomImg.naturalHeight || state.sheetCustomImg.height || 1000;
+      offCard.getContext("2d").drawImage(state.sheetCustomImg, 0, 0, offCard.width, offCard.height);
+    } else {
+      renderInvitation(offCard, { ...state, showWatermark: false, _forExport: true }, 1, 0);
+    }
 
     const sheetCanvas = document.createElement("canvas");
     renderPrintSheetCanvas(sheetCanvas, [offCard], {
@@ -5116,12 +5339,25 @@
 
     const { cols, rows } = parseGridSpec(state.polBatchGrid || "3x3");
     const pxPerMm = W / spec.wMm;
-    const marginX = 11 * pxPerMm, marginY = 12 * pxPerMm;
+    const sheetTitle = (state.polBatchSheetTitle || "").trim();
+    const topHeadMm = sheetTitle ? 14 : 0;
+    const marginX = 11 * pxPerMm, marginY = (12 + topHeadMm) * pxPerMm;
     const gap = 6 * pxPerMm;
     const cellW = (W - marginX * 2 - gap * (cols - 1)) / cols;
-    const cellH = (H - marginY * 2 - gap * (rows - 1) - 10 * pxPerMm) / rows;
+    const cellH = (H - marginY - 12 * pxPerMm - gap * (rows - 1) - 10 * pxPerMm) / rows;
     const style = state.polBatchStyle || "white";
-    const cap = (state.polBatchCaption || "").trim();
+    const globalCap = (state.polBatchCaption || "").trim();
+
+    if (sheetTitle) {
+      ctx.save();
+      ctx.fillStyle = "#0F172A";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.direction = "rtl";
+      ctx.font = `800 ${Math.round(6.4 * pxPerMm)}px 'El Messiri', 'Cairo', sans-serif`;
+      ctx.fillText(sheetTitle, W / 2, 12.5 * pxPerMm, W - 26 * pxPerMm);
+      ctx.restore();
+    }
 
     let idx = 0;
     for (let r = 0; r < rows; r++) {
@@ -5129,6 +5365,7 @@
         const x = marginX + c * (cellW + gap);
         const y = marginY + r * (cellH + gap);
         const img = state.polBatchImages[idx] || null;
+        const cap = ((state.polBatchPerCaptions && state.polBatchPerCaptions[idx]) || "").trim() || globalCap;
 
         // Polaroid Frame Surface
         const bgCol = style === "black" ? "#161413" : (style === "kraft" ? "#DFCCA8" : "#FFFFFF");
@@ -5334,7 +5571,9 @@
     $("preview-ratio-badge").textContent = rObj.badge || `${state.ratio} • HD`;
     const mainBtnSpan = $("export-main-btn")?.querySelector("span");
     if (mainBtnSpan) {
-      if (state.ratio === "A4-L" || state.ratio === "A4-P") mainBtnSpan.textContent = "حمّل A4 (PDF / PNG)";
+      const isPrintModeNow = state.occasion === "certificates" || state.occasion === "business";
+      if (isPrintModeNow) mainBtnSpan.textContent = "حمّل PDF / PNG";
+      else if (state.ratio === "A4-L" || state.ratio === "A4-P") mainBtnSpan.textContent = "حمّل A4 (PDF / PNG)";
       else if (state.ratio === "A3-P") mainBtnSpan.textContent = "حمّل A3 (PDF / PNG)";
       else if (state.ratio === "A5-P") mainBtnSpan.textContent = "حمّل A5 (PDF / PNG)";
       else if (state.ratio === "CARD-90x50") mainBtnSpan.textContent = "حمّل الكارت 90×50 (PDF / PNG)";
@@ -5872,7 +6111,7 @@
         const subMap = {
           cards: ["biz-card-noir", "biz-card-ivory", "biz-card-medical"],
           stickers: ["sticker-round-brand", "sticker-perfume-gold", "suite-favor-tag", "print-price-barcode"],
-          school: ["print-school-label", "print-cover-research", "print-cover-teacher"],
+          school: ["print-school-label"],
           events: ["event-vip-badge", "suite-welcome-board"]
         };
         const allowed = subMap[state.businessSubFilter] || [];
@@ -5957,7 +6196,8 @@
           b.classList.toggle("active", b.dataset.playout === (tpl.hasPhoto ? tpl.layout : "auto"));
         });
         syncNavHubForOccasion(state.occasion);
-    renderTemplatesGrid();
+        syncDynamicFieldsUI();
+        renderTemplatesGrid();
         redraw();
         pulsePreview();
         if (tpl.vip && !state.isVip) {
@@ -5968,6 +6208,577 @@
     });
   }
 
+  // ============================================================================
+  // V23: DYNAMIC FIELDS PER TEMPLATE, TAP-TO-EDIT, DRAGGABLE FREE TEXT & QUICK FILL
+  // ============================================================================
+  const DYNAMIC_SCHEMAS = {
+    "business-card": {
+      title: "بيانات الكارت الشخصي (90×50mm)",
+      explain: "عدّل بيانات الكارت أو اضغط على أي نص فوق المعاينة لتغيير الخط والحجم واللون فوراً.",
+      show: ["names", "subtitle-main", "phone-main", "venue", "notes-main", "message"],
+      labels: {
+        names: "الاسم الكامل",
+        "subtitle-main": "المسمى الوظيفي / التخصص",
+        "phone-main": "رقم الهاتف / واتساب",
+        venue: "العنوان / المقر",
+        "notes-main": "الموقع الإلكتروني / رابط الـ QR",
+        message: "النبذة / الشعار (يظهر على ظهر الكارت)"
+      },
+      placeholders: {
+        names: "مثال: م. طارق مصطفى",
+        "subtitle-main": "مثال: المدير التنفيذي",
+        "phone-main": "مثال: 01130183152",
+        venue: "مثال: القاهرة الجديدة — التجمع الخامس",
+        "notes-main": "مثال: www.bushra-studio.com",
+        message: "مثال: تصميم هويات بصرية ومطبوعات فاخرة"
+      }
+    },
+    "business-card-modern": "business-card",
+    "cover-academic-research": {
+      title: "بيانات غلاف البحث الجامعي (A4)",
+      explain: "أدخل بيانات الجامعة والبحث والطالب والمشرف لتظهر تلقائياً بتنسيق أكاديمي رسمي.",
+      show: ["venue", "names", "subtitle-main", "message", "notes-main"],
+      labels: {
+        venue: "الجامعة والكلية",
+        names: "عنوان البحث / مشروع التخرج",
+        "subtitle-main": "اسم الطالب",
+        message: "اسم المشرف",
+        "notes-main": "العام الدراسي / الجامعي"
+      },
+      placeholders: {
+        venue: "مثال: جامعة القاهرة — كلية الهندسة",
+        names: "مثال: دور الذكاء الاصطناعي في تطوير التعليم",
+        "subtitle-main": "مثال: إعداد الطالب / أحمد محمد علي",
+        message: "مثال: تحت إشراف أ.د / محمود عبد الرحمن",
+        "notes-main": "مثال: العام الجامعي 2026 / 2027"
+      }
+    },
+    "cover-teacher-notes": {
+      title: "بيانات غلاف الملزمة / مذكرة المدرس (A4)",
+      explain: "أدخل اسم المادة والصف والأستاذ ورقم الحجز — وأضف صورة المدرس من أسفل المعاينة.",
+      show: ["names", "subtitle-main", "venue", "message", "notes-main"],
+      labels: {
+        names: "عنوان المادة / السلسلة",
+        "subtitle-main": "الصف والفصل الدراسي",
+        venue: "اسم الأستاذ / المحاضر",
+        message: "مميزات المذكرة (نقاط مختصرة)",
+        "notes-main": "رقم التواصل / الحجز واتساب"
+      },
+      placeholders: {
+        names: "مثال: سلسلة المتفوق في اللغة العربية",
+        "subtitle-main": "مثال: الصف الثالث الثانوي — الفصل الأول",
+        venue: "مثال: إعداد الأستاذ / طارق مصطفى",
+        message: "مثال: شرح مبسّط • تدريبات شاملة • نماذج امتحانات",
+        "notes-main": "مثال: 01130183152"
+      }
+    },
+    "brand-round-sticker": {
+      title: "بيانات الاستيكر / ليبل المنتج",
+      explain: "خصّص اسم البراند والوصف ورقم التواصل — جاهز للرص 12 أو 20 استيكر على فرخ A4.",
+      show: ["names", "subtitle-main", "venue", "notes-main"],
+      labels: {
+        names: "اسم البراند / المتجر",
+        "subtitle-main": "الوصف المختصر / النشاط",
+        venue: "النص المقوّس العلوي (إنجليزي أو عربي)",
+        "notes-main": "رقم التواصل / حساب إنستجرام"
+      },
+      placeholders: {
+        names: "مثال: دار المسك",
+        "subtitle-main": "مثال: عطور وهدايا فاخرة",
+        venue: "مثال: THANK YOU FOR YOUR ORDER",
+        "notes-main": "مثال: darmisk.eg • 01130183152"
+      }
+    },
+    "perfume-product-label": {
+      title: "بيانات ليبل المنتج / العطور",
+      explain: "أدخل اسم الدار والمنتج والمكونات والحجم لطباعة ليبل نيش فاخر بدقة 300 DPI.",
+      show: ["venue", "names", "subtitle-main", "message", "notes-main"],
+      labels: {
+        venue: "اسم الدار / البراند",
+        names: "اسم المنتج / العطر",
+        "subtitle-main": "النوع / التركيز",
+        message: "المكونات / الوصف",
+        "notes-main": "الوزن / الحجم أو السعر"
+      }
+    },
+    "retail-price-tag": {
+      title: "بيانات تيكت السعر والباركود (Code-128)",
+      explain: "اكتب اسم المنتج والسعر وكود الباركود الإنجليزي ليتم توليد باركود حقيقي قابل للمسح فوراً.",
+      show: ["venue", "names", "subtitle-main", "message", "notes-main"],
+      labels: {
+        venue: "اسم المتجر / البراند",
+        names: "اسم المنتج",
+        "subtitle-main": "السعر (مثال: 350 ج.م)",
+        message: "وصف مختصر / الوزن",
+        "notes-main": "كود الباركود (أحرف وأرقام إنجليزية)"
+      }
+    },
+    "school-notebook-label": {
+      title: "بيانات تيكت الكراسات المدرسية (24 في A4)",
+      explain: "أدخل بيانات الطالب أو اترك أي خانة فارغة لتُطبع بنقط جاهزة للكتابة بالقلم.",
+      show: ["names", "subtitle-main", "message", "venue", "notes-main"],
+      labels: {
+        names: "اسم الطالب",
+        "subtitle-main": "الصف الدراسي",
+        message: "المادة الدراسية",
+        venue: "اسم المدرسة",
+        "notes-main": "العام الدراسي"
+      }
+    },
+    "certificate-a4": {
+      title: "بيانات شهادة الشكر والتقدير (A4)",
+      explain: "عدّل الجهة المانحة واسم المكرّم وسبب التكريم والتاريخ والتوقيع — جاهزة لطباعة A4 أو بالجملة VDP.",
+      show: ["venue", "header-main", "subtitle-main", "names", "message", "date", "host-main", "notes-main"],
+      labels: {
+        venue: "الجهة المانحة (الأكاديمية / المدرسة / الشركة)",
+        "header-main": "عنوان الشهادة",
+        "subtitle-main": "عبارة التقديم",
+        names: "اسم المكرّم",
+        message: "سبب التكريم",
+        date: "التاريخ",
+        "host-main": "التوقيع (اسم المدير / الجهة)",
+        "notes-main": "الرقم التسلسلي / كود الشهادة (اختياري)"
+      }
+    },
+    "event-lanyard-badge": {
+      title: "بيانات باج المؤتمر / الفعالية (VIP)",
+      explain: "أدخل اسم الحاضر وصفته واسم الفعالية ورقم التصريح — متوافق مع الطباعة بالجملة VDP.",
+      show: ["venue", "names", "subtitle-main", "message", "notes-main"],
+      labels: {
+        venue: "اسم المؤتمر / الفعالية",
+        names: "اسم الحاضر / المتحدث",
+        "subtitle-main": "الصفة / اللقب",
+        message: "تفاصيل الدخول / القاعة",
+        "notes-main": "رقم التصريح (ID)"
+      }
+    }
+  };
+
+  function syncDynamicFieldsUI() {
+    const tpl = getTemplate(state.templateId);
+    let schema = DYNAMIC_SCHEMAS[tpl.layout];
+    if (typeof schema === "string") schema = DYNAMIC_SCHEMAS[schema];
+
+    const isCustomPrint = Boolean(schema);
+    if ($("content-card-title")) $("content-card-title").textContent = isCustomPrint ? schema.title : "البيانات الأساسية للدعوة";
+    if ($("content-card-explain")) $("content-card-explain").textContent = isCustomPrint ? schema.explain : "أي تعديل تكتبه هنا بيظهر مباشرةً على التصميم — وتقدر تضغط على أي نص فوق المعاينة لتعديله.";
+    $("phrase-suggest-btn")?.classList.toggle("hidden", isCustomPrint && tpl.layout !== "certificate-a4");
+    $("extra-texts-stack")?.classList.toggle("hidden", isCustomPrint);
+
+    const allWraps = ["header-main", "names", "subtitle-main", "phone-main", "date", "time", "venue", "message", "host-main", "notes-main"];
+    const visibleSet = new Set(isCustomPrint ? schema.show : ["names", "date", "time", "venue", "message"]);
+
+    allWraps.forEach((k) => {
+      const wrap = $(`field-wrap-${k}`);
+      if (wrap) wrap.classList.toggle("hidden", !visibleSet.has(k));
+    });
+    const dtRow = $("field-wrap-datetime");
+    if (dtRow) dtRow.classList.toggle("hidden", !visibleSet.has("date") && !visibleSet.has("time"));
+
+    const defaultLabels = {
+      "header-main": "عنوان الشهادة",
+      names: "الأسماء الرئيسية (العروسين / صاحب عيد الميلاد / الصديق)",
+      "subtitle-main": "المسمى الوظيفي / الوصف",
+      "phone-main": "رقم الهاتف / واتساب",
+      date: "التاريخ (يحدّث التقويم الحي تلقائياً)",
+      time: "الوقت",
+      venue: "المكان / القاعة / الكنيسة / الجامعة",
+      message: "نص الدعوة أو التهنئة",
+      "host-main": "التوقيع",
+      "notes-main": "الموقع / رابط الـ QR / الرقم التسلسلي"
+    };
+
+    allWraps.forEach((k) => {
+      const lblEl = $(`lbl-${k}`);
+      if (lblEl) lblEl.textContent = (isCustomPrint && schema.labels?.[k]) || defaultLabels[k] || "";
+    });
+
+    // Keep synced 2-way values for promoted dynamic inputs
+    if ($("input-header-main")) $("input-header-main").value = state.header || "";
+    if ($("input-subtitle-main")) $("input-subtitle-main").value = state.subtitle || "";
+    if ($("input-phone-main")) $("input-phone-main").value = state.rsvpPhone || state.shopPhone || "";
+    if ($("input-host-main")) $("input-host-main").value = state.host || "";
+    if ($("input-notes-main")) $("input-notes-main").value = state.notes || "";
+    if ($("input-names")) $("input-names").value = state.names || "";
+    if ($("input-venue")) $("input-venue").value = state.venue || "";
+    if ($("input-message")) $("input-message").value = state.message || "";
+
+    if (isCustomPrint && schema.placeholders) {
+      Object.entries(schema.placeholders).forEach(([k, ph]) => {
+        const inp = $(`input-${k}`);
+        if (inp) inp.placeholder = ph;
+      });
+    }
+    renderFreeTextLayersList();
+  }
+
+  function renderFreeTextLayersList() {
+    const list = $("free-text-layers-list");
+    if (!list) return;
+    if (!state.freeTextLayers.length) {
+      list.innerHTML = `<div class="free-layer-empty">لا توجد نصوص حرة مضافة بعد — اضغط «+ أضف نص حر» لإضافة نص قابل للسحب فوق المعاينة.</div>`;
+      return;
+    }
+    list.innerHTML = "";
+    state.freeTextLayers.forEach((layer, idx) => {
+      const row = document.createElement("div");
+      row.className = "free-layer-row" + (layer.id === state.selectedFreeTextId ? " active" : "");
+      row.innerHTML = `
+        <span>#${idx + 1} • ${layer.text}</span>
+        <button type="button" class="tap-edit-del-btn" data-del-layer="${layer.id}" title="حذف">×</button>
+      `;
+      row.addEventListener("click", (e) => {
+        const delBtn = e.target.closest("[data-del-layer]");
+        if (delBtn) {
+          deleteFreeTextLayer(delBtn.dataset.delLayer);
+          return;
+        }
+        state.selectedFreeTextId = layer.id;
+        state.activeTapField = null;
+        openTapEditBar("free", layer.id);
+        renderFreeTextLayersList();
+        redraw();
+      });
+      list.appendChild(row);
+    });
+  }
+
+  function addFreeTextLayer(initialText = "نص حر — اسحبني لأي مكان") {
+    const id = `ft-${Date.now()}-${freeTextSeq++}`;
+    const offset = (state.freeTextLayers.length % 4) * 0.08;
+    const layer = {
+      id,
+      text: initialText,
+      x: 0.5,
+      y: Math.min(0.84, 0.28 + offset),
+      size: 46,
+      font: "Cairo",
+      color: "#F9E6A2",
+      bgColor: "#0B152A",
+      hasBg: true
+    };
+    state.freeTextLayers.push(layer);
+    state.selectedFreeTextId = id;
+    state.activeTapField = null;
+    renderFreeTextLayersList();
+    openTapEditBar("free", id);
+    redraw();
+    if ($("drawer-sheet")?.classList.contains("open")) updatePrintSheetPreview();
+    showToast("✨ تم إضافة نص حر — اسحبه بإصبعك أو بالماوس فوق التصميم!");
+    return layer;
+  }
+
+  function deleteFreeTextLayer(id) {
+    state.freeTextLayers = state.freeTextLayers.filter((l) => l.id !== id);
+    if (state.selectedFreeTextId === id) {
+      state.selectedFreeTextId = null;
+      closeTapEditBar();
+    }
+    renderFreeTextLayersList();
+    redraw();
+    if ($("drawer-sheet")?.classList.contains("open")) updatePrintSheetPreview();
+  }
+
+  function closeTapEditBar() {
+    state.activeTapField = null;
+    state.selectedFreeTextId = null;
+    $("tap-edit-bar")?.classList.add("hidden");
+    renderFreeTextLayersList();
+    redraw();
+  }
+
+  function openTapEditBar(mode, targetKeyOrId, labelText = "") {
+    const bar = $("tap-edit-bar");
+    if (!bar) return;
+    bar.classList.remove("hidden");
+    bar.dataset.mode = mode;
+    bar.dataset.target = targetKeyOrId;
+
+    const titleEl = $("tap-edit-title");
+    const txtInp = $("tap-edit-text");
+    const fontSel = $("tap-edit-font");
+    const sizeSlider = $("tap-edit-size");
+    const colorInp = $("tap-edit-color");
+    const delBtn = $("tap-edit-delete-btn");
+    const bgWrap = $("tap-bg-wrap");
+    const bgToggle = $("tap-edit-bg-toggle");
+    const bgColor = $("tap-edit-bg-color");
+
+    if (mode === "free") {
+      const layer = state.freeTextLayers.find((l) => l.id === targetKeyOrId);
+      if (!layer) { closeTapEditBar(); return; }
+      if (titleEl) titleEl.textContent = "تعديل نص حر (اسحبه فوق المعاينة)";
+      if (txtInp) txtInp.value = layer.text || "";
+      if (fontSel) fontSel.value = layer.font || "Cairo";
+      if (sizeSlider) { sizeSlider.min = "22"; sizeSlider.max = "130"; sizeSlider.value = String(layer.size || 46); }
+      if (colorInp) colorInp.value = layer.color || "#F9E6A2";
+      delBtn?.classList.remove("hidden");
+      bgWrap?.classList.remove("hidden");
+      if (bgToggle) bgToggle.checked = Boolean(layer.hasBg);
+      if (bgColor) bgColor.value = layer.bgColor || "#0B152A";
+    } else {
+      const ov = state.fieldStyles[targetKeyOrId] || {};
+      if (titleEl) titleEl.textContent = `تعديل مباشر: ${labelText || targetKeyOrId}`;
+      if (txtInp) txtInp.value = state[targetKeyOrId] || "";
+      if (fontSel) fontSel.value = ov.font || "auto";
+      if (sizeSlider) { sizeSlider.min = "65"; sizeSlider.max = "155"; sizeSlider.value = String(Math.round((ov.sizeScale || 1) * 100)); }
+      if (colorInp) colorInp.value = ov.color || "#F9E6A2";
+      delBtn?.classList.add("hidden");
+      bgWrap?.classList.add("hidden");
+    }
+  }
+
+  function runQuickFillShopData() {
+    const hasData = Boolean((state.shopName || "").trim() || (state.shopPhone || "").trim() || state.shopLogoImg);
+    if (!hasData) {
+      const tab3 = document.querySelector('#studio-tabs .studio-tab[data-tab="tab-guests"]');
+      if (tab3) tab3.click();
+      setTimeout(() => {
+        $("print-id-shop-name")?.focus();
+        $("print-identity-card")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 80);
+      showToast("🏪 أدخل اسم ورقم ولوجو مطبعتك مرة واحدة في «الهوية والـ QR» ليتم حفظهم للإدراج السريع!");
+      return;
+    }
+
+    state.useShopBrand = true;
+    localStorage.setItem("bushra_use_shop_brand", "1");
+    if ($("toggle-shop-brand")) $("toggle-shop-brand").checked = true;
+    if ($("print-id-use-brand")) $("print-id-use-brand").checked = true;
+
+    const tpl = getTemplate(state.templateId);
+    if (state.shopName) {
+      if (tpl.layout === "business-card" || tpl.layout === "business-card-modern" || tpl.layout === "brand-round-sticker") {
+        state.names = state.shopName;
+      } else if (tpl.layout === "certificate-a4" || tpl.layout === "retail-price-tag" || tpl.layout === "perfume-product-label" || tpl.layout === "cover-teacher-notes") {
+        state.venue = state.shopName;
+      }
+    }
+    if (state.shopPhone) {
+      state.rsvpPhone = state.shopPhone;
+      if ($("input-rsvp-phone")) $("input-rsvp-phone").value = state.shopPhone;
+      if (tpl.layout === "cover-teacher-notes" || tpl.layout === "brand-round-sticker") {
+        state.notes = state.shopPhone;
+      }
+    }
+    const marginCombo = [state.shopName, state.shopPhone].filter(Boolean).join(" • ");
+    if (marginCombo) {
+      state.sheetMarginText = marginCombo;
+      if ($("sheet-margin-free-text")) $("sheet-margin-free-text").value = marginCombo;
+    }
+    syncDynamicFieldsUI();
+    redraw();
+    if ($("drawer-sheet")?.classList.contains("open")) updatePrintSheetPreview();
+    pulsePreview();
+    showToast("⚡ تم إدراج بيانات مطبعتك المحفوظة بنجاح!");
+  }
+
+  function renderPolaroidPerPhotoInputs() {
+    const wrap = $("polbatch-per-photo-wrap");
+    const list = $("polbatch-per-photo-list");
+    if (!wrap || !list) return;
+    const count = state.polBatchImages.length;
+    wrap.classList.toggle("hidden", count === 0);
+    if (!count) { list.innerHTML = ""; return; }
+    list.innerHTML = "";
+    for (let i = 0; i < count; i++) {
+      const inp = document.createElement("input");
+      inp.type = "text";
+      inp.maxLength = 32;
+      inp.placeholder = `صورة ${i + 1}: نص أو تاريخ...`;
+      inp.value = state.polBatchPerCaptions[i] || "";
+      inp.addEventListener("input", (e) => {
+        state.polBatchPerCaptions[i] = e.target.value;
+        updatePolaroidBatchPreview();
+      });
+      list.appendChild(inp);
+    }
+  }
+
+  function wireCanvasTapAndDrag() {
+    const canvas = $("invite-canvas");
+    if (!canvas) return;
+    let dragState = null;
+
+    const getCanvasPoint = (ev) => {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: ((ev.clientX - rect.left) / Math.max(1, rect.width)) * canvas.width,
+        y: ((ev.clientY - rect.top) / Math.max(1, rect.height)) * canvas.height
+      };
+    };
+
+    canvas.addEventListener("pointerdown", (ev) => {
+      const pt = getCanvasPoint(ev);
+      // 1. Check Delete (×) corner badge of currently selected Free Text Layer
+      if (activeFreeTextDeleteBtn) {
+        const dist = Math.hypot(pt.x - activeFreeTextDeleteBtn.cx, pt.y - activeFreeTextDeleteBtn.cy);
+        if (dist <= activeFreeTextDeleteBtn.r) {
+          deleteFreeTextLayer(activeFreeTextDeleteBtn.id);
+          return;
+        }
+      }
+
+      // 2. Check Free Text Layers first (topmost first!) -> allows immediate dragging!
+      const freeHits = canvasHitRegions.filter((r) => r.type === "free");
+      for (let i = freeHits.length - 1; i >= 0; i--) {
+        const reg = freeHits[i];
+        if (pt.x >= reg.x && pt.x <= reg.x + reg.w && pt.y >= reg.y && pt.y <= reg.y + reg.h) {
+          const layer = state.freeTextLayers.find((l) => l.id === reg.id);
+          if (!layer) continue;
+          state.selectedFreeTextId = layer.id;
+          state.activeTapField = null;
+          dragState = {
+            id: layer.id,
+            offsetX: pt.x / canvas.width - layer.x,
+            offsetY: pt.y / canvas.height - layer.y
+          };
+          canvas.classList.add("dragging-layer");
+          try { canvas.setPointerCapture(ev.pointerId); } catch {}
+          openTapEditBar("free", layer.id);
+          renderFreeTextLayersList();
+          redraw();
+          return;
+        }
+      }
+
+      // 3. Check Template Text Fields (Tap-to-Edit directly on preview!)
+      const fieldHits = canvasHitRegions.filter((r) => r.type === "field");
+      for (let i = fieldHits.length - 1; i >= 0; i--) {
+        const reg = fieldHits[i];
+        if (pt.x >= reg.x && pt.x <= reg.x + reg.w && pt.y >= reg.y && pt.y <= reg.y + reg.h) {
+          state.activeTapField = reg.key;
+          state.selectedFreeTextId = null;
+          openTapEditBar("field", reg.key, reg.label);
+          renderFreeTextLayersList();
+          redraw();
+          return;
+        }
+      }
+
+      // Tapped empty background -> clear active selection cleanly
+      if (state.activeTapField || state.selectedFreeTextId) {
+        closeTapEditBar();
+      }
+    });
+
+    canvas.addEventListener("pointermove", (ev) => {
+      if (!dragState) return;
+      ev.preventDefault();
+      const pt = getCanvasPoint(ev);
+      const layer = state.freeTextLayers.find((l) => l.id === dragState.id);
+      if (!layer) return;
+      layer.x = Math.max(0.06, Math.min(0.94, pt.x / canvas.width - dragState.offsetX));
+      layer.y = Math.max(0.06, Math.min(0.94, pt.y / canvas.height - dragState.offsetY));
+      redraw();
+    });
+
+    const endDrag = () => {
+      if (!dragState) return;
+      dragState = null;
+      canvas.classList.remove("dragging-layer");
+      if ($("drawer-sheet")?.classList.contains("open")) updatePrintSheetPreview();
+    };
+    canvas.addEventListener("pointerup", endDrag);
+    canvas.addEventListener("pointercancel", endDrag);
+
+    // Wire Tap-to-Edit Bar Controls (Text, Font, Size, Color Swatches, Picker, Bg Toggle & Delete)
+    $("tap-edit-close-btn")?.addEventListener("click", closeTapEditBar);
+    $("tap-edit-delete-btn")?.addEventListener("click", () => {
+      const bar = $("tap-edit-bar");
+      if (bar?.dataset.mode === "free" && bar.dataset.target) {
+        deleteFreeTextLayer(bar.dataset.target);
+      }
+    });
+    $("tap-edit-text")?.addEventListener("input", (e) => {
+      const bar = $("tap-edit-bar");
+      if (!bar) return;
+      const val = e.target.value;
+      if (bar.dataset.mode === "free") {
+        const layer = state.freeTextLayers.find((l) => l.id === bar.dataset.target);
+        if (layer) {
+          layer.text = val;
+          renderFreeTextLayersList();
+          redraw();
+        }
+      } else {
+        const key = bar.dataset.target;
+        state[key] = val;
+        // Sync all matching Tab 2 inputs cleanly
+        const syncMap = {
+          names: ["input-names"],
+          subtitle: ["input-subtitle", "input-subtitle-main"],
+          venue: ["input-venue"],
+          message: ["input-message"],
+          notes: ["input-notes", "input-notes-main"],
+          header: ["input-header", "input-header-main"],
+          host: ["input-host", "input-host-main"],
+          rsvpPhone: ["input-rsvp-phone", "input-phone-main"]
+        };
+        (syncMap[key] || []).forEach((id) => { if ($(id)) $(id).value = val; });
+        redraw();
+      }
+    });
+    $("tap-edit-font")?.addEventListener("change", (e) => {
+      const bar = $("tap-edit-bar");
+      if (!bar) return;
+      if (bar.dataset.mode === "free") {
+        const layer = state.freeTextLayers.find((l) => l.id === bar.dataset.target);
+        if (layer) { layer.font = e.target.value === "auto" ? "Cairo" : e.target.value; redraw(); }
+      } else {
+        const key = bar.dataset.target;
+        state.fieldStyles[key] = { ...(state.fieldStyles[key] || {}), font: e.target.value };
+        redraw();
+      }
+    });
+    $("tap-edit-size")?.addEventListener("input", (e) => {
+      const bar = $("tap-edit-bar");
+      if (!bar) return;
+      const v = Number(e.target.value);
+      if (bar.dataset.mode === "free") {
+        const layer = state.freeTextLayers.find((l) => l.id === bar.dataset.target);
+        if (layer) { layer.size = v; redraw(); }
+      } else {
+        const key = bar.dataset.target;
+        state.fieldStyles[key] = { ...(state.fieldStyles[key] || {}), sizeScale: v / 100 };
+        redraw();
+      }
+    });
+    const applyTapColor = (hex) => {
+      const bar = $("tap-edit-bar");
+      if (!bar) return;
+      if (bar.dataset.mode === "free") {
+        const layer = state.freeTextLayers.find((l) => l.id === bar.dataset.target);
+        if (layer) { layer.color = hex || "#F9E6A2"; redraw(); }
+      } else {
+        const key = bar.dataset.target;
+        state.fieldStyles[key] = { ...(state.fieldStyles[key] || {}), color: hex || "" };
+        redraw();
+      }
+    };
+    $("tap-edit-swatches")?.addEventListener("click", (e) => {
+      const sw = e.target.closest(".tap-swatch");
+      if (!sw) return;
+      document.querySelectorAll("#tap-edit-swatches .tap-swatch").forEach((s) => s.classList.toggle("active", s === sw));
+      const col = sw.dataset.color || "";
+      if (col && $("tap-edit-color")) $("tap-edit-color").value = col;
+      applyTapColor(col);
+    });
+    $("tap-edit-color")?.addEventListener("input", (e) => applyTapColor(e.target.value));
+    $("tap-edit-bg-toggle")?.addEventListener("change", (e) => {
+      const bar = $("tap-edit-bar");
+      if (bar?.dataset.mode !== "free") return;
+      const layer = state.freeTextLayers.find((l) => l.id === bar.dataset.target);
+      if (layer) { layer.hasBg = e.target.checked; redraw(); }
+    });
+    $("tap-edit-bg-color")?.addEventListener("input", (e) => {
+      const bar = $("tap-edit-bar");
+      if (bar?.dataset.mode !== "free") return;
+      const layer = state.freeTextLayers.find((l) => l.id === bar.dataset.target);
+      if (layer) { layer.bgColor = e.target.value; redraw(); }
+    });
+  }
+
   function syncNavHubForOccasion(occKey) {
     const cleanOcc = occKey === "akleel" ? "wedding" : occKey;
     const OCC_HUB_MAP = {
@@ -5975,37 +6786,32 @@
       birthday: "social", friends: "social",
       certificates: "print", business: "print", "print-tools": "print"
     };
-    const OCC_EXPLAINERS = {
-      wedding: "قسم الزفاف وكتب الكتاب: صمّم دعوة فرحك أو حنتك بالتقويم والـ QR وأرسلها كمظروف تفاعلي أو فيديو ريل.",
-      engagement: "قسم الخطوبة: دعوات خطوبة وقراءة فاتحة فاخرة بصورتكم أو بدون، جاهزة للواتساب والإنستجرام.",
-      newborn: "قسم بشارة المولود: أعلن خبر قدوم المولود أو دعوة السبوع بتصميم رقيق وجاهز للنشر فوراً.",
-      graduation: "قسم التخرج والنجاح: دعوات وتهاني التخرج بصورتك واسم الجامعة والدفعة بجودة عالية.",
-      eid: "قسم الأعياد والمناسبات: كروت تهنئة رمضانية وعيدية فاخرة باسمك أو باسم عائلتك وشركتك.",
-      birthday: "قسم أعياد الميلاد: بوسترات وفوتوبوث وكولاج حتى 4 صور مع تقويم يوم الميلاد لهدية مميزة.",
-      friends: "قسم الصحاب والذكريات: جريدة صحاب، غلاف مجلة، فاتورة ذكريات وكولاج صور تبعتها لأعز أصحابك.",
-      certificates: "قسم الشهادات والدبلومات (A4): صمّم شهادة تقدير فاخرة أو افتح قسم «أدوات الطباعة الاحترافية» لطباعة حتى 60 شهادة بالجملة.",
-      business: "قسم الكروت والمطبوعات: كروت شخصية 90×50 وش وضهر + vCard QR، استيكرات دائرية، ليبل عطور وباجات VIP.",
-      "print-tools": "قسم أدوات الطباعة الاحترافية (للمطابع والمصممين): كل أدوات رصّ فرخ A4/A3، صور 4×6 وباسبور، بولارويد 12 صورة، الطباعة بالجملة VDP، ووضع المطبعة مجمّعة بالأسفل مع شرح كل أداة."
-    };
     const hub = OCC_HUB_MAP[cleanOcc] || "events";
+    const isPrintHub = hub === "print";
+
     document.querySelectorAll("#hub-switcher .hub-card").forEach((h) => {
       const isAct = h.dataset.hub === hub;
       h.classList.toggle("active", isAct);
       h.setAttribute("aria-selected", isAct ? "true" : "false");
     });
+    const occGrid = $("occasion-grid");
+    if (occGrid) occGrid.classList.toggle("print-single-row", isPrintHub);
     document.querySelectorAll("#occasion-grid .cat-pill").forEach((p) => {
       const inHub = p.dataset.hub === hub;
       p.classList.toggle("hidden", !inHub);
       p.classList.toggle("active", p.dataset.occasion === cleanOcc);
     });
-    if ($("occasion-explainer-text")) {
-      $("occasion-explainer-text").textContent = OCC_EXPLAINERS[cleanOcc] || OCC_EXPLAINERS.wedding;
+
+    // Hide redundant guide tip inside Print Hub for clean direct workspace
+    if ($("studio-guide-tip")) {
+      const dismissed = localStorage.getItem("bushra_guide_dismissed") === "1";
+      $("studio-guide-tip").classList.toggle("hidden", isPrintHub || dismissed);
     }
-    const isPrintHub = hub === "print";
-    if ($("jump-print-studio-btn")) {
-      $("jump-print-studio-btn").classList.toggle("hidden", !isPrintHub || cleanOcc === "print-tools");
-    }
-    // Context-Aware UI Adaptation: Transform Envelope/Video Buttons -> Print Shop / Proof / Sheet Buttons inside Print Hub!
+
+    // Preview Meta Bar: Print mode shows Size + Inline Bleed Toggle (hides wedding calligraphy style pill!)
+    $("preview-style-badge")?.classList.toggle("hidden", isPrintHub);
+
+    // Context-Aware Header, Stage & Sticky Bottom Bar
     if ($("demo-envelope-label")) {
       $("demo-envelope-label").textContent = isPrintHub ? "وضع المطبعة" : "معاينة المظروف";
     }
@@ -6017,6 +6823,45 @@
     if ($("demo-envelope-btn")) {
       $("demo-envelope-btn").dataset.mode = isPrintHub ? "print" : "envelope";
     }
+
+    // Bottom Sticky Bar: Swap "فاجئني" -> "بروفة للعميل" in Print Mode!
+    if ($("surprise-btn")) {
+      $("surprise-btn").dataset.mode = isPrintHub ? "proof" : "surprise";
+    }
+    if ($("surprise-btn-label")) {
+      $("surprise-btn-label").textContent = isPrintHub ? "بروفة للعميل" : "فاجئني";
+    }
+    $("surprise-ic-sparkle")?.classList.toggle("hidden", isPrintHub);
+    $("surprise-ic-shield")?.classList.toggle("hidden", !isPrintHub);
+
+    // Customize the 4 Studio Bottom Tabs specifically for Print Mode vs Events/Social!
+    const tabConfig = isPrintHub
+      ? {
+          "tab-templates": ["القوالب", "التصميم، المقاس، الألوان"],
+          "tab-content":   ["البيانات والنص", "حقول ديناميكية + نص حر"],
+          "tab-guests":    ["الهوية والـ QR", "لوجو، QR/باركود، علامة"],
+          "tab-print":     ["التصدير والفرخ", "A4/A3/33×48، بروفة، VDP"]
+        }
+      : {
+          "tab-templates": ["القوالب", "التصميم والخط والمقاس"],
+          "tab-content":   ["النصوص", "الأسماء والتاريخ والمكان"],
+          "tab-guests":    ["الصوت والضيوف", "صوت وQR ومظروف"],
+          "tab-print":     ["استوديو الطباعة", "فرخ A4/A3 وPDF بالجملة"]
+        };
+    Object.entries(tabConfig).forEach(([tabId, [lbl, hint]]) => {
+      const tabBtn = document.querySelector(`#studio-tabs .studio-tab[data-tab="${tabId}"]`);
+      if (!tabBtn) return;
+      const st = tabBtn.querySelector("strong");
+      const sm = tabBtn.querySelector(".tab-hint");
+      if (st) st.textContent = lbl;
+      if (sm) sm.textContent = hint;
+    });
+
+    // Hide Wedding-Only Elements Inside Tab 3 when in Print Mode & Show Dedicated Brand Identity Card!
+    $("print-identity-card")?.classList.toggle("hidden", !isPrintHub);
+    $("drawer-voice")?.classList.toggle("hidden", isPrintHub);
+    $("drawer-bulk")?.classList.toggle("hidden", isPrintHub);
+    $("field-guest-name-wrap")?.classList.toggle("hidden", isPrintHub);
   }
 
   function applyOccasion(occKey) {
@@ -6027,29 +6872,40 @@
     state.names = preset.names; state.message = preset.message;
     state.venue = preset.venue; state.host = preset.host; state.notes = preset.notes || "";
 
-    $("input-header").value = state.header; $("input-subtitle").value = state.subtitle;
-    $("input-names").value = state.names; $("input-message").value = state.message;
-    $("input-venue").value = state.venue; $("input-host").value = state.host;
-    $("input-notes").value = state.notes;
-
     // Pick first template & best matching Master Calligraphy Preset for this category
     const catPresetMap = { wedding: "gulf-royal", engagement: "egypt-pearl", birthday: "baby-modern", friends: "editorial-modern", newborn: "baby-modern", graduation: "editorial-modern", eid: "diwani-classic" };
     state.typoPreset = catPresetMap[state.occasion] || "gulf-royal";
     state.photoLayout = "auto";
+    state.cardSide = "front";
+    document.querySelectorAll("#card-side-switcher .side-pill").forEach((b) => b.classList.toggle("active", b.dataset.side === "front"));
     document.querySelectorAll("#typo-preset-grid .typo-preset-card").forEach((b) => b.classList.toggle("active", b.dataset.preset === state.typoPreset));
     document.querySelectorAll("#photo-style-bar .photo-wf-card").forEach((b) => b.classList.toggle("active", b.dataset.playout === "auto"));
+
     const catTemplates = TEMPLATES.filter((t) => t.category === state.occasion);
     if (catTemplates.length && !catTemplates.some((t) => t.id === state.templateId)) {
       state.templateId = catTemplates[0].id;
     }
     const chosenTpl = getTemplate(state.templateId);
+    // Sync sample text of the chosen template immediately so sub-tab preview is NEVER mismatched!
+    if (chosenTpl.sampleText) {
+      ["names", "subtitle", "venue", "notes", "message"].forEach((k) => {
+        if (chosenTpl.sampleText[k] !== undefined) state[k] = chosenTpl.sampleText[k];
+      });
+    }
+
+    $("input-header").value = state.header; $("input-subtitle").value = state.subtitle;
+    $("input-names").value = state.names; $("input-message").value = state.message;
+    $("input-venue").value = state.venue; $("input-host").value = state.host;
+    $("input-notes").value = state.notes;
+
     if (chosenTpl.defaultRatio) {
       state.ratio = chosenTpl.defaultRatio;
-    } else if (state.occasion !== "certificates" && state.occasion !== "business" && (state.ratio === "16:9" || state.ratio === "A4-L" || state.ratio === "CARD-90x50" || state.ratio === "STICKER-50")) {
+    } else if (state.occasion !== "certificates" && state.occasion !== "business" && (state.ratio === "16:9" || state.ratio === "A4-L" || state.ratio === "A4-P" || state.ratio === "CARD-90x50" || state.ratio === "STICKER-50" || state.ratio === "TAG-30x20" || state.ratio === "LABEL-62x32")) {
       state.ratio = "9:16";
     }
     document.querySelectorAll("#ratio-grid .ratio-card").forEach((c) => c.classList.toggle("active", c.dataset.ratio === state.ratio));
     syncNavHubForOccasion(state.occasion);
+    syncDynamicFieldsUI();
     renderTemplatesGrid();
     redraw();
   }
@@ -6235,7 +7091,23 @@
       if ($("studio-guide-text") && TAB_GUIDES[btn.dataset.tab]) {
         $("studio-guide-text").textContent = TAB_GUIDES[btn.dataset.tab];
       }
-      if (btn.dataset.tab === "tab-print") updatePrintSheetPreview();
+      // Mobile Sticky Mini Preview when Typing in Tab 2!
+      $("main-workspace")?.classList.toggle("mobile-typing-mode", btn.dataset.tab === "tab-content");
+      if (btn.dataset.tab === "tab-content") syncDynamicFieldsUI();
+      if (btn.dataset.tab === "tab-guests") {
+        // In Print Hub, auto-open QR Studio drawer so Identity + QR/Barcode show cleanly!
+        if (state.occasion === "certificates" || state.occasion === "business") {
+          const qrDr = $("drawer-qr");
+          if (qrDr && !qrDr.classList.contains("open")) {
+            qrDr.classList.add("open");
+            qrDr.querySelector(".drawer-trigger")?.setAttribute("aria-expanded", "true");
+          }
+        }
+      }
+      if (btn.dataset.tab === "tab-print") {
+        updateDrawerSummaries();
+        updatePrintSheetPreview();
+      }
     });
 
     // Clean Single-Open Accordion Tool Drawers (All Collapsed by Default!)
@@ -6323,7 +7195,9 @@
             state.polBatchImages[idx] = img;
             done++;
             if (done === files.length) {
+              state.polBatchPerCaptions = new Array(files.length).fill("");
               $("polbatch-clear-btn")?.classList.remove("hidden");
+              renderPolaroidPerPhotoInputs();
               updateDrawerSummaries();
               updatePolaroidBatchPreview();
               showToast(`📸 تم رص ${done} صورة مختلفة في شيت البولارويد A4!`);
@@ -6337,15 +7211,60 @@
     });
     $("polbatch-clear-btn")?.addEventListener("click", () => {
       state.polBatchImages = [];
+      state.polBatchPerCaptions = [];
       $("polbatch-clear-btn")?.classList.add("hidden");
+      renderPolaroidPerPhotoInputs();
       updateDrawerSummaries();
       updatePolaroidBatchPreview();
     });
+    $("polbatch-sheet-title")?.addEventListener("input", (e) => { state.polBatchSheetTitle = e.target.value; updatePolaroidBatchPreview(); });
     $("polbatch-grid")?.addEventListener("change", (e) => { state.polBatchGrid = e.target.value; updatePolaroidBatchPreview(); });
     $("polbatch-style")?.addEventListener("change", (e) => { state.polBatchStyle = e.target.value; updatePolaroidBatchPreview(); });
     $("polbatch-caption")?.addEventListener("input", (e) => { state.polBatchCaption = e.target.value; updatePolaroidBatchPreview(); });
     $("export-polbatch-pdf-btn")?.addEventListener("click", () => exportPolaroidBatchSheet("pdf"));
     $("export-polbatch-png-btn")?.addEventListener("click", () => exportPolaroidBatchSheet("png"));
+
+    // Sheet Generator Custom Uploaded Design + Card/Margin Free Text Events (V23!)
+    $("sheet-custom-file-input")?.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          state.sheetCustomImg = img;
+          $("sheet-custom-clear-btn")?.classList.remove("hidden");
+          updatePrintSheetPreview();
+          showToast("✅ تم تحميل تصميمك الجاهز على الفرخ — أضف أي نص حر أو صدّر PDF مباشرة!");
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+      e.target.value = "";
+    });
+    $("sheet-custom-clear-btn")?.addEventListener("click", () => {
+      state.sheetCustomImg = null;
+      $("sheet-custom-clear-btn")?.classList.add("hidden");
+      updatePrintSheetPreview();
+      showToast("تم الرجوع لتصميم الاستوديو الحالي على الفرخ.");
+    });
+    $("sheet-card-free-text")?.addEventListener("input", (e) => { state.sheetCardFreeText = e.target.value; updatePrintSheetPreview(); });
+    $("sheet-margin-free-text")?.addEventListener("input", (e) => { state.sheetMarginText = e.target.value; updatePrintSheetPreview(); });
+    $("sheet-add-canvas-text-btn")?.addEventListener("click", () => {
+      addFreeTextLayer("01130183152");
+      $("preview-stage")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    $("sheet-fill-shop-margin-btn")?.addEventListener("click", () => {
+      const combo = [state.shopName, state.shopPhone].filter(Boolean).join(" • ");
+      if (!combo) {
+        runQuickFillShopData();
+        return;
+      }
+      state.sheetMarginText = combo;
+      if ($("sheet-margin-free-text")) $("sheet-margin-free-text").value = combo;
+      updatePrintSheetPreview();
+      showToast("⚡ تم إدراج بيانات مطبعتك على هامش الفرخ!");
+    });
 
     // Multi-Column CSV Bulk VDP Events
     $("vdp-names-input")?.addEventListener("input", (e) => {
@@ -6369,15 +7288,22 @@
     });
     $("run-vdp-pdf-btn")?.addEventListener("click", runBulkVdpPdfExport);
 
-    // White-Label Shop Mode (Persisted Locally!)
+    // White-Label Shop Mode (Persisted Locally + Synced 2-Way with Tab 3 Identity Card!)
     if ($("input-shop-name")) $("input-shop-name").value = state.shopName;
     if ($("input-shop-phone")) $("input-shop-phone").value = state.shopPhone;
     if ($("toggle-shop-brand")) $("toggle-shop-brand").checked = state.useShopBrand;
+    if ($("print-id-shop-name")) $("print-id-shop-name").value = state.shopName;
+    if ($("print-id-shop-phone")) $("print-id-shop-phone").value = state.shopPhone;
+    if ($("print-id-use-brand")) $("print-id-use-brand").checked = state.useShopBrand;
+    if ($("print-id-show-watermark")) $("print-id-show-watermark").checked = state.showWatermark;
+
     const loadShopLogoImg = (dataUrl) => {
       if (!dataUrl) {
         state.shopLogoImg = null;
         $("shop-logo-thumb")?.classList.add("hidden");
         $("clear-shop-logo-btn")?.classList.add("hidden");
+        $("print-id-logo-thumb")?.classList.add("hidden");
+        $("print-id-clear-logo-btn")?.classList.add("hidden");
         return;
       }
       const img = new Image();
@@ -6385,6 +7311,8 @@
         state.shopLogoImg = img;
         if ($("shop-logo-thumb")) { $("shop-logo-thumb").src = dataUrl; $("shop-logo-thumb").classList.remove("hidden"); }
         $("clear-shop-logo-btn")?.classList.remove("hidden");
+        if ($("print-id-logo-thumb")) { $("print-id-logo-thumb").src = dataUrl; $("print-id-logo-thumb").classList.remove("hidden"); }
+        $("print-id-clear-logo-btn")?.classList.remove("hidden");
         redraw();
       };
       img.src = dataUrl;
@@ -6403,22 +7331,46 @@
       };
       reader.readAsDataURL(file);
     });
-    $("clear-shop-logo-btn")?.addEventListener("click", () => {
+    const clearShopLogo = () => {
       state.shopLogoDataUrl = ""; localStorage.removeItem("bushra_shop_logo"); loadShopLogoImg(""); redraw();
-    });
-    $("input-shop-name")?.addEventListener("input", (e) => {
-      state.shopName = e.target.value; localStorage.setItem("bushra_shop_name", state.shopName); redraw();
-    });
-    $("input-shop-phone")?.addEventListener("input", (e) => {
-      state.shopPhone = e.target.value; localStorage.setItem("bushra_shop_phone", state.shopPhone); redraw();
-    });
-    $("toggle-shop-brand")?.addEventListener("change", (e) => {
-      if (e.target.checked && !hasPrintProAccess()) {
-        // Let them preview it live on screen with a friendly Print Pro note!
+    };
+    $("clear-shop-logo-btn")?.addEventListener("click", clearShopLogo);
+    $("print-id-clear-logo-btn")?.addEventListener("click", clearShopLogo);
+
+    const setShopName = (val) => {
+      state.shopName = val;
+      localStorage.setItem("bushra_shop_name", val);
+      if ($("input-shop-name") && $("input-shop-name").value !== val) $("input-shop-name").value = val;
+      if ($("print-id-shop-name") && $("print-id-shop-name").value !== val) $("print-id-shop-name").value = val;
+      redraw();
+    };
+    const setShopPhone = (val) => {
+      state.shopPhone = val;
+      localStorage.setItem("bushra_shop_phone", val);
+      if ($("input-shop-phone") && $("input-shop-phone").value !== val) $("input-shop-phone").value = val;
+      if ($("print-id-shop-phone") && $("print-id-shop-phone").value !== val) $("print-id-shop-phone").value = val;
+      redraw();
+    };
+    const setUseShopBrand = (checked) => {
+      if (checked && !hasPrintProAccess()) {
         showToast("👁️ معاينة وضع المطبعة مفعّلة — التصدير النهائي متاح في باقة مكاتب الطباعة Pro");
       }
-      state.useShopBrand = e.target.checked;
-      localStorage.setItem("bushra_use_shop_brand", state.useShopBrand ? "1" : "0");
+      state.useShopBrand = checked;
+      localStorage.setItem("bushra_use_shop_brand", checked ? "1" : "0");
+      if ($("toggle-shop-brand")) $("toggle-shop-brand").checked = checked;
+      if ($("print-id-use-brand")) $("print-id-use-brand").checked = checked;
+      redraw();
+    };
+    $("input-shop-name")?.addEventListener("input", (e) => setShopName(e.target.value));
+    $("print-id-shop-name")?.addEventListener("input", (e) => setShopName(e.target.value));
+    $("input-shop-phone")?.addEventListener("input", (e) => setShopPhone(e.target.value));
+    $("print-id-shop-phone")?.addEventListener("input", (e) => setShopPhone(e.target.value));
+    $("toggle-shop-brand")?.addEventListener("change", (e) => setUseShopBrand(e.target.checked));
+    $("print-id-use-brand")?.addEventListener("change", (e) => setUseShopBrand(e.target.checked));
+    $("print-id-show-watermark")?.addEventListener("change", (e) => {
+      if (!e.target.checked && !state.isVip) { e.target.checked = true; openModal("vip-modal"); return; }
+      state.showWatermark = e.target.checked;
+      if ($("toggle-watermark")) $("toggle-watermark").checked = state.showWatermark;
       redraw();
     });
 
@@ -6635,13 +7587,37 @@
       updateDrawerSummaries();
     });
 
-    const bindInput = (id, prop) => { const el = $(id); if (el) el.addEventListener("input", (e) => { state[prop] = e.target.value; redraw(); }); };
-    bindInput("input-header", "header"); bindInput("input-subtitle", "subtitle");
-    bindInput("input-names", "names"); bindInput("input-message", "message");
-    bindInput("input-date", "date"); bindInput("input-time", "time");
-    bindInput("input-venue", "venue"); bindInput("input-host", "host");
-    bindInput("input-notes", "notes"); bindInput("input-guest-name", "guestName");
-    bindInput("input-map", "mapUrl"); bindInput("input-rsvp-phone", "rsvpPhone");
+    const bindInput = (id, prop, mirrorId = "") => {
+      const el = $(id);
+      if (!el) return;
+      el.addEventListener("input", (e) => {
+        state[prop] = e.target.value;
+        if (mirrorId && $(mirrorId) && $(mirrorId).value !== e.target.value) $(mirrorId).value = e.target.value;
+        redraw();
+      });
+    };
+    bindInput("input-header", "header", "input-header-main");
+    bindInput("input-header-main", "header", "input-header");
+    bindInput("input-subtitle", "subtitle", "input-subtitle-main");
+    bindInput("input-subtitle-main", "subtitle", "input-subtitle");
+    bindInput("input-names", "names");
+    bindInput("input-message", "message");
+    bindInput("input-date", "date");
+    bindInput("input-time", "time");
+    bindInput("input-venue", "venue");
+    bindInput("input-host", "host", "input-host-main");
+    bindInput("input-host-main", "host", "input-host");
+    bindInput("input-notes", "notes", "input-notes-main");
+    bindInput("input-notes-main", "notes", "input-notes");
+    bindInput("input-guest-name", "guestName");
+    bindInput("input-map", "mapUrl");
+    bindInput("input-rsvp-phone", "rsvpPhone", "input-phone-main");
+    bindInput("input-phone-main", "rsvpPhone", "input-rsvp-phone");
+
+    // V23: Free Text Layer + Quick Fill Shop Data + Tap-to-Edit on Canvas!
+    $("add-free-text-btn")?.addEventListener("click", () => addFreeTextLayer("نص حر — اسحبني لأي مكان"));
+    $("quick-fill-shop-btn")?.addEventListener("click", runQuickFillShopData);
+    wireCanvasTapAndDrag();
 
     // Subject Photo Upload (Works on ANY template — auto-picks best photo layout!)
     $("subject-photo-input").addEventListener("change", (e) => {
@@ -6799,7 +7775,13 @@
     });
 
     $("preview-animate-btn").addEventListener("click", toggleAnimationPreview);
-    $("surprise-btn").addEventListener("click", surpriseMe);
+    $("surprise-btn").addEventListener("click", () => {
+      if ($("surprise-btn").dataset.mode === "proof") {
+        exportClientProofWatermark();
+      } else {
+        surpriseMe();
+      }
+    });
     $("export-main-btn").addEventListener("click", openExportModal);
     $("export-size-pills")?.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-ratio]");
@@ -6884,7 +7866,7 @@
   // ---------- Smart PWA Install Prompt (Android Chrome + iOS Safari) ----------
   function setupPwaInstall() {
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=26").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
+      navigator.serviceWorker.register("./sw.js?v=27").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
     }
 
     const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
@@ -6949,6 +7931,7 @@
       }
     }
     syncNavHubForOccasion(state.occasion);
+    syncDynamicFieldsUI();
     renderTemplatesGrid();
     updateVipUI();
     wireEditorEvents();

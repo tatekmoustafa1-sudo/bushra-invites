@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&family=Dancing+Script:wght@500;700&family=El+Messiri:wght@500;700&family=Gulzar&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Marhey:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Rakkas&family=Readex+Pro:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&family=Scheherazade+New:wght@400;700&family=Special+Elite&family=Tajawal:wght@400;500;700;800&family=Vibes&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./styles.css?v=48" />
+  <link rel="stylesheet" href="./styles.css?v=49" />
 </head>
 <body>
   <div class="bg-pattern" aria-hidden="true"></div>
@@ -75,16 +75,15 @@
       </div>
     </div>
 
-    <!-- Organized 3-Hub Section Navigator (Crystal-Clear on Mobile & Desktop — Zero Horizontal Scroll!) -->
+    <!-- Organized 3-Hub Section Navigator (Slim Single-Line Tabs — Lifts Preview High on Mobile!) -->
     <section class="nav-hub-shell" aria-label="أقسام استوديو بُشرى">
-      <!-- Level 1: 3 Clear Main Hubs (Always Visible Side-by-Side on Every Device) -->
+      <!-- Level 1: 3 Slim Single-Line Main Hubs -->
       <div class="hub-switcher" id="hub-switcher" role="tablist">
         <button class="hub-card active" data-hub="events" data-default-occ="wedding" type="button" role="tab" aria-selected="true">
           <div class="hub-card-top">
             <svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M12 4l1.5 2.5L12 9l-1.5-2.5L12 4z"/></svg>
             <strong>أفراح ومناسبات</strong>
           </div>
-          <small>زفاف، خطوبة، مواليد وتخرج</small>
         </button>
 
         <button class="hub-card" data-hub="social" data-default-occ="birthday" type="button" role="tab" aria-selected="false">
@@ -92,7 +91,6 @@
             <svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-4.4-9.2-8.4C1.2 9.5 3.1 6 6.5 6c1.9 0 3.3 1 4.1 2.2C11.4 7 12.8 6 14.7 6c3.4 0 5.3 3.5 3.7 6.6C16.2 16.6 12 21 12 21z"/><circle cx="18.5" cy="5.5" r="2.2"/></svg>
             <strong>صحاب وأعياد ميلاد</strong>
           </div>
-          <small>كولاج، جرائد وبوسترات</small>
         </button>
 
         <button class="hub-card hub-card-pro" data-hub="print" data-default-occ="certificates" type="button" role="tab" aria-selected="false">
@@ -101,11 +99,10 @@
             <strong>مطابع وشهادات</strong>
             <span class="hub-pro-tag">PRO</span>
           </div>
-          <small>شهادات A4 وكروت 300 DPI</small>
         </button>
       </div>
 
-      <!-- Level 2: Clean Wrapped Sub-Sections for the Active Hub -->
+      <!-- Level 2: Clean Sub-Sections for the Active Hub -->
       <div class="subcat-bar" id="occasion-grid" role="tablist">
         <!-- Hub 1: Events & Celebrations -->
         <button class="cat-pill active" data-hub="events" data-occasion="wedding" type="button">
@@ -139,41 +136,34 @@
           <span>صحاب وذكريات</span>
         </button>
 
-        <!-- Hub 3: Print Shop, Certificates, Commercial Cards & Dedicated Print Tools Section -->
+        <!-- Hub 3: Print Shop Single Slim Row (شهادات وأغلفة | كروت واستيكرات | أدوات الفرخ والطباعة) -->
         <button class="cat-pill cat-pill-pro hidden" data-hub="print" data-occasion="certificates" type="button">
           <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><circle cx="12" cy="14" r="3"/><path d="M10.5 16.5L9 21l3-1.5L15 21l-1.5-4.5"/></svg>
-          <span>شهادات تقدير A4</span>
+          <span>شهادات وأغلفة</span>
         </button>
         <button class="cat-pill cat-pill-pro hidden" data-hub="print" data-occasion="business" type="button">
           <svg class="ic" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M6 10h6M6 14h4"/><rect x="15" y="9" width="4" height="4" rx="0.5"/></svg>
-          <span>كروت ومطبوعات</span>
+          <span>كروت واستيكرات</span>
         </button>
         <button class="cat-pill cat-pill-pro cat-pill-tools hidden" data-hub="print" data-occasion="print-tools" type="button">
           <svg class="ic" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
-          <span>أدوات الطباعة الاحترافية</span>
+          <span>أدوات الفرخ والطباعة</span>
         </button>
-      </div>
-
-      <!-- Level 3: Dismissible Plain-Arabic Section Explainer (Compact on Mobile + Close × Button!) -->
-      <div class="occasion-explainer" id="occasion-explainer">
-        <div class="occasion-explainer-main">
-          <svg class="ic ic-gold" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
-          <span id="occasion-explainer-text">قسم الزفاف وكتب الكتاب: صمّم دعوة فرحك أو حنتك بالتقويم والـ QR وأرسلها كمظروف تفاعلي أو فيديو ريل.</span>
-        </div>
-        <div class="explainer-actions">
-          <button id="jump-print-studio-btn" class="explainer-jump-btn hidden" type="button">افتح أدوات الطباعة A4/PDF</button>
-          <button id="dismiss-explainer-btn" class="explainer-close-btn" type="button" title="إخفاء التوضيح لتوسيع الشاشة" aria-label="إخفاء التوضيح">×</button>
-        </div>
       </div>
     </section>
 
     <!-- Main 2-Column Workspace -->
-    <main class="workspace">
+    <main class="workspace" id="main-workspace">
       <!-- Live Preview Stage -->
-      <section class="preview-stage">
-        <!-- Clean External Preview Meta Bar (Sits ABOVE Canvas — ZERO Overlap with Round Stickers or Artwork!) -->
+      <section class="preview-stage" id="preview-stage">
+        <!-- Clean Compact External Preview Meta Bar (Size + Inline Bleed/Crop Toggle — ZERO Artwork Overlap!) -->
         <div class="preview-meta-bar">
           <span class="preview-badge" id="preview-ratio-badge">9:16 • HD</span>
+          <label id="bleed-inline-toggle" class="bleed-inline-switch hidden" title="إظهار خطوط الأمان والقص (Bleed 3mm)">
+            <input id="toggle-bleed-guides" type="checkbox" />
+            <span class="bleed-switch-track"></span>
+            <span class="bleed-switch-lbl">خطوط القص والـ Bleed</span>
+          </label>
           <span class="preview-style-pill" id="preview-style-badge">فخامة الخليج</span>
         </div>
 
@@ -183,6 +173,53 @@
             <svg id="play-icon-svg" class="ic ic-fill" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             <svg id="stop-icon-svg" class="ic ic-fill hidden" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
           </button>
+        </div>
+
+        <!-- Instant Tap-to-Edit Bar (Opens When Tapping ANY Text or Free Text Layer on Canvas!) -->
+        <div id="tap-edit-bar" class="tap-edit-bar hidden" role="region" aria-label="تعديل النص المباشر">
+          <div class="tap-edit-head">
+            <strong id="tap-edit-title">تعديل النص</strong>
+            <div class="tap-edit-head-actions">
+              <button id="tap-edit-delete-btn" class="tap-edit-del-btn hidden" type="button" title="حذف الطبقة">حذف ×</button>
+              <button id="tap-edit-close-btn" class="explainer-close-btn" type="button" aria-label="إغلاق">×</button>
+            </div>
+          </div>
+          <input id="tap-edit-text" class="tap-edit-input" type="text" placeholder="اكتب النص هنا..." />
+          <div class="tap-edit-controls">
+            <select id="tap-edit-font" class="select-input tap-edit-select" aria-label="نوع الخط">
+              <option value="auto">خط القالب التلقائي</option>
+              <option value="Cairo">Cairo (حديث واضح)</option>
+              <option value="El Messiri">El Messiri (فخم)</option>
+              <option value="Aref Ruqaa">Aref Ruqaa (رقعة)</option>
+              <option value="Amiri">Amiri (نسخ كلاسيكي)</option>
+              <option value="IBM Plex Sans Arabic">IBM Plex Arabic (احترافي)</option>
+              <option value="Tajawal">Tajawal (نظيف)</option>
+              <option value="Readex Pro">Readex Pro (هندسي)</option>
+              <option value="Playfair Display">Playfair (إنجليزي فاخر)</option>
+            </select>
+            <label class="tap-size-wrap">
+              <span>الحجم</span>
+              <input id="tap-edit-size" type="range" min="65" max="155" value="100" />
+            </label>
+          </div>
+          <div class="tap-edit-colors-row">
+            <div class="tap-swatches" id="tap-edit-swatches">
+              <button type="button" class="tap-swatch" data-color="" title="تلقائي" style="background:conic-gradient(#f9e6a2,#0f172a,#ffffff,#dc2626);"></button>
+              <button type="button" class="tap-swatch" data-color="#FFFFFF" title="أبيض" style="background:#FFFFFF;"></button>
+              <button type="button" class="tap-swatch" data-color="#0F172A" title="كحلي داكن" style="background:#0F172A;"></button>
+              <button type="button" class="tap-swatch" data-color="#F9E6A2" title="ذهبي فاتح" style="background:#F9E6A2;"></button>
+              <button type="button" class="tap-swatch" data-color="#B88926" title="ذهبي ملكي" style="background:#B88926;"></button>
+              <button type="button" class="tap-swatch" data-color="#0B2147" title="أزرق رسمي" style="background:#0B2147;"></button>
+              <button type="button" class="tap-swatch" data-color="#DC2626" title="أحمر بارز" style="background:#DC2626;"></button>
+              <button type="button" class="tap-swatch" data-color="#10B981" title="أخضر زمردي" style="background:#10B981;"></button>
+            </div>
+            <input id="tap-edit-color" class="tap-color-picker" type="color" value="#F9E6A2" title="لون مخصص" />
+            <label id="tap-bg-wrap" class="tap-bg-toggle hidden">
+              <input id="tap-edit-bg-toggle" type="checkbox" checked />
+              <span>خلفية</span>
+              <input id="tap-edit-bg-color" class="tap-color-picker" type="color" value="#0B152A" title="لون الخلفية" />
+            </label>
+          </div>
         </div>
 
         <!-- Always-Accessible Quick Photo Upload + Multi-Photo Scrapbook Slots -->
@@ -234,11 +271,6 @@
           </div>
           <button id="qr-context-edit-btn" class="qr-context-btn" type="button">تعديل / رفع QR خاص</button>
         </div>
-
-        <label id="bleed-guide-bar" class="bleed-toggle-bar hidden">
-          <input id="toggle-bleed-guides" type="checkbox" />
-          <span>إظهار خطوط الأمان والقص (Bleed 3mm + Safe Zone) على المعاينة</span>
-        </label>
 
         <!-- Context-Aware Quick Actions: Events/Social Mode (Envelope + Video) -->
         <div id="quick-export-events" class="quick-export-row">
@@ -313,10 +345,10 @@
             </div>
             <!-- Commercial Sub-Category Filter (Auto-Shows in Business/Print Gallery to Eliminate Clutter!) -->
             <div id="business-subfilter" class="subfilter-pills hidden">
-              <button class="mini-pill active" data-bsub="all" type="button">الكل (12)</button>
+              <button class="mini-pill active" data-bsub="all" type="button">الكل (10)</button>
               <button class="mini-pill" data-bsub="cards" type="button">💼 كروت شخصية</button>
               <button class="mini-pill" data-bsub="stickers" type="button">🏷️ استيكرات وباركود</button>
-              <button class="mini-pill" data-bsub="school" type="button">📚 مدارس وأغلفة A4</button>
+              <button class="mini-pill" data-bsub="school" type="button">📓 تيكت كراسات</button>
               <button class="mini-pill" data-bsub="events" type="button">🪪 باجات ولوحات</button>
             </div>
 
@@ -548,15 +580,20 @@
           </div>
         </div>
 
-        <!-- ===== TAB 2: TEXTS & DETAILS (Core Fields + Collapsible Optional Extras) ===== -->
+        <!-- ===== TAB 2: DYNAMIC FIELDS + FREE TEXT OVERLAY + QUICK FILL ===== -->
         <div id="tab-content" class="tab-panel">
           <div class="card">
             <div class="card-header">
               <div>
-                <h2>البيانات الأساسية للدعوة</h2>
-                <p class="card-explain">أي تعديل تكتبه هنا بيظهر مباشرةً على التصميم في المعاينة.</p>
+                <h2 id="content-card-title">البيانات الأساسية للدعوة</h2>
+                <p id="content-card-explain" class="card-explain">أي تعديل تكتبه هنا بيظهر مباشرةً على التصميم — وتقدر تضغط مباشرة على أي نص فوق المعاينة لتعديله.</p>
               </div>
-              <button id="phrase-suggest-btn" class="text-btn" type="button">عبارات جاهزة ✦</button>
+              <div class="content-head-actions">
+                <button id="quick-fill-shop-btn" class="quick-fill-btn" type="button" title="إدراج اسم ورقم ولوجو مطبعتك المحفوظ بضغطة واحدة">
+                  <span>⚡ إدراج بياناتي المحفوظة</span>
+                </button>
+                <button id="phrase-suggest-btn" class="text-btn" type="button">عبارات جاهزة ✦</button>
+              </div>
             </div>
 
             <div id="wedding-style-row" class="pill-row" style="margin-bottom:12px;">
@@ -564,37 +601,74 @@
               <button class="mini-pill" data-wstyle="akleel" type="button">صلاة إكليل / أفراح</button>
             </div>
 
-            <div class="form-stack">
-              <label class="field">
-                <span>الأسماء الرئيسية (العروسين / صاحب عيد الميلاد / الصديق)</span>
-                <input id="input-names" type="text" value="أحمد & سارة" maxlength="60" />
+            <div class="form-stack" id="dynamic-fields-stack">
+              <label class="field hidden" id="field-wrap-header-main">
+                <span id="lbl-header-main">عنوان الشهادة</span>
+                <input id="input-header-main" type="text" maxlength="95" />
               </label>
 
-              <div class="field-row">
-                <label class="field">
-                  <span>التاريخ (يحدّث التقويم الحي تلقائياً)</span>
+              <label class="field" id="field-wrap-names">
+                <span id="lbl-names">الأسماء الرئيسية (العروسين / صاحب عيد الميلاد / الصديق)</span>
+                <input id="input-names" type="text" value="أحمد & سارة" maxlength="75" />
+              </label>
+
+              <label class="field hidden" id="field-wrap-subtitle-main">
+                <span id="lbl-subtitle-main">المسمى الوظيفي / الوصف</span>
+                <input id="input-subtitle-main" type="text" maxlength="85" />
+              </label>
+
+              <label class="field hidden" id="field-wrap-phone-main">
+                <span id="lbl-phone-main">رقم الهاتف / واتساب</span>
+                <input id="input-phone-main" type="tel" placeholder="مثال: 01130183152" maxlength="30" />
+              </label>
+
+              <div class="field-row" id="field-wrap-datetime">
+                <label class="field" id="field-wrap-date">
+                  <span id="lbl-date">التاريخ (يحدّث التقويم الحي تلقائياً)</span>
                   <input id="input-date" type="date" />
                 </label>
-                <label class="field">
-                  <span>الوقت</span>
+                <label class="field" id="field-wrap-time">
+                  <span id="lbl-time">الوقت</span>
                   <input id="input-time" type="text" value="الساعة 8:00 مساءً" maxlength="40" />
                 </label>
               </div>
 
-              <label class="field">
-                <span>المكان / القاعة / الكنيسة / الجامعة</span>
-                <input id="input-venue" type="text" value="قاعة الماسة — القاهرة الجديدة" maxlength="80" />
+              <label class="field" id="field-wrap-venue">
+                <span id="lbl-venue">المكان / القاعة / الكنيسة / الجامعة</span>
+                <input id="input-venue" type="text" value="قاعة الماسة — القاهرة الجديدة" maxlength="85" />
               </label>
 
-              <label class="field">
-                <span>نص الدعوة أو التهنئة</span>
+              <label class="field" id="field-wrap-message">
+                <span id="lbl-message">نص الدعوة أو التهنئة</span>
                 <textarea id="input-message" rows="2" maxlength="160">بحضوركم تكتمل فرحتنا وتزدان ليلتنا بأجمل الذكريات</textarea>
+              </label>
+
+              <label class="field hidden" id="field-wrap-host-main">
+                <span id="lbl-host-main">التوقيع</span>
+                <input id="input-host-main" type="text" maxlength="65" />
+              </label>
+
+              <label class="field hidden" id="field-wrap-notes-main">
+                <span id="lbl-notes-main">الموقع / رابط الـ QR / الرقم التسلسلي</span>
+                <input id="input-notes-main" type="text" maxlength="85" />
               </label>
             </div>
           </div>
 
-          <!-- Optional Extra Text Fields (Collapsed by default to keep form clean!) -->
-          <div class="drawers-stack" data-acc-group="texts">
+          <!-- Free Text Overlay Layers Card (+ أضف نص حر — Works on EVERY Template, Draggable on Canvas & Exported 300 DPI!) -->
+          <div class="card free-text-card" id="free-text-card">
+            <div class="card-header">
+              <div>
+                <h2>نصوص حرة فوق التصميم (Layers)</h2>
+                <p class="card-explain">أضف رقم هاتف، سعر، كود طلب أو أي عبارة حرة واسحبها بالإصبع أو الماوس لأي مكان فوق المعاينة.</p>
+              </div>
+              <button id="add-free-text-btn" class="btn-small-gold" type="button">+ أضف نص حر</button>
+            </div>
+            <div id="free-text-layers-list" class="free-text-layers-list"></div>
+          </div>
+
+          <!-- Optional Extra Text Fields (Collapsed by default — shown in Events/Social modes) -->
+          <div class="drawers-stack" data-acc-group="texts" id="extra-texts-stack">
             <div class="tool-drawer" id="drawer-extra-texts">
               <button class="drawer-trigger" type="button" aria-expanded="false">
                 <div class="drawer-icon-box">
@@ -631,8 +705,46 @@
           </div>
         </div>
 
-        <!-- ===== TAB 3: VOICE, GUEST PERSONALIZATION & QR (All Collapsed-by-Default Drawers!) ===== -->
+        <!-- ===== TAB 3: VOICE & GUESTS (Events) OR BRAND IDENTITY, LOGO, QR & WATERMARK (Print Mode!) ===== -->
         <div id="tab-guests" class="tab-panel">
+          <!-- Dedicated Print Mode Brand Identity & Watermark Card (Visible ONLY in Print Hub!) -->
+          <div id="print-identity-card" class="card hidden" style="margin-bottom:10px;">
+            <div class="card-header">
+              <div>
+                <h2>هوية المطبعة واللوجو والعلامة المائية</h2>
+                <p class="card-explain">ارفع لوجو مطبعتك واحفظ اسمك ورقمك لتظهر على شغلك وتُدرجها بضغطة زر في أي قالب أو فرخ.</p>
+              </div>
+            </div>
+            <div class="form-stack">
+              <div class="bg-mini-row">
+                <label class="upload-box-sm" for="shop-logo-input">
+                  <svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                  <span>رفع لوجو المطبعة / البراند (PNG)</span>
+                </label>
+                <img id="print-id-logo-thumb" class="shop-logo-thumb hidden" alt="لوجو المطبعة" />
+                <button id="print-id-clear-logo-btn" class="text-btn hidden" type="button">حذف</button>
+              </div>
+              <div class="field-row">
+                <label class="field">
+                  <span>اسم المطبعة / المكتب</span>
+                  <input id="print-id-shop-name" type="text" placeholder="مثال: مطبعة النور للدعاية والطباعة" maxlength="55" />
+                </label>
+                <label class="field">
+                  <span>رقم الهاتف / واتساب المطبعة</span>
+                  <input id="print-id-shop-phone" type="tel" placeholder="مثال: 01012345678" maxlength="25" />
+                </label>
+              </div>
+              <label class="switch-label">
+                <input id="print-id-use-brand" type="checkbox" />
+                <span>تفعيل هوية مطبعتي (استبدال علامة «بُشرى» المائية باسم ولوجو مطبعتي)</span>
+              </label>
+              <label class="switch-label">
+                <input id="print-id-show-watermark" type="checkbox" checked />
+                <span>إظهار العلامة المائية أسفل التصميم</span>
+              </label>
+            </div>
+          </div>
+
           <div class="drawers-stack" data-acc-group="guests">
             <!-- Drawer 1: Voice Message -->
             <div class="tool-drawer" id="drawer-voice">
@@ -748,7 +860,7 @@
 
                   <hr class="drawer-sep" />
 
-                  <label class="field">
+                  <label class="field" id="field-guest-name-wrap">
                     <span>اسم الضيف على الكارت (اختياري)</span>
                     <input id="input-guest-name" type="text" placeholder="مثال: أ. محمد علي وعائلته" maxlength="50" />
                   </label>
@@ -793,23 +905,14 @@
           </div>
         </div>
 
-        <!-- ===== TAB 4: DEDICATED PRINT SHOP PRO 2.0 TOOLS SECTION (CLEAR EXPLANATION UNDER EVERY TOOL!) ===== -->
+        <!-- ===== TAB 4: DEDICATED PRINT SHOP PRO 2.0 TOOLS SECTION (DIRECT — ZERO DUPLICATE INTRO BOXES!) ===== -->
         <div id="tab-print" class="tab-panel">
-          <div class="print-section-hero">
-            <div class="print-section-hero-title">
-              <svg class="ic ic-gold" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
-              <div>
-                <strong>قسم أدوات الطباعة الاحترافية (للمكتبات والمطابع)</strong>
-                <small>اختار التصنيف المناسب لشغلك بالأسفل، واضغط على أي أداة لفتحها وتشغيلها فوراً.</small>
-              </div>
-            </div>
-            <!-- Focused 4-Tab Category Filter for Print Tools (Zero Scroll Overwhelm!) -->
-            <div class="print-tools-filter" id="print-tools-filter" role="tablist">
-              <button class="mini-pill active" data-pcat="all" type="button">الكل (10)</button>
-              <button class="mini-pill" data-pcat="copycenter" type="button">🏪 مكتبات التصوير (5)</button>
-              <button class="mini-pill" data-pcat="press" type="button">🖨️ مطابع ديجيتال (3)</button>
-              <button class="mini-pill" data-pcat="shop" type="button">🏠 المطبعة والمقاسات (2)</button>
-            </div>
+          <!-- Focused Compact 4-Tab Category Filter for Print Tools (Tools Show Immediately Below!) -->
+          <div class="print-tools-filter print-tools-filter-top" id="print-tools-filter" role="tablist">
+            <button class="mini-pill active" data-pcat="all" type="button">الكل (10)</button>
+            <button class="mini-pill" data-pcat="copycenter" type="button">🏪 مكتبات التصوير (5)</button>
+            <button class="mini-pill" data-pcat="press" type="button">🖨️ مطابع ديجيتال (3)</button>
+            <button class="mini-pill" data-pcat="shop" type="button">🏠 المطبعة والمقاسات (2)</button>
           </div>
 
           <div class="drawers-stack" data-acc-group="print">
@@ -1108,9 +1211,19 @@
                   </div>
 
                   <label class="field">
-                    <span>كتابة اختيارية أسفل كل صورة (تُترك فارغة للطباعة بدون نص)</span>
+                    <span>عنوان أعلى فرخ البولارويد بالكامل (اختياري)</span>
+                    <input id="polbatch-sheet-title" type="text" placeholder="مثال: ذكريات تخرج 2026 • رحلة دهب" maxlength="55" />
+                  </label>
+
+                  <label class="field">
+                    <span>نص موحّد أسفل كل الصور (أو اكتب نص مختلف لكل صورة بالأسفل)</span>
                     <input id="polbatch-caption" type="text" placeholder="مثال: Memories ♥  أو  أجمل ذكريات 2026" maxlength="40" />
                   </label>
+
+                  <div id="polbatch-per-photo-wrap" class="polbatch-per-photo-wrap hidden">
+                    <span class="sub-label">✍️ نص أو تاريخ مخصص تحت كل صورة (اختياري):</span>
+                    <div id="polbatch-per-photo-list" class="polbatch-per-photo-list"></div>
+                  </div>
 
                   <div class="print-preview-stage">
                     <canvas id="polbatch-sheet-preview" width="620" height="877"></canvas>
@@ -1174,6 +1287,31 @@
                         <option value="1x1">صفحة كاملة (1×1 شهادة / بوستر)</option>
                       </select>
                     </label>
+                  </div>
+
+                  <div class="sheet-extra-box">
+                    <div class="bg-mini-row" style="margin-bottom:6px;">
+                      <label class="upload-box-sm" for="sheet-custom-file-input">
+                        <svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                        <span>ارفع تصميم جاهز من جهازك لرصّه على الفرخ (اختياري)</span>
+                        <input id="sheet-custom-file-input" type="file" accept="image/*" hidden />
+                      </label>
+                      <button id="sheet-custom-clear-btn" class="text-btn hidden" type="button">استخدم تصميم الاستوديو</button>
+                    </div>
+                    <div class="field-row">
+                      <label class="field">
+                        <span>+ نص حر على كل كارت في الفرخ (سعر / هاتف / كود)</span>
+                        <input id="sheet-card-free-text" type="text" placeholder="مثال: 01130183152 أو 250 ج.م" maxlength="48" />
+                      </label>
+                      <label class="field">
+                        <span>نص حر على هامش الفرخ (اسم المطبعة / كود الطلب)</span>
+                        <input id="sheet-margin-free-text" type="text" placeholder="مثال: طلب #104 • مطبعة النور 010..." maxlength="75" />
+                      </label>
+                    </div>
+                    <div class="voice-controls-row" style="margin-top:6px;">
+                      <button id="sheet-add-canvas-text-btn" class="mini-pill" type="button">+ أضف طبقة نص حر متحركة فوق التصميم</button>
+                      <button id="sheet-fill-shop-margin-btn" class="mini-pill" type="button">⚡ إدراج بيانات مطبعتي على الهامش</button>
+                    </div>
                   </div>
 
                   <label class="switch-label">
@@ -1452,9 +1590,10 @@
 
     <!-- Sticky Bottom Bar -->
     <div class="sticky-bar">
-      <button id="surprise-btn" class="btn-surprise" type="button">
-        <svg class="ic ic-gold" viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>
-        <span>فاجئني</span>
+      <button id="surprise-btn" class="btn-surprise" type="button" data-mode="surprise">
+        <svg id="surprise-ic-sparkle" class="ic ic-gold" viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>
+        <svg id="surprise-ic-shield" class="ic ic-gold hidden" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span id="surprise-btn-label">فاجئني</span>
       </button>
       <button id="export-main-btn" class="btn-primary-gold" type="button">
         <svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
@@ -1678,7 +1817,7 @@
   <div id="toast" class="toast hidden"></div>
 
   <script src="./config.js?v=38"></script>
-  <script src="./app.js?v=48"></script>
-  <script src="./print-tools-pro.js?v=48"></script>
+  <script src="./app.js?v=49"></script>
+  <script src="./print-tools-pro.js?v=49"></script>
 </body>
 </html>

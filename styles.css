@@ -2776,17 +2776,426 @@ body {
   font-size: 0.75rem;
 }
 
+/* ================= V23: SLIM NAVIGATION, INLINE BLEED SWITCH, TAP-TO-EDIT, FREE TEXT LAYERS & STICKY MOBILE PREVIEW ================= */
+.nav-hub-shell {
+  padding: 7px 9px !important;
+  gap: 6px !important;
+}
+
+.hub-card {
+  padding: 7px 8px !important;
+  border-radius: 11px !important;
+}
+
+.hub-card-top {
+  flex-direction: row !important;
+  gap: 5px !important;
+  flex-wrap: nowrap !important;
+}
+
+.hub-card strong {
+  font-size: 0.82rem !important;
+  white-space: nowrap;
+}
+
+.subcat-bar.print-single-row {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+  padding-top: 2px;
+}
+
+.subcat-bar.print-single-row .cat-pill {
+  padding: 7px 6px !important;
+  font-size: 0.76rem !important;
+  justify-content: center;
+  border-radius: 10px !important;
+  gap: 4px;
+  min-width: 0;
+}
+
+.subcat-bar.print-single-row .cat-pill span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 @media (max-width: 600px) {
-  .occasion-explainer {
-    position: relative;
-    padding-left: 34px;
+  .hub-card {
+    padding: 7px 4px !important;
   }
-  .explainer-actions {
-    width: 100%;
+  .hub-card strong {
+    font-size: 0.72rem !important;
   }
-  #dismiss-explainer-btn {
-    position: absolute;
-    top: 7px;
-    left: 8px;
+  .hub-card-top .ic {
+    width: 14px;
+    height: 14px;
+  }
+  .subcat-bar.print-single-row .cat-pill {
+    padding: 6px 4px !important;
+    font-size: 0.71rem !important;
+  }
+  .subcat-bar.print-single-row .cat-pill .ic {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+  }
+}
+
+.print-tools-filter-top {
+  margin-top: 0 !important;
+  margin-bottom: 10px !important;
+}
+
+/* Compact Inline Bleed/Crop-Lines Switch inside .preview-meta-bar */
+.bleed-inline-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(232, 200, 114, 0.34);
+  user-select: none;
+}
+
+.bleed-inline-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.bleed-switch-track {
+  position: relative;
+  width: 28px;
+  height: 15px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.38);
+  transition: background 0.18s ease;
+  flex-shrink: 0;
+}
+
+.bleed-switch-track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 0.18s ease;
+}
+
+.bleed-inline-switch input:checked + .bleed-switch-track {
+  background: var(--gold-2);
+}
+
+.bleed-inline-switch input:checked + .bleed-switch-track::after {
+  transform: translateX(-13px);
+}
+
+.bleed-switch-lbl {
+  font-size: 0.69rem;
+  font-weight: 800;
+  color: var(--gold-1);
+  white-space: nowrap;
+}
+
+[data-theme="light"] .bleed-switch-lbl {
+  color: #7c560d;
+}
+
+/* Instant Tap-to-Edit Bar right below Canvas */
+.tap-edit-bar {
+  width: 100%;
+  max-width: 380px;
+  background: linear-gradient(135deg, rgba(16, 28, 58, 0.98), rgba(10, 19, 42, 0.98));
+  border: 1.5px solid rgba(232, 200, 114, 0.62);
+  border-radius: 16px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="light"] .tap-edit-bar {
+  background: linear-gradient(135deg, #fffdf8, #f7eedb);
+}
+
+.tap-edit-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tap-edit-head strong {
+  font-size: 0.8rem;
+  color: var(--gold-1);
+}
+
+[data-theme="light"] .tap-edit-head strong {
+  color: #7c560d;
+}
+
+.tap-edit-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tap-edit-del-btn {
+  border: 1px solid rgba(239, 68, 68, 0.55);
+  background: rgba(239, 68, 68, 0.16);
+  color: #fca5a5;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.tap-edit-input {
+  width: 100%;
+  border: 1px solid var(--border-active);
+  background: var(--bg-input);
+  color: var(--text-main);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.tap-edit-controls {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 8px;
+  align-items: center;
+}
+
+.tap-edit-select {
+  padding: 6px 8px !important;
+  font-size: 0.76rem !important;
+}
+
+.tap-size-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.tap-size-wrap input {
+  width: 100%;
+  accent-color: var(--gold-1);
+}
+
+.tap-edit-colors-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tap-swatches {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tap-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.tap-swatch.active,
+.tap-swatch:hover {
+  transform: scale(1.15);
+  border-color: var(--gold-1);
+}
+
+.tap-color-picker {
+  width: 26px;
+  height: 24px;
+  border: 1px solid var(--border-active);
+  border-radius: 6px;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.tap-bg-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+/* Quick Fill & Free Text Layers Card inside Tab 2 */
+.content-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.quick-fill-btn {
+  border: 1px solid rgba(232, 200, 114, 0.6);
+  background: linear-gradient(135deg, rgba(249, 230, 162, 0.16), rgba(185, 139, 46, 0.25));
+  color: var(--gold-1);
+  border-radius: 999px;
+  padding: 6px 11px;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+[data-theme="light"] .quick-fill-btn {
+  color: #7c560d;
+}
+
+.quick-fill-btn:hover {
+  background: var(--gold-1);
+  color: #13182a;
+}
+
+.free-text-card {
+  margin-top: 10px;
+}
+
+.free-text-layers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.free-layer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: 11px;
+  padding: 7px 10px;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.free-layer-row.active {
+  border-color: var(--gold-1);
+  box-shadow: 0 0 0 1px rgba(249, 230, 162, 0.3);
+}
+
+.free-layer-row span {
+  font-size: 0.8rem;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.free-layer-empty {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 6px 0;
+}
+
+/* Sheet Generator & Polaroid Per-Photo Free Text Inputs */
+.sheet-extra-box {
+  background: rgba(232, 200, 114, 0.06);
+  border: 1px dashed rgba(232, 200, 114, 0.35);
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.polbatch-per-photo-wrap {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 9px 10px;
+}
+
+.polbatch-per-photo-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 7px;
+}
+
+.polbatch-per-photo-list input {
+  width: 100%;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  color: var(--text-main);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-family: inherit;
+  font-size: 0.76rem;
+}
+
+#invite-canvas {
+  cursor: pointer;
+}
+
+#invite-canvas.dragging-layer {
+  cursor: grabbing;
+  touch-action: none;
+}
+
+/* Mobile Sticky Mini Preview when Typing in Tab 2 (Keeps Live Card Visible Above Mobile Keyboard!) */
+@media (max-width: 879px) {
+  .workspace.mobile-typing-mode .preview-stage {
+    position: sticky;
+    top: 4px;
+    z-index: 45;
+    background: rgba(9, 16, 35, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(232, 200, 114, 0.34);
+    border-radius: 16px;
+    padding: 7px 10px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+    gap: 6px;
+  }
+  [data-theme="light"] .workspace.mobile-typing-mode .preview-stage {
+    background: rgba(252, 248, 240, 0.96);
+  }
+  .workspace.mobile-typing-mode #preview-frame-wrap {
+    max-width: 220px;
+    margin: 0 auto;
+  }
+  .workspace.mobile-typing-mode #invite-canvas {
+    max-height: 155px;
+    width: auto !important;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+  .workspace.mobile-typing-mode .photo-slot-bar,
+  .workspace.mobile-typing-mode .multi-photo-bar,
+  .workspace.mobile-typing-mode .photo-adjust-bar,
+  .workspace.mobile-typing-mode .qr-context-bar,
+  .workspace.mobile-typing-mode .quick-export-row {
+    display: none !important;
   }
 }
