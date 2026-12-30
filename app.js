@@ -4363,7 +4363,7 @@
       ctx.fillStyle = "#9A6E1C";
       drawFitText(ctx, "بحث أكاديمي / مشروع تخرج بعنوان", cx, h * 0.375, w * 0.72, "IBM Plex Sans Arabic", 700, 28 * s, 16);
 
-      const boxY = h * 0.415, boxH = h * 0.195;
+      const boxY = h * 0.402, boxH = h * 0.188;
       ctx.save();
       ctx.fillStyle = "rgba(11, 33, 71, 0.045)";
       ctx.strokeStyle = "#0B2147"; ctx.lineWidth = 3 * s;
@@ -4380,26 +4380,26 @@
       pushHit("names", "عنوان البحث", cx, boxY + boxH / 2, w * 0.76, boxH);
       ctx.restore();
 
-      const infoY = h * 0.675;
+      const infoY = h * 0.628;
       ctx.save();
       ctx.fillStyle = "#FFFFFF"; ctx.strokeStyle = "#CBD5E1"; ctx.lineWidth = 2.4 * s;
-      ctx.beginPath(); ctx.roundRect(w * 0.14, infoY, w * 0.72, h * 0.165, 16 * s); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(w * 0.14, infoY, w * 0.72, h * 0.158, 16 * s); ctx.fill(); ctx.stroke();
       ctx.fillStyle = "#0B2147";
-      withFieldStyle(ctx, data, "subtitle", () => drawFitText(ctx, data.subtitle || "إعداد الطالب / أحمد محمد علي", cx, infoY + h * 0.052, w * 0.66, "Cairo", 800, 34 * s, 18));
-      pushHit("subtitle", "اسم الطالب", cx, infoY + h * 0.052, w * 0.68, 62 * s);
+      withFieldStyle(ctx, data, "subtitle", () => drawFitText(ctx, data.subtitle || "إعداد الطالب / أحمد محمد علي", cx, infoY + h * 0.050, w * 0.66, "Cairo", 800, 34 * s, 18));
+      pushHit("subtitle", "اسم الطالب", cx, infoY + h * 0.050, w * 0.68, 62 * s);
       ctx.strokeStyle = "#E2E8F0"; ctx.lineWidth = 2 * s;
-      ctx.beginPath(); ctx.moveTo(w * 0.22, infoY + h * 0.088); ctx.lineTo(w * 0.78, infoY + h * 0.088); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(w * 0.22, infoY + h * 0.084); ctx.lineTo(w * 0.78, infoY + h * 0.084); ctx.stroke();
       ctx.fillStyle = "#475569";
-      withFieldStyle(ctx, data, "message", () => drawFitText(ctx, data.message || "تحت إشراف الأستاذ الدكتور / محمود عبد الرحمن", cx, infoY + h * 0.125, w * 0.66, "IBM Plex Sans Arabic", 700, 29 * s, 16));
-      pushHit("message", "اسم المشرف", cx, infoY + h * 0.125, w * 0.68, 60 * s);
+      withFieldStyle(ctx, data, "message", () => drawFitText(ctx, data.message || "تحت إشراف الأستاذ الدكتور / محمود عبد الرحمن", cx, infoY + h * 0.120, w * 0.66, "IBM Plex Sans Arabic", 700, 29 * s, 16));
+      pushHit("message", "اسم المشرف", cx, infoY + h * 0.120, w * 0.68, 60 * s);
       ctx.restore();
 
       ctx.save();
       ctx.fillStyle = "#0B2147";
-      ctx.beginPath(); ctx.roundRect(w * 0.24, h * 0.875, w * 0.52, 54 * s, 999); ctx.fill();
+      ctx.beginPath(); ctx.roundRect(w * 0.24, h * 0.818, w * 0.52, 54 * s, 999); ctx.fill();
       ctx.fillStyle = "#F9E6A2";
-      withFieldStyle(ctx, data, "notes", () => drawFitText(ctx, data.notes || "العام الدراسي 2026 / 2027", cx, h * 0.875 + 28 * s, w * 0.46, "Cairo", 700, 26 * s, 16));
-      pushHit("notes", "العام الدراسي", cx, h * 0.875 + 28 * s, w * 0.52, 58 * s);
+      withFieldStyle(ctx, data, "notes", () => drawFitText(ctx, data.notes || "العام الدراسي 2026 / 2027", cx, h * 0.818 + 28 * s, w * 0.46, "Cairo", 700, 26 * s, 16));
+      pushHit("notes", "العام الدراسي", cx, h * 0.818 + 28 * s, w * 0.52, 58 * s);
       ctx.restore();
     }
 
@@ -4611,6 +4611,7 @@
     const layers = Array.isArray(data.freeTextLayers) ? data.freeTextLayers : [];
     layers.forEach((layer) => {
       if (!layer || !layer.text) return;
+      if (tpl.hasBack && layer.side && layer.side !== "all" && layer.side !== (data.cardSide || "front")) return;
       const lx = Math.max(0.05, Math.min(0.95, Number(layer.x ?? 0.5))) * w;
       const ly = Math.max(0.05, Math.min(0.95, Number(layer.y ?? 0.5))) * h;
       const fontPx = Math.round((Number(layer.size) || 44) * s);
@@ -6446,11 +6447,13 @@
   function addFreeTextLayer(initialText = "نص حر — اسحبني لأي مكان") {
     const id = `ft-${Date.now()}-${freeTextSeq++}`;
     const offset = (state.freeTextLayers.length % 4) * 0.08;
+    const tpl = getTemplate(state.templateId);
     const layer = {
       id,
       text: initialText,
-      x: 0.5,
-      y: Math.min(0.84, 0.28 + offset),
+      x: tpl.hasBack ? 0.36 : 0.5,
+      y: Math.min(0.84, (tpl.hasBack ? 0.46 : 0.30) + offset),
+      side: tpl.hasBack ? (state.cardSide || "front") : "all",
       size: 46,
       font: "Cairo",
       color: "#F9E6A2",
@@ -7866,7 +7869,7 @@
   // ---------- Smart PWA Install Prompt (Android Chrome + iOS Safari) ----------
   function setupPwaInstall() {
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=27").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
+      navigator.serviceWorker.register("./sw.js?v=28").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
     }
 
     const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;

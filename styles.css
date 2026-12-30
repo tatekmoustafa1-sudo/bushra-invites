@@ -2832,13 +2832,11 @@ body {
     height: 14px;
   }
   .subcat-bar.print-single-row .cat-pill {
-    padding: 6px 4px !important;
-    font-size: 0.71rem !important;
+    padding: 7px 3px !important;
+    font-size: 0.69rem !important;
   }
   .subcat-bar.print-single-row .cat-pill .ic {
-    width: 13px;
-    height: 13px;
-    flex-shrink: 0;
+    display: none;
   }
 }
 
