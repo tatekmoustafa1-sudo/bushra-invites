@@ -680,20 +680,20 @@
     }
   };
 
-  // TRUE DIGITAL + PHYSICAL ISO 216 & PRINT-SHOP DIMENSIONS (Real mm + Real 300 DPI Export Pixels!)
+  // TRUE DIGITAL + PHYSICAL ISO 216 & PRINT-SHOP DIMENSIONS (Real mm + Real 300 DPI Export Pixels + Clean LTR Isolates!)
   const RATIOS = {
     // Social / Mobile HD
-    "9:16":       { w: 1080, h: 1920, expW: 1080, expH: 1920, wMm: 108, hMm: 192, label: "9:16 ستوري", badge: "9:16 • HD", isPrint: false },
-    "4:5":        { w: 1080, h: 1350, expW: 1080, expH: 1350, wMm: 120, hMm: 150, label: "4:5 منشور", badge: "4:5 • HD", isPrint: false },
-    "1:1":        { w: 1080, h: 1080, expW: 1080, expH: 1080, wMm: 120, hMm: 120, label: "1:1 مربع", badge: "1:1 • HD", isPrint: false },
-    "16:9":       { w: 1920, h: 1080, expW: 1920, expH: 1080, wMm: 192, hMm: 108, label: "16:9 عرضي", badge: "16:9 • HD", isPrint: false },
+    "9:16":       { w: 1080, h: 1920, expW: 1080, expH: 1920, wMm: 108, hMm: 192, label: "\u20669:16\u2069 ستوري", badge: "\u20669:16 • HD\u2069", isPrint: false },
+    "4:5":        { w: 1080, h: 1350, expW: 1080, expH: 1350, wMm: 120, hMm: 150, label: "\u20664:5\u2069 منشور", badge: "\u20664:5 • HD\u2069", isPrint: false },
+    "1:1":        { w: 1080, h: 1080, expW: 1080, expH: 1080, wMm: 120, hMm: 120, label: "\u20661:1\u2069 مربع", badge: "\u20661:1 • HD\u2069", isPrint: false },
+    "16:9":       { w: 1920, h: 1080, expW: 1920, expH: 1080, wMm: 192, hMm: 108, label: "\u206616:9\u2069 عرضي", badge: "\u206616:9 • HD\u2069", isPrint: false },
     // Real Physical Print Sizes (Exact ISO 216 mm + True 300 DPI Export Pixel Matrix!)
-    "A4-L":       { w: 1754, h: 1240, expW: 3508, expH: 2480, wMm: 297, hMm: 210, label: "A4 أفقي (297×210mm)", badge: "A4 أفقي • 297×210mm", isPrint: true },
-    "A4-P":       { w: 1240, h: 1754, expW: 2480, expH: 3508, wMm: 210, hMm: 297, label: "A4 طولي (210×297mm)", badge: "A4 طولي • 210×297mm", isPrint: true },
-    "A5-P":       { w: 1240, h: 1754, expW: 1748, expH: 2480, wMm: 148, hMm: 210, label: "A5 (148×210mm)", badge: "A5 • 148×210mm", isPrint: true },
-    "A3-P":       { w: 1240, h: 1754, expW: 3508, expH: 4961, wMm: 297, hMm: 420, label: "A3 كبير (297×420mm)", badge: "A3 • 297×420mm", isPrint: true },
-    "CARD-90x50": { w: 1800, h: 1000, expW: 2126, expH: 1181, wMm: 90,  hMm: 50,  label: "كارت 90×50mm", badge: "90×50mm • 300 DPI", isPrint: true },
-    "STICKER-50": { w: 1200, h: 1200, expW: 1181, expH: 1181, wMm: 50,  hMm: 50,  label: "استيكر 5×5سم", badge: "50×50mm • 300 DPI", isPrint: true }
+    "A4-L":       { w: 1754, h: 1240, expW: 3508, expH: 2480, wMm: 297, hMm: 210, label: "A4 أفقي \u2066(297×210mm)\u2069", badge: "A4 أفقي • \u2066297×210mm\u2069", isPrint: true },
+    "A4-P":       { w: 1240, h: 1754, expW: 2480, expH: 3508, wMm: 210, hMm: 297, label: "A4 طولي \u2066(210×297mm)\u2069", badge: "A4 طولي • \u2066210×297mm\u2069", isPrint: true },
+    "A5-P":       { w: 1240, h: 1754, expW: 1748, expH: 2480, wMm: 148, hMm: 210, label: "A5 \u2066(148×210mm)\u2069", badge: "A5 • \u2066148×210mm\u2069", isPrint: true },
+    "A3-P":       { w: 1240, h: 1754, expW: 3508, expH: 4961, wMm: 297, hMm: 420, label: "A3 كبير \u2066(297×420mm)\u2069", badge: "A3 • \u2066297×420mm\u2069", isPrint: true },
+    "CARD-90x50": { w: 1800, h: 1000, expW: 2126, expH: 1181, wMm: 90,  hMm: 50,  label: "كارت \u206690×50mm\u2069", badge: "\u206690×50mm • 300 DPI\u2069", isPrint: true },
+    "STICKER-50": { w: 1200, h: 1200, expW: 1181, expH: 1181, wMm: 50,  hMm: 50,  label: "استيكر \u20665×5\u2069 سم", badge: "\u206650×50mm • 300 DPI\u2069", isPrint: true }
   };
 
   const defaultFutureDate = new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10);
@@ -4097,15 +4097,18 @@
       ctx.restore();
     }
 
-    // Subtle Shimmer Particles
-    ctx.save();
-    particles.forEach((p) => {
-      const py = ((p.y - (timeMs * p.speedY) / 16) % 1 + 1) % 1;
-      ctx.fillStyle = tpl.accent;
-      ctx.globalAlpha = Math.max(0.05, 0.16 + 0.18 * Math.sin(timeMs * 0.003 + p.phase));
-      ctx.beginPath(); ctx.arc(p.x * w, py * h, p.r * s, 0, Math.PI * 2); ctx.fill();
-    });
-    ctx.restore();
+    // Subtle Shimmer Particles (Animated Digital Invitations ONLY — Never Draw Toner Specks on Print Certificates / Business Cards / Stickers!)
+    const skipParticles = ratioDim.isPrint || ["certificate-a4", "business-card", "business-card-modern", "brand-round-sticker", "perfume-product-label", "event-lanyard-badge", "newspaper-frontpage", "friendship-receipt"].includes(activeLayout);
+    if (!skipParticles) {
+      ctx.save();
+      particles.forEach((p) => {
+        const py = ((p.y - (timeMs * p.speedY) / 16) % 1 + 1) % 1;
+        ctx.fillStyle = tpl.accent;
+        ctx.globalAlpha = Math.max(0.05, 0.16 + 0.18 * Math.sin(timeMs * 0.003 + p.phase));
+        ctx.beginPath(); ctx.arc(p.x * w, py * h, p.r * s, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.restore();
+    }
 
     // Optional Scannable QR Code (for invitations/posters — never duplicates built-in QR on Business Cards / VIP Badges!)
     const hasBuiltInQr = activeLayout === "business-card" || activeLayout === "business-card-modern" || activeLayout === "event-lanyard-badge";
@@ -4964,7 +4967,7 @@
     const rObj = RATIOS[state.ratio] || RATIOS["9:16"];
     const tpl = getTemplate(state.templateId);
     if ($("export-live-spec")) {
-      $("export-live-spec").innerHTML = `المقاس المختار: <b>${rObj.label}</b> — أبعاد الملف الفعلية: <b>${rObj.wMm} × ${rObj.hMm} mm</b> • دقة التصدير: <b>${rObj.expW} × ${rObj.expH} px (${rObj.isPrint ? "300 DPI طباعة" : "HD"})</b>`;
+      $("export-live-spec").innerHTML = `المقاس المختار: <b>${rObj.label}</b> — أبعاد الملف الفعلية: <b dir="ltr">${rObj.wMm} × ${rObj.hMm} mm</b> • دقة التصدير: <b dir="ltr">${rObj.expW} × ${rObj.expH} px</b> (${rObj.isPrint ? "طباعة \u2066300 DPI\u2069" : "HD"})`;
     }
     document.querySelectorAll("#export-size-pills .mini-pill").forEach((b) => {
       b.classList.toggle("active", b.dataset.ratio === state.ratio);
@@ -4972,9 +4975,9 @@
     const duplexWrap = $("export-duplex-wrap");
     if (duplexWrap) duplexWrap.classList.toggle("hidden", !tpl.hasBack);
     const pdfBtnTxt = $("export-do-pdf-btn")?.querySelector("span");
-    if (pdfBtnTxt) pdfBtnTxt.textContent = `تحميل PDF جاهز للطباعة (${rObj.wMm}×${rObj.hMm}mm — 300 DPI)`;
+    if (pdfBtnTxt) pdfBtnTxt.textContent = `تحميل PDF جاهز للطباعة \u2066(${rObj.wMm}×${rObj.hMm}mm • 300 DPI)\u2069`;
     const pngBtnTxt = $("export-do-png-btn")?.querySelector("span");
-    if (pngBtnTxt) pngBtnTxt.textContent = `تحميل PNG بدقة ${rObj.expW}×${rObj.expH} px (${rObj.isPrint ? "300 DPI" : "HD"})`;
+    if (pngBtnTxt) pngBtnTxt.textContent = `تحميل PNG بدقة \u2066${rObj.expW}×${rObj.expH} px\u2069 (${rObj.isPrint ? "\u2066300 DPI\u2069" : "HD"})`;
   }
 
   function openExportModal() {
@@ -6262,7 +6265,7 @@
   // ---------- Smart PWA Install Prompt (Android Chrome + iOS Safari) ----------
   function setupPwaInstall() {
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=22").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
+      navigator.serviceWorker.register("./sw.js?v=23").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
     }
 
     const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
