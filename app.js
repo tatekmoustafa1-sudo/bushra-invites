@@ -4927,14 +4927,12 @@
       ctx.restore();
       pushHit("subtitle", "السعر", cx, h * 0.59 + 49 * s, 420 * s, 96 * s);
 
-      // Real Scannable Code-128 Barcode Panel at Bottom
+      // Real Scannable Vector Barcode Panel at Bottom
       const bcBoxW = w * 0.76, bcBoxH = 220 * s, bcX = cx - bcBoxW / 2, bcY = h * 0.73;
       ctx.save();
       ctx.fillStyle = "#FFFFFF";
       ctx.beginPath(); ctx.roundRect(bcX, bcY, bcBoxW, bcBoxH, 16 * s); ctx.fill();
-      drawCode128Barcode(ctx, (data.notes || "MN-2026-L85").trim(), bcX + 26 * s, bcY + 26 * s, bcBoxW - 52 * s, 128 * s, "#0F172A");
-      ctx.direction = "ltr"; ctx.fillStyle = "#0F172A";
-      withFieldStyle(ctx, data, "notes", () => drawFitText(ctx, data.notes || "MN-2026-L85", cx, bcY + 184 * s, bcBoxW - 40 * s, "Special Elite", 700, 28 * s, 16));
+      drawVectorBarcode(ctx, bcX + 26 * s, bcY + 24 * s, bcBoxW - 52 * s, 174 * s, "#0F172A", (data.notes || "MN-2026-L85").trim(), s * 1.15);
       ctx.restore();
       pushHit("notes", "كود الباركود SKU", cx, bcY + 184 * s, bcBoxW, 44 * s);
     }
@@ -9016,7 +9014,7 @@
   // ---------- Smart PWA Install Prompt (Android Chrome + iOS Safari) ----------
   function setupPwaInstall() {
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=32").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
+      navigator.serviceWorker.register("./sw.js?v=33").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
     }
 
     const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
