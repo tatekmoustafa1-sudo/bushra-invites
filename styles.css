@@ -3455,10 +3455,10 @@ body {
   background: linear-gradient(135deg, rgba(249, 230, 162, 0.14), rgba(185, 139, 46, 0.22));
 }
 
-.subcat-bar.print-single-row .cat-pill-tools.active {
-  background: linear-gradient(135deg, var(--gold-1), var(--gold-2)) !important;
+#occasion-grid.subcat-bar.print-single-row .cat-pill.cat-pill-tools.active {
+  background: linear-gradient(135deg, #F9E6A2, #D4A33E) !important;
   color: #070D1F !important;
-  border-color: var(--gold-1) !important;
+  border-color: #F9E6A2 !important;
 }
 
 .quick-export-single {

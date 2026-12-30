@@ -596,12 +596,60 @@
       sampleText: { names: "عود ملكي فاخر 100ml", subtitle: "350 ج.م", venue: "دار المسك للعطور", notes: "BSH-2026-104", message: "صُنع في مصر • جودة أصلية" }
     },
     {
-      id: "print-school-label", category: "tickets-tags", vip: false, hasPhoto: false, defaultRatio: "LABEL-62x32",
-      layout: "school-notebook-label", artSrc: "", icon: "📓", name: "تيكت الكراسات والكتب المدرسية (24/A4)", desc: "6×3 سم • 24 تيكت في فرخ A4 جاهز للطباعة",
+      id: "print-school-label", category: "tickets-tags", vip: false, hasPhoto: true, photoCount: 1, defaultRatio: "LABEL-62x32",
+      layout: "school-notebook-label", schoolVariant: "classic-blue", artSrc: "", icon: "📓", name: "تيكت كراسة كلاسيكي أزرق (24/A4)", desc: "6×3 سم • 24 استيكر في A4 + صورة الطالب اختياري",
       light: true, bg: ["#FFFFFF", "#F0F9FF", "#FFFFFF"],
       foil: ["#1D4ED8", "#2563EB", "#1E40AF"], accent: "#2563EB",
       accentSoft: "rgba(37, 99, 235, 0.18)", text: "#0F172A", subtext: "#475569",
       sampleText: { names: "آدم طارق مصطفى", subtitle: "الصف الرابع الابتدائي", venue: "مدرسة النور الحديثة", notes: "2026 / 2027", message: "اللغة العربية" }
+    },
+    {
+      id: "school-label-space", category: "tickets-tags", vip: false, hasPhoto: true, photoCount: 1, defaultRatio: "LABEL-62x32",
+      layout: "school-notebook-label", schoolVariant: "space-boys", artSrc: "", icon: "🚀", name: "تيكت كراسة فضاء وكواكب (للأولاد)", desc: "6×3 سم • 24 استيكر في A4 • كحلي فضائي وصاروخ",
+      light: false, bg: ["#0B132B", "#1C2541", "#0B132B"],
+      foil: ["#38BDF8", "#FACC15", "#818CF8"], accent: "#38BDF8",
+      accentSoft: "rgba(56, 189, 248, 0.25)", text: "#F8FAFC", subtext: "#BAE6FD",
+      sampleText: { names: "ياسين أحمد علي", subtitle: "الصف الخامس الابتدائي", venue: "مدرسة المستقبل الدولية", notes: "2026 / 2027", message: "العلوم — Science" }
+    },
+    {
+      id: "school-label-princess", category: "tickets-tags", vip: false, hasPhoto: true, photoCount: 1, defaultRatio: "LABEL-62x32",
+      layout: "school-notebook-label", schoolVariant: "princess-girls", artSrc: "", icon: "👑", name: "تيكت كراسة أميرات ووردي (للبنات)", desc: "6×3 سم • 24 استيكر في A4 • وردي ناعم وتاج ذهبي",
+      light: true, bg: ["#FFF1F5", "#FCE7F3", "#FFFFFF"],
+      foil: ["#DB2777", "#EC4899", "#F59E0B"], accent: "#DB2777",
+      accentSoft: "rgba(219, 39, 119, 0.18)", text: "#4A044E", subtext: "#9D174D",
+      sampleText: { names: "مريم طارق مصطفى", subtitle: "الصف الثالث الابتدائي", venue: "مدرسة الزهور للغات", notes: "2026 / 2027", message: "اللغة الإنجليزية" }
+    },
+    {
+      id: "school-label-football", category: "tickets-tags", vip: true, hasPhoto: true, photoCount: 1, defaultRatio: "LABEL-62x32",
+      layout: "school-notebook-label", schoolVariant: "football-sport", artSrc: "", icon: "⚽", name: "تيكت كراسة كرة قدم ورياضة (للأولاد)", desc: "6×3 سم • 24 استيكر في A4 • أخضر ملعب وكرة",
+      light: true, bg: ["#F0FDF4", "#DCFCE7", "#FFFFFF"],
+      foil: ["#15803D", "#16A34A", "#CA8A04"], accent: "#15803D",
+      accentSoft: "rgba(21, 128, 61, 0.18)", text: "#052E16", subtext: "#166534",
+      sampleText: { names: "عمر محمود حسن", subtitle: "الصف السادس الابتدائي", venue: "مدرسة الأبطال للغات", notes: "2026 / 2027", message: "الرياضيات — Math" }
+    },
+    {
+      id: "school-label-floral", category: "tickets-tags", vip: true, hasPhoto: true, photoCount: 1, defaultRatio: "LABEL-62x32",
+      layout: "school-notebook-label", schoolVariant: "floral-soft", artSrc: "", icon: "🌸", name: "تيكت كراسة زهور ناعمة (بنات وثانوي)", desc: "6×3 سم • 24 استيكر في A4 • عاجي وبوتانيكال راقي",
+      light: true, bg: ["#FDFBF7", "#F7EFE5", "#FFFFFF"],
+      foil: ["#9A5B52", "#B87A6E", "#6B8E6E"], accent: "#9A5B52",
+      accentSoft: "rgba(154, 91, 82, 0.18)", text: "#2C1E1A", subtext: "#6E544C",
+      sampleText: { names: "سلمى خالد عبد الله", subtitle: "الصف الثاني الثانوي", venue: "ثانوية النخبة للبنات", notes: "2026 / 2027", message: "الكيمياء" }
+    },
+    {
+      id: "school-label-minimal", category: "tickets-tags", vip: false, hasPhoto: true, photoCount: 1, defaultRatio: "LABEL-62x32",
+      layout: "school-notebook-label", schoolVariant: "minimal-uni", artSrc: "", icon: "🎓", name: "تيكت كراسة مينيمال (ثانوي وجامعة)", desc: "6×3 سم • 24 استيكر في A4 • كحلي وذهبي أنيق",
+      light: true, bg: ["#FFFFFF", "#F8FAFC", "#FFFFFF"],
+      foil: ["#0B2147", "#B88926", "#1E293B"], accent: "#0B2147",
+      accentSoft: "rgba(11, 33, 71, 0.16)", text: "#0F172A", subtext: "#475569",
+      sampleText: { names: "يوسف كريم الشريف", subtitle: "الفرقة الثانية — هندسة", venue: "جامعة القاهرة", notes: "2026 / 2027", message: "مبادئ البرمجة" }
+    },
+    {
+      id: "school-label-rainbow", category: "tickets-tags", vip: true, hasPhoto: true, photoCount: 1, defaultRatio: "LABEL-62x32",
+      layout: "school-notebook-label", schoolVariant: "rainbow-kids", artSrc: "", icon: "🌈", name: "تيكت كراسة ألوان مبهجة (حضانة وابتدائي)", desc: "6×3 سم • 24 استيكر في A4 • قوس قزح ونجوم",
+      light: true, bg: ["#FFFBEB", "#FEF3C7", "#FFFFFF"],
+      foil: ["#F59E0B", "#EC4899", "#0EA5E9"], accent: "#EA580C",
+      accentSoft: "rgba(234, 88, 12, 0.18)", text: "#1E293B", subtext: "#64748B",
+      sampleText: { names: "ليان محمد سعيد", subtitle: "KG 2 — روضة الأطفال", venue: "أكاديمية البراعم", notes: "2026 / 2027", message: "الرسم والأنشطة" }
     },
 
     // === 9. BUSINESS CARDS (FRONT+BACK 90x50mm + vCard) & PRODUCT STICKERS (9 TEMPLATES!) ===
@@ -5163,81 +5211,163 @@
       ctx.restore();
     }
 
-    // ===== PHASE 2B ENGINE 6: SCHOOL NOTEBOOK & TEXTBOOK NAME LABEL (24-UP ON A4!) =====
+    // ===== PHASE 2B ENGINE 6: 7-THEME SCHOOL NOTEBOOK & TEXTBOOK NAME LABELS (24-UP ON A4 • 300 DPI!) =====
     else if (activeLayout === "school-notebook-label") {
-      ctx.fillStyle = "#F0F9FF";
+      const sv = tpl.schoolVariant || "classic-blue";
+      const heroPhoto = (data.subjectImages && data.subjectImages[0]) || data.subjectImage;
+      const themes = {
+        "classic-blue":   { outer: "#F0F9FF", grad: ["#2563EB", "#0EA5E9", "#10B981"], card: "#FFFFFF", dash: "#F59E0B", lbl: "#1D4ED8", line: "#93C5FD", txt: "#0F172A", badgeBg: "#FEF3C7", badgeStr: "#F59E0B", dark: false },
+        "space-boys":     { outer: "#070D1F", grad: ["#1E3A8A", "#312E81", "#0F172A"], card: "#0F172A", dash: "#38BDF8", lbl: "#38BDF8", line: "#334155", txt: "#F8FAFC", badgeBg: "#1E293B", badgeStr: "#FACC15", dark: true },
+        "princess-girls": { outer: "#FFF1F5", grad: ["#EC4899", "#F472B6", "#FBCFE8"], card: "#FFFFFF", dash: "#F472B6", lbl: "#BE185D", line: "#FBCFE8", txt: "#4A044E", badgeBg: "#FCE7F3", badgeStr: "#EC4899", dark: false },
+        "football-sport": { outer: "#ECFDF5", grad: ["#15803D", "#16A34A", "#22C55E"], card: "#FFFFFF", dash: "#16A34A", lbl: "#15803D", line: "#86EFAC", txt: "#052E16", badgeBg: "#DCFCE7", badgeStr: "#15803D", dark: false },
+        "floral-soft":    { outer: "#FAF6F0", grad: ["#9A5B52", "#C48F84", "#7C9A7E"], card: "#FFFDF9", dash: "#C48F84", lbl: "#8C4D44", line: "#E7D3C9", txt: "#2C1E1A", badgeBg: "#F7EFE5", badgeStr: "#9A5B52", dark: false },
+        "minimal-uni":    { outer: "#F8FAFC", grad: ["#0B2147", "#1E3A5F", "#B88926"], card: "#FFFFFF", dash: "#B88926", lbl: "#0B2147", line: "#CBD5E1", txt: "#0F172A", badgeBg: "#F1F5F9", badgeStr: "#0B2147", dark: false },
+        "rainbow-kids":   { outer: "#FFFBEB", grad: ["#EF4444", "#F59E0B", "#0EA5E9"], card: "#FFFFFF", dash: "#F59E0B", lbl: "#EA580C", line: "#FDE68A", txt: "#1E293B", badgeBg: "#FEF3C7", badgeStr: "#EC4899", dark: false }
+      };
+      const th = themes[sv] || themes["classic-blue"];
+
+      ctx.fillStyle = th.outer;
       ctx.fillRect(0, 0, w, h);
 
-      // Cheerful Stationery Outer Corner Color Ribbons (Sky Blue + Sunny Gold + Mint)
       ctx.save();
-      const gradTop = ctx.createLinearGradient(0, 0, w, 0);
-      gradTop.addColorStop(0, "#2563EB"); gradTop.addColorStop(0.5, "#0EA5E9"); gradTop.addColorStop(1, "#10B981");
+      const gradTop = ctx.createLinearGradient(0, 0, w, h);
+      gradTop.addColorStop(0, th.grad[0]); gradTop.addColorStop(0.5, th.grad[1]); gradTop.addColorStop(1, th.grad[2]);
       ctx.fillStyle = gradTop;
-      ctx.beginPath(); ctx.roundRect(18 * s, 18 * s, w - 36 * s, h - 36 * s, 44 * s); ctx.fill();
+      ctx.beginPath(); ctx.roundRect(18 * s, 18 * s, w - 36 * s, h - 36 * s, sv === "minimal-uni" ? 22 * s : 44 * s); ctx.fill();
 
-      // Crisp Pure White Interior Card
-      ctx.fillStyle = "#FFFFFF";
-      ctx.beginPath(); ctx.roundRect(44 * s, 44 * s, w - 88 * s, h - 88 * s, 32 * s); ctx.fill();
+      ctx.fillStyle = th.card;
+      ctx.beginPath(); ctx.roundRect(44 * s, 44 * s, w - 88 * s, h - 88 * s, sv === "minimal-uni" ? 14 * s : 32 * s); ctx.fill();
 
-      // Inner Sunny Gold Dashed Stitch Border
-      ctx.strokeStyle = "#F59E0B"; ctx.lineWidth = 4 * s; ctx.setLineDash([14 * s, 10 * s]);
-      ctx.beginPath(); ctx.roundRect(62 * s, 62 * s, w - 124 * s, h - 124 * s, 24 * s); ctx.stroke();
+      ctx.strokeStyle = th.dash; ctx.lineWidth = sv === "minimal-uni" ? 3 * s : 4 * s;
+      if (sv !== "minimal-uni") ctx.setLineDash([14 * s, 10 * s]);
+      ctx.beginPath(); ctx.roundRect(62 * s, 62 * s, w - 124 * s, h - 124 * s, sv === "minimal-uni" ? 10 * s : 24 * s); ctx.stroke();
       ctx.setLineDash([]);
-      ctx.restore();
 
-      // Decorative Cute Corner Emblem (Open Book + Stars Badge on Left Side!)
-      const badgeX = w * 0.145, badgeY = h * 0.50;
-      ctx.save();
-      ctx.fillStyle = "#FEF3C7";
-      ctx.strokeStyle = "#F59E0B"; ctx.lineWidth = 5 * s;
-      ctx.beginPath(); ctx.arc(badgeX, badgeY, 138 * s, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      // Open Book Vector Icon Inside Circle
-      ctx.strokeStyle = "#1D4ED8"; ctx.lineWidth = 8 * s; ctx.lineCap = "round"; ctx.lineJoin = "round";
-      ctx.beginPath();
-      ctx.moveTo(badgeX, badgeY - 40 * s); ctx.lineTo(badgeX, badgeY + 46 * s);
-      ctx.moveTo(badgeX, badgeY - 40 * s); ctx.quadraticCurveTo(badgeX - 42 * s, badgeY - 62 * s, badgeX - 78 * s, badgeY - 40 * s);
-      ctx.lineTo(badgeX - 78 * s, badgeY + 38 * s); ctx.quadraticCurveTo(badgeX - 42 * s, badgeY + 20 * s, badgeX, badgeY + 46 * s);
-      ctx.moveTo(badgeX, badgeY - 40 * s); ctx.quadraticCurveTo(badgeX + 42 * s, badgeY - 62 * s, badgeX + 78 * s, badgeY - 40 * s);
-      ctx.lineTo(badgeX + 78 * s, badgeY + 38 * s); ctx.quadraticCurveTo(badgeX + 42 * s, badgeY + 20 * s, badgeX, badgeY + 46 * s);
-      ctx.stroke();
-      // Tiny Gold Stars around badge
-      [[badgeX - 110 * s, badgeY - 125 * s, 16], [badgeX + 115 * s, badgeY - 115 * s, 13], [badgeX - 105 * s, badgeY + 125 * s, 12]].forEach(([sx, sy, sr]) => {
-        ctx.fillStyle = "#F59E0B";
-        ctx.beginPath(); ctx.arc(sx, sy, sr * s, 0, Math.PI * 2); ctx.fill();
-      });
-      if (data.notes) {
-        ctx.fillStyle = "#1D4ED8";
-        ctx.direction = "ltr";
-        drawFitText(ctx, data.notes, badgeX, badgeY + 190 * s, 260 * s, "Cairo", 800, 38 * s, 20);
+      // Subtle themed background accents
+      if (sv === "space-boys") {
+        ctx.fillStyle = "rgba(250, 204, 21, 0.55)";
+        [[w * 0.34, h * 0.14, 7], [w * 0.56, h * 0.11, 5], [w * 0.88, h * 0.88, 6], [w * 0.25, h * 0.85, 5], [w * 0.42, h * 0.89, 4]].forEach(([sx, sy, sr]) => {
+          ctx.beginPath(); ctx.arc(sx, sy, sr * s, 0, Math.PI * 2); ctx.fill();
+        });
+      } else if (sv === "princess-girls") {
+        ctx.fillStyle = "rgba(244, 114, 182, 0.28)";
+        [[w * 0.33, h * 0.14, 14], [w * 0.89, h * 0.86, 16]].forEach(([hx, hy, hr]) => {
+          ctx.beginPath(); ctx.arc(hx - hr * 0.4 * s, hy, hr * 0.5 * s, 0, Math.PI * 2); ctx.arc(hx + hr * 0.4 * s, hy, hr * 0.5 * s, 0, Math.PI * 2); ctx.fill();
+        });
       }
       ctx.restore();
 
-      // Structured Arabic Student Fields on Right (Clean Dotted Lines — Crisp even if left blank!)
+      // Left Circular Emblem: Student Photo (if uploaded) OR Custom Themed 300 DPI Vector Artwork!
+      const badgeX = w * 0.15, badgeY = h * 0.47, badgeR = 142 * s;
+      ctx.save();
+      ctx.beginPath(); ctx.arc(badgeX, badgeY, badgeR, 0, Math.PI * 2);
+      ctx.fillStyle = th.badgeBg; ctx.fill();
+      if (heroPhoto) {
+        ctx.save(); ctx.clip();
+        drawCoverImage(ctx, heroPhoto, badgeX - badgeR, badgeY - badgeR, badgeR * 2, badgeR * 2, data.photoZoom, data.photoOffsetY);
+        ctx.restore();
+      } else if (sv === "space-boys") {
+        // Rocket + Saturn Ring Vector
+        ctx.fillStyle = "#F8FAFC";
+        ctx.beginPath(); ctx.ellipse(badgeX, badgeY - 12 * s, 36 * s, 68 * s, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#EF4444";
+        ctx.beginPath(); ctx.moveTo(badgeX, badgeY - 88 * s); ctx.lineTo(badgeX - 30 * s, badgeY - 40 * s); ctx.lineTo(badgeX + 30 * s, badgeY - 40 * s); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(badgeX - 34 * s, badgeY + 18 * s); ctx.lineTo(badgeX - 60 * s, badgeY + 56 * s); ctx.lineTo(badgeX - 20 * s, badgeY + 46 * s); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(badgeX + 34 * s, badgeY + 18 * s); ctx.lineTo(badgeX + 60 * s, badgeY + 56 * s); ctx.lineTo(badgeX + 20 * s, badgeY + 46 * s); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "#38BDF8"; ctx.beginPath(); ctx.arc(badgeX, badgeY - 14 * s, 18 * s, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#FACC15"; ctx.beginPath(); ctx.moveTo(badgeX - 16 * s, badgeY + 54 * s); ctx.lineTo(badgeX, badgeY + 92 * s); ctx.lineTo(badgeX + 16 * s, badgeY + 54 * s); ctx.closePath(); ctx.fill();
+      } else if (sv === "princess-girls") {
+        // Royal Gold Princess Crown Vector
+        ctx.fillStyle = "#F59E0B";
+        ctx.beginPath();
+        ctx.moveTo(badgeX - 74 * s, badgeY + 42 * s); ctx.lineTo(badgeX - 84 * s, badgeY - 34 * s);
+        ctx.lineTo(badgeX - 38 * s, badgeY + 4 * s); ctx.lineTo(badgeX, badgeY - 58 * s);
+        ctx.lineTo(badgeX + 38 * s, badgeY + 4 * s); ctx.lineTo(badgeX + 84 * s, badgeY - 34 * s);
+        ctx.lineTo(badgeX + 74 * s, badgeY + 42 * s); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "#EC4899";
+        [badgeX - 84 * s, badgeX, badgeX + 84 * s].forEach((px, idx) => {
+          ctx.beginPath(); ctx.arc(px, idx === 1 ? badgeY - 62 * s : badgeY - 38 * s, 11 * s, 0, Math.PI * 2); ctx.fill();
+        });
+      } else if (sv === "football-sport") {
+        // Soccer Ball Vector
+        ctx.fillStyle = "#FFFFFF"; ctx.strokeStyle = "#0F172A"; ctx.lineWidth = 6 * s;
+        ctx.beginPath(); ctx.arc(badgeX, badgeY, 74 * s, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#0F172A";
+        ctx.beginPath();
+        for (let k = 0; k < 5; k++) {
+          const a = (k * Math.PI * 2) / 5 - Math.PI / 2;
+          const px = badgeX + Math.cos(a) * 28 * s, py = badgeY + Math.sin(a) * 28 * s;
+          if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath(); ctx.fill();
+      } else if (sv === "floral-soft") {
+        // Delicate Botanical Flower Rosette
+        ctx.fillStyle = "#E8B4B8";
+        for (let k = 0; k < 6; k++) {
+          const a = (k * Math.PI) / 3;
+          ctx.beginPath(); ctx.ellipse(badgeX + Math.cos(a) * 40 * s, badgeY + Math.sin(a) * 40 * s, 32 * s, 20 * s, a, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = "#D4A33E"; ctx.beginPath(); ctx.arc(badgeX, badgeY, 22 * s, 0, Math.PI * 2); ctx.fill();
+      } else if (sv === "minimal-uni") {
+        // Clean Graduation Cap Vector
+        ctx.fillStyle = "#0B2147";
+        ctx.beginPath(); ctx.moveTo(badgeX, badgeY - 46 * s); ctx.lineTo(badgeX + 82 * s, badgeY - 8 * s); ctx.lineTo(badgeX, badgeY + 30 * s); ctx.lineTo(badgeX - 82 * s, badgeY - 8 * s); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "#B88926";
+        ctx.fillRect(badgeX - 44 * s, badgeY + 26 * s, 88 * s, 26 * s);
+      } else if (sv === "rainbow-kids") {
+        // Cheerful Rainbow Arc Vector
+        [["#EF4444", 78], ["#F59E0B", 62], ["#10B981", 46], ["#0EA5E9", 30]].forEach(([col, rad]) => {
+          ctx.strokeStyle = col; ctx.lineWidth = 14 * s;
+          ctx.beginPath(); ctx.arc(badgeX, badgeY + 36 * s, rad * s, Math.PI, 0); ctx.stroke();
+        });
+      } else {
+        // Classic Open Book Vector
+        ctx.strokeStyle = "#1D4ED8"; ctx.lineWidth = 8 * s; ctx.lineCap = "round"; ctx.lineJoin = "round";
+        ctx.beginPath();
+        ctx.moveTo(badgeX, badgeY - 40 * s); ctx.lineTo(badgeX, badgeY + 46 * s);
+        ctx.moveTo(badgeX, badgeY - 40 * s); ctx.quadraticCurveTo(badgeX - 42 * s, badgeY - 62 * s, badgeX - 78 * s, badgeY - 40 * s);
+        ctx.lineTo(badgeX - 78 * s, badgeY + 38 * s); ctx.quadraticCurveTo(badgeX - 42 * s, badgeY + 20 * s, badgeX, badgeY + 46 * s);
+        ctx.moveTo(badgeX, badgeY - 40 * s); ctx.quadraticCurveTo(badgeX + 42 * s, badgeY - 62 * s, badgeX + 78 * s, badgeY - 40 * s);
+        ctx.lineTo(badgeX + 78 * s, badgeY + 38 * s); ctx.quadraticCurveTo(badgeX + 42 * s, badgeY + 20 * s, badgeX, badgeY + 46 * s);
+        ctx.stroke();
+      }
+      ctx.strokeStyle = th.badgeStr; ctx.lineWidth = 6 * s;
+      ctx.beginPath(); ctx.arc(badgeX, badgeY, badgeR, 0, Math.PI * 2); ctx.stroke();
+
+      if (data.notes) {
+        ctx.fillStyle = th.lbl;
+        ctx.direction = "ltr";
+        withFieldStyle(ctx, data, "notes", () => drawFitText(ctx, data.notes, badgeX, badgeY + 195 * s, 260 * s, "Cairo", 800, 36 * s, 18));
+      }
+      ctx.restore();
+
+      // Structured Arabic Student Fields on Right
       const fields = [
-        { lbl: "الاســـم :", val: data.names || "" },
-        { lbl: "الصــف :", val: data.subtitle || "" },
-        { lbl: "المـادة :", val: data.message || "" },
-        { lbl: "المدرسة :", val: data.venue || "" }
+        { key: "names", lbl: "الاســـم :", val: data.names || "" },
+        { key: "subtitle", lbl: "الصــف :", val: data.subtitle || "" },
+        { key: "message", lbl: "المـادة :", val: data.message || "" },
+        { key: "venue", lbl: "المدرسة :", val: data.venue || "" }
       ];
       const rightStart = w - 108 * s;
-      const lineLeft = w * 0.275;
+      const lineLeft = w * 0.285;
       let fy = h * 0.21;
       const rowStep = h * 0.19;
       ctx.save();
       fields.forEach((f) => {
-        ctx.fillStyle = "#1D4ED8";
+        ctx.fillStyle = th.lbl;
         ctx.textAlign = "right";
         ctx.font = `800 ${Math.round(52 * s)}px 'Cairo', sans-serif`;
         ctx.fillText(f.lbl, rightStart, fy);
 
-        ctx.strokeStyle = "#93C5FD"; ctx.lineWidth = 4 * s; ctx.setLineDash([10 * s, 10 * s]);
+        ctx.strokeStyle = th.line; ctx.lineWidth = 4 * s; ctx.setLineDash([10 * s, 10 * s]);
         ctx.beginPath(); ctx.moveTo(lineLeft, fy + 26 * s); ctx.lineTo(rightStart - 210 * s, fy + 26 * s); ctx.stroke();
         ctx.setLineDash([]);
 
         if (f.val) {
-          ctx.fillStyle = "#0F172A";
-          drawFitText(ctx, f.val, rightStart - 224 * s, fy - 2 * s, rightStart - 230 * s - lineLeft, "Cairo", 700, 50 * s, 24);
+          ctx.fillStyle = th.txt;
+          withFieldStyle(ctx, data, f.key, () => drawFitText(ctx, f.val, rightStart - 224 * s, fy - 2 * s, rightStart - 230 * s - lineLeft, "Cairo", 700, 50 * s, 24));
         }
+        pushHit(f.key, f.lbl.replace(":", "").trim(), (rightStart - 210 * s + lineLeft) / 2, fy, rightStart - 210 * s - lineLeft, 64 * s);
         fy += rowStep;
       });
       ctx.restore();
@@ -7136,7 +7266,17 @@
           return `<svg viewBox="0 0 180 120" style="width:100%;height:100%;display:block;"><rect width="180" height="120" fill="#FFFFFF"/><rect width="180" height="28" fill="#0F172A"/><rect y="28" width="180" height="3" fill="#EAB308"/><rect x="14" y="38" width="52" height="26" rx="6" fill="#0F172A"/><rect x="22" y="47" width="36" height="8" rx="3" fill="#FDE68A"/><rect x="86" y="41" width="80" height="9" rx="3" fill="#0F172A"/><rect x="108" y="55" width="58" height="5" rx="2" fill="#94A3B8"/><g fill="#0F172A"><rect x="24" y="74" width="4" height="28"/><rect x="31" y="74" width="2" height="28"/><rect x="36" y="74" width="6" height="28"/><rect x="46" y="74" width="3" height="28"/><rect x="53" y="74" width="5" height="28"/><rect x="62" y="74" width="2" height="28"/><rect x="68" y="74" width="6" height="28"/><rect x="78" y="74" width="3" height="28"/><rect x="85" y="74" width="5" height="28"/><rect x="94" y="74" width="2" height="28"/><rect x="100" y="74" width="6" height="28"/><rect x="110" y="74" width="3" height="28"/><rect x="117" y="74" width="5" height="28"/><rect x="126" y="74" width="2" height="28"/><rect x="132" y="74" width="6" height="28"/><rect x="142" y="74" width="4" height="28"/><rect x="150" y="74" width="5" height="28"/></g></svg>`;
         }
         if (t.layout === "school-notebook-label") {
-          return `<svg viewBox="0 0 180 120" style="width:100%;height:100%;display:block;"><rect width="180" height="120" fill="#E0F2FE"/><rect x="8" y="8" width="164" height="104" rx="14" fill="#2563EB"/><rect x="16" y="16" width="148" height="88" rx="10" fill="#FFFFFF"/><rect x="21" y="21" width="138" height="78" rx="7" fill="none" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="44" cy="60" r="18" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/><rect x="72" y="34" width="76" height="6" rx="3" fill="#2563EB" opacity="0.8"/><rect x="72" y="50" width="76" height="5" rx="2.5" fill="#93C5FD"/><rect x="72" y="65" width="76" height="5" rx="2.5" fill="#93C5FD"/><rect x="72" y="80" width="76" height="5" rx="2.5" fill="#93C5FD"/></svg>`;
+          const sv = t.schoolVariant || "classic-blue";
+          const pal = {
+            "classic-blue":   ["#E0F2FE", "#2563EB", "#FFFFFF", "#F59E0B", "#93C5FD"],
+            "space-boys":     ["#070D1F", "#1E3A8A", "#0F172A", "#38BDF8", "#334155"],
+            "princess-girls": ["#FFF1F5", "#EC4899", "#FFFFFF", "#F472B6", "#FBCFE8"],
+            "football-sport": ["#ECFDF5", "#15803D", "#FFFFFF", "#16A34A", "#86EFAC"],
+            "floral-soft":    ["#FAF6F0", "#9A5B52", "#FFFDF9", "#C48F84", "#E7D3C9"],
+            "minimal-uni":    ["#F8FAFC", "#0B2147", "#FFFFFF", "#B88926", "#CBD5E1"],
+            "rainbow-kids":   ["#FFFBEB", "#EA580C", "#FFFFFF", "#F59E0B", "#FDE68A"]
+          }[sv] || ["#E0F2FE", "#2563EB", "#FFFFFF", "#F59E0B", "#93C5FD"];
+          return `<svg viewBox="0 0 180 120" style="width:100%;height:100%;display:block;"><rect width="180" height="120" fill="${pal[0]}"/><rect x="8" y="8" width="164" height="104" rx="14" fill="${pal[1]}"/><rect x="16" y="16" width="148" height="88" rx="10" fill="${pal[2]}"/><rect x="21" y="21" width="138" height="78" rx="7" fill="none" stroke="${pal[3]}" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="44" cy="60" r="18" fill="${pal[0]}" stroke="${pal[3]}" stroke-width="2"/><rect x="72" y="34" width="76" height="6" rx="3" fill="${pal[1]}" opacity="0.85"/><rect x="72" y="50" width="76" height="5" rx="2.5" fill="${pal[4]}"/><rect x="72" y="65" width="76" height="5" rx="2.5" fill="${pal[4]}"/><rect x="72" y="80" width="76" height="5" rx="2.5" fill="${pal[4]}"/></svg>`;
         }
         if (t.layout === "cover-academic-research") {
           return `<svg viewBox="0 0 180 120" style="width:100%;height:100%;display:block;"><rect width="180" height="120" fill="#FCFBF8"/><rect x="42" y="6" width="96" height="108" fill="#FFFFFF" stroke="#0B2147" stroke-width="3"/><rect x="46" y="10" width="88" height="16" fill="#0B2147"/><circle cx="90" cy="40" r="9" fill="#0B2147" stroke="#C89B3C" stroke-width="1.5"/><rect x="54" y="56" width="72" height="22" rx="4" fill="#F1F5F9" stroke="#0B2147" stroke-width="1.2"/><rect x="62" y="63" width="56" height="6" rx="2" fill="#0B2147"/><rect x="60" y="86" width="60" height="8" rx="3" fill="#CBD5E1"/><rect x="66" y="99" width="48" height="8" rx="4" fill="#0B2147"/></svg>`;
@@ -9014,7 +9154,7 @@
   // ---------- Smart PWA Install Prompt (Android Chrome + iOS Safari) ----------
   function setupPwaInstall() {
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=33").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
+      navigator.serviceWorker.register("./sw.js?v=34").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
     }
 
     const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
