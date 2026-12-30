@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&family=Dancing+Script:wght@500;700&family=El+Messiri:wght@500;700&family=Gulzar&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Marhey:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Rakkas&family=Readex+Pro:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&family=Scheherazade+New:wght@400;700&family=Special+Elite&family=Tajawal:wght@400;500;700;800&family=Vibes&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./styles.css?v=53" />
+  <link rel="stylesheet" href="./styles.css?v=54" />
 </head>
 <body>
   <div class="bg-pattern" aria-hidden="true"></div>
@@ -136,10 +136,18 @@
           <span>صحاب وذكريات</span>
         </button>
 
-        <!-- Hub 3: Print Shop Single Clean Row (شهادات وأغلفة | كروت واستيكرات | أدوات الطباعة) -->
+        <!-- Hub 3: Print Shop Clean Sub-Categories (شهادات وأغلفة | كارنيهات وباجات | تيكتات وتاجات | كروت واستيكرات | أدوات الطباعة) -->
         <button class="cat-pill cat-pill-pro hidden" data-hub="print" data-occasion="certificates" type="button">
           <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><circle cx="12" cy="14" r="3"/><path d="M10.5 16.5L9 21l3-1.5L15 21l-1.5-4.5"/></svg>
           <span>شهادات وأغلفة</span>
+        </button>
+        <button class="cat-pill cat-pill-pro hidden" data-hub="print" data-occasion="id-cards" type="button">
+          <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M6.2 16.5c.6-1.5 1.8-2.2 2.8-2.2s2.2.7 2.8 2.2M14 10h4M14 14h3"/></svg>
+          <span>كارنيهات وباجات</span>
+        </button>
+        <button class="cat-pill cat-pill-pro hidden" data-hub="print" data-occasion="tickets-tags" type="button">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>
+          <span>تيكتات وتاجات</span>
         </button>
         <button class="cat-pill cat-pill-pro hidden" data-hub="print" data-occasion="business" type="button">
           <svg class="ic" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M6 10h6M6 14h4"/><rect x="15" y="9" width="4" height="4" rx="0.5"/></svg>
@@ -284,15 +292,29 @@
           </button>
         </div>
 
-        <!-- Context-Aware Quick Actions: Print Shop Mode (Sheet Preview + Print Shop Identity — Zero Duplicate Proof Button!) -->
-        <div id="quick-export-print" class="quick-export-row hidden">
+        <!-- Certificate Seal & QR Verification Bar (Shows Only on Certificates!) -->
+        <div id="cert-seal-bar" class="cert-seal-bar hidden">
+          <div class="cert-seal-row">
+            <span class="cert-seal-lbl">ختم الشهادة:</span>
+            <div class="cert-seal-pills" id="cert-seal-pills">
+              <button class="mini-pill active" data-seal="gold" type="button">🏅 ذهبي ملكي</button>
+              <button class="mini-pill" data-seal="navy" type="button">🛡️ اعتماد أزرق</button>
+              <button class="mini-pill" data-seal="star" type="button">⭐ نجمة تميّز</button>
+              <button class="mini-pill" data-seal="emerald" type="button">🕌 ختم قرآني</button>
+              <button class="mini-pill" data-seal="none" type="button">بدون ختم</button>
+            </div>
+          </div>
+          <label class="switch-label cert-qr-switch">
+            <input id="toggle-cert-qr" type="checkbox" checked />
+            <span>إظهار QR التحقق من الشهادة</span>
+          </label>
+        </div>
+
+        <!-- Context-Aware Quick Actions: Print Shop Mode (1-Click Send Current Design to Print Tools Sheet — Zero Duplicate Shop Button!) -->
+        <div id="quick-export-print" class="quick-export-row quick-export-single hidden">
           <button id="quick-print-sheet-btn" class="secondary-pill pill-glow" type="button">
             <svg class="ic" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
-            <span>معاينة الفرخ <span dir="ltr">A4 / 33×48</span></span>
-          </button>
-          <button id="quick-stage-shop-btn" class="secondary-pill" type="button">
-            <svg class="ic" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-            <span>وضع المطبعة</span>
+            <span>أرسل التصميم لفرخ الطباعة <span dir="ltr">A4 / A3 / 33×48</span></span>
           </button>
         </div>
       </section>
@@ -905,8 +927,19 @@
           </div>
         </div>
 
-        <!-- ===== TAB 4: DEDICATED PRINT SHOP PRO 2.0 TOOLS SECTION (DIRECT — ZERO DUPLICATE INTRO BOXES!) ===== -->
+        <!-- ===== TAB 4: DEDICATED STANDALONE PRINT SHOP PRO 2.0 WORKSPACE ===== -->
         <div id="tab-print" class="tab-panel">
+          <!-- Standalone Print Tools Header (Visible When Opened Directly via "أدوات الطباعة" — Zero Template Preview Clutter!) -->
+          <div id="print-standalone-header" class="print-standalone-header hidden">
+            <div class="print-standalone-copy">
+              <h2>🖨️ استوديو أدوات المطابع والمكتبات</h2>
+              <p>مساحة مستقلة لرص الفرخ (A4/A3/33×48)، صور 4×6 وباسبور، بولارويد، والطباعة بالجملة VDP — بتصميمك أو برفع ملف خارجي.</p>
+            </div>
+            <button id="exit-print-tools-btn" class="secondary-pill print-back-btn" type="button">
+              <span>← العودة لتصميم القوالب</span>
+            </button>
+          </div>
+
           <!-- Focused Compact 4-Tab Category Filter for Print Tools (Tools Show Immediately Below!) -->
           <div class="print-tools-filter print-tools-filter-top" id="print-tools-filter" role="tablist">
             <button class="mini-pill active" data-pcat="all" type="button">الكل (10)</button>
@@ -1822,6 +1855,11 @@
           <button class="mini-pill" data-ratio="A5-P" type="button">A5 <bdi>(148×210mm)</bdi></button>
           <button class="mini-pill" data-ratio="A3-P" type="button">A3 <bdi>(297×420mm)</bdi></button>
           <button class="mini-pill" data-ratio="CARD-90x50" type="button">كارت <bdi>90×50mm</bdi></button>
+          <button class="mini-pill" data-ratio="CR80-H" type="button">كارنيه أفقي <bdi>85.6×54mm</bdi></button>
+          <button class="mini-pill" data-ratio="CR80-V" type="button">كارنيه طولي <bdi>54×85.6mm</bdi></button>
+          <button class="mini-pill" data-ratio="BADGE-A6" type="button">باج <bdi>A6 10×14cm</bdi></button>
+          <button class="mini-pill" data-ratio="HANGTAG" type="button">تاج ملابس <bdi>50×90mm</bdi></button>
+          <button class="mini-pill" data-ratio="TICKET-L" type="button">تذكرة <bdi>180×70mm</bdi></button>
           <button class="mini-pill" data-ratio="STICKER-50" type="button">استيكر <bdi>5×5</bdi> سم</button>
           <button class="mini-pill" data-ratio="9:16" type="button"><bdi>9:16</bdi> موبايل</button>
           <button class="mini-pill" data-ratio="4:5" type="button"><bdi>4:5</bdi> بوست</button>
@@ -1869,7 +1907,7 @@
   <div id="toast" class="toast hidden"></div>
 
   <script src="./config.js?v=39"></script>
-  <script src="./app.js?v=53"></script>
-  <script src="./print-tools-pro.js?v=53"></script>
+  <script src="./app.js?v=54"></script>
+  <script src="./print-tools-pro.js?v=54"></script>
 </body>
 </html>

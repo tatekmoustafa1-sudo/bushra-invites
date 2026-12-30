@@ -3433,3 +3433,147 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== V26: STANDALONE PRINT TOOLS WORKSPACE, CERTIFICATE SEAL BAR & MOBILE BOTTOM SAFETY ===== */
+.subcat-bar.print-single-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center;
+  gap: 6px;
+}
+
+.subcat-bar.print-single-row .cat-pill {
+  flex: 0 1 auto !important;
+  min-width: auto !important;
+  padding: 7px 11px !important;
+  font-size: 0.78rem !important;
+  white-space: nowrap;
+}
+
+.subcat-bar.print-single-row .cat-pill-tools {
+  border-color: rgba(232, 200, 114, 0.55);
+  background: linear-gradient(135deg, rgba(249, 230, 162, 0.14), rgba(185, 139, 46, 0.22));
+}
+
+.quick-export-single {
+  grid-template-columns: 1fr !important;
+}
+
+.cert-seal-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background: rgba(15, 25, 52, 0.78);
+  border: 1px solid rgba(232, 200, 114, 0.28);
+  border-radius: 13px;
+  padding: 9px 11px;
+}
+
+[data-theme="light"] .cert-seal-bar {
+  background: rgba(255, 252, 245, 0.92);
+}
+
+.cert-seal-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cert-seal-lbl {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--gold-1);
+}
+
+[data-theme="light"] .cert-seal-lbl {
+  color: #7c560d;
+}
+
+.cert-seal-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.cert-seal-pills .mini-pill {
+  padding: 4px 9px;
+  font-size: 0.73rem;
+}
+
+.cert-qr-switch {
+  font-size: 0.76rem;
+}
+
+/* Dedicated Standalone Print Tools Mode (Hides Certificate/Template Preview & Sticky Bar Completely!) */
+.workspace.print-tools-standalone {
+  display: block !important;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.workspace.print-tools-standalone #preview-stage,
+.workspace.print-tools-standalone #studio-tabs,
+.workspace.print-tools-standalone #studio-guide-tip,
+.workspace.print-tools-standalone #tab-templates,
+.workspace.print-tools-standalone #tab-content,
+.workspace.print-tools-standalone #tab-guests {
+  display: none !important;
+}
+
+.workspace.print-tools-standalone #tab-print {
+  display: block !important;
+}
+
+body.print-tools-mode .sticky-bar {
+  display: none !important;
+}
+
+.print-standalone-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: linear-gradient(135deg, rgba(249, 230, 162, 0.13), rgba(16, 28, 58, 0.85));
+  border: 1px solid rgba(232, 200, 114, 0.42);
+  border-radius: 16px;
+  padding: 13px 15px;
+  margin-bottom: 12px;
+}
+
+[data-theme="light"] .print-standalone-header {
+  background: linear-gradient(135deg, rgba(249, 230, 162, 0.25), #fffdf8);
+}
+
+.print-standalone-copy h2 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  color: var(--gold-1);
+}
+
+[data-theme="light"] .print-standalone-copy h2 {
+  color: #7c560d;
+}
+
+.print-standalone-copy p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.print-back-btn {
+  padding: 8px 13px !important;
+  font-size: 0.78rem !important;
+  white-space: nowrap;
+}
+
+@media (max-width: 879px) {
+  .app-shell {
+    padding-bottom: 175px !important;
+  }
+  body.print-tools-mode .app-shell {
+    padding-bottom: 48px !important;
+  }
+}

@@ -423,44 +423,188 @@
       accentSoft: "rgba(232, 199, 110, 0.34)", text: "#FAF7EE", subtext: "#CED6EA"
     },
 
-    // === 8. CERTIFICATES A4 (5 MUSEUM-GRADE 2K PRINT TEMPLATES: 2 FREE + 3 VIP!) ===
+    // === 8. CERTIFICATES & A4 COVERS (11 MUSEUM-GRADE 300 DPI PRINT TEMPLATES: 4 FREE + 7 VIP!) ===
     {
       id: "cert-royal-gold", category: "certificates", vip: false, hasPhoto: false, defaultRatio: "A4-L",
-      layout: "certificate-a4", artSrc: "./assets/tpl-cert-executive-navy-gold.jpg", icon: "📜", name: "شهادة تميّز ملكية (كحلي × ذهب)", desc: "A4 أفقي (297×210mm) • 300 DPI",
+      layout: "certificate-a4", certVariant: "royal", artSrc: "./assets/tpl-cert-executive-navy-gold.jpg", icon: "📜", name: "شهادة تميّز ملكية (كحلي × ذهب)", desc: "A4 أفقي (297×210mm) • كلاسيك ملكي مذهّب",
       light: true, bg: ["#FAF8F3", "#F3EFE6", "#FCFBF8"],
       foil: ["#B88926", "#8C6214", "#D9B04E"], accent: "#0B2147",
       accentSoft: "rgba(11, 33, 71, 0.16)", text: "#0B1E3D", subtext: "#4A5C78"
     },
     {
+      id: "cert-modern-geo", category: "certificates", vip: false, hasPhoto: false, defaultRatio: "A4-L",
+      layout: "certificate-a4", certVariant: "modern-geo", artSrc: "", icon: "🔷", name: "شهادة مودرن هندسي للأكاديميات", desc: "A4 أفقي • كورسات وتدريب + QR تحقق",
+      light: true, bg: ["#FFFFFF", "#F1F5F9", "#FFFFFF"],
+      foil: ["#0F4C81", "#0284C7", "#D4A33E"], accent: "#0F4C81",
+      accentSoft: "rgba(15, 76, 129, 0.16)", text: "#0F172A", subtext: "#475569"
+    },
+    {
+      id: "cert-corporate-formal", category: "certificates", vip: true, hasPhoto: false, defaultRatio: "A4-L",
+      layout: "certificate-a4", certVariant: "corporate", artSrc: "", icon: "🏛️", name: "شهادة رسمية للشركات والجهات", desc: "A4 أفقي • إطار معماري وتوقيع مزدوج",
+      light: true, bg: ["#FDFCF9", "#F5F2EA", "#FFFFFF"],
+      foil: ["#1E293B", "#334155", "#B88926"], accent: "#1E293B",
+      accentSoft: "rgba(30, 41, 59, 0.16)", text: "#0F172A", subtext: "#475569"
+    },
+    {
+      id: "cert-kids-school", category: "certificates", vip: false, hasPhoto: false, defaultRatio: "A4-L",
+      layout: "certificate-a4", certVariant: "kids", artSrc: "", icon: "🌟", name: "شهادة تفوق أطفال ومدارس (مبهجة)", desc: "A4 أفقي • ألوان مبهجة ونجوم للمدارس",
+      light: true, bg: ["#FFFDF5", "#FEF9E7", "#FFFFFF"],
+      foil: ["#E11D48", "#F59E0B", "#0284C7"], accent: "#0284C7",
+      accentSoft: "rgba(2, 132, 199, 0.18)", text: "#1E293B", subtext: "#475569"
+    },
+    {
+      id: "cert-quran-tazhib", category: "certificates", vip: true, hasPhoto: false, defaultRatio: "A4-L",
+      layout: "certificate-a4", certVariant: "quran", artSrc: "", icon: "🕌", name: "شهادة تحفيظ قرآن (تذهيب إسلامي)", desc: "A4 أفقي • زخارف هندسية إسلامية فاخرة",
+      light: false, bg: ["#06241C", "#0D3B2F", "#051C16"],
+      foil: ["#FCECB9", "#DFB75A", "#B5872A"], accent: "#EBC872",
+      accentSoft: "rgba(235, 200, 114, 0.34)", text: "#FAF7EE", subtext: "#C8E0D7"
+    },
+    {
+      id: "cert-minimal-swiss", category: "certificates", vip: false, hasPhoto: false, defaultRatio: "A4-L",
+      layout: "certificate-a4", certVariant: "minimal", artSrc: "", icon: "◻️", name: "شهادة مينيمال عصرية فائقة النقاء", desc: "A4 أفقي • تصميم أبيض نظيف وخطوط ذهبية",
+      light: true, bg: ["#FFFFFF", "#FAFAFA", "#FFFFFF"],
+      foil: ["#9A7122", "#B88926", "#785513"], accent: "#111827",
+      accentSoft: "rgba(17, 24, 39, 0.14)", text: "#111827", subtext: "#6B7280"
+    },
+    {
       id: "cert-ivory-floral", category: "certificates", vip: false, hasPhoto: false, defaultRatio: "A4-L",
-      layout: "certificate-a4", artSrc: "./assets/tpl-ivory-floral.jpg", icon: "🌸", name: "شهادة عاجية بالورود 3D", desc: "A4 أفقي (297×210mm) • للمدارس والأكاديميات",
+      layout: "certificate-a4", certVariant: "floral", artSrc: "./assets/tpl-ivory-floral.jpg", icon: "🌸", name: "شهادة عاجية بالورود 3D", desc: "A4 أفقي (297×210mm) • للمدارس والأكاديميات",
       light: true, bg: ["#FCF9F2", "#F4EAD8", "#FAF6EE"],
       foil: ["#9C7022", "#755213", "#C4953A"], accent: "#8E651C",
       accentSoft: "rgba(142, 101, 28, 0.24)", text: "#231B12", subtext: "#5E503E"
     },
     {
       id: "cert-navy-academy", category: "certificates", vip: true, hasPhoto: false, defaultRatio: "A4-L",
-      layout: "certificate-a4", artSrc: "./assets/tpl-cert-navy-diploma.jpg", icon: "🎓", name: "دبلوم تفوق أكاديمي كحلي وذهب", desc: "A4 أفقي (297×210mm) • شرائط ذهب 3D",
+      layout: "certificate-a4", certVariant: "navy", artSrc: "./assets/tpl-cert-navy-diploma.jpg", icon: "🎓", name: "دبلوم تفوق أكاديمي كحلي وذهب", desc: "A4 أفقي (297×210mm) • شرائط ذهب 3D",
       light: false, bg: ["#09132B", "#13244D", "#070E20"],
       foil: ["#FFF2C6", "#E3BA59", "#B5872A"], accent: "#EBC872",
       accentSoft: "rgba(235, 200, 114, 0.34)", text: "#FAF7EE", subtext: "#CBD5E8"
     },
     {
-      id: "cert-emerald-quran", category: "certificates", vip: true, hasPhoto: false, defaultRatio: "A4-L",
-      layout: "certificate-a4", artSrc: "./assets/tpl-hex-teal.jpg", icon: "🕌", name: "شهادة حفظ قرآن وتكريم زمردي", desc: "A4 أفقي (297×210mm) • لمراكز التحفيظ",
-      light: false, bg: ["#08241E", "#103B32", "#061B16"],
-      foil: ["#FBF0C4", "#DFB75A", "#B5872A"], accent: "#E8C76E",
-      accentSoft: "rgba(232, 199, 110, 0.34)", text: "#F6FAF8", subtext: "#C2DBD4"
-    },
-    {
       id: "cert-black-vip", category: "certificates", vip: true, hasPhoto: false, defaultRatio: "A4-L",
-      layout: "certificate-a4", artSrc: "./assets/tpl-black-artdeco.jpg", icon: "🖤", name: "شهادة تميز شركات Art Deco", desc: "A4 أفقي (297×210mm) • أسود × ذهب 18K",
+      layout: "certificate-a4", certVariant: "black", artSrc: "./assets/tpl-black-artdeco.jpg", icon: "🖤", name: "شهادة تميز شركات Art Deco", desc: "A4 أفقي (297×210mm) • أسود × ذهب 18K",
       light: false, bg: ["#09090B", "#141418", "#070709"],
       foil: ["#FCECB9", "#E5BE66", "#BD8D32"], accent: "#F2D184",
       accentSoft: "rgba(242, 209, 132, 0.34)", text: "#FAF8F2", subtext: "#CFCBC0"
     },
 
-    // === 9. BUSINESS CARDS (FRONT+BACK 90x50mm + vCard), PRODUCT STICKERS, EVENT BADGES & PRINT SUITE ===
+    // === 8B. ID CARDS & EVENT BADGES (CR80 85.6x54mm HORIZONTAL/VERTICAL FRONT+BACK + A6 VIP BADGES!) ===
+    {
+      id: "id-corp-h", category: "id-cards", vip: false, hasPhoto: true, photoCount: 1, hasBack: true, defaultRatio: "CR80-H",
+      layout: "id-card-pro", idVariant: "corp-h", artSrc: "", icon: "🪪", name: "كارنيه موظف شركة (أفقي كحلي وذهب)", desc: "CR80 أفقي 85.6×54mm • وش وضهر + صورة + QR",
+      light: true, bg: ["#FFFFFF", "#F8FAFC", "#FFFFFF"],
+      foil: ["#D4A33E", "#B88926", "#F2D184"], accent: "#0B2147",
+      accentSoft: "rgba(11, 33, 71, 0.16)", text: "#0F172A", subtext: "#475569",
+      sampleText: { names: "أ. كريم محمود حسن", subtitle: "مدير تطوير الأعمال", venue: "شركة النور للتكنولوجيا", notes: "EMP-2026-041", message: "صالح حتى 12/2027 • قسم الإدارة" }
+    },
+    {
+      id: "id-corp-v", category: "id-cards", vip: true, hasPhoto: true, photoCount: 1, hasBack: true, defaultRatio: "CR80-V",
+      layout: "id-card-pro", idVariant: "corp-v", artSrc: "", icon: "🏢", name: "كارنيه موظف مودرن (طولي داكن)", desc: "CR80 طولي 54×85.6mm • وش وضهر + فتحة تعليق",
+      light: false, bg: ["#0A1224", "#12203E", "#070D1A"],
+      foil: ["#FCECB9", "#DFB75A", "#B38327"], accent: "#10B981",
+      accentSoft: "rgba(16, 185, 129, 0.28)", text: "#FFFFFF", subtext: "#CBD5E1",
+      sampleText: { names: "م. سارة عبد الرحمن", subtitle: "مهندسة برمجيات أولى", venue: "مجموعة أفق الرقمية", notes: "ID-88421", message: "بطاقة تعريف رسمية — دخول مصرح" }
+    },
+    {
+      id: "id-student-v", category: "id-cards", vip: false, hasPhoto: true, photoCount: 1, hasBack: true, defaultRatio: "CR80-V",
+      layout: "id-card-pro", idVariant: "student-v", artSrc: "", icon: "🎓", name: "كارنيه طالب مدرسة / جامعة (طولي)", desc: "CR80 طولي • صورة + الفرقة + رقم الطالب + QR",
+      light: true, bg: ["#FFFFFF", "#EFF6FF", "#FFFFFF"],
+      foil: ["#1D4ED8", "#2563EB", "#F59E0B"], accent: "#1D4ED8",
+      accentSoft: "rgba(29, 78, 216, 0.16)", text: "#0F172A", subtext: "#475569",
+      sampleText: { names: "يوسف طارق مصطفى", subtitle: "الفرقة الثالثة — هندسة حاسبات", venue: "جامعة القاهرة — كلية الهندسة", notes: "STU-2026-309", message: "العام الجامعي 2026 / 2027" }
+    },
+    {
+      id: "id-academy-h", category: "id-cards", vip: false, hasPhoto: true, photoCount: 1, hasBack: true, defaultRatio: "CR80-H",
+      layout: "id-card-pro", idVariant: "academy-h", artSrc: "", icon: "📚", name: "كارنيه أكاديمية ومركز تدريب (أفقي)", desc: "CR80 أفقي • وش وضهر + باركود حضور متدرب",
+      light: true, bg: ["#FFFFFF", "#F0FDFA", "#FFFFFF"],
+      foil: ["#0F766E", "#14B8A6", "#D97706"], accent: "#0F766E",
+      accentSoft: "rgba(15, 118, 110, 0.16)", text: "#0F172A", subtext: "#475569",
+      sampleText: { names: "نور الهدى محمد", subtitle: "دبلومة التصميم الجرافيكي", venue: "أكاديمية إبداع للتدريب", notes: "TRN-2026-118", message: "متدرب معتمد • قاعة التدريب الرئيسية" }
+    },
+    {
+      id: "id-clinic-v", category: "id-cards", vip: true, hasPhoto: true, photoCount: 1, hasBack: true, defaultRatio: "CR80-V",
+      layout: "id-card-pro", idVariant: "clinic-v", artSrc: "", icon: "🏥", name: "كارنيه طبيب وعيادة طبية (طولي)", desc: "CR80 طولي • أبيض طبي × أزرق + رقم الترخيص",
+      light: true, bg: ["#FFFFFF", "#F0F9FF", "#FFFFFF"],
+      foil: ["#0369A1", "#0EA5E9", "#0284C7"], accent: "#0369A1",
+      accentSoft: "rgba(3, 105, 161, 0.16)", text: "#0F172A", subtext: "#475569",
+      sampleText: { names: "د. أحمد الشريف", subtitle: "استشاري طب وجراحة الأسنان", venue: "عيادات الشفاء التخصصية", notes: "MED-44102", message: "طاقم طبي معتمد • الطوارئ 24 ساعة" }
+    },
+    {
+      id: "event-vip-badge", category: "id-cards", vip: true, hasPhoto: true, photoCount: 1, defaultRatio: "BADGE-A6",
+      layout: "event-lanyard-badge", artSrc: "", icon: "🎟️", name: "باج مؤتمرات وفعاليات VIP (A6)", desc: "A6 (10×14سم) • فتحة تعليق + صورة + QR + VDP",
+      light: false, bg: ["#0A0D16", "#13192B", "#080B12"],
+      foil: ["#FCECB9", "#E3BA59", "#B5872A"], accent: "#EBC872",
+      accentSoft: "rgba(235, 200, 114, 0.34)", text: "#FFFFFF", subtext: "#B8C4DC",
+      sampleText: { names: "أ. طارق مصطفى", subtitle: "متحدث رئيسي • SPEAKER", venue: "CAIRO TECH SUMMIT 2026", notes: "VIP-2026-001", message: "قاعة المؤتمرات الكبرى — دخول شامل" }
+    },
+    {
+      id: "id-gym-club", category: "id-cards", vip: true, hasPhoto: true, photoCount: 1, hasBack: true, defaultRatio: "CR80-H",
+      layout: "id-card-pro", idVariant: "gym-h", artSrc: "", icon: "💪", name: "كارنيه عضو جيم ونادي رياضي (أفقي)", desc: "CR80 أفقي • أسود كربوني × ذهبي + عضوية VIP",
+      light: false, bg: ["#111318", "#1C2029", "#0B0D11"],
+      foil: ["#FACC15", "#EAB308", "#FDE047"], accent: "#FACC15",
+      accentSoft: "rgba(250, 204, 21, 0.25)", text: "#FFFFFF", subtext: "#CBD5E1",
+      sampleText: { names: "عمر خالد المنصور", subtitle: "عضوية بلاتينيوم • VIP MEMBER", venue: "TITAN FITNESS CLUB", notes: "GYM-9045", message: "دخول شامل: جيم + سبا + مدرب شخصي" }
+    },
+
+    // === 8C. HANG TAGS, EVENT TICKETS & PACKAGING CARDS (7 HIGH-DEMAND PRINT TEMPLATES!) ===
+    {
+      id: "tag-clothing-lux", category: "tickets-tags", vip: false, hasPhoto: false, defaultRatio: "HANGTAG",
+      layout: "hang-tag-pro", tagVariant: "cream-gold", artSrc: "", icon: "🏷️", name: "تاج ملابس فاخر (Hang Tag عاجي وذهب)", desc: "50×90mm • فتحة تعليق + مقاس + سعر + باركود",
+      light: true, bg: ["#FAF7F0", "#F3EDE0", "#FCFBF7"],
+      foil: ["#9A7024", "#B88926", "#785513"], accent: "#8E651C",
+      accentSoft: "rgba(142, 101, 28, 0.22)", text: "#1F1A14", subtext: "#5C5142",
+      sampleText: { names: "MAISON NOIR", subtitle: "850 ج.م", venue: "COLLECTION 2026", notes: "MN-2026-L85", message: "المقاس: L  •  قطن مصري 100%" }
+    },
+    {
+      id: "tag-clothing-dark", category: "tickets-tags", vip: true, hasPhoto: false, defaultRatio: "HANGTAG",
+      layout: "hang-tag-pro", tagVariant: "obsidian-gold", artSrc: "", icon: "🖤", name: "تاج براند داكن جريء (Hang Tag أسود)", desc: "50×90mm • أسود مطفي × ذهب + فتحة تعليق + باركود",
+      light: false, bg: ["#0B0C10", "#161822", "#07080B"],
+      foil: ["#FCECB9", "#DFB75A", "#B5872A"], accent: "#EBC872",
+      accentSoft: "rgba(235, 200, 114, 0.30)", text: "#FAF8F2", subtext: "#CBD5E1",
+      sampleText: { names: "VELVET STUDIO", subtitle: "1,250 ج.م", venue: "LIMITED EDITION", notes: "VS-BLK-402", message: "المقاس: XL  •  إصدار محدود" }
+    },
+    {
+      id: "ticket-event-gold", category: "tickets-tags", vip: false, hasPhoto: false, defaultRatio: "TICKET-L",
+      layout: "event-ticket-pro", ticketVariant: "royal-gold", artSrc: "", icon: "🎫", name: "تذكرة حفل / مؤتمر VIP (بجزء للقطع Stub)", desc: "180×70mm • خط تقطيع + رقم تسلسلي + QR دخول",
+      light: false, bg: ["#0B1224", "#152344", "#080D1B"],
+      foil: ["#FCECB9", "#DFB75A", "#B5872A"], accent: "#EBC872",
+      accentSoft: "rgba(235, 200, 114, 0.32)", text: "#FFFFFF", subtext: "#CBD5E1",
+      sampleText: { names: "حفل التخرج السنوي الكبير", subtitle: "تذكرة دخول VIP — مقعد A12", venue: "قاعة المؤتمرات الدولية — البوابة 3", notes: "TKT-001", message: "الدخول بالباركود • يُرجى الحضور قبل الموعد بـ 30 دقيقة" }
+    },
+    {
+      id: "ticket-event-neon", category: "tickets-tags", vip: true, hasPhoto: false, defaultRatio: "TICKET-L",
+      layout: "event-ticket-pro", ticketVariant: "modern-violet", artSrc: "", icon: "🎉", name: "تذكرة إيفنت وفعالية عصرية (مع Stub)", desc: "180×70mm • بنفسجي عصري + جزء للقطع + ترقيم VDP",
+      light: false, bg: ["#1E1038", "#311B5E", "#140A26"],
+      foil: ["#F472B6", "#C084FC", "#FDE047"], accent: "#F472B6",
+      accentSoft: "rgba(244, 114, 182, 0.32)", text: "#FFFFFF", subtext: "#DDD6FE",
+      sampleText: { names: "مهرجان الإبداع والفنون 2026", subtitle: "دخول عام — GENERAL PASS", venue: "ساحة الفنون — القاهرة الجديدة", notes: "EV-2026-045", message: "تذكرة صالحة لفرد واحد • لا تُستبدل" }
+    },
+    {
+      id: "pkg-thankyou-card", category: "tickets-tags", vip: false, hasPhoto: false, defaultRatio: "CARD-90x50",
+      layout: "pkg-thankyou-card", artSrc: "", icon: "💌", name: "كارت شكر للبراندات والـ Packaging", desc: "90×50mm • يوضع داخل الأوردر + كود خصم + QR",
+      light: true, bg: ["#FDF8F3", "#F6ECE2", "#FFFBF7"],
+      foil: ["#9A5B52", "#B87A6E", "#7A4038"], accent: "#8C4D44",
+      accentSoft: "rgba(140, 77, 68, 0.22)", text: "#241917", subtext: "#66524E",
+      sampleText: { names: "شكراً لطلبك من دار المسك", subtitle: "كود خصم 15% لطلبك القادم: VIP15", venue: "DAR AL-MISK BOUTIQUE", notes: "darmisk.eg  •  01130183152", message: "صُنع وغلّف بكل حب خصيصاً لك — يسعدنا تقييمك!" }
+    },
+    {
+      id: "print-price-barcode", category: "tickets-tags", vip: false, hasPhoto: false, defaultRatio: "TAG-30x20",
+      layout: "retail-price-tag", artSrc: "", icon: "🏷️", name: "تيكت أسعار وباركود للمنتجات (40/60)", desc: "3×2 سم • 40 أو 60 تيكت في الفرخ + باركود Code-128",
+      light: true, bg: ["#FFFFFF", "#F8FAFC", "#FFFFFF"],
+      foil: ["#0F172A", "#1E293B", "#0F172A"], accent: "#B45309",
+      accentSoft: "rgba(180, 83, 9, 0.16)", text: "#0F172A", subtext: "#475569",
+      sampleText: { names: "عود ملكي فاخر 100ml", subtitle: "350 ج.م", venue: "دار المسك للعطور", notes: "BSH-2026-104", message: "صُنع في مصر • جودة أصلية" }
+    },
+    {
+      id: "print-school-label", category: "tickets-tags", vip: false, hasPhoto: false, defaultRatio: "LABEL-62x32",
+      layout: "school-notebook-label", artSrc: "", icon: "📓", name: "تيكت الكراسات والكتب المدرسية (24/A4)", desc: "6×3 سم • 24 تيكت في فرخ A4 جاهز للطباعة",
+      light: true, bg: ["#FFFFFF", "#F0F9FF", "#FFFFFF"],
+      foil: ["#1D4ED8", "#2563EB", "#1E40AF"], accent: "#2563EB",
+      accentSoft: "rgba(37, 99, 235, 0.18)", text: "#0F172A", subtext: "#475569",
+      sampleText: { names: "آدم طارق مصطفى", subtitle: "الصف الرابع الابتدائي", venue: "مدرسة النور الحديثة", notes: "2026 / 2027", message: "اللغة العربية" }
+    },
+
+    // === 9. BUSINESS CARDS (FRONT+BACK 90x50mm + vCard) & PRODUCT STICKERS (9 TEMPLATES!) ===
     {
       id: "biz-card-noir", category: "business", vip: false, hasPhoto: false, hasBack: true, defaultRatio: "CARD-90x50",
       layout: "business-card", artSrc: "./assets/tpl-biz-noir-gold.jpg", icon: "💼", name: "كارت شخصي أسود وذهب سائل", desc: "90×50mm وش وضهر • باركود vCard",
@@ -468,6 +612,22 @@
       foil: ["#FCECB9", "#DFB75A", "#B38327"], accent: "#EBC872",
       accentSoft: "rgba(235, 200, 114, 0.32)", text: "#FAF8F2", subtext: "#C9CDD8",
       sampleText: { names: "م. طارق مصطفى", subtitle: "المدير التنفيذي • استوديو إبداع", venue: "القاهرة الجديدة — التجمع الخامس", notes: "www.bushra-studio.com", message: "تصميم هويات بصرية ومطبوعات فاخرة" }
+    },
+    {
+      id: "biz-card-bold", category: "business", vip: false, hasPhoto: false, hasBack: true, defaultRatio: "CARD-90x50",
+      layout: "business-card-modern", bizVariant: "bold-brand", artSrc: "", icon: "🔥", name: "كارت شخصي جريء للبراندات (تيراكوتا)", desc: "90×50mm وش وضهر • ألوان جريئة عصرية",
+      light: true, bg: ["#FFFFFF", "#FFF7ED", "#FFFFFF"],
+      foil: ["#C2410C", "#EA580C", "#0F172A"], accent: "#C2410C",
+      accentSoft: "rgba(194, 65, 12, 0.18)", text: "#0F172A", subtext: "#475569",
+      sampleText: { names: "أ. زياد الشناوي", subtitle: "مدير إبداعي • Creative Director", venue: "المعادي — شارع 9", notes: "www.boldbrand.eg", message: "هويات بصرية • تغليف منتجات • سوشيال ميديا" }
+    },
+    {
+      id: "biz-card-minimal", category: "business", vip: true, hasPhoto: false, hasBack: true, defaultRatio: "CARD-90x50",
+      layout: "business-card-modern", bizVariant: "minimal-light", artSrc: "", icon: "⬜", name: "كارت شخصي فاتح عصري مينيمال", desc: "90×50mm وش وضهر • أبيض ناصع × خطوط ذهبية",
+      light: true, bg: ["#FFFFFF", "#FAFAFA", "#FFFFFF"],
+      foil: ["#111827", "#374151", "#B88926"], accent: "#111827",
+      accentSoft: "rgba(17, 24, 39, 0.14)", text: "#111827", subtext: "#6B7280",
+      sampleText: { names: "م. ليلى عبد العزيز", subtitle: "مهندسة ديكور وتصميم داخلي", venue: "الزمالك — القاهرة", notes: "www.laylainteriors.com", message: "تصميم مساحات عصرية بتفاصيل فاخرة" }
     },
     {
       id: "sticker-round-brand", category: "business", vip: false, hasPhoto: false, defaultRatio: "STICKER-50",
@@ -502,14 +662,6 @@
       sampleText: { names: "عود السلطان", subtitle: "EAU DE PARFUM  •  عطر فاخر", venue: "MAISON AL-MISK", notes: "100 ML  e  3.4 FL.OZ", message: "عود كمبودي  •  عنبر ملكي  •  مسك أبيض" }
     },
     {
-      id: "event-vip-badge", category: "business", vip: true, hasPhoto: true, photoCount: 1, defaultRatio: "4:5",
-      layout: "event-lanyard-badge", artSrc: "", icon: "🪪", name: "باج مؤتمرات وفعاليات VIP", desc: "تصميم قمم عالمية + صورة + QR + VDP",
-      light: false, bg: ["#0A0D16", "#13192B", "#080B12"],
-      foil: ["#FCECB9", "#E3BA59", "#B5872A"], accent: "#EBC872",
-      accentSoft: "rgba(235, 200, 114, 0.34)", text: "#FFFFFF", subtext: "#B8C4DC",
-      sampleText: { names: "أ. طارق مصطفى", subtitle: "متحدث رئيسي • SPEAKER", venue: "CAIRO TECH SUMMIT 2026", notes: "VIP-2026-001", message: "قاعة المؤتمرات الكبرى — دخول شامل" }
-    },
-    {
       id: "suite-welcome-board", category: "business", vip: true, hasPhoto: false, defaultRatio: "A3-P",
       layout: "wedding-welcome-board", artSrc: "./assets/tpl-ivory-floral.jpg", icon: "🪧", name: "لوحة ترحيب القاعة (A3 / فوم)", desc: "A3 حقيقي (297×420mm) • 300 DPI",
       light: true, bg: ["#FCF9F2", "#F4EAD8", "#FAF6EE"],
@@ -524,22 +676,6 @@
       foil: ["#B88628", "#8B5E12", "#D4A33E"], accent: "#9B6D1A",
       accentSoft: "rgba(155, 109, 26, 0.25)", text: "#2A2013", subtext: "#6B583D",
       sampleText: { names: "أحمد & سارة", subtitle: "شكراً لحضوركم ومشاركتنا فرحتنا", venue: "توزيعات الفرح", notes: "", message: "دامت دياركم عامرة بالأفراح" }
-    },
-    {
-      id: "print-price-barcode", category: "business", vip: false, hasPhoto: false, defaultRatio: "TAG-30x20",
-      layout: "retail-price-tag", artSrc: "", icon: "🏷️", name: "تيكت أسعار وباركود للمنتجات", desc: "3×2 سم • 40 أو 60 تيكت في الفرخ + باركود Code-128",
-      light: true, bg: ["#FFFFFF", "#F8FAFC", "#FFFFFF"],
-      foil: ["#0F172A", "#1E293B", "#0F172A"], accent: "#B45309",
-      accentSoft: "rgba(180, 83, 9, 0.16)", text: "#0F172A", subtext: "#475569",
-      sampleText: { names: "عود ملكي فاخر 100ml", subtitle: "350 ج.م", venue: "دار المسك للعطور", notes: "BSH-2026-104", message: "صُنع في مصر • جودة أصلية" }
-    },
-    {
-      id: "print-school-label", category: "business", vip: false, hasPhoto: false, defaultRatio: "LABEL-62x32",
-      layout: "school-notebook-label", artSrc: "", icon: "📓", name: "تيكت الكراسات والكتب المدرسية", desc: "6×3 سم • 24 تيكت في فرخ A4 جاهز للطباعة",
-      light: true, bg: ["#FFFFFF", "#F0F9FF", "#FFFFFF"],
-      foil: ["#1D4ED8", "#2563EB", "#1E40AF"], accent: "#2563EB",
-      accentSoft: "rgba(37, 99, 235, 0.18)", text: "#0F172A", subtext: "#475569",
-      sampleText: { names: "آدم طارق مصطفى", subtitle: "الصف الرابع الابتدائي", venue: "مدرسة النور الحديثة", notes: "2026 / 2027", message: "اللغة العربية" }
     },
     {
       id: "print-cover-research", category: "certificates", vip: true, hasPhoto: false, defaultRatio: "A4-P",
@@ -568,7 +704,9 @@
     graduation: "قوالب حفلات التخرج والنجاح",
     eid: "قوالب الأعياد والمناسبات الخاصة",
     certificates: "شهادات التقدير وأغلفة الأبحاث والملازم (A4)",
-    business: "الكروت الشخصية والاستيكرات والتيكت (300 DPI)"
+    "id-cards": "الكارنيهات الرسمية (CR80) وباجات المؤتمرات VIP",
+    "tickets-tags": "تاجات الملابس (Hang Tags) وتذاكر الحفلات وتيكت المنتجات",
+    business: "الكروت الشخصية (وش وضهر) والاستيكرات (300 DPI)"
   };
 
   const OCCASIONS = {
@@ -696,6 +834,24 @@
         "تقديراً لعطائكم المثمر وتفانيكم في أداء العمل بأعلى معايير الاحترافية"
       ]
     },
+    "id-cards": {
+      header: "بطاقة تعريف رسمية",
+      subtitle: "مدير تطوير الأعمال",
+      names: "أ. كريم محمود حسن",
+      message: "بطاقة تعريف رسمية — دخول مصرح به",
+      venue: "شركة النور للتكنولوجيا",
+      host: "إدارة الموارد البشرية",
+      notes: "EMP-2026-041"
+    },
+    "tickets-tags": {
+      header: "تذكرة وتاج احترافي",
+      subtitle: "850 ج.م",
+      names: "MAISON NOIR",
+      message: "المقاس: L  •  قطن مصري 100%",
+      venue: "COLLECTION 2026",
+      host: "إدارة المبيعات",
+      notes: "MN-2026-L85"
+    },
     business: {
       header: "بطاقة أعمال احترافية",
       subtitle: "المدير التنفيذي ومصمم جرافيك",
@@ -724,8 +880,13 @@
     "A4-P":       { w: 1240, h: 1754, expW: 2480, expH: 3508, wMm: 210, hMm: 297, label: "A4 طولي \u2066(210×297mm)\u2069", badge: "A4 طولي • \u2066210×297mm\u2069", isPrint: true },
     "A5-P":       { w: 1240, h: 1754, expW: 1748, expH: 2480, wMm: 148, hMm: 210, label: "A5 \u2066(148×210mm)\u2069", badge: "A5 • \u2066148×210mm\u2069", isPrint: true },
     "A3-P":       { w: 1240, h: 1754, expW: 3508, expH: 4961, wMm: 297, hMm: 420, label: "A3 كبير \u2066(297×420mm)\u2069", badge: "A3 • \u2066297×420mm\u2069", isPrint: true },
-    "CARD-90x50":  { w: 1800, h: 1000, expW: 2126, expH: 1181, wMm: 90,  hMm: 50,  label: "كارت \u206690×50mm\u2069", badge: "\u206690×50mm • 300 DPI\u2069", isPrint: true },
-    "STICKER-50":  { w: 1200, h: 1200, expW: 1181, expH: 1181, wMm: 50,  hMm: 50,  label: "استيكر \u20665×5\u2069 سم", badge: "\u206650×50mm • 300 DPI\u2069", isPrint: true },
+    "CARD-90x50":  { w: 1800, h: 1000, expW: 2126, expH: 1181, wMm: 90,   hMm: 50,   label: "كارت \u206690×50mm\u2069", badge: "\u206690×50mm • 300 DPI\u2069", isPrint: true },
+    "CR80-H":      { w: 1712, h: 1080, expW: 2022, expH: 1276, wMm: 85.6, hMm: 54,   label: "كارنيه أفقي \u206685.6×54mm\u2069", badge: "\u2066CR80 85.6×54mm • 300 DPI\u2069", isPrint: true },
+    "CR80-V":      { w: 1080, h: 1712, expW: 1276, expH: 2022, wMm: 54,   hMm: 85.6, label: "كارنيه طولي \u206654×85.6mm\u2069", badge: "\u2066CR80 54×85.6mm • 300 DPI\u2069", isPrint: true },
+    "BADGE-A6":    { w: 1240, h: 1748, expW: 1240, expH: 1748, wMm: 105,  hMm: 148,  label: "باج مؤتمر \u2066A6 10×14cm\u2069", badge: "\u2066A6 105×148mm • 300 DPI\u2069", isPrint: true },
+    "HANGTAG":     { w: 1000, h: 1800, expW: 1181, expH: 2126, wMm: 50,   hMm: 90,   label: "تاج ملابس \u206650×90mm\u2069", badge: "\u2066Hang Tag 50×90mm • 300 DPI\u2069", isPrint: true },
+    "TICKET-L":    { w: 2160, h: 840,  expW: 2126, expH: 827,  wMm: 180,  hMm: 70,   label: "تذكرة \u2066180×70mm\u2069", badge: "\u2066Ticket 180×70mm • Stub\u2069", isPrint: true },
+    "STICKER-50":  { w: 1200, h: 1200, expW: 1181, expH: 1181, wMm: 50,   hMm: 50,   label: "استيكر \u20665×5\u2069 سم", badge: "\u206650×50mm • 300 DPI\u2069", isPrint: true },
     "TAG-30x20":   { w: 1500, h: 1000, expW: 1417, expH: 945,  wMm: 36,  hMm: 24,  label: "تيكت سعر \u20663×2\u2069 سم", badge: "\u206636×24mm • باركود\u2069", isPrint: true },
     "LABEL-62x32": { w: 1860, h: 960,  expW: 1465, expH: 756,  wMm: 62,  hMm: 32,  label: "تيكت كراسة \u20666×3\u2069 سم", badge: "\u206662×32mm • 24/A4\u2069", isPrint: true }
   };
@@ -737,6 +898,10 @@
     occasion: "wedding",
     tierFilter: "all",
     businessSubFilter: "all",
+    certSeal: "gold",
+    certShowQr: true,
+    lastTemplateOccasion: "certificates",
+    isStandalonePrintTools: false,
     ratio: "9:16",
     templateId: "champagne-crown",
     font: "Gulzar",
@@ -3909,23 +4074,113 @@
     // ===== PHASE 2 ENGINE 1: BEHANCE-GRADE 2K A4 LANDSCAPE CERTIFICATE (HIGH-CONTRAST DARK & LIGHT PALETTES!) =====
     else if (activeLayout === "certificate-a4") {
       const cx = w / 2;
+      const cv = tpl.certVariant || "royal";
       const isExecutiveWhite = tpl.artSrc === "./assets/tpl-cert-executive-navy-gold.jpg";
-      const hasBuiltInSeal = false;
+      const sealMode = data.certSeal || "gold";
+
+      // Custom Architectural Backgrounds for New Certificate Styles (100% Vector-Crisp at 300 DPI!)
+      if (!tpl.artSrc) {
+        if (cv === "modern-geo") {
+          ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, w, h);
+          ctx.save();
+          // Modern diagonal geometric corner ribbons (Navy + Cyan + Gold)
+          ctx.fillStyle = "#0B2147";
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(w * 0.28, 0); ctx.lineTo(0, h * 0.36); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(w, h); ctx.lineTo(w * 0.72, h); ctx.lineTo(w, h * 0.64); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#0284C7";
+          ctx.beginPath(); ctx.moveTo(w * 0.28, 0); ctx.lineTo(w * 0.33, 0); ctx.lineTo(0, h * 0.42); ctx.lineTo(0, h * 0.36); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(w * 0.72, h); ctx.lineTo(w * 0.67, h); ctx.lineTo(w, h * 0.58); ctx.lineTo(w, h * 0.64); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#D4A33E";
+          ctx.beginPath(); ctx.moveTo(w * 0.33, 0); ctx.lineTo(w * 0.345, 0); ctx.lineTo(0, h * 0.44); ctx.lineTo(0, h * 0.42); ctx.closePath(); ctx.fill();
+          ctx.strokeStyle = "#CBD5E1"; ctx.lineWidth = 3 * s;
+          ctx.strokeRect(42 * s, 42 * s, w - 84 * s, h - 84 * s);
+          ctx.restore();
+        } else if (cv === "corporate") {
+          ctx.fillStyle = "#FDFCF9"; ctx.fillRect(0, 0, w, h);
+          ctx.save();
+          ctx.strokeStyle = "#1E293B"; ctx.lineWidth = 10 * s;
+          ctx.strokeRect(36 * s, 36 * s, w - 72 * s, h - 72 * s);
+          ctx.strokeStyle = "#B88926"; ctx.lineWidth = 2.8 * s;
+          ctx.strokeRect(54 * s, 54 * s, w - 108 * s, h - 108 * s);
+          ctx.strokeStyle = "#94A3B8"; ctx.lineWidth = 1.2 * s;
+          ctx.strokeRect(64 * s, 64 * s, w - 128 * s, h - 128 * s);
+          // Formal corner squares
+          [[36, 36], [w - 84, 36], [36, h - 84], [w - 84, h - 84]].forEach(([bx, by]) => {
+            ctx.fillStyle = "#1E293B"; ctx.fillRect(bx * s / s, by * s / s, 48 * s, 48 * s);
+            ctx.strokeStyle = "#D9B04E"; ctx.lineWidth = 2 * s; ctx.strokeRect(bx + 8 * s, by + 8 * s, 32 * s, 32 * s);
+          });
+          ctx.restore();
+        } else if (cv === "kids") {
+          ctx.fillStyle = "#FFFDF5"; ctx.fillRect(0, 0, w, h);
+          ctx.save();
+          // Cheerful multi-color playful school border + floating gold stars!
+          ctx.strokeStyle = "#0284C7"; ctx.lineWidth = 16 * s;
+          ctx.beginPath(); ctx.roundRect(34 * s, 34 * s, w - 68 * s, h - 68 * s, 34 * s); ctx.stroke();
+          ctx.strokeStyle = "#F59E0B"; ctx.lineWidth = 5 * s; ctx.setLineDash([18 * s, 10 * s]);
+          ctx.beginPath(); ctx.roundRect(56 * s, 56 * s, w - 112 * s, h - 112 * s, 24 * s); ctx.stroke();
+          ctx.setLineDash([]);
+          const stars = [[130, 125, "#F59E0B", 24], [w - 130, 125, "#E11D48", 24], [170, 185, "#0284C7", 15], [w - 170, 185, "#10B981", 15], [130, h - 125, "#10B981", 22], [w - 130, h - 125, "#F59E0B", 22]];
+          stars.forEach(([sx, sy, col, sr]) => {
+            ctx.fillStyle = col; ctx.beginPath();
+            for (let k = 0; k < 10; k++) {
+              const ang = (k * Math.PI) / 5 - Math.PI / 2;
+              const rr = k % 2 === 0 ? sr * s : sr * 0.45 * s;
+              const px = sx + Math.cos(ang) * rr, py = sy + Math.sin(ang) * rr;
+              if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.closePath(); ctx.fill();
+          });
+          ctx.restore();
+        } else if (cv === "quran") {
+          const qg = ctx.createRadialGradient(cx, h * 0.48, 80 * s, cx, h * 0.5, w * 0.72);
+          qg.addColorStop(0, "#0E4234"); qg.addColorStop(1, "#051B15");
+          ctx.fillStyle = qg; ctx.fillRect(0, 0, w, h);
+          ctx.save();
+          ctx.strokeStyle = "#EBC872"; ctx.lineWidth = 6 * s;
+          ctx.strokeRect(36 * s, 36 * s, w - 72 * s, h - 72 * s);
+          ctx.lineWidth = 2 * s;
+          ctx.strokeRect(54 * s, 54 * s, w - 108 * s, h - 108 * s);
+          // 8-Point Islamic Geometric Corner Rosettes
+          [[76, 76], [w - 76, 76], [76, h - 76], [w - 76, h - 76]].forEach(([rx, ry]) => {
+            ctx.save(); ctx.translate(rx, ry);
+            ctx.strokeStyle = "#F5E6C8"; ctx.lineWidth = 2.2 * s;
+            for (let r = 0; r < 2; r++) {
+              ctx.rotate(Math.PI / 4);
+              ctx.strokeRect(-26 * s, -26 * s, 52 * s, 52 * s);
+            }
+            ctx.fillStyle = "#EBC872"; ctx.beginPath(); ctx.arc(0, 0, 8 * s, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+          });
+          ctx.restore();
+        } else if (cv === "minimal") {
+          ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, w, h);
+          ctx.save();
+          ctx.strokeStyle = "#D4A33E"; ctx.lineWidth = 2.5 * s;
+          ctx.strokeRect(48 * s, 48 * s, w - 96 * s, h - 96 * s);
+          ctx.strokeStyle = "#E5E7EB"; ctx.lineWidth = 1.4 * s;
+          ctx.strokeRect(62 * s, 62 * s, w - 124 * s, h - 124 * s);
+          // Sleek top & bottom gold accent bars
+          ctx.fillStyle = "#B88926";
+          ctx.fillRect(cx - 120 * s, 45 * s, 240 * s, 6 * s);
+          ctx.fillRect(cx - 120 * s, h - 51 * s, 240 * s, 6 * s);
+          ctx.restore();
+        }
+      }
 
       // High-Contrast Certificate Palette (100% Legible on BOTH Dark Emerald/Navy/Black AND White/Ivory Paper!)
       const certFoil = tpl.light
-        ? makeFoilGradient(ctx, 0, 0, w, h, { foil: ["#8A6A1C", "#6E5010", "#9E7A24"] })
+        ? makeFoilGradient(ctx, 0, 0, w, h, { foil: cv === "modern-geo" ? ["#0F4C81", "#0284C7", "#0B2147"] : (cv === "kids" ? ["#E11D48", "#F59E0B", "#0284C7"] : ["#8A6A1C", "#6E5010", "#9E7A24"]) })
         : makeFoilGradient(ctx, 0, 0, w, h, { foil: ["#FFFFFF", "#F5E6C8", "#E6C77E"] });
       const certTitleColor = tpl.light
-        ? (isExecutiveWhite ? "#1B2A4A" : "#7A5512")
+        ? (cv === "modern-geo" ? "#0B2147" : (cv === "kids" ? "#E11D48" : (isExecutiveWhite ? "#1B2A4A" : "#7A5512")))
         : "#F5E6C8";
       const certNameColor = tpl.light
-        ? (isExecutiveWhite ? "#8A6A1C" : "#1B2A4A")
+        ? (cv === "kids" ? "#0284C7" : (isExecutiveWhite ? "#8A6A1C" : "#1B2A4A"))
         : certFoil;
       const certTextColor = tpl.light ? "#1B2A4A" : "#FFFFFF";
       const certSubColor = tpl.light ? "#334155" : "#F5E6C8";
 
-      // Soft inner contrast veil ONLY for busy floral/hex artworks (deep velvet emerald on dark green for 100% text clarity!)
+      // Soft inner contrast veil ONLY for busy floral/hex artworks
       if (tpl.artSrc === "./assets/tpl-ivory-floral.jpg" || tpl.artSrc === "./assets/tpl-hex-teal.jpg") {
         ctx.save();
         ctx.fillStyle = tpl.light ? "rgba(252, 248, 240, 0.84)" : "rgba(6, 26, 22, 0.88)";
@@ -3948,9 +4203,9 @@
         : "El Messiri";
       const safeTitleFont = (activePresetObj?.titleFont && activePresetObj.titleFont !== "Gulzar")
         ? activePresetObj.titleFont
-        : "Aref Ruqaa";
+        : (cv === "modern-geo" || cv === "minimal" ? "Cairo" : "Aref Ruqaa");
 
-      // Mathematically Spaced Vertical Rhythm (Zero Overlap Guaranteed on Every Font & Device!)
+      // Mathematically Spaced Vertical Rhythm
       const yOrg = hasLogo ? h * 0.195 : h * 0.148;
       const yTitle = hasLogo ? h * 0.285 : h * 0.246;
       const yDiv = hasLogo ? h * 0.362 : h * 0.336;
@@ -3966,7 +4221,7 @@
         pushHit("venue", "الجهة المانحة", cx, yOrg, w * 0.56, 48 * s);
       }
 
-      // Official Serial Number Stamp (Top-Right inside certificate — auto-increments in VDP!)
+      // Official Serial Number Stamp (Top-Right)
       if (data.notes) {
         ctx.save();
         ctx.direction = "ltr";
@@ -3981,13 +4236,24 @@
           ctx.fillText(data.notes, w * 0.865, h * 0.142);
         });
         ctx.restore();
-        pushHit("notes", "الرقم التسلسلي", w * 0.865, h * 0.142, w * 0.24, 42 * s, "right");
+        pushHit("notes", "رقم الشهادة", w * 0.865, h * 0.142, w * 0.24, 42 * s, "right");
       }
 
-      // LEVEL 1: COMMANDING CALLIGRAPHY TITLE ("شهادة شكر وتقدير") + Refined Bilingual English Sub-Tag
+      // Optional Certificate Verification QR (Top-Left inside frame!)
+      if (data.certShowQr !== false && !data.hideBuiltInQr) {
+        const certQr = ensureQrLoaded(data, () => { if (!isAnimating) renderInvitation(canvas, data, 1, 0); }, `CERT-VERIFY|${data.venue}|${data.names}|${data.notes || "CERT-001"}`);
+        const qSz = 94 * s, qx = w * 0.105, qy = h * 0.105;
+        ctx.save();
+        ctx.fillStyle = "#FFFFFF"; ctx.strokeStyle = certFoil; ctx.lineWidth = 2 * s;
+        ctx.beginPath(); ctx.roundRect(qx - 6 * s, qy - 6 * s, qSz + 12 * s, qSz + 12 * s, 10 * s); ctx.fill(); ctx.stroke();
+        if (certQr) ctx.drawImage(certQr, qx, qy, qSz, qSz);
+        ctx.restore();
+      }
+
+      // LEVEL 1: COMMANDING CALLIGRAPHY TITLE
       withFieldStyle(ctx, data, "header", () => drawEmbossedCalligraphy(ctx, data.header || "شهادة شكر وتقدير", cx, yTitle, w * 0.72, safeTitleFont, 700, 92 * s, 46, certTitleColor, tpl.light, !tpl.light));
       pushHit("header", "عنوان الشهادة", cx, yTitle, w * 0.66, 98 * s);
-      if (isExecutiveWhite) {
+      if (isExecutiveWhite || cv === "corporate" || cv === "minimal") {
         ctx.save(); ctx.direction = "ltr"; ctx.fillStyle = "#8A6A1C";
         drawFitText(ctx, "C E R T I F I C A T E   O F   A P P R E C I A T I O N", cx, yDiv - 6 * s, w * 0.56, "Playfair Display", 700, 18 * s, 12);
         ctx.restore();
@@ -3995,17 +4261,17 @@
         drawDividerStyle(ctx, "baroque", cx, yDiv, w * 0.22, s * 1.05, certFoil);
       }
 
-      // Subtitle Clause ("تتقدم الإدارة بخالص الشكر والتقدير إلى") — Clean Air Above & Below!
+      // Subtitle Clause
       ctx.fillStyle = certSubColor;
       withFieldStyle(ctx, data, "subtitle", () => drawFitText(ctx, data.subtitle || "تتقدم الإدارة بخالص الشكر والتقدير إلى", cx, yIntro, w * 0.74, "IBM Plex Sans Arabic", 600, 29 * s, 18));
       pushHit("subtitle", "عبارة التقديم", cx, yIntro, w * 0.68, 44 * s);
 
-      // LEVEL 2: HERO RECIPIENT NAME (High-Contrast Dark Gold/Navy on White OR Bright Champagne-White on Dark!)
+      // LEVEL 2: HERO RECIPIENT NAME
       const recName = `❖   ${data.names || "أحمد محمد علي"}   ❖`;
       withFieldStyle(ctx, data, "names", () => drawEmbossedCalligraphy(ctx, recName, cx, yName, w * 0.74, safeNameFont, 700, 86 * s, 42, certNameColor, tpl.light, !tpl.light));
       pushHit("names", "اسم المكرّم", cx, yName, w * 0.70, 96 * s);
 
-      // Double Architectural Gold Underline Below Recipient Name
+      // Double Architectural Underline Below Recipient Name
       ctx.save();
       ctx.strokeStyle = certFoil; ctx.lineWidth = 2.8 * s;
       ctx.beginPath(); ctx.moveTo(cx - w * 0.25, yRule); ctx.lineTo(cx + w * 0.25, yRule); ctx.stroke();
@@ -4013,7 +4279,7 @@
       ctx.beginPath(); ctx.moveTo(cx - w * 0.17, yRule + 10 * s); ctx.lineTo(cx + w * 0.17, yRule + 10 * s); ctx.stroke();
       ctx.restore();
 
-      // LEVEL 3: APPRECIATION BODY COPY (Crisp Clean Spacing!)
+      // LEVEL 3: APPRECIATION BODY COPY
       withFieldStyle(ctx, data, "message", (ov) => {
         const mf = (ov && ov.font && ov.font !== "auto") ? ov.font : "IBM Plex Sans Arabic";
         const ms = Math.round(31 * s * ((ov && ov.sizeScale) || 1));
@@ -4025,17 +4291,23 @@
       });
       pushHit("message", "سبب التكريم", cx, yBody + 18 * s, w * 0.68, 92 * s);
 
-      // LEVEL 4: SYMMETRICAL SIGNATURES, CALLIGRAPHIC SIGNATURE FLOURISH & OFFICIAL SEAL!
-      if (!hasBuiltInSeal) {
+      // LEVEL 4: SELECTABLE OFFICIAL SEAL (Gold / Navy / Star / Quran Emerald / None!)
+      if (sealMode !== "none") {
         const sealY = h * 0.805;
+        const sealPalette = {
+          gold:    { fill: certFoil, inner: tpl.light ? "#FAF6EC" : "#09132B", text: "معتمد" },
+          navy:    { fill: "#0B2147", inner: "#F8FAFC", text: "اعتماد رسمي" },
+          star:    { fill: "#D97706", inner: "#FFFBEB", text: "★ تميّز ★" },
+          emerald: { fill: "#047857", inner: "#ECFDF5", text: "إجازة وحفظ" }
+        }[sealMode] || { fill: certFoil, inner: tpl.light ? "#FAF6EC" : "#09132B", text: "معتمد" };
         ctx.save();
-        ctx.fillStyle = certFoil;
+        ctx.fillStyle = sealPalette.fill;
         ctx.beginPath();
         ctx.moveTo(cx - 26 * s, sealY + 16 * s); ctx.lineTo(cx - 42 * s, sealY + 102 * s); ctx.lineTo(cx - 16 * s, sealY + 82 * s); ctx.lineTo(cx - 4 * s, sealY + 102 * s); ctx.closePath(); ctx.fill();
         ctx.beginPath();
         ctx.moveTo(cx + 26 * s, sealY + 16 * s); ctx.lineTo(cx + 42 * s, sealY + 102 * s); ctx.lineTo(cx + 16 * s, sealY + 82 * s); ctx.lineTo(cx + 4 * s, sealY + 102 * s); ctx.closePath(); ctx.fill();
         ctx.beginPath();
-        const spikes = 22, outerR = 52 * s, innerR = 44 * s;
+        const spikes = sealMode === "star" ? 12 : 22, outerR = 52 * s, innerR = sealMode === "star" ? 36 * s : 44 * s;
         for (let i = 0; i < spikes * 2; i++) {
           const ang = (i * Math.PI) / spikes;
           const rad = i % 2 === 0 ? outerR : innerR;
@@ -4043,14 +4315,14 @@
           if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
         }
         ctx.closePath(); ctx.fill();
-        ctx.fillStyle = tpl.light ? "#FAF6EC" : "#09132B";
+        ctx.fillStyle = sealPalette.inner;
         ctx.beginPath(); ctx.arc(cx, sealY, 34 * s, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = certFoil;
-        drawFitText(ctx, "معتمد", cx, sealY + 2 * s, 58 * s, "Tajawal", 800, 21 * s, 14);
+        ctx.fillStyle = sealPalette.fill;
+        drawFitText(ctx, sealPalette.text, cx, sealY + 2 * s, 58 * s, "Tajawal", 800, 19 * s, 12);
         ctx.restore();
       }
 
-      // Authentic Executive Signature Squiggle + Crisp Dual Footer Columns
+      // Dual Signature Lines + Calligraphic Flourish
       const sigY = h * 0.818;
       drawSignatureFlourish(ctx, w * 0.745, sigY - 24 * s, 200 * s, certFoil, s);
       ctx.save();
@@ -4071,22 +4343,36 @@
       const isBack = data.cardSide === "back";
       const isModern = activeLayout === "business-card-modern";
 
-      // Layered Corporate/Medical Teal-Cyan Geometric Cardstock (Zero Bland Flat Fill!)
+      // Layered Corporate/Medical Teal, Bold Brand Terracotta, or Minimal Light Cardstock
       if (isModern) {
+        const bv = tpl.bizVariant || "medical";
         ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, w, h);
         ctx.save();
-        const g1 = ctx.createLinearGradient(0, 0, w * 0.38, h);
-        g1.addColorStop(0, "#073447"); g1.addColorStop(1, "#0E7490");
-        ctx.fillStyle = g1;
-        ctx.beginPath();
-        ctx.moveTo(0, 0); ctx.lineTo(w * 0.31, 0);
-        ctx.bezierCurveTo(w * 0.36, h * 0.35, w * 0.23, h * 0.68, w * 0.29, h);
-        ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
-        ctx.fillStyle = "rgba(56, 189, 248, 0.25)";
-        ctx.beginPath();
-        ctx.moveTo(w * 0.31, 0); ctx.lineTo(w * 0.34, 0);
-        ctx.bezierCurveTo(w * 0.39, h * 0.35, w * 0.26, h * 0.68, w * 0.32, h);
-        ctx.lineTo(w * 0.29, h); ctx.closePath(); ctx.fill();
+        if (bv === "minimal-light") {
+          ctx.strokeStyle = "#E5E7EB"; ctx.lineWidth = 4 * s;
+          ctx.strokeRect(26 * s, 26 * s, w - 52 * s, h - 52 * s);
+          ctx.fillStyle = "#111827";
+          ctx.fillRect(0, 0, w * 0.28, h);
+          ctx.fillStyle = "#D4A33E";
+          ctx.fillRect(w * 0.28, 0, 8 * s, h);
+        } else {
+          const g1 = ctx.createLinearGradient(0, 0, w * 0.38, h);
+          if (bv === "bold-brand") {
+            g1.addColorStop(0, "#7C2D12"); g1.addColorStop(1, "#EA580C");
+          } else {
+            g1.addColorStop(0, "#073447"); g1.addColorStop(1, "#0E7490");
+          }
+          ctx.fillStyle = g1;
+          ctx.beginPath();
+          ctx.moveTo(0, 0); ctx.lineTo(w * 0.31, 0);
+          ctx.bezierCurveTo(w * 0.36, h * 0.35, w * 0.23, h * 0.68, w * 0.29, h);
+          ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = bv === "bold-brand" ? "rgba(251, 146, 60, 0.30)" : "rgba(56, 189, 248, 0.25)";
+          ctx.beginPath();
+          ctx.moveTo(w * 0.31, 0); ctx.lineTo(w * 0.34, 0);
+          ctx.bezierCurveTo(w * 0.39, h * 0.35, w * 0.26, h * 0.68, w * 0.32, h);
+          ctx.lineTo(w * 0.29, h); ctx.closePath(); ctx.fill();
+        }
         ctx.restore();
       }
 
@@ -4407,6 +4693,365 @@
       ctx.fillStyle = "#0A0E1A";
       drawFitText(ctx, "★   V I P   •   A L L   A C C E S S   ★", cx, stripY + 38 * s, cardW - 40 * s, "Cairo", 800, 34 * s, 18);
       ctx.restore();
+    }
+
+    // ===== V26 ENGINE A: PROFESSIONAL CR80 ID CARDS (HORIZONTAL & VERTICAL • FRONT & BACK DUPLEX!) =====
+    else if (activeLayout === "id-card-pro") {
+      const cx = w / 2;
+      const isVertical = h > w;
+      const isBack = data.cardSide === "back";
+      const iv = tpl.idVariant || "corp-h";
+      const heroPhoto = (data.subjectImages && data.subjectImages[0]) || data.subjectImage;
+      const primaryCol = tpl.accent || "#0B2147";
+      const accentCol = iv === "gym-h" ? "#FACC15" : (iv === "corp-v" ? "#10B981" : (iv === "student-v" ? "#F59E0B" : "#D4A33E"));
+      const isDarkCard = !tpl.light;
+
+      // Base Card Stock
+      ctx.fillStyle = isDarkCard ? tpl.bg[0] : "#FFFFFF";
+      ctx.fillRect(0, 0, w, h);
+
+      if (isBack) {
+        // DUPLEX BACK SIDE (Official Terms + Large Scannable QR + Emergency/Contact Footer)
+        ctx.fillStyle = primaryCol;
+        ctx.fillRect(0, 0, w, isVertical ? h * 0.14 : h * 0.18);
+        ctx.fillStyle = accentCol;
+        ctx.fillRect(0, isVertical ? h * 0.14 : h * 0.18, w, 10 * s);
+        ctx.fillStyle = "#FFFFFF";
+        drawFitText(ctx, data.venue || "بطاقة تعريف رسمية", cx, (isVertical ? h * 0.07 : h * 0.09), w * 0.84, "Cairo", 800, 38 * s, 18);
+
+        if (!data.hideBuiltInQr) {
+          const backQr = ensureQrLoaded(data, () => { if (!isAnimating) renderInvitation(canvas, data, 1, 0); }, `ID|${data.venue}|${data.names}|${data.notes || "ID-001"}`);
+          const qSz = isVertical ? 280 * s : 260 * s;
+          const qx = cx - qSz / 2, qy = isVertical ? h * 0.23 : h * 0.27;
+          ctx.save();
+          ctx.fillStyle = "#FFFFFF"; ctx.strokeStyle = accentCol; ctx.lineWidth = 4 * s;
+          ctx.beginPath(); ctx.roundRect(qx - 14 * s, qy - 14 * s, qSz + 28 * s, qSz + 28 * s, 20 * s); ctx.fill(); ctx.stroke();
+          if (backQr) ctx.drawImage(backQr, qx, qy, qSz, qSz);
+          ctx.restore();
+        }
+        ctx.fillStyle = isDarkCard ? "#F8FAFC" : "#0F172A";
+        drawFitText(ctx, data.message || "هذه البطاقة ملك للجهة المصدرة ويجب إعادتها عند الفقد.", cx, isVertical ? h * 0.64 : h * 0.72, w * 0.84, "IBM Plex Sans Arabic", 700, 28 * s, 15);
+        ctx.fillStyle = isDarkCard ? "#94A3B8" : "#475569";
+        drawFitText(ctx, `ID: ${data.notes || "EMP-2026-001"}  •  ${data.phone || data.shopPhone || "01130183152"}`, cx, isVertical ? h * 0.76 : h * 0.84, w * 0.84, "Cairo", 700, 26 * s, 14);
+        ctx.fillStyle = primaryCol;
+        ctx.fillRect(0, h - 22 * s, w, 22 * s);
+      } else if (isVertical) {
+        // VERTICAL CR80 ID CARD (54x85.6mm — Corporate / Student / Clinic)
+        // Top Header Wave + Lanyard Punch Mark
+        ctx.save();
+        ctx.fillStyle = primaryCol;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(w, 0); ctx.lineTo(w, h * 0.27); ctx.quadraticCurveTo(cx, h * 0.34, 0, h * 0.27); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = accentCol; ctx.lineWidth = 8 * s;
+        ctx.beginPath(); ctx.moveTo(0, h * 0.27); ctx.quadraticCurveTo(cx, h * 0.34, w, h * 0.27); ctx.stroke();
+        // Die-cut Lanyard Slot
+        ctx.fillStyle = "rgba(0,0,0,0.45)";
+        ctx.beginPath(); ctx.roundRect(cx - 72 * s, 32 * s, 144 * s, 26 * s, 999); ctx.fill();
+        ctx.restore();
+
+        // Org Name + Optional Logo
+        if (data.shopLogoImg && data.useShopBrand) {
+          ctx.drawImage(data.shopLogoImg, w - 118 * s, 72 * s, 76 * s, 76 * s);
+        }
+        ctx.fillStyle = "#FFFFFF";
+        withFieldStyle(ctx, data, "venue", () => drawFitText(ctx, data.venue || "شركة النور للتكنولوجيا", cx, h * 0.115, w * 0.82, "Cairo", 800, 38 * s, 18));
+        pushHit("venue", "اسم الجهة", cx, h * 0.115, w * 0.82, 56 * s);
+
+        // Circular or Rounded-Square Portrait
+        const pSz = 340 * s, px = cx - pSz / 2, py = h * 0.185;
+        ctx.save();
+        ctx.beginPath();
+        if (iv === "student-v" || iv === "clinic-v") ctx.roundRect(px, py, pSz, pSz, 34 * s);
+        else ctx.arc(cx, py + pSz / 2, pSz / 2, 0, Math.PI * 2);
+        ctx.save(); ctx.clip();
+        if (heroPhoto) drawCoverImage(ctx, heroPhoto, px, py, pSz, pSz, data.photoZoom, data.photoOffsetY);
+        else drawPhotoPlaceholder(ctx, px, py, pSz, pSz, { light: !isDarkCard, accent: primaryCol }, "صورة شخصية");
+        ctx.restore();
+        ctx.strokeStyle = accentCol; ctx.lineWidth = 8 * s; ctx.stroke();
+        ctx.restore();
+
+        // Name + Role Pill + ID # + QR
+        ctx.fillStyle = isDarkCard ? "#FFFFFF" : "#0F172A";
+        withFieldStyle(ctx, data, "names", () => drawFitText(ctx, data.names || "الاسم الكامل", cx, h * 0.56, w * 0.86, "Cairo", 800, 56 * s, 26));
+        pushHit("names", "الاسم", cx, h * 0.56, w * 0.86, 68 * s);
+
+        ctx.save();
+        ctx.fillStyle = primaryCol;
+        ctx.beginPath(); ctx.roundRect(cx - 260 * s, h * 0.612, 520 * s, 58 * s, 999); ctx.fill();
+        ctx.fillStyle = "#FFFFFF";
+        withFieldStyle(ctx, data, "subtitle", () => drawFitText(ctx, data.subtitle || "المسمى الوظيفي / الفرقة", cx, h * 0.641, 470 * s, "IBM Plex Sans Arabic", 700, 28 * s, 15));
+        ctx.restore();
+        pushHit("subtitle", "المسمى / الفرقة", cx, h * 0.641, 480 * s, 58 * s);
+
+        ctx.fillStyle = isDarkCard ? "#CBD5E1" : "#475569";
+        withFieldStyle(ctx, data, "message", () => drawFitText(ctx, data.message || "", cx, h * 0.71, w * 0.84, "IBM Plex Sans Arabic", 600, 25 * s, 14));
+        pushHit("message", "التفاصيل", cx, h * 0.71, w * 0.84, 42 * s);
+
+        // Footer Bar with QR + ID Number
+        const qSz = 148 * s;
+        if (!data.hideBuiltInQr) {
+          const idQr = ensureQrLoaded(data, () => { if (!isAnimating) renderInvitation(canvas, data, 1, 0); }, `ID|${data.names}|${data.notes || "ID-001"}`);
+          ctx.fillStyle = "#FFFFFF"; ctx.fillRect(62 * s, h * 0.765, qSz + 12 * s, qSz + 12 * s);
+          if (idQr) ctx.drawImage(idQr, 68 * s, h * 0.765 + 6 * s, qSz, qSz);
+        }
+        ctx.save();
+        ctx.textAlign = "right";
+        ctx.fillStyle = accentCol;
+        drawFitText(ctx, "الرقم التعريفي / ID", w - 64 * s, h * 0.805, w * 0.50, "IBM Plex Sans Arabic", 700, 24 * s, 14);
+        ctx.direction = "ltr";
+        ctx.fillStyle = isDarkCard ? "#FFFFFF" : "#0F172A";
+        withFieldStyle(ctx, data, "notes", () => drawFitText(ctx, data.notes || "ID-2026-001", w - 64 * s, h * 0.855, w * 0.50, "Special Elite", 700, 34 * s, 18));
+        ctx.restore();
+        pushHit("notes", "الرقم التعريفي", w - 64 * s, h * 0.855, w * 0.45, 52 * s, "right");
+
+        ctx.fillStyle = primaryCol;
+        ctx.fillRect(0, h - 28 * s, w, 28 * s);
+      } else {
+        // HORIZONTAL CR80 ID CARD (85.6x54mm — Corporate / Academy / Gym)
+        ctx.save();
+        ctx.fillStyle = primaryCol;
+        ctx.fillRect(0, 0, w, h * 0.23);
+        ctx.fillStyle = accentCol;
+        ctx.fillRect(0, h * 0.23, w, 12 * s);
+        if (iv === "gym-h") {
+          ctx.fillStyle = "rgba(250, 204, 21, 0.14)";
+          ctx.beginPath(); ctx.moveTo(0, h * 0.24); ctx.lineTo(w * 0.22, h * 0.24); ctx.lineTo(w * 0.10, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+        }
+        ctx.restore();
+
+        // Top Brand / Organization Header
+        if (data.shopLogoImg && data.useShopBrand) {
+          ctx.drawImage(data.shopLogoImg, 54 * s, h * 0.045, 110 * s, 110 * s);
+        }
+        ctx.save();
+        ctx.textAlign = "right";
+        ctx.fillStyle = iv === "gym-h" ? "#0B0D11" : "#FFFFFF";
+        withFieldStyle(ctx, data, "venue", () => drawFitText(ctx, data.venue || "شركة النور للتكنولوجيا", w - 64 * s, h * 0.12, w * 0.72, "Cairo", 800, 48 * s, 24));
+        ctx.restore();
+        pushHit("venue", "اسم الجهة", w - 64 * s, h * 0.12, w * 0.72, 68 * s, "right");
+
+        // Left Portrait Box
+        const pSz = 380 * s, px = 72 * s, py = h * 0.32;
+        ctx.save();
+        ctx.beginPath();
+        if (iv === "corp-h") ctx.arc(px + pSz / 2, py + pSz / 2, pSz / 2, 0, Math.PI * 2);
+        else ctx.roundRect(px, py, pSz, pSz, 34 * s);
+        ctx.save(); ctx.clip();
+        if (heroPhoto) drawCoverImage(ctx, heroPhoto, px, py, pSz, pSz, data.photoZoom, data.photoOffsetY);
+        else drawPhotoPlaceholder(ctx, px, py, pSz, pSz, { light: !isDarkCard, accent: primaryCol }, "صورة شخصية");
+        ctx.restore();
+        ctx.strokeStyle = accentCol; ctx.lineWidth = 8 * s; ctx.stroke();
+        ctx.restore();
+
+        // Right Side: Name, Role, Details, ID + QR
+        ctx.save();
+        ctx.textAlign = "right";
+        const rx = w - 72 * s, rMaxW = w * 0.56;
+        ctx.fillStyle = isDarkCard ? "#FFFFFF" : "#0F172A";
+        withFieldStyle(ctx, data, "names", () => drawFitText(ctx, data.names || "أ. كريم محمود حسن", rx, h * 0.39, rMaxW, "Cairo", 800, 62 * s, 30));
+        pushHit("names", "الاسم الكامل", rx, h * 0.39, rMaxW, 74 * s, "right");
+
+        ctx.fillStyle = accentCol;
+        withFieldStyle(ctx, data, "subtitle", () => drawFitText(ctx, data.subtitle || "مدير تطوير الأعمال", rx, h * 0.50, rMaxW, "IBM Plex Sans Arabic", 700, 38 * s, 20));
+        pushHit("subtitle", "المسمى الوظيفي", rx, h * 0.50, rMaxW, 54 * s, "right");
+
+        ctx.fillStyle = isDarkCard ? "#CBD5E1" : "#475569";
+        withFieldStyle(ctx, data, "message", () => drawFitText(ctx, data.message || "", rx, h * 0.61, rMaxW, "IBM Plex Sans Arabic", 600, 30 * s, 16));
+        pushHit("message", "التفاصيل", rx, h * 0.61, rMaxW, 46 * s, "right");
+
+        ctx.direction = "ltr";
+        ctx.fillStyle = isDarkCard ? "#FDE68A" : primaryCol;
+        withFieldStyle(ctx, data, "notes", () => drawFitText(ctx, `ID: ${data.notes || "EMP-2026-041"}`, rx, h * 0.74, rMaxW * 0.65, "Special Elite", 700, 34 * s, 18));
+        pushHit("notes", "الرقم التعريفي", rx, h * 0.74, rMaxW * 0.55, 50 * s, "right");
+        ctx.restore();
+
+        if (!data.hideBuiltInQr) {
+          const idQr = ensureQrLoaded(data, () => { if (!isAnimating) renderInvitation(canvas, data, 1, 0); }, `ID|${data.venue}|${data.names}|${data.notes || "EMP-001"}`);
+          const qSz = 166 * s, qx = w * 0.33, qy = h * 0.68;
+          ctx.fillStyle = "#FFFFFF"; ctx.fillRect(qx - 8 * s, qy - 8 * s, qSz + 16 * s, qSz + 16 * s);
+          if (idQr) ctx.drawImage(idQr, qx, qy, qSz, qSz);
+        }
+
+        ctx.fillStyle = primaryCol;
+        ctx.fillRect(0, h - 28 * s, w, 28 * s);
+      }
+    }
+
+    // ===== V26 ENGINE B: CLOTHING & PRODUCT HANG TAGS (50x90mm WITH PUNCH EYELET + CODE-128 BARCODE!) =====
+    else if (activeLayout === "hang-tag-pro") {
+      const cx = w / 2;
+      const isDarkTag = !tpl.light;
+      ctx.fillStyle = isDarkTag ? tpl.bg[0] : tpl.bg[0];
+      ctx.fillRect(0, 0, w, h);
+
+      // Luxury Double Architectural Frame
+      ctx.save();
+      ctx.strokeStyle = foil; ctx.lineWidth = 5 * s;
+      ctx.strokeRect(42 * s, 42 * s, w - 84 * s, h - 84 * s);
+      ctx.lineWidth = 1.6 * s;
+      ctx.strokeRect(58 * s, 58 * s, w - 116 * s, h - 116 * s);
+
+      // Realistic Top Hang-Tag Punch Eyelet Ring
+      ctx.fillStyle = isDarkTag ? "#020305" : "#E2DDD2";
+      ctx.beginPath(); ctx.arc(cx, 136 * s, 34 * s, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = foil; ctx.lineWidth = 7 * s; ctx.stroke();
+      ctx.restore();
+
+      // Optional Brand Logo
+      if (data.shopLogoImg && data.useShopBrand) {
+        ctx.drawImage(data.shopLogoImg, cx - 64 * s, 210 * s, 128 * s, 128 * s);
+      }
+
+      // Collection / Sub-tag
+      ctx.save(); ctx.direction = "ltr"; ctx.fillStyle = subColor;
+      withFieldStyle(ctx, data, "venue", () => drawFitText(ctx, (data.venue || "COLLECTION 2026").toUpperCase(), cx, h * 0.24, w * 0.76, "Playfair Display", 700, 32 * s, 16));
+      ctx.restore();
+      pushHit("venue", "اسم المجموعة", cx, h * 0.24, w * 0.76, 48 * s);
+
+      // Hero Brand Name
+      withFieldStyle(ctx, data, "names", () => drawEmbossedCalligraphy(ctx, data.names || "MAISON NOIR", cx, h * 0.36, w * 0.78, "Playfair Display", 700, 82 * s, 34, foil, !isDarkTag, isDarkTag));
+      pushHit("names", "اسم البراند", cx, h * 0.36, w * 0.78, 92 * s);
+
+      drawDividerStyle(ctx, "diamond", cx, h * 0.44, w * 0.28, s, foil);
+
+      // Size & Material Details
+      ctx.fillStyle = textColor;
+      withFieldStyle(ctx, data, "message", () => drawFitText(ctx, data.message || "المقاس: L • قطن مصري 100%", cx, h * 0.525, w * 0.78, "IBM Plex Sans Arabic", 700, 34 * s, 18));
+      pushHit("message", "المقاس والخامة", cx, h * 0.525, w * 0.78, 52 * s);
+
+      // Bold Price Pill
+      ctx.save();
+      ctx.fillStyle = isDarkTag ? foil : "#0F172A";
+      ctx.beginPath(); ctx.roundRect(cx - 210 * s, h * 0.59, 420 * s, 96 * s, 22 * s); ctx.fill();
+      ctx.fillStyle = isDarkTag ? "#0B0C10" : "#FDE68A";
+      withFieldStyle(ctx, data, "subtitle", () => drawFitText(ctx, data.subtitle || "850 ج.م", cx, h * 0.59 + 49 * s, 380 * s, "Cairo", 800, 56 * s, 28));
+      ctx.restore();
+      pushHit("subtitle", "السعر", cx, h * 0.59 + 49 * s, 420 * s, 96 * s);
+
+      // Real Scannable Code-128 Barcode Panel at Bottom
+      const bcBoxW = w * 0.76, bcBoxH = 220 * s, bcX = cx - bcBoxW / 2, bcY = h * 0.73;
+      ctx.save();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.beginPath(); ctx.roundRect(bcX, bcY, bcBoxW, bcBoxH, 16 * s); ctx.fill();
+      drawCode128Barcode(ctx, (data.notes || "MN-2026-L85").trim(), bcX + 26 * s, bcY + 26 * s, bcBoxW - 52 * s, 128 * s, "#0F172A");
+      ctx.direction = "ltr"; ctx.fillStyle = "#0F172A";
+      withFieldStyle(ctx, data, "notes", () => drawFitText(ctx, data.notes || "MN-2026-L85", cx, bcY + 184 * s, bcBoxW - 40 * s, "Special Elite", 700, 28 * s, 16));
+      ctx.restore();
+      pushHit("notes", "كود الباركود SKU", cx, bcY + 184 * s, bcBoxW, 44 * s);
+    }
+
+    // ===== V26 ENGINE C: EVENT & CONCERT TICKETS (180x70mm WITH PERFORATED TEAR-OFF STUB + SERIAL + QR!) =====
+    else if (activeLayout === "event-ticket-pro") {
+      const isViolet = tpl.ticketVariant === "modern-violet";
+      const bgG = ctx.createLinearGradient(0, 0, w, h);
+      bgG.addColorStop(0, tpl.bg[0]); bgG.addColorStop(0.55, tpl.bg[1]); bgG.addColorStop(1, tpl.bg[2]);
+      ctx.fillStyle = bgG; ctx.fillRect(0, 0, w, h);
+
+      // Perforation Line dividing Main Ticket (Right 72%) and Tear-Off Stub (Left 28%)
+      const stubX = w * 0.27;
+      ctx.save();
+      ctx.strokeStyle = foil; ctx.lineWidth = 4 * s;
+      ctx.strokeRect(28 * s, 28 * s, w - 56 * s, h - 56 * s);
+      // Dashed tear-off perforation line
+      ctx.strokeStyle = "rgba(255,255,255,0.55)"; ctx.lineWidth = 4 * s; ctx.setLineDash([16 * s, 14 * s]);
+      ctx.beginPath(); ctx.moveTo(stubX, 28 * s); ctx.lineTo(stubX, h - 28 * s); ctx.stroke();
+      ctx.setLineDash([]);
+      // Semicircular Ticket Cutout Notches on Top & Bottom of Perforation
+      ctx.fillStyle = "#070D1F";
+      ctx.beginPath(); ctx.arc(stubX, 28 * s, 28 * s, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(stubX, h - 28 * s, 28 * s, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      // LEFT TEAR-OFF STUB: QR Entry + Rotated Serial Number (Auto-Increments in VDP!)
+      const stubCx = stubX / 2;
+      if (!data.hideBuiltInQr) {
+        const tktQr = ensureQrLoaded(data, () => { if (!isAnimating) renderInvitation(canvas, data, 1, 0); }, `TICKET|${data.names}|${data.notes || "TKT-001"}`);
+        const qSz = 240 * s;
+        ctx.fillStyle = "#FFFFFF";
+        ctx.beginPath(); ctx.roundRect(stubCx - qSz / 2 - 12 * s, h * 0.14, qSz + 24 * s, qSz + 24 * s, 18 * s); ctx.fill();
+        if (tktQr) ctx.drawImage(tktQr, stubCx - qSz / 2, h * 0.14 + 12 * s, qSz, qSz);
+      }
+      ctx.save();
+      ctx.fillStyle = foil; ctx.direction = "ltr";
+      withFieldStyle(ctx, data, "notes", () => drawFitText(ctx, data.notes || "TKT-001", stubCx, h * 0.65, stubX * 0.80, "Special Elite", 700, 44 * s, 22));
+      ctx.fillStyle = "#FFFFFF";
+      drawFitText(ctx, "ADMIT ONE", stubCx, h * 0.78, stubX * 0.76, "Cairo", 800, 28 * s, 16);
+      ctx.restore();
+      pushHit("notes", "الرقم التسلسلي", stubCx, h * 0.65, stubX * 0.8, 56 * s);
+
+      // RIGHT MAIN TICKET BODY
+      const mainCx = stubX + (w - stubX) / 2;
+      const mainW = (w - stubX) * 0.86;
+      // Top VIP Ribbon Pill
+      ctx.save();
+      ctx.fillStyle = foil;
+      ctx.beginPath(); ctx.roundRect(mainCx - 240 * s, h * 0.10, 480 * s, 58 * s, 999); ctx.fill();
+      ctx.fillStyle = isViolet ? "#1E1038" : "#0B1224";
+      withFieldStyle(ctx, data, "subtitle", () => drawFitText(ctx, data.subtitle || "تذكرة دخول VIP — مقعد A12", mainCx, h * 0.10 + 30 * s, 440 * s, "Cairo", 800, 28 * s, 16));
+      ctx.restore();
+      pushHit("subtitle", "فئة التذكرة / المقعد", mainCx, h * 0.135, 480 * s, 60 * s);
+
+      // Event Title
+      withFieldStyle(ctx, data, "names", () => drawEmbossedCalligraphy(ctx, data.names || "حفل التخرج السنوي الكبير", mainCx, h * 0.38, mainW, "Cairo", 800, 74 * s, 34, "#FFFFFF", false, true));
+      pushHit("names", "اسم الفعالية / الحفل", mainCx, h * 0.38, mainW, 86 * s);
+
+      // Venue + Date Row
+      ctx.fillStyle = foil;
+      withFieldStyle(ctx, data, "venue", () => drawFitText(ctx, `${data.venue || "قاعة المؤتمرات"}  •  ${formatArabicDate(data.date)}`, mainCx, h * 0.59, mainW, "IBM Plex Sans Arabic", 700, 32 * s, 18));
+      pushHit("venue", "المكان والبوابة", mainCx, h * 0.59, mainW, 48 * s);
+
+      // Footer Notes
+      ctx.fillStyle = subColor;
+      withFieldStyle(ctx, data, "message", () => drawFitText(ctx, data.message || "", mainCx, h * 0.77, mainW, "IBM Plex Sans Arabic", 600, 26 * s, 15));
+      pushHit("message", "تعليمات الدخول", mainCx, h * 0.77, mainW, 44 * s);
+    }
+
+    // ===== V26 ENGINE D: BOUTIQUE PACKAGING THANK-YOU CARD (90x50mm + DISCOUNT CODE + QR!) =====
+    else if (activeLayout === "pkg-thankyou-card") {
+      const cx = w / 2;
+      ctx.fillStyle = tpl.bg[0]; ctx.fillRect(0, 0, w, h);
+      ctx.save();
+      ctx.strokeStyle = foil; ctx.lineWidth = 4 * s;
+      ctx.strokeRect(38 * s, 38 * s, w - 76 * s, h - 76 * s);
+      ctx.lineWidth = 1.4 * s;
+      ctx.strokeRect(52 * s, 52 * s, w - 104 * s, h - 104 * s);
+      ctx.restore();
+
+      // Right Content Block (70%) + Left QR Block (30%)
+      const rightX = w * 0.62, maxW2 = w * 0.62;
+      ctx.save(); ctx.direction = "ltr"; ctx.fillStyle = subColor;
+      withFieldStyle(ctx, data, "venue", () => drawFitText(ctx, (data.venue || "DAR AL-MISK BOUTIQUE").toUpperCase(), rightX, h * 0.17, maxW2, "Playfair Display", 700, 26 * s, 14));
+      ctx.restore();
+      pushHit("venue", "اسم البراند", rightX, h * 0.17, maxW2, 42 * s);
+
+      withFieldStyle(ctx, data, "names", () => drawEmbossedCalligraphy(ctx, data.names || "شكراً لطلبك من دار المسك", rightX, h * 0.36, maxW2, "El Messiri", 700, 62 * s, 30, foil, true, false));
+      pushHit("names", "رسالة الشكر", rightX, h * 0.36, maxW2, 74 * s);
+
+      ctx.fillStyle = textColor;
+      withFieldStyle(ctx, data, "message", () => drawFitText(ctx, data.message || "", rightX, h * 0.54, maxW2, "IBM Plex Sans Arabic", 600, 28 * s, 15));
+      pushHit("message", "الرسالة الترحيبية", rightX, h * 0.54, maxW2, 44 * s);
+
+      // Discount Code Pill
+      ctx.save();
+      ctx.fillStyle = "#8C4D44";
+      ctx.beginPath(); ctx.roundRect(rightX - 280 * s, h * 0.63, 560 * s, 68 * s, 999); ctx.fill();
+      ctx.fillStyle = "#FFFBF7";
+      withFieldStyle(ctx, data, "subtitle", () => drawFitText(ctx, data.subtitle || "كود خصم 15%: VIP15", rightX, h * 0.63 + 35 * s, 520 * s, "Cairo", 800, 28 * s, 15));
+      ctx.restore();
+      pushHit("subtitle", "كود الخصم", rightX, h * 0.665, 560 * s, 68 * s);
+
+      ctx.fillStyle = subColor;
+      withFieldStyle(ctx, data, "notes", () => drawFitText(ctx, data.notes || "", rightX, h * 0.84, maxW2, "Tajawal", 700, 26 * s, 14));
+      pushHit("notes", "حسابات التواصل", rightX, h * 0.84, maxW2, 40 * s);
+
+      if (!data.hideBuiltInQr) {
+        const pkgQr = ensureQrLoaded(data, () => { if (!isAnimating) renderInvitation(canvas, data, 1, 0); }, data.qrCustomData || data.notes || "https://bushra-invites.pages.dev");
+        const qSz = 260 * s, qx = 96 * s, qy = h * 0.28;
+        ctx.fillStyle = "#FFFFFF"; ctx.strokeStyle = foil; ctx.lineWidth = 3 * s;
+        ctx.beginPath(); ctx.roundRect(qx - 14 * s, qy - 14 * s, qSz + 28 * s, qSz + 68 * s, 18 * s); ctx.fill(); ctx.stroke();
+        if (pkgQr) ctx.drawImage(pkgQr, qx, qy, qSz, qSz);
+        ctx.fillStyle = "#241917";
+        drawFitText(ctx, "امسح لمتابعتنا", qx + qSz / 2, qy + qSz + 30 * s, qSz, "IBM Plex Sans Arabic", 700, 22 * s, 13);
+      }
     }
 
     // ===== PHASE 2 ENGINE 3: WEDDING RECEPTION WELCOME BOARD (A3 / 50x70cm PRINT!) =====
@@ -4798,7 +5443,7 @@
     }
 
     // Subtle Shimmer Particles (Animated Digital Invitations ONLY — Never Draw Toner Specks on Print Certificates / Business Cards / Stickers!)
-    const skipParticles = ratioDim.isPrint || ["certificate-a4", "business-card", "business-card-modern", "brand-round-sticker", "perfume-product-label", "event-lanyard-badge", "retail-price-tag", "school-notebook-label", "cover-academic-research", "cover-teacher-notes", "newspaper-frontpage", "friendship-receipt"].includes(activeLayout);
+    const skipParticles = ratioDim.isPrint || ["certificate-a4", "business-card", "business-card-modern", "brand-round-sticker", "perfume-product-label", "event-lanyard-badge", "id-card-pro", "hang-tag-pro", "event-ticket-pro", "pkg-thankyou-card", "retail-price-tag", "school-notebook-label", "cover-academic-research", "cover-teacher-notes", "newspaper-frontpage", "friendship-receipt"].includes(activeLayout);
     if (!skipParticles) {
       ctx.save();
       particles.forEach((p) => {
@@ -4810,8 +5455,8 @@
       ctx.restore();
     }
 
-    // Optional Scannable QR Code (for invitations/posters — never duplicates built-in QR on Business Cards / VIP Badges!)
-    const hasBuiltInQr = activeLayout === "business-card" || activeLayout === "business-card-modern" || activeLayout === "event-lanyard-badge";
+    // Optional Scannable QR Code (for invitations/posters — never duplicates built-in QR on Business Cards / VIP Badges / ID Cards / Tickets!)
+    const hasBuiltInQr = ["business-card", "business-card-modern", "event-lanyard-badge", "id-card-pro", "event-ticket-pro", "pkg-thankyou-card", "certificate-a4"].includes(activeLayout);
     if (data.showQr && !hasBuiltInQr) {
       const qrImg = ensureQrLoaded(data, () => { if (!isAnimating) renderInvitation(canvas, data, 1, 0); });
       const qrSize = Math.round((isWide ? 100 : 120) * s);
@@ -5082,7 +5727,7 @@
 
     if ($("summary-voice")) $("summary-voice").textContent = state.voiceBlob ? "مجهّز ✓" : "حصري";
     const tplForQr = getTemplate(state.templateId);
-    const isBuiltInQrTpl = tplForQr.layout === "business-card" || tplForQr.layout === "business-card-modern" || tplForQr.layout === "event-lanyard-badge";
+    const isBuiltInQrTpl = ["business-card", "business-card-modern", "event-lanyard-badge", "id-card-pro", "event-ticket-pro", "pkg-thankyou-card"].includes(tplForQr.layout);
     const isQrVisibleNow = (isBuiltInQrTpl && !state.hideBuiltInQr && !(tplForQr.hasBack && state.cardSide === "back")) || (state.showQr && !isBuiltInQrTpl);
 
     if ($("summary-qr")) {
@@ -5129,8 +5774,9 @@
     if ($("summary-polbatch")) $("summary-polbatch").textContent = `${state.polBatchImages.length} صورة`;
     const tpl = getTemplate();
     $("card-side-bar")?.classList.toggle("hidden", !tpl.hasBack);
+    $("cert-seal-bar")?.classList.toggle("hidden", tpl.layout !== "certificate-a4");
     $("export-duplex-pdf-btn")?.classList.toggle("hidden", !tpl.hasBack);
-    const showBleedOption = tpl.category === "certificates" || tpl.category === "business" || $("tab-print")?.classList.contains("active");
+    const showBleedOption = ["certificates", "id-cards", "tickets-tags", "business"].includes(tpl.category) || $("tab-print")?.classList.contains("active");
     $("bleed-inline-toggle")?.classList.toggle("hidden", !showBleedOption);
     if ($("preflight-strip")) {
       const mmHints = { "2x5": "10 كروت 90×50mm", "3x7": "21 كارت 90×50mm", "3x4": "12 استيكر 5×5سم", "4x5": "20 استيكر 4×4سم", "3x8": "24 تيكت كراسة", "5x8": "40 تيكت سعر", "6x10": "60 تيكت سعر", "1x1": "صفحة كاملة", "2x2": "4 دعوات A5", "2x3": "6 كروت/باجات", "3x3": "9 بولارويد" };
@@ -6454,6 +7100,31 @@
         : `background:linear-gradient(135deg,${tpl.bg[0]},${tpl.bg[1]});border-color:${tpl.accent};`;
       const getMiniThumb = (t) => {
         if (t.artSrc) return "";
+        if (t.layout === "certificate-a4") {
+          const cv = t.certVariant || "modern-geo";
+          const bgC = cv === "quran" ? "#06241C" : (cv === "kids" ? "#FFFDF5" : "#FFFFFF");
+          const brC = cv === "quran" ? "#EBC872" : (cv === "kids" ? "#0284C7" : (cv === "modern-geo" ? "#0B2147" : "#8A6A1C"));
+          const txC = cv === "quran" ? "#F5E6C8" : "#0F172A";
+          return `<svg viewBox="0 0 180 120" style="width:100%;height:100%;display:block;"><rect width="180" height="120" fill="${bgC}"/><rect x="10" y="10" width="160" height="100" rx="${cv === "kids" ? 12 : 2}" fill="none" stroke="${brC}" stroke-width="3.5"/><rect x="16" y="16" width="148" height="88" fill="none" stroke="${brC}" stroke-width="1" opacity="0.6"/>${cv === "modern-geo" ? '<polygon points="0,0 50,0 0,44" fill="#0B2147"/><polygon points="180,120 130,120 180,76" fill="#0284C7"/>' : ""}<rect x="52" y="28" width="76" height="9" rx="3" fill="${brC}"/><rect x="44" y="48" width="92" height="12" rx="4" fill="${txC}"/><rect x="58" y="68" width="64" height="5" rx="2" fill="${txC}" opacity="0.5"/><circle cx="90" cy="90" r="10" fill="#D4A33E"/></svg>`;
+        }
+        if (t.layout === "id-card-pro") {
+          const vert = t.defaultRatio === "CR80-V";
+          const bgC = t.light ? "#FFFFFF" : t.bg[0];
+          const ac = t.accent || "#0B2147";
+          return vert
+            ? `<svg viewBox="0 0 180 120" style="width:100%;height:100%;display:block;"><rect width="180" height="120" fill="#0E172A"/><rect x="54" y="6" width="72" height="108" rx="8" fill="${bgC}"/><rect x="54" y="6" width="72" height="28" rx="6" fill="${ac}"/><circle cx="90" cy="46" r="15" fill="#E2E8F0" stroke="#D4A33E" stroke-width="2"/><rect x="66" y="68" width="48" height="7" rx="3" fill="${t.light ? "#0F172A" : "#FFFFFF"}"/><rect x="72" y="80" width="36" height="8" rx="4" fill="${ac}"/><rect x="62" y="96" width="14" height="14" fill="#0F172A"/></svg>`
+            : `<svg viewBox="0 0 180 120" style="width:100%;height:100%;display:block;"><rect width="180" height="120" fill="${bgC}"/><rect width="180" height="28" fill="${ac}"/><circle cx="38" cy="68" r="22" fill="#E2E8F0" stroke="#D4A33E" stroke-width="2.5"/><rect x="86" y="42" width="76" height="10" rx="3" fill="${t.light ? "#0F172A" : "#FFFFFF"}"/><rect x="102" y="58" width="60" height="6" rx="2" fill="${ac}"/><rect x="74" y="76" width="22" height="22" fill="${t.light ? "#0F172A" : "#FFFFFF"}"/></svg>`;
+        }
+        if (t.layout === "hang-tag-pro") {
+          const dk = !t.light;
+          return `<svg viewBox="0 0 180 120" style="width:100%;height:100%;display:block;"><rect width="180" height="120" fill="#1E293B"/><rect x="58" y="6" width="64" height="108" rx="5" fill="${dk ? "#0B0C10" : "#FAF7F0"}" stroke="#D4A33E" stroke-width="2"/><circle cx="90" cy="18" r="4.5" fill="#1E293B" stroke="#D4A33E" stroke-width="1.5"/><rect x="68" y="34" width="44" height="9" rx="2" fill="#D4A33E"/><rect x="72" y="52" width="36" height="14" rx="4" fill="${dk ? "#D4A33E" : "#0F172A"}"/><rect x="68" y="78" width="44" height="26" rx="3" fill="#FFFFFF"/><g fill="#0F172A"><rect x="73" y="82" width="3" height="14"/><rect x="79" y="82" width="5" height="14"/><rect x="87" y="82" width="2" height="14"/><rect x="92" y="82" width="4" height="14"/><rect x="99" y="82" width="3" height="14"/><rect x="104" y="82" width="4" height="14"/></g></svg>`;
+        }
+        if (t.layout === "event-ticket-pro") {
+          return `<svg viewBox="0 0 180 120" style="width:100%;height:100%;display:block;"><rect width="180" height="120" fill="${t.bg[0]}"/><rect x="8" y="18" width="164" height="84" rx="6" fill="${t.bg[1]}" stroke="${t.accent}" stroke-width="2"/><line x1="54" y1="18" x2="54" y2="102" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="18" y="32" width="26" height="26" rx="3" fill="#FFFFFF"/><rect x="18" y="68" width="26" height="8" rx="2" fill="${t.accent}"/><rect x="76" y="30" width="76" height="10" rx="5" fill="${t.accent}"/><rect x="68" y="52" width="92" height="14" rx="3" fill="#FFFFFF"/><rect x="82" y="76" width="64" height="7" rx="2" fill="#CBD5E1"/></svg>`;
+        }
+        if (t.layout === "pkg-thankyou-card") {
+          return `<svg viewBox="0 0 180 120" style="width:100%;height:100%;display:block;"><rect width="180" height="120" fill="#FDF8F3"/><rect x="8" y="8" width="164" height="104" fill="none" stroke="#8C4D44" stroke-width="2"/><rect x="18" y="36" width="34" height="34" rx="4" fill="#FFFFFF" stroke="#8C4D44" stroke-width="1.5"/><rect x="74" y="28" width="84" height="12" rx="3" fill="#8C4D44"/><rect x="82" y="48" width="76" height="6" rx="2" fill="#66524E"/><rect x="78" y="66" width="80" height="16" rx="8" fill="#8C4D44"/></svg>`;
+        }
         if (t.layout === "brand-round-sticker") {
           return `<svg viewBox="0 0 180 120" style="width:100%;height:100%;display:block;"><rect width="180" height="120" fill="#F5EFE6"/><circle cx="90" cy="60" r="46" fill="#0F261E" stroke="#DFB75A" stroke-width="3"/><circle cx="90" cy="60" r="40" fill="none" stroke="#DFB75A" stroke-width="0.9"/><circle cx="90" cy="60" r="28" fill="none" stroke="#DFB75A" stroke-width="0.8" stroke-dasharray="2 3"/><circle cx="90" cy="46" r="10" fill="none" stroke="#FCECB9" stroke-width="1"/><rect x="64" y="62" width="52" height="7" rx="3" fill="#DFB75A"/><rect x="72" y="73" width="36" height="3.5" rx="1.5" fill="#CFE0D9"/></svg>`;
         }
@@ -6533,6 +7204,57 @@
   // V23: DYNAMIC FIELDS PER TEMPLATE, TAP-TO-EDIT, DRAGGABLE FREE TEXT & QUICK FILL
   // ============================================================================
   const DYNAMIC_SCHEMAS = {
+    "id-card-pro": {
+      title: "بيانات الكارنيه الرسمي (CR80 وش وضهر)",
+      explain: "ارفع الصورة الشخصية من أسفل المعاينة، وعدّل بيانات الجهة والاسم والرقم التعريفي (يدعم الوجه والظهر).",
+      show: ["venue", "names", "subtitle-main", "notes-main", "message", "phone-main"],
+      labels: {
+        venue: "اسم الشركة / المدرسة / الجامعة / العيادة",
+        names: "الاسم الكامل",
+        "subtitle-main": "المسمى الوظيفي / الفرقة / التخصص",
+        "notes-main": "الرقم التعريفي (ID Number)",
+        message: "تفاصيل إضافية / الصلاحية",
+        "phone-main": "رقم الطوارئ / التواصل (يظهر على الظهر)"
+      }
+    },
+    "event-lanyard-badge": "id-card-pro",
+    "hang-tag-pro": {
+      title: "بيانات تاج الملابس والمنتجات (Hang Tag)",
+      explain: "أدخل اسم البراند والمجموعة والمقاس والسعر وكود الباركود ليظهر التاج جاهزاً للقص والتعليق.",
+      show: ["venue", "names", "message", "subtitle-main", "notes-main"],
+      labels: {
+        venue: "اسم المجموعة / Collection",
+        names: "اسم البراند / المتجر",
+        message: "المقاس والخامة (مثال: المقاس L • قطن 100%)",
+        "subtitle-main": "السعر (مثال: 850 ج.م)",
+        "notes-main": "كود الباركود / SKU (إنجليزي)"
+      }
+    },
+    "event-ticket-pro": {
+      title: "بيانات تذكرة الفعالية / الحفل (مع Stub للقطع)",
+      explain: "عدّل اسم الفعالية والفئة والمقعد والمكان والرقم التسلسلي — وتقدر ترقّم 500 تذكرة تلقائياً من أداة VDP!",
+      show: ["names", "subtitle-main", "venue", "date", "notes-main", "message"],
+      labels: {
+        names: "اسم الحفل / المؤتمر / الفعالية",
+        "subtitle-main": "فئة التذكرة والمقعد (مثال: VIP — مقعد A12)",
+        venue: "المكان والبوابة",
+        date: "تاريخ الفعالية",
+        "notes-main": "الرقم التسلسلي على الجزء القابل للقطع",
+        message: "تعليمات الدخول"
+      }
+    },
+    "pkg-thankyou-card": {
+      title: "بيانات كارت الشكر للبراندات والـ Packaging",
+      explain: "خصّص رسالة الشكر وكود الخصم وحسابات التواصل لوضعها داخل طلبات عملائك.",
+      show: ["venue", "names", "message", "subtitle-main", "notes-main"],
+      labels: {
+        venue: "اسم البراند بالإنجليزية أو العربية",
+        names: "عنوان الشكر الرئيسي",
+        message: "الرسالة الودودة للعميل",
+        "subtitle-main": "كود الخصم للطلب القادم",
+        "notes-main": "حسابات التواصل / رقم الواتساب"
+      }
+    },
     "business-card": {
       title: "بيانات الكارت الشخصي (90×50mm)",
       explain: "عدّل بيانات الكارت أو اضغط على أي نص فوق المعاينة لتغيير الخط والحجم واللون فوراً.",
@@ -7107,10 +7829,18 @@
     const OCC_HUB_MAP = {
       wedding: "events", engagement: "events", newborn: "events", graduation: "events", eid: "events",
       birthday: "social", friends: "social",
-      certificates: "print", business: "print", "print-tools": "print"
+      certificates: "print", "id-cards": "print", "tickets-tags": "print", business: "print", "print-tools": "print"
     };
     const hub = OCC_HUB_MAP[cleanOcc] || "events";
     const isPrintHub = hub === "print";
+    const isStandaloneTools = cleanOcc === "print-tools";
+    state.isStandalonePrintTools = isStandaloneTools;
+    if (!isStandaloneTools) state.lastTemplateOccasion = cleanOcc;
+
+    // Dedicated Standalone Print Tools Workspace: Hides Template Preview, Editing Tabs & Sticky Bar!
+    $("main-workspace")?.classList.toggle("print-tools-standalone", isStandaloneTools);
+    document.body.classList.toggle("print-tools-mode", isStandaloneTools);
+    $("print-standalone-header")?.classList.toggle("hidden", !isStandaloneTools);
 
     document.querySelectorAll("#hub-switcher .hub-card").forEach((h) => {
       const isAct = h.dataset.hub === hub;
@@ -7324,6 +8054,29 @@
       // Ensure Templates gallery tab is visible when switching to a template category
       const tplTabBtn = document.querySelector('#studio-tabs .studio-tab[data-tab="tab-templates"]');
       if (tplTabBtn && !tplTabBtn.classList.contains("active")) tplTabBtn.click();
+    });
+
+    // Back to Templates button inside Standalone Print Tools Header
+    $("exit-print-tools-btn")?.addEventListener("click", () => {
+      const targetOcc = (state.lastTemplateOccasion && state.lastTemplateOccasion !== "print-tools") ? state.lastTemplateOccasion : "certificates";
+      applyOccasion(targetOcc);
+      const tplTabBtn = document.querySelector('#studio-tabs .studio-tab[data-tab="tab-templates"]');
+      if (tplTabBtn) tplTabBtn.click();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Certificate Seal & Verification QR Selector
+    $("cert-seal-pills")?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-seal]");
+      if (!btn) return;
+      state.certSeal = btn.dataset.seal || "gold";
+      document.querySelectorAll("#cert-seal-pills .mini-pill").forEach((b) => b.classList.toggle("active", b === btn));
+      redraw();
+      pulsePreview();
+    });
+    $("toggle-cert-qr")?.addEventListener("change", (e) => {
+      state.certShowQr = Boolean(e.target.checked);
+      redraw();
     });
 
     // Quick-jump button inside Print Hub explainer -> opens dedicated Print Tools section
@@ -7742,6 +8495,7 @@
     });
 
     $("quick-print-sheet-btn")?.addEventListener("click", () => {
+      state.sheetCustomImg = null;
       syncNavHubForOccasion("print-tools");
       const tab4 = document.querySelector('#studio-tabs .studio-tab[data-tab="tab-print"]');
       if (tab4) tab4.click();
@@ -7752,8 +8506,9 @@
         sh.classList.add("open");
         sh.querySelector(".drawer-trigger")?.setAttribute("aria-expanded", "true");
         updatePrintSheetPreview();
-        setTimeout(() => sh.scrollIntoView({ behavior: "smooth", block: "center" }), 70);
+        setTimeout(() => sh.scrollIntoView({ behavior: "smooth", block: "start" }), 70);
       }
+      showToast("🖨️ تم إرسال تصميمك الحالي لفرخ الطباعة A4 / A3 / 33×48!");
     });
     $("quick-stage-shop-btn")?.addEventListener("click", () => {
       const tab3 = document.querySelector('#studio-tabs .studio-tab[data-tab="tab-guests"]');
@@ -8261,7 +9016,7 @@
   // ---------- Smart PWA Install Prompt (Android Chrome + iOS Safari) ----------
   function setupPwaInstall() {
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=31").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
+      navigator.serviceWorker.register("./sw.js?v=32").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
     }
 
     const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
