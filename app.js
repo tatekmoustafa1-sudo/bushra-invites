@@ -4397,9 +4397,9 @@
       ctx.fillStyle = "#E3B857";
       ctx.fillRect(0, h * 0.885, w, 6 * s);
       const tPhone = data.notes || data.rsvpPhone || data.shopPhone || "01130183152";
-      drawVectorIcon(ctx, "phone", cx + 190 * s, h * 0.942, 34 * s, "#FDE68A");
-      ctx.save(); ctx.direction = "ltr"; ctx.fillStyle = "#FFFFFF";
-      drawFitText(ctx, `للحجز والاستفسار:  ${tPhone}`, cx - 10 * s, h * 0.944, w * 0.78, "Cairo", 800, 38 * s, 20);
+      drawVectorIcon(ctx, "phone", cx + 220 * s, h * 0.942, 34 * s, "#FDE68A");
+      ctx.save(); ctx.direction = "rtl"; ctx.fillStyle = "#FFFFFF";
+      drawFitText(ctx, `للحجز والاستفسار:  \u2066${tPhone}\u2069`, cx - 12 * s, h * 0.944, w * 0.78, "Cairo", 800, 36 * s, 20);
       ctx.restore();
     }
 
@@ -5470,19 +5470,21 @@
     const stampText = `بروفة للمراجعة فقط — ${shopLabel}${shopTel}`;
 
     pctx.save();
+    pctx.direction = "rtl";
     pctx.translate(pw / 2, ph / 2);
     pctx.rotate(-Math.PI / 6);
-    const fontSize = Math.max(16, Math.round(Math.min(pw, ph) * 0.04));
+    const fontSize = Math.max(15, Math.round(Math.min(pw, ph) * 0.036));
     pctx.font = `800 ${fontSize}px 'Cairo', sans-serif`;
     pctx.textAlign = "center";
     pctx.textBaseline = "middle";
+    const measuredW = pctx.measureText(stampText).width;
     const diag = Math.hypot(pw, ph);
-    const stepY = fontSize * 4.2;
-    const stepX = Math.max(360, fontSize * 18);
+    const stepY = fontSize * 4.8;
+    const stepX = Math.max(360, measuredW + 120);
     for (let y = -diag; y <= diag; y += stepY) {
       for (let x = -diag; x <= diag; x += stepX) {
-        pctx.fillStyle = "rgba(0, 0, 0, 0.22)";
-        pctx.fillText(stampText, x + 2, y + 2);
+        pctx.fillStyle = "rgba(0, 0, 0, 0.20)";
+        pctx.fillText(stampText, x + 1.5, y + 1.5);
         pctx.fillStyle = "rgba(255, 255, 255, 0.34)";
         pctx.fillText(stampText, x, y);
       }
@@ -6785,7 +6787,7 @@
   // ---------- Smart PWA Install Prompt (Android Chrome + iOS Safari) ----------
   function setupPwaInstall() {
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=24").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
+      navigator.serviceWorker.register("./sw.js?v=25").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
     }
 
     const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
