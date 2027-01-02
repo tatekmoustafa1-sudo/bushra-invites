@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&family=Dancing+Script:wght@500;700&family=El+Messiri:wght@500;700&family=Gulzar&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Marhey:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Rakkas&family=Readex+Pro:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&family=Scheherazade+New:wght@400;700&family=Special+Elite&family=Tajawal:wght@400;500;700;800&family=Vibes&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./styles.css?v=56" />
+  <link rel="stylesheet" href="./styles.css?v=57" />
 </head>
 <body>
   <div class="bg-pattern" aria-hidden="true"></div>
@@ -70,6 +70,20 @@
       <div class="pwa-banner-actions">
         <button id="pwa-install-btn" class="btn-small-gold" type="button">تثبيت</button>
         <button id="pwa-dismiss-btn" class="icon-btn" type="button" aria-label="إغلاق">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- V27: First-Time Visitor Auto-Trial (3 Days Free — No Code Needed!) Banner -->
+    <div id="auto-trial-banner" class="auto-trial-banner hidden" role="region" aria-label="تجربة مجانية لمدة 3 أيام">
+      <div class="auto-trial-copy">
+        <strong>🎁 ابدأ تجربتك المجانية الكاملة لمدة 3 أيام الآن</strong>
+        <small>افتح كل القوالب وأدوات المطابع 300 DPI لمدة 72 ساعة — بدون كود وبدون إيميل!</small>
+      </div>
+      <div class="auto-trial-actions">
+        <button id="open-auto-trial-btn" class="btn-small-gold" type="button">تفعيل مجاناً ✦</button>
+        <button id="dismiss-trial-banner-btn" class="icon-btn" type="button" aria-label="إغلاق">
           <svg class="ic" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
         </button>
       </div>
@@ -1800,22 +1814,36 @@
       </div>
       <div class="divider-line"><span>حسابك والاشتراك — دخول تلقائي بدون إيميل</span></div>
 
-      <!-- Hybrid Auth Mode Switcher: Activate Code OR Login From Another Device -->
-      <div class="vip-auth-tabs" id="vip-auth-tabs" role="tablist">
-        <button class="vip-auth-tab active" data-authmode="redeem" type="button">🔑 تفعيل كود (جديد / تجديد)</button>
-        <button class="vip-auth-tab" data-authmode="login" type="button">📱 دخول من جهاز آخر</button>
+      <!-- Hybrid Auth Mode Switcher: 3-Day Free Auto-Trial OR Activate Paid Code OR Login -->
+      <div class="vip-auth-tabs vip-auth-tabs-3" id="vip-auth-tabs" role="tablist">
+        <button class="vip-auth-tab active" data-authmode="trial" type="button">🎁 تجربة 3 أيام مجاناً</button>
+        <button class="vip-auth-tab" data-authmode="redeem" type="button">🔑 تفعيل كود باقة</button>
+        <button class="vip-auth-tab" data-authmode="login" type="button">📱 دخول لحسابي</button>
       </div>
 
-      <!-- Panel A: Activate Code + Create Simple Username/Password (No Email!) -->
-      <div id="vip-redeem-panel" class="vip-auth-panel">
+      <!-- Panel 0: Automatic 3-Day Free Trial (No Code Needed — Protected by Server Device Lock!) -->
+      <div id="vip-trial-panel" class="vip-auth-panel">
         <div class="vip-auth-fields">
-          <input id="vip-code-input" type="text" placeholder="كود التفعيل أو التجربة (BSH-... أو TRY-...)" autocomplete="off" dir="ltr" />
-          <div id="vip-new-creds-row" class="vip-creds-grid">
-            <input id="vip-new-username" type="text" placeholder="اختر اسم مستخدم (بدون إيميل)" autocomplete="username" maxlength="32" />
-            <input id="vip-new-password" type="password" placeholder="اختر كلمة مرور (6 أحرف فأكثر)" autocomplete="new-password" maxlength="64" />
+          <div class="trial-hero-head">🎁 ابدأ تجربتك المجانية الكاملة لمدة 3 أيام (72 ساعة) الآن</div>
+          <div class="vip-creds-grid">
+            <input id="trial-new-username" type="text" placeholder="اختر اسم مستخدم (بدون إيميل)" autocomplete="username" maxlength="32" />
+            <input id="trial-new-password" type="password" placeholder="اختر كلمة مرور (6 أحرف فأكثر)" autocomplete="new-password" maxlength="64" />
           </div>
-          <small id="vip-redeem-hint" class="vip-auth-hint">ستدخل تلقائياً من هذا الجهاز في كل مرة، واسم المستخدم وكلمة المرور لفتح اشتراكك من جهاز آخر (حتى جهازين معاً).</small>
-          <button id="activate-vip-btn" class="btn-primary-gold" type="button">تفعيل الكود وإنشاء الحساب</button>
+          <small class="vip-auth-hint">تُفعّل مباشرة لمدة 72 ساعة بتوقيت السيرفر بدخول تلقائي على هذا الجهاز (مرة واحدة لكل جهاز • يدعم حتى جهازين لنفس الحساب).</small>
+          <button id="start-auto-trial-btn" class="btn-primary-gold" type="button">تفعيل التجربة المجانية (3 أيام) الآن ✦</button>
+        </div>
+      </div>
+
+      <!-- Panel A: Activate Paid Package Code (Month / 2 Months / 3 Months) OR Upgrade Existing Account -->
+      <div id="vip-redeem-panel" class="vip-auth-panel hidden">
+        <div class="vip-auth-fields">
+          <input id="vip-code-input" type="text" placeholder="كود الاشتراك المدفوع (BSH-XXXX-XXXX)" autocomplete="off" dir="ltr" />
+          <div id="vip-new-creds-row" class="vip-creds-grid">
+            <input id="vip-new-username" type="text" placeholder="اسم المستخدم (حساب جديد أو حسابك السابق للترقية)" autocomplete="username" maxlength="32" />
+            <input id="vip-new-password" type="password" placeholder="كلمة المرور (6 أحرف فأكثر)" autocomplete="new-password" maxlength="64" />
+          </div>
+          <small id="vip-redeem-hint" class="vip-auth-hint">لو انتهت تجربتك المجانية، اكتب نفس اسم المستخدم وكلمة المرور مع كود الباقة لترقية حسابك مباشرة بدون إنشاء حساب جديد.</small>
+          <button id="activate-vip-btn" class="btn-primary-gold" type="button">تفعيل كود الباقة</button>
         </div>
       </div>
 
@@ -1907,7 +1935,7 @@
   <div id="toast" class="toast hidden"></div>
 
   <script src="./config.js?v=39"></script>
-  <script src="./app.js?v=56"></script>
-  <script src="./print-tools-pro.js?v=56"></script>
+  <script src="./app.js?v=57"></script>
+  <script src="./print-tools-pro.js?v=57"></script>
 </body>
 </html>

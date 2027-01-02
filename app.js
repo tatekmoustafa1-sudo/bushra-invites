@@ -1069,6 +1069,126 @@
     }
   }
 
+  // V27: Multi-Layer Hardware/Browser Fingerprint (Canvas + WebGL + Screen + TZ + Hardware -> SHA-256)
+  async function computeDeviceFingerprint() {
+    const parts = [];
+    try {
+      const c = document.createElement("canvas");
+      c.width = 240; c.height = 60;
+      const g = c.getContext("2d");
+      if (g) {
+        g.textBaseline = "top";
+        g.fillStyle = "#f60"; g.fillRect(12, 6, 90, 28);
+        g.fillStyle = "#069"; g.font = "15px Arial, sans-serif";
+        g.fillText("BushraFP-2026-بُشرى", 14, 14);
+        g.strokeStyle = "rgba(102,204,0,0.7)";
+        g.beginPath(); g.arc(170, 30, 18, 0, Math.PI * 2); g.stroke();
+        parts.push(c.toDataURL());
+      }
+      c.width = 1; c.height = 1;
+    } catch {}
+    try {
+      const glCanvas = document.createElement("canvas");
+      const gl = glCanvas.getContext("webgl") || glCanvas.getContext("experimental-webgl");
+      if (gl) {
+        const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+        if (dbg) {
+          parts.push(String(gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL) || ""));
+          parts.push(String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || ""));
+        } else {
+          parts.push(String(gl.getParameter(gl.RENDERER) || ""));
+        }
+      }
+      glCanvas.width = 1; glCanvas.height = 1;
+    } catch {}
+    try {
+      parts.push(`${screen.width}x${screen.height}x${screen.colorDepth || 24}`);
+      parts.push(String(window.devicePixelRatio || 1));
+      parts.push(String(Intl.DateTimeFormat().resolvedOptions().timeZone || ""));
+      parts.push(String(navigator.hardwareConcurrency || 0));
+      parts.push(String(navigator.deviceMemory || 0));
+      parts.push(String(navigator.platform || ""));
+      parts.push(String(navigator.language || ""));
+    } catch {}
+    const raw = parts.join("|");
+    try {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw));
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    } catch {
+      let h = 2166136261;
+      for (let i = 0; i < raw.length; i++) { h ^= raw.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return (h >>> 0).toString(16).padStart(64, "0");
+    }
+  }
+
+  // V27: 3-Layer Persistent Device Token Store (localStorage + IndexedDB + 1-Year Cookie with Auto-Healing!)
+  const DeviceTokenStore = {
+    KEY: "bushra_dev_tok",
+    _readCookie() {
+      try {
+        const m = document.cookie.match(/(?:^|;\s*)bushra_dev_tok=([^;]+)/);
+        return m ? decodeURIComponent(m[1]) : "";
+      } catch { return ""; }
+    },
+    _writeCookie(val) {
+      try {
+        document.cookie = `bushra_dev_tok=${encodeURIComponent(val)}; max-age=31536000; path=/; SameSite=Lax`;
+      } catch {}
+    },
+    _openIdb() {
+      return new Promise((resolve) => {
+        try {
+          const req = indexedDB.open("bushra_device_db", 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains("meta")) db.createObjectStore("meta");
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        } catch { resolve(null); }
+      });
+    },
+    async _readIdb() {
+      const db = await this._openIdb();
+      if (!db) return "";
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction("meta", "readonly");
+          const r = tx.objectStore("meta").get(this.KEY);
+          r.onsuccess = () => resolve(String(r.result || ""));
+          r.onerror = () => resolve("");
+        } catch { resolve(""); }
+      });
+    },
+    async _writeIdb(val) {
+      const db = await this._openIdb();
+      if (!db) return;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction("meta", "readwrite");
+          tx.objectStore("meta").put(val, this.KEY);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        } catch { resolve(); }
+      });
+    },
+    async get() {
+      let ls = "";
+      try { ls = localStorage.getItem(this.KEY) || ""; } catch {}
+      const ck = this._readCookie();
+      const idb = await this._readIdb();
+      const found = ls || idb || ck || "";
+      if (found) await this.set(found); // Auto-heal any cleared layer!
+      return found;
+    },
+    async set(val) {
+      if (!val) return;
+      try { localStorage.setItem(this.KEY, val); } catch {}
+      this._writeCookie(val);
+      await this._writeIdb(val);
+    }
+  };
+
   function detectClientDeviceLabel() {
     const ua = navigator.userAgent || "";
     const os = /Android/i.test(ua) ? "Android"
@@ -1132,19 +1252,26 @@
 
   function handleAccessExpired(wasTrial = false, evicted = false) {
     const hadAuth = _auth.verified || Boolean(_auth.token);
+    const prevUsername = _auth.username || localStorage.getItem("bushra_username") || "";
+    if (prevUsername) localStorage.setItem("bushra_last_username", prevUsername);
     clearAuthState();
     updateVipUI();
     renderTemplatesGrid();
     renderVipModalPlans();
     redraw();
     if (hadAuth) {
+      if (prevUsername && $("vip-new-username")) $("vip-new-username").value = prevUsername;
+      if (prevUsername && $("vip-login-username")) $("vip-login-username").value = prevUsername;
+      // Switch modal straight to Redeem Paid Code (if expired) or Login (if evicted)
+      const targetTab = evicted ? "login" : "redeem";
+      document.querySelector(`#vip-auth-tabs .vip-auth-tab[data-authmode="${targetTab}"]`)?.click();
       const fb = $("vip-feedback");
       if (fb) {
         fb.style.color = "#FDE68A";
         fb.textContent = evicted
-          ? "📱 تم تسجيل الدخول لحسابك من جهاز آخر (الحد الأقصى جهازان نشطان)، فتم تسجيل خروج هذا الجهاز تلقائياً. يمكنك تسجيل الدخول مجدداً من تبويب «دخول من جهاز آخر»."
+          ? "📱 تم تسجيل الدخول لحسابك من جهاز آخر (الحد الأقصى جهازان نشطان)، فتم تسجيل خروج هذا الجهاز تلقائياً. يمكنك تسجيل الدخول مجدداً من تبويب «دخول لحسابي»."
           : (wasTrial
-            ? "⏰ انتهت فترتك التجريبية المجانية (3 أيام) — اختر الباقة المناسبة الآن لمواصلة استخدام جميع الأدوات!"
+            ? "⏰ انتهت فترتك التجريبية المجانية (3 أيام) — أدخل كود الباقة بنفس اسم المستخدم وكلمة المرور لترقية حسابك مباشرة!"
             : "⏰ انتهت صلاحية اشتراكك — جدّد اشتراكك الآن للاستمرار بدون علامة مائية.");
       }
       openModal("vip-modal");
@@ -1273,6 +1400,50 @@
     }
   }
 
+  async function startAutoTrialServer(rawUsername, rawPassword) {
+    const base = (CFG.apiBaseUrl || "").replace(/\/+$/, "");
+    const username = (rawUsername || "").trim();
+    const password = String(rawPassword || "");
+    if (!username || username.length < 3) return { ok: false, error: "اختر اسم مستخدم (3 أحرف على الأقل — بدون إيميل)." };
+    if (!password || password.length < 6) return { ok: false, error: "اختر كلمة مرور من 6 أحرف على الأقل." };
+    if (!base) return { ok: false, error: "خدمة التجربة غير مفعّلة حالياً." };
+    try {
+      const [deviceFingerprint, deviceToken] = await Promise.all([
+        computeDeviceFingerprint(),
+        DeviceTokenStore.get()
+      ]);
+      const res = await fetch(`${base}/api/trial/start`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username,
+          password,
+          deviceFingerprint,
+          deviceToken,
+          deviceLabel: detectClientDeviceLabel()
+        })
+      });
+      const data = await res.json();
+      if (data && typeof data.serverNow === "number" && data.serverNow > 0) {
+        _auth.serverClockDelta = data.serverNow - Date.now();
+      }
+      if (res.ok && data.valid && data.sessionToken) {
+        if (data.deviceToken) await DeviceTokenStore.set(data.deviceToken);
+        persistVerifiedSession(data);
+        localStorage.setItem("bushra_last_username", data.username || username);
+        return { ok: true, username: data.username || username, isNewAccount: true };
+      }
+      return {
+        ok: false,
+        alreadyUsed: Boolean(data.alreadyUsed),
+        ipLimited: Boolean(data.ipLimited),
+        error: data.error || "تعذر تفعيل التجربة المجانية."
+      };
+    } catch {
+      return { ok: false, error: "تعذر الاتصال بالخادم، حاول مرة أخرى." };
+    }
+  }
+
   async function redeemVipCodeServer(rawCode, rawUsername = "", rawPassword = "") {
     const base = (CFG.apiBaseUrl || "").replace(/\/+$/, "");
     const code = (rawCode || "").trim().toUpperCase();
@@ -1397,11 +1568,17 @@
     if (accBar) accBar.classList.toggle("hidden", !(active && _auth.username));
     if (accUser && _auth.username) accUser.textContent = _auth.username;
     if (credsRow) credsRow.classList.toggle("hidden", Boolean(active && _auth.username));
-    if (activateBtn) activateBtn.textContent = (active && _auth.username) ? "تفعيل الكود وتمديد اشتراكي" : "تفعيل الكود وإنشاء الحساب";
+    if (activateBtn) activateBtn.textContent = (active && _auth.username) ? "تفعيل الكود وتمديد اشتراكي" : "تفعيل كود الباقة";
     if (redeemHint) {
       redeemHint.textContent = (active && _auth.username)
         ? `سيتم إضافة مدة الكود مباشرة إلى حسابك الحالي (${_auth.username}).`
-        : "ستدخل تلقائياً من هذا الجهاز في كل مرة، واسم المستخدم وكلمة المرور لفتح اشتراكك من جهاز آخر (حتى جهازين معاً).";
+        : "لو انتهت تجربتك المجانية، اكتب نفس اسم المستخدم وكلمة المرور مع كود الباقة لترقية حسابك مباشرة بدون إنشاء حساب جديد.";
+    }
+    // Show First-Time Visitor Auto-Trial Banner ONLY when not logged in & not dismissed
+    const trialBanner = $("auto-trial-banner");
+    if (trialBanner) {
+      const dismissedTrial = sessionStorage.getItem("bushra_trial_banner_closed") === "1";
+      trialBanner.classList.toggle("hidden", active || dismissedTrial);
     }
     if (active) {
       if ($("toggle-watermark")) $("toggle-watermark").checked = false;
@@ -9061,15 +9238,50 @@
       catch { $("rsvp-link-output").select(); document.execCommand("copy"); showToast("✅ تم نسخ الرابط!"); }
     });
 
-    // Hybrid Auth Mode Tabs (Redeem Code vs Login From Another Device)
+    // First-Time Visitor Auto-Trial Banner Buttons
+    $("open-auto-trial-btn")?.addEventListener("click", () => {
+      openModal("vip-modal");
+      document.querySelector('#vip-auth-tabs .vip-auth-tab[data-authmode="trial"]')?.click();
+      setTimeout(() => $("trial-new-username")?.focus(), 100);
+    });
+    $("dismiss-trial-banner-btn")?.addEventListener("click", () => {
+      sessionStorage.setItem("bushra_trial_banner_closed", "1");
+      $("auto-trial-banner")?.classList.add("hidden");
+    });
+
+    // Hybrid Auth Mode Tabs (3-Day Auto-Trial vs Redeem Code vs Login)
     $("vip-auth-tabs")?.addEventListener("click", (e) => {
       const btn = e.target.closest(".vip-auth-tab");
       if (!btn) return;
       const mode = btn.dataset.authmode;
       document.querySelectorAll("#vip-auth-tabs .vip-auth-tab").forEach((b) => b.classList.toggle("active", b === btn));
+      $("vip-trial-panel")?.classList.toggle("hidden", mode !== "trial");
       $("vip-redeem-panel")?.classList.toggle("hidden", mode !== "redeem");
       $("vip-login-panel")?.classList.toggle("hidden", mode !== "login");
       if ($("vip-feedback")) $("vip-feedback").textContent = "";
+    });
+
+    $("start-auto-trial-btn")?.addEventListener("click", async () => {
+      const btn = $("start-auto-trial-btn"), fb = $("vip-feedback");
+      const rawUser = $("trial-new-username")?.value || "";
+      const rawPass = $("trial-new-password")?.value || "";
+      btn.disabled = true; fb.style.color = "#F9E6A2"; fb.textContent = "⏳ جاري تفعيل تجربتك المجانية (3 أيام) وتأمين الجلسة...";
+      const result = await startAutoTrialServer(rawUser, rawPass);
+      btn.disabled = false;
+      if (result.ok) {
+        if ($("trial-new-password")) $("trial-new-password").value = "";
+        fb.style.color = "#6EE7B7";
+        fb.textContent = "🎁 مبروك! تم تفعيل تجربتك المجانية الكاملة لمدة 3 أيام (72 ساعة) — كل القوالب وأدوات المطابع مفتوحة لك الآن!";
+        updateVipUI(); renderTemplatesGrid(); renderVipModalPlans(); redraw();
+        $("saved-cred-user").textContent = result.username;
+        $("saved-cred-pass").textContent = rawPass;
+        _lastSavedCredsText = `بيانات حساب بُشرى:\nاسم المستخدم: ${result.username}\nكلمة المرور: ${rawPass}`;
+        $("credentials-saved-alert")?.classList.remove("hidden");
+        $("credentials-saved-alert")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else {
+        fb.style.color = "#FCA5A5";
+        fb.textContent = "❌ " + result.error;
+      }
     });
 
     $("vip-logout-btn")?.addEventListener("click", () => {
@@ -9154,7 +9366,7 @@
   // ---------- Smart PWA Install Prompt (Android Chrome + iOS Safari) ----------
   function setupPwaInstall() {
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=34").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
+      navigator.serviceWorker.register("./sw.js?v=35").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
     }
 
     const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
